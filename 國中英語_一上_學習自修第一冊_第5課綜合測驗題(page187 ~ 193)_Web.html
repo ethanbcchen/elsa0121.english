@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國中英語 Lesson 5 精熟模擬測驗（第 187～193 頁）</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-body: #0f172a;
+      --bg-panel: #1e293b;
+      --bg-card: #162032;
+      --bg-option: #1e293b;
+      --bg-option-hover: #27354f;
+      --border-color: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* 頂部控制列 */
+    header {
+      background-color: #0b1120;
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .secret-verify-btn {
+      background: transparent;
+      border: none;
+      color: #475569;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      user-select: none;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .timer-display {
+      font-weight: 700;
+      color: #38bdf8;
+      font-variant-numeric: tabular-nums;
+      min-width: 64px;
+    }
+
+    .timer-input {
+      width: 54px;
+      background: #0f172a;
+      border: 1px solid #475569;
+      color: var(--text-main);
+      padding: 3px 6px;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    .btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-dark {
+      background: #334155;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+
+    .btn-dark:hover {
+      background: #475569;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background: #059669;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: #475569;
+      color: #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .status-pill {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid #3b82f6;
+      color: #93c5fd;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .header-right {
+      text-align: right;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .exam-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .exam-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* 主工作區：左右雙欄 */
+    .workspace {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .left-pane, .right-pane {
+      width: 50%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .left-pane {
+      border-right: 1px solid var(--border-color);
+      background-color: #0f172a;
+    }
+
+    .right-pane {
+      background-color: #0b1120;
+    }
+
+    /* 卡片區塊 */
+    .panel-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #60a5fa;
+    }
+
+    .legend-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* 題號快速導覽網格 */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    .nav-num-btn {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      padding: 6px 0;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-num-btn:hover {
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .nav-num-btn.answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-num-btn.correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .nav-num-btn.wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* 成績與弱點診斷報告 */
+    #result-panel {
+      display: none;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .score-summary {
+      text-align: center;
+      background: #0f172a;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .score-big {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #38bdf8;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .dim-list {
+      margin-top: 12px;
+      text-align: left;
+      font-size: 0.86rem;
+    }
+
+    .dim-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed #334155;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 210px;
+      width: 100%;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    /* 左側閱讀與克漏字文本卡片 */
+    .passage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+
+    @keyframes pulseBlue {
+      0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.85); border-color: #3b82f6; }
+      50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); border-color: #60a5fa; }
+      100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); border-color: #334155; }
+    }
+
+    .highlight-passage {
+      animation: pulseBlue 1.6s ease-out;
+    }
+
+    .passage-badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 1px solid #3b82f6;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .passage-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .passage-content {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      line-height: 1.75;
+    }
+
+    /* 右側題目卡片 */
+    .section-banner {
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-banner h2 {
+      font-size: 1.1rem;
+      color: #38bdf8;
+    }
+
+    .section-banner p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .question-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .question-card.is-correct {
+      border-color: var(--success);
+    }
+
+    .question-card.is-wrong {
+      border-color: var(--danger);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .q-badge {
+      background: #1d4ed8;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .q-badge:hover {
+      background: #2563eb;
+    }
+
+    .q-tag {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .q-stem {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option-item {
+      background: var(--bg-option);
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+
+    .option-item:hover:not(.locked) {
+      background: var(--bg-option-hover);
+      border-color: #60a5fa;
+    }
+
+    .option-item.selected {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: #3b82f6;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .option-item.opt-correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: #6ee7b7 !important;
+      font-weight: 700;
+    }
+
+    .option-item.opt-wrong {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: #fca5a5 !important;
+      text-decoration: line-through;
+    }
+
+    .radio-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #64748b;
+      display: inline-block;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .option-item.selected .radio-dot {
+      border-color: #3b82f6;
+      background: #3b82f6;
+    }
+
+    .option-item.opt-correct .radio-dot {
+      border-color: var(--success);
+      background: var(--success);
+    }
+
+    .option-item.opt-wrong .radio-dot {
+      border-color: var(--danger);
+      background: var(--danger);
+    }
+
+    /* 逐題詳細解析區 */
+    .explanation-box {
+      display: none;
+      margin-top: 16px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+    }
+
+    .exp-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .exp-ans-badge {
+      background: var(--success);
+      color: #064e3b;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .exp-line {
+      margin-bottom: 8px;
+      color: #cbd5e1;
+    }
+
+    .exp-label {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    /* 彈窗 Modal（家長歷史紀錄 & 題庫總表） */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 12px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 14px 20px;
+      background: #0f172a;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    table.data-table th, table.data-table td {
+      border: 1px solid #334155;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    table.data-table th {
+      background: #0f172a;
+      color: #38bdf8;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        height: auto;
+        overflow: auto;
+      }
+      .workspace {
+        flex-direction: column;
+        overflow: visible;
+      }
+      .left-pane, .right-pane {
+        width: 100%;
+        height: auto;
+        border-right: none;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .score-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部工具列 -->
+  <header>
+    <div class="header-left">
+      <button id="secret-verify-btn" class="secret-verify-btn" title="題庫驗證入口">❖</button>
+      <div class="timer-box">
+        <span>⏱ 倒數：</span>
+        <span id="timer-display" class="timer-display">50:00</span>
+        <input type="number" id="timer-minutes" class="timer-input" min="0" max="240" value="50" />
+        <span>分</span>
+        <button id="btn-set-time" class="btn btn-dark">設定</button>
+        <button id="btn-toggle-timer" class="btn btn-dark">暫停</button>
+      </div>
+      <div id="progress-pill" class="status-pill">已作答：0 / 15</div>
+      <button id="btn-submit" class="btn btn-success">提交試卷</button>
+      <button id="btn-reset-shuffle" class="btn btn-primary">重新測驗 (洗牌)</button>
+    </div>
+
+    <div class="header-right" id="secret-parent-title">
+      <div class="exam-title">國中英語 Lesson 5 精熟模擬測驗</div>
+      <div class="exam-subtitle">測驗範圍：自修第 187 頁 ～ 第 193 頁（單字、片語、時態與句型）</div>
+    </div>
+  </header>
+
+  <!-- 左右雙欄主畫面 -->
+  <div class="workspace">
+    <!-- 左側固定面板 -->
+    <aside class="left-pane">
+      <!-- 交卷後成績與弱點診斷面板 -->
+      <div id="result-panel" class="panel-card">
+        <div class="panel-header">
+          <span class="panel-title">📊 測驗成績與弱點診斷分析報告</span>
+        </div>
+        <div class="score-grid">
+          <div class="score-summary">
+            <div style="font-size: 0.85rem; color: #94a3b8;">總得分（滿分 100 分）</div>
+            <div id="score-value" class="score-big">0</div>
+            <div id="score-detail" style="font-size: 0.88rem; color: #cbd5e1;">答對 0 / 15 題</div>
+            <div id="dimension-stats" class="dim-list"></div>
+          </div>
+          <div class="chart-box">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <button id="btn-filter-all" class="btn btn-primary">顯示全部題目</button>
+          <button id="btn-filter-wrong" class="btn btn-dark">只看錯題</button>
+          <button id="btn-copy-md" class="btn btn-outline">📋 一鍵複製錯題筆記 (Markdown)</button>
+          <button id="btn-export-word" class="btn btn-outline">📄 下載錯題筆記 (.doc)</button>
+        </div>
+      </div>
+
+      <!-- 題號快速導覽 -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <span class="panel-title">🧭 題號快速導覽（點擊跳轉至該題）</span>
+          <span class="legend-text">藍：已答 ｜ 綠：答對 ｜ 紅：答錯</span>
+        </div>
+        <div id="nav-grid" class="nav-grid"></div>
+      </div>
+
+      <!-- 文本對照區（供第 31～50 題克漏字與閱讀測驗雙向聯動） -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <span class="panel-title">📖 克漏字與閱讀測驗文本對照區（第 31～50 題）</span>
+        </div>
+        <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px;">
+          作答第 31～50 題時，點擊右側題號徽章可自動捲動並高亮對應文本；目前載入範圍為第 1～15 題（基礎記憶與核心詞彙片語）。
+        </p>
+
+        <div id="passage-group-1" class="passage-card">
+          <span class="passage-badge">文本依據範圍 ｜ 第 187～193 頁核心架構</span>
+          <div class="passage-title">Lesson 5: What Are You Doing?（字彙與片語重點摘要）</div>
+          <div class="passage-content">
+            本測驗嚴格依據自修第 187～193 頁內容命題，涵蓋星期名稱（Monday 至 Sunday）、時間副詞（tonight, noon, p.m.）、核心動詞與片語（wake up, look for, Hurry up, by the way, join, chat, meeting, life）及「on + 星期幾 / on the weekend / at noon / a group of」等固定搭配用法。
+          </div>
+        </div>
+      </div>
+      <div id="passage-cloze-1" class="passage-card">
+        <span class="passage-badge">綜合克漏字（一）｜ 對應第 31～35 題</span>
+        <div class="passage-title">School Days and the Weekend</div>
+        <div class="passage-content">
+          From Monday to Friday, students go to school. Saturday and Sunday are the <u>(31)</u>. On Saturday, many students wake up early and have lunch <u>(32)</u> noon. Now it is 1:50 p.m. Ben <u>(33)</u> his basketball in his room because he wants to play with his friends. His sister says, "<u>(34)</u>! The game starts <u>(35)</u> 2 p.m."
+        </div>
+      </div>
+
+      <div id="passage-cloze-2" class="passage-card">
+        <span class="passage-badge">綜合克漏字（二）｜ 對應第 36～40 題</span>
+        <div class="passage-title">A Night Group Chat</div>
+        <div class="passage-content">
+          In the evening, students like to <u>(36)</u> our school life online. The meeting is <u>(37)</u> Thursday at 9 p.m. <u>(38)</u> of students from the USA are online, too. Mom says, "<u>(39)</u>, dinner is on the table <u>(40)</u>. Come and eat first."
+        </div>
+      </div>
+
+      <div id="passage-read-1" class="passage-card">
+        <span class="passage-badge">閱讀理解（一）｜ 對應第 41～45 題</span>
+        <div class="passage-title">Leo's Thursday Evening</div>
+        <div class="passage-content">
+          The English group chat is on Thursday at 9 p.m. They chat about their school life. At 7 p.m., Leo is making dinner in the kitchen for his family. Later, at 8:55 p.m., Leo is still looking for his watch in his room. Mia says, "Hurry up! It is almost 9 p.m." Leo thinks the meeting is on Friday, but Mia tells him it is tonight, Thursday.
+        </div>
+      </div>
+
+      <div id="passage-read-2" class="passage-card">
+        <span class="passage-badge">閱讀理解（二）｜ 對應第 46～50 題</span>
+        <div class="passage-title">Life in the City</div>
+        <div class="passage-content">
+          In the morning, the sun is rising in the east and shining brightly. People wake up and start a new day. On Wednesdays at 4 p.m., a group of students meet in the city. They chat and share their school life. Everyone is happy to join the group. On weekends, they like to go to the park or have dinner with their family. Life in the city is busy and fun.
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側作答區 -->
+    <main class="right-pane" id="right-pane">
+      <div class="section-banner">
+        <h2>一、核心詞彙與片語運用 (Vocabulary & Idioms)</h2>
+        <p>請根據自修第 187～193 頁內容，選出最符合語意與文法結構的正確答案。</p>
+      </div>
+      <div id="questions-container"></div>
+    </main>
+  </div>
+
+  <!-- 家長歷史紀錄彈窗 -->
+  <div id="parent-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>👨‍👩‍👧‍👦 歷次測驗歷史紀錄表（家長監控中心）</strong>
+        <button class="btn btn-dark" onclick="closeModal('parent-modal')">關閉</button>
+      </div>
+      <div class="modal-body" id="parent-history-body"></div>
+    </div>
+  </div>
+
+  <!-- 題庫驗證總表彈窗 -->
+  <div id="verify-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>❖ 題庫答案分布與題目總表驗證</strong>
+        <button class="btn btn-dark" onclick="closeModal('verify-modal')">關閉</button>
+      </div>
+      <div class="modal-body" id="verify-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 題庫資料結構（嚴格依據自修 P.187 ~ P.193 命題，目前放入第 1～15 題）
+    // =========================================================================
+    const rawQuestionBank = [
+      {
+        id: 1,
+        passageId: "passage-group-1",
+        dimension: "字彙",
+        categoryTag: "基礎記憶 ｜ 星期名稱與拼寫",
+        stem: "Today is Tuesday, so the day after today is ________.",
+        translation: "今天是星期二，所以今天之後的那一天是星期三。",
+        options: [
+          { key: "A", text: "Wednesday" },
+          { key: "B", text: "Thursday" },
+          { key: "C", text: "Monday" },
+          { key: "D", text: "Saturday" }
+        ],
+        answer: "A",
+        coreExplanation: "依據自修 P.188 與 P.190，一週七天的順序為 Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday。Tuesday（星期二）的隔天是 Wednesday（星期三）。",
+        grammar: "S (Today) + be (is) + N (Tuesday), conj. (so) + S (the day after today) + be (is) + N (Wednesday)。",
+        distractors: {
+          "B": "Thursday 為「星期四」，是星期三的隔天，非星期二的隔天。",
+          "C": "Monday 為「星期一」，是星期二的前一天，語意邏輯相反。",
+          "D": "Saturday 為「星期六」，與題幹星期二的推算不符。"
+        },
+        phonetics: "Today is Tuesday, so the day after today is Wednesday. [təˋde ɪz ˋtjuzde, so ðə de ˋæftɚ təˋde ɪz ˋwɛnzde]（連讀：is_on / after_a 之外，注意 Wednesday 中的 d 不發音，讀作 [ˋwɛnzde]）。"
+      },
+      {
+        id: 2,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "基礎記憶 ｜ 星期與時間介系詞搭配",
+        stem: "Mayday will have a great concert in Taipei Arena ________ Monday.",
+        translation: "五月天星期一將在臺北小巨蛋舉行一場很棒的演唱會。",
+        options: [
+          { key: "A", text: "in" },
+          { key: "B", text: "at" },
+          { key: "C", text: "on" },
+          { key: "D", text: "for" }
+        ],
+        answer: "C",
+        coreExplanation: "依據自修 P.189 字彙解析第 2 條，星期幾的名稱前須搭配特定介系詞 on，「on + 星期幾」表示「在星期幾」。",
+        grammar: "S (Mayday) + aux. (will) + V (have) + O (a great concert) + Adv. phrase (in Taipei Arena) + Prep. phrase (on Monday)。",
+        distractors: {
+          "A": "in 用於年份、月份、季節或早中晚（in the morning），不可搭配特定星期。",
+          "B": "at 用於精確鐘點或 noon（at noon），不可用於星期幾。",
+          "D": "for 後接一段持續的時間（如 for two hours），不表示「在星期幾」。"
+        },
+        phonetics: "Mayday will have a great concert in Taipei Arena on Monday. [ˋmede wɪl hæv ə gret ˋkɑnsɚt ɪn ˋtaɪˋpe əˋrinə ɑn ˋmʌnde]（連讀：have_a [ˋhævə]、concert_in [ˋkɑnsɚtɪn]、Arena_on [əˋrinəɑn]）。"
+      },
+      {
+        id: 3,
+        passageId: "passage-group-1",
+        dimension: "字彙",
+        categoryTag: "基礎記憶 ｜ 星期一至星期日詞彙辨析",
+        stem: "________ is the day before Sunday, and many students do not go to school on that day.",
+        translation: "星期六是星期日的前一天，而且許多學生在那天不用上學。",
+        options: [
+          { key: "A", text: "Friday" },
+          { key: "B", text: "Saturday" },
+          { key: "C", text: "Thursday" },
+          { key: "D", text: "Tuesday" }
+        ],
+        answer: "B",
+        coreExplanation: "依據自修 P.188 與 P.190，一週七天中位於 Sunday（星期日）前一天的是 Saturday（星期六）。",
+        grammar: "S (Saturday) + be (is) + S.C. (the day before Sunday), conj. (and) + S (many students) + aux. (do not) + V (go to school) + Prep. phrase (on that day)。",
+        distractors: {
+          "A": "Friday 是「星期五」，位於星期六之前，且學生週五仍需上學。",
+          "C": "Thursday 是「星期四」，與星期日相差三天。",
+          "D": "Tuesday 是「星期二」，與題意不符。"
+        },
+        phonetics: "Saturday is the day before Sunday. [ˋsætɚde ɪz ðə de bɪˋfɔr ˋsʌnde]（連讀：Saturday_is [ˋsætɚdeɪz]）。"
+      },
+      {
+        id: 4,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "基礎記憶 ｜ weekend 搭配用法",
+        stem: "Grandma and Grandpa like to go hiking in the mountains ________ weekends.",
+        translation: "爺爺和奶奶喜歡在每個週末去山裡健行。",
+        options: [
+          { key: "A", text: "on" },
+          { key: "B", text: "in" },
+          { key: "C", text: "at" },
+          { key: "D", text: "to" }
+        ],
+        answer: "A",
+        coreExplanation: "依據自修 P.190 字彙解析第 4 條，weekend 搭配介系詞 on，「on weekends」相當於「every weekend」，表示「每個週末」。",
+        grammar: "S (Grandma and Grandpa) + V (like) + O (to go hiking...) + Adv. phrase (on weekends)。",
+        distractors: {
+          "B": "台灣教材（翰林/康軒）規範 weekend 固定搭配介系詞 on，不用 in。",
+          "C": "美式國中教材標準用法為 on the weekend / on weekends，非 at。",
+          "D": "to 表方向或目的，不能作為時間介系詞搭配 weekends。"
+        },
+        phonetics: "Grandma and Grandpa like to go hiking on weekends. [ˋgrænd͵mɑ ənd ˋgrænd͵pɑ laɪk tə go ˋhaɪkɪŋ ɑn ˋwik͵ɛndz]（連讀：Grandma_and [ˋgrændmɑənd]）。"
+      },
+      {
+        id: 5,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "基礎記憶 ｜ noon 介系詞搭配",
+        stem: "Let's not meet ________ noon. The sun is too hot at that time.",
+        translation: "我們不要在中午碰面。那時候太陽太熱了。",
+        options: [
+          { key: "A", text: "on" },
+          { key: "B", text: "in" },
+          { key: "C", text: "at" },
+          { key: "D", text: "by" }
+        ],
+        answer: "C",
+        coreExplanation: "依據自修 P.190 字彙解析第 5 條，noon（中午）為特定時間點，固定搭配介系詞 at，「at noon」表示「在中午」。",
+        grammar: "Let's + not + V (meet) + Prep. phrase (at noon)。",
+        distractors: {
+          "A": "on 用於特定日期或星期（如 on Monday），不可搭配 noon。",
+          "B": "in 用於較長時段（如 in the morning），不可搭配 noon。",
+          "D": "by noon 意為「在中午之前」，但題幹例句明確使用「at noon（在中午）」表達不在正午碰面。"
+        },
+        phonetics: "Let's not meet at noon. [lɛts nɑt mit æt nun]（連讀：meet_at [ˋmitæt]，t 音在母音前產生閃音化）。"
+      },
+      {
+        id: 6,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "基礎記憶 ｜ 動詞片語與代名詞位置",
+        stem: "Your brother is still sleeping in his room. Please ________ before 7:30 a.m.",
+        translation: "你哥哥還在房間裡睡覺。請在早上七點半前叫醒他。",
+        options: [
+          { key: "A", text: "wake up him" },
+          { key: "B", text: "wake him up" },
+          { key: "C", text: "waking him up" },
+          { key: "D", text: "wakes up him" }
+        ],
+        answer: "B",
+        coreExplanation: "依據自修 P.191 字彙解析第 6 條，wake up 為可分動詞片語，當受詞為人稱代名詞（如 him, me）時，代名詞「只能」放在動詞與副詞中間，即「wake + 人稱代名詞 + up」，且祈使句須用原形動詞。",
+        grammar: "Adv. (Please) + V (wake) + Pron. (him) + Adv. (up) + Prep. phrase (before 7:30 a.m.)。",
+        distractors: {
+          "A": "受詞為代名詞 him 時，不可放在副詞 up 之後，屬於典型中式語序錯誤。",
+          "C": "Please 開頭的祈使句須使用原形動詞 wake，不可用現在分詞 waking。",
+          "D": "祈使句主詞為省略的 you，動詞須用原形，不可加 -s 且代名詞位置錯誤。"
+        },
+        phonetics: "Please wake him up before seven thirty a.m. [pliz wek hɪm ʌp bɪˋfɔr ˋsɛvən ˋθɝtɪ ͵eˋɛm]（連讀：wake_him_up [ˋwekɪmʌp]，him 的 h 音常弱化脫落）。"
+      },
+      {
+        id: 7,
+        passageId: "passage-group-1",
+        dimension: "字彙",
+        categoryTag: "基礎記憶 ｜ 動詞片語語意辨析",
+        stem: "Eric is ________ his pet dog in the park, because he can't find it anywhere.",
+        translation: "Eric 正在公園裡尋找他的寵物狗，因為他到處都找不到牠。",
+        options: [
+          { key: "A", text: "waking up" },
+          { key: "B", text: "hurrying up" },
+          { key: "C", text: "looking for" },
+          { key: "D", text: "chatting with" }
+        ],
+        answer: "C",
+        coreExplanation: "依據自修 P.191 字彙解析第 7 條，look for 表示「尋找（某人或某物，但尚未找到）」，與後半句「can't find it（找不到）」語意完全呼應。",
+        grammar: "S (Eric) + be (is) + V-ing (looking for) + O (his pet dog) + Prep. phrase (in the park)。",
+        distractors: {
+          "A": "wake up 意為「醒來；叫醒」，與找不到狗的語境不符。",
+          "B": "hurry up 意為「快一點」，為不及物片語，不可直接接受詞 his pet dog。",
+          "D": "chat with 意為「與……聊天」，與題意邏輯不符。"
+        },
+        phonetics: "Eric is looking for his pet dog. [ˋɛrɪk ɪz ˋlʊkɪŋ fɔr hɪz pɛt dɔg]（連讀：Eric_is [ˋɛrɪkɪz]）。"
+      },
+      {
+        id: 8,
+        passageId: "passage-group-1",
+        dimension: "語意邏輯",
+        categoryTag: "基礎記憶 ｜ 情境對話與慣用語",
+        stem: "A: Patty, ________! The movie is on, and we are already late.\nB: OK. I am coming right now.",
+        translation: "A：Patty，快一點！電影已經開演了，而且我們已經遲到了。\nB：好的。我馬上就來。",
+        options: [
+          { key: "A", text: "hurry up" },
+          { key: "B", text: "by the way" },
+          { key: "C", text: "wake up" },
+          { key: "D", text: "look for" }
+        ],
+        answer: "A",
+        coreExplanation: "依據自修 P.191 字彙解析第 8 條，Hurry up. 用於口語中催促他人「快一點」，符合電影開演且遲到的情境。",
+        grammar: "Vocative (Patty), Imperative V (hurry) + Adv. (up)! S (The movie) + be (is) + Adv. (on)。",
+        distractors: {
+          "B": "by the way 意為「順帶一提」，用於轉換話題，非催促用語。",
+          "C": "wake up 意為「醒來」，Patty 已經在回應對話，並非在睡覺。",
+          "D": "look for 意為「尋找」，後方缺少受詞且不符催促語境。"
+        },
+        phonetics: "Patty, hurry up! The movie is on. [ˋpætɪ, ˋhɝɪ ʌp! ðə ˋmuvɪ ɪz ɑn]（連讀：hurry_up [ˋhɝɪjʌp]、movie_is_on [ˋmuvɪjɪzɑn]）。"
+      },
+      {
+        id: 9,
+        passageId: "passage-group-1",
+        dimension: "語意邏輯",
+        categoryTag: "基礎記憶 ｜ 轉折與話題轉換片語",
+        stem: "I am going to bed now. ________, the apples are on the kitchen table.",
+        translation: "我現在要去睡覺了。順帶一提，蘋果在廚房的桌上。",
+        options: [
+          { key: "A", text: "Hurry up" },
+          { key: "B", text: "In a hurry" },
+          { key: "C", text: "At noon" },
+          { key: "D", text: "By the way" }
+        ],
+        answer: "D",
+        coreExplanation: "依據自修 P.192 字彙解析第 9 條，by the way 表示「順帶一提」，用於對話中另提與原話題無關的補充事項，後方須加逗號。",
+        grammar: "Adv. phrase (By the way), S (the apples) + be (are) + Prep. phrase (on the kitchen table)。",
+        distractors: {
+          "A": "Hurry up 意為「快一點」，與睡前提醒蘋果位置無關。",
+          "B": "In a hurry 意為「匆忙地」，為狀態副詞片語，不能單獨置於句首轉換話題。",
+          "C": "At noon 意為「在中午」，與前句「去睡覺」時間邏輯矛盾。"
+        },
+        phonetics: "By the way, the apples are on the table. [baɪ ðə we, ðə ˋæpəlz ɑr ɑn ðə ˋtebəl]（連讀：apples_are_on [ˋæpəlzɑrɑn]）。"
+      },
+      {
+        id: 10,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "基礎記憶 ｜ join 固定搭配句型",
+        stem: "A: We are going to have lunch at the new restaurant. Can you ________ us ________ lunch?\nB: Sure! I'd love to.",
+        translation: "A：我們要去那家新餐廳吃午餐。你可以和我們共進午餐嗎？\nB：當然！我很樂意。",
+        options: [
+          { key: "A", text: "join; to" },
+          { key: "B", text: "join; for" },
+          { key: "C", text: "chat; with" },
+          { key: "D", text: "look; for" }
+        ],
+        answer: "B",
+        coreExplanation: "依據自修 P.192 字彙解析第 10 條，固定句型「join + 人 + for + 名詞」表示「與某人一起……（共進餐食或參與活動）」。",
+        grammar: "Aux. (Can) + S (you) + V (join) + O (us) + Prep. phrase (for lunch)?",
+        distractors: {
+          "A": "join 後接人與餐食時，介系詞固定用 for，不用 to。",
+          "C": "chat with us 意為「和我們聊天」，後方無法直接接名詞 lunch。",
+          "D": "look for us 意為「尋找我們」，與共進午餐語意不合。"
+        },
+        phonetics: "Can you join us for lunch? [kæn ju dʒɔɪn ʌs fɔr lʌntʃ]（連讀：join_us [ˋdʒɔɪnʌs]）。"
+      },
+      {
+        id: 11,
+        passageId: "passage-group-1",
+        dimension: "字彙",
+        categoryTag: "基礎記憶 ｜ 量詞與名詞搭配",
+        stem: "Look! There is a ________ of kids playing basketball in the park.",
+        translation: "你看！公園裡有一群小朋友正在打籃球。",
+        options: [
+          { key: "A", text: "group" },
+          { key: "B", text: "meeting" },
+          { key: "C", text: "noon" },
+          { key: "D", text: "life" }
+        ],
+        answer: "A",
+        coreExplanation: "依據自修 P.192 字彙解析第 11 條，a group of... 為固定搭配片語，表示「一群……」。",
+        grammar: "Adv. (There) + be (is) + S (a group of kids) + Participle phrase (playing basketball in the park)。",
+        distractors: {
+          "B": "meeting 意為「會議」，不與 kids 搭配構成「一群小孩」。",
+          "C": "noon 意為「中午」，為時間名詞，不可說 a noon of kids。",
+          "D": "life 意為「生活；生命」，語意完全不符。"
+        },
+        phonetics: "There is a group of kids in the park. [ðɛr ɪz ə grup ɑv kɪdz ɪn ðə pɑrk]（連讀：There_is_a [ˋðɛrɪzə]、group_of [ˋgrupəv]、kids_in [ˋkɪdzɪn]）。"
+      },
+      {
+        id: 12,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "基礎記憶 ｜ chat 介系詞搭配辨析",
+        stem: "Let's ________ your history report after class. It sounds very interesting.",
+        translation: "我們下課後一起來談談你的歷史報告吧。它聽起來非常有趣。",
+        options: [
+          { key: "A", text: "chat with" },
+          { key: "B", text: "chat about" },
+          { key: "C", text: "chat to" },
+          { key: "D", text: "chat in" }
+        ],
+        answer: "B",
+        coreExplanation: "依據自修 P.192 字彙解析第 12 條，動詞 chat 後接對象（人）時用 with / to；後接談論的主題或事物時則用介系詞 about，「chat about + 事物」意為「談論有關……」。",
+        grammar: "Let's + V (chat) + Prep. (about) + O (your history report) + Prep. phrase (after class)。",
+        distractors: {
+          "A": "chat with 後面必須接「人」，不可直接接事物（history report）。",
+          "C": "chat to 後面亦須接「人」，不可接報告主題。",
+          "D": "chat 不與介系詞 in 搭配表示談論某主題。"
+        },
+        phonetics: "Let's chat about your history report. [lɛts tʃæt əˋbaʊt jʊr ˋhɪstərɪ rɪˋpɔrt]（連讀：chat_about [ˋtʃætəbaʊt]）。"
+      },
+      {
+        id: 13,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "基礎記憶 ｜ 時間副詞 tonight 用法",
+        stem: "Are you free ________? Let's go to the movies and have dinner together.",
+        translation: "你今晚有空嗎？我們一起去看電影並吃晚餐吧。",
+        options: [
+          { key: "A", text: "in tonight" },
+          { key: "B", text: "on tonight" },
+          { key: "C", text: "at tonight" },
+          { key: "D", text: "tonight" }
+        ],
+        answer: "D",
+        coreExplanation: "依據自修 P.193 字彙解析第 13 條，tonight（今晚）本身即為時間副詞，置於句尾時前面「不須加任何介系詞」。",
+        grammar: "Be (Are) + S (you) + S.C. (free) + Adv. (tonight)?",
+        distractors: {
+          "A": "受中文「在今晚」影響而誤加介系詞 in，tonight 前不可加介系詞。",
+          "B": "tonight 非星期或特定日期，不可加介系詞 on。",
+          "C": "tonight 非精確鐘點，不可加介系詞 at。"
+        },
+        phonetics: "Are you free tonight? [ɑr ju fri təˋnaɪt]（連讀：Are_you [ɑrju]）。"
+      },
+      {
+        id: 14,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "基礎記憶 ｜ p.m. 時間表達禁忌",
+        stem: "Hurry up! The important meeting starts at 3 ________, so we have to get there before 2:50.",
+        translation: "快一點！這場重要的會議在下午三點開始，所以我們必須在兩點五十分前抵達那裡。",
+        options: [
+          { key: "A", text: "p.m. in the afternoon" },
+          { key: "B", text: "o'clock p.m." },
+          { key: "C", text: "p.m." },
+          { key: "D", text: "a.m. in the evening" }
+        ],
+        answer: "C",
+        coreExplanation: "依據自修 P.193 字彙解析第 15 條注意欄，p.m. 已代表「下午；晚上」，若句中有 p.m.，則「不會再加上 in the afternoon」，且不與 o'clock 連用。",
+        grammar: "S (The important meeting) + V (starts) + Prep. phrase (at 3 p.m.)。",
+        distractors: {
+          "A": "p.m. 與 in the afternoon 語意重複，英文中嚴禁同時並用。",
+          "B": "o'clock 僅用於整點且不與 a.m. / p.m. 連用（自修 P.194 亦有補充說明）。",
+          "D": "a.m. 指上午，與 in the evening 語意矛盾且重複。"
+        },
+        phonetics: "The meeting starts at three p.m. [ðə ˋmitɪŋ stɑrts æt θri ͵piˋɛm]（連讀：starts_at [ˋstɑrtsæt]）。"
+      },
+      {
+        id: 15,
+        passageId: "passage-group-1",
+        dimension: "字彙",
+        categoryTag: "基礎記憶 ｜ life 固定搭配與詞義",
+        stem: "Mrs. Taylor and her family ________ a very happy ________ in the small town.",
+        translation: "Taylor 太太和她的家人在這個小鎮過著非常幸福的生活。",
+        options: [
+          { key: "A", text: "live; life" },
+          { key: "B", text: "lives; lives" },
+          { key: "C", text: "live; meetings" },
+          { key: "D", text: "living; life" }
+        ],
+        answer: "A",
+        coreExplanation: "依據自修 P.193 字彙解析第 16 條，固定片語「live a... life」表示「過著……的生活」。主詞 Mrs. Taylor and her family 為複數，現在式動詞用 live，受詞為單數可數名詞 life。",
+        grammar: "S (Mrs. Taylor and her family) + V (live) + O (a very happy life) + Prep. phrase (in the small town)。",
+        distractors: {
+          "B": "主詞為複數（Mrs. Taylor and her family），動詞不可用第三人稱單數 lives，且不定冠詞 a 後須接單數名詞 life。",
+          "C": "meetings 意為「會議」，與「過著幸福生活」語意不符。",
+          "D": "句中缺少 be 動詞，不可直接單獨使用現在分詞 living 作為主要動詞。"
+        },
+        phonetics: "Mrs. Taylor and her family live a happy life. [ˋmɪsɪz ˋtelɚ ənd hɝ ˋfæməlɪ lɪv ə ˋhæpɪ laɪf]（連讀：Taylor_and [ˋtelərənd]、live_a [ˋlɪvə]）。"
+      },
+      {
+        id: 16,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ 現在進行式句型結構",
+        stem: "Listen! Nick ________ for his watch in his bedroom right now.",
+        translation: "聽！Nick 此刻正在他的臥室裡找他的手錶。",
+        options: [
+          { key: "A", text: "looks" },
+          { key: "B", text: "is looking" },
+          { key: "C", text: "look" },
+          { key: "D", text: "are looking" }
+        ],
+        answer: "B",
+        coreExplanation: "依據自修 P.187 文法句型與 P.191「look for」例句，現在進行式表示正在進行的動作，句型為「主詞 + be 動詞 + V-ing」。主詞 Nick 為第三人稱單數，be 動詞用 is，搭配 looking for。",
+        grammar: "S (Nick) + be (is) + V-ing (looking for) + O (his watch) + Adv. phrase (in his bedroom) + Adv. phrase (right now)。",
+        distractors: {
+          "A": "looks 為簡單現在式，無法表達此刻正在進行的動作。",
+          "C": "look 為原形動詞，且主詞為單數第三人稱，不可直接用原形。",
+          "D": "are looking 的 be 動詞為複數型，與單數主詞 Nick 不一致。"
+        },
+        phonetics: "Nick is looking for his watch now. [nɪk ɪz ˋlʊkɪŋ fɔr hɪz wɑtʃ naʊ]（連讀：Nick_is [ˋnɪkɪz]）。"
+      },
+      {
+        id: 17,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ 現在進行式 Yes / No 問句",
+        stem: "A: ________ the students chatting with their teacher in the classroom?\nB: Yes, they ________.",
+        translation: "A：學生們正在教室裡和他們的老師聊天嗎？\nB：是的，他們正在聊。",
+        options: [
+          { key: "A", text: "Is; is" },
+          { key: "B", text: "Do; do" },
+          { key: "C", text: "Are; are" },
+          { key: "D", text: "Are; they're" }
+        ],
+        answer: "C",
+        coreExplanation: "依據自修 P.187 文法句型第 1 點與 P.192「chat」例句，現在進行式的 Yes / No 問句為「be 動詞 + 主詞 + V-ing?」，主詞 the students 為複數，問句用 Are；肯定簡答為「Yes, 主詞 + be 動詞」，答句用 Yes, they are。",
+        grammar: "Be (Are) + S (the students) + V-ing (chatting with their teacher)? → Yes, S (they) + be (are)。",
+        distractors: {
+          "A": "主詞 the students 為複數，be 動詞不可用單數 is。",
+          "B": "現在進行式疑問句使用 be 動詞而非助動詞 Do。",
+          "D": "肯定簡答句中「主詞 + be 動詞」不可縮寫（不可寫 they're）。"
+        },
+        phonetics: "Are the students chatting with their teacher? [ɑr ðə ˋstjudənts ˋtʃætɪŋ wɪð ðɛr ˋtitʃɚ]（連讀：students_chatting [ˋstjudəntsˋtʃætɪŋ]）。"
+      },
+      {
+        id: 18,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ 現在進行式否定簡答",
+        stem: "A: Is Bella preparing for the group chat tonight?\nB: No, she ________.",
+        translation: "A：Bella 今晚正在準備團體談話嗎？\nB：不，她沒有。",
+        options: [
+          { key: "A", text: "isn't" },
+          { key: "B", text: "doesn't" },
+          { key: "C", text: "aren't" },
+          { key: "D", text: "is" }
+        ],
+        answer: "A",
+        coreExplanation: "依據自修 P.187 文法句型第 1 點與 P.194「prepare」用法，以 Is Bella 開頭的現在進行式問句，否定簡答為「No, 主詞 + be 動詞 + not」，單數女性主詞用 No, she is not（可縮寫為 No, she isn't）。",
+        grammar: "No, S (she) + be (is) + not (isn't)。",
+        distractors: {
+          "B": "問句以 be 動詞 Is 開頭，否定簡答須對應使用 be 動詞，不可用 doesn't。",
+          "C": "aren't 為複數形，與單數主詞 she 不符。",
+          "D": "No 後方須接否定形式，不可用肯定動詞 is。"
+        },
+        phonetics: "No, she isn't. [no, ʃi ˋɪzənt]（連讀：she_isn't [ˋʃiˋɪzənt]）。"
+      },
+      {
+        id: 19,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ 現在進行式 What 疑問句",
+        stem: "A: ________ are you doing for the meeting tonight?\nB: I am preparing some notes about our school life.",
+        translation: "A：你今晚為了這場會議正在做什麼？\nB：我正在準備一些關於我們校園生活的筆記。",
+        options: [
+          { key: "A", text: "What day" },
+          { key: "B", text: "What time" },
+          { key: "C", text: "What" },
+          { key: "D", text: "Who" }
+        ],
+        answer: "C",
+        coreExplanation: "依據自修 P.187 文法句型第 2 點，詢問某人正在做什麼動作的句型為「What + be 動詞 + 主詞 + doing?」，答句說明正在準備筆記，故選 What。",
+        grammar: "Interrogative pron. (What) + be (are) + S (you) + V-ing (doing)...?",
+        distractors: {
+          "A": "What day 用於詢問「星期幾」，與答句內容不符。",
+          "B": "What time 用於詢問「幾點鐘」，與答句內容不符。",
+          "D": "Who 用於詢問「誰」，答句回答的是「正在做的事」而非人。"
+        },
+        phonetics: "What are you doing for the meeting tonight? [wʌt ɑr ju ˋduɪŋ fɔr ðə ˋmitɪŋ təˋnaɪt]（連讀：What_are_you [ˋwʌtɑrju]）。"
+      },
+      {
+        id: 20,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ What time 詢問事件時間",
+        stem: "A: ________ is the meeting with students from the USA?\nB: It is at 9 p.m.",
+        translation: "A：和來自美國的學生們開的會議是在幾點？\nB：它是在晚上九點。",
+        options: [
+          { key: "A", text: "What day" },
+          { key: "B", text: "What time" },
+          { key: "C", text: "Where" },
+          { key: "D", text: "How" }
+        ],
+        answer: "B",
+        coreExplanation: "依據自修 P.187 文法句型第 3 點與 P.193「meeting / p.m.」例句，詢問某事物在幾點鐘舉行用「What time + is + 名詞?」，答句用「It is + at + 時間」，故選 What time。",
+        grammar: "Interrogative (What time) + be (is) + S (the meeting...)? → It is + at + 9 p.m.。",
+        distractors: {
+          "A": "What day 詢問「星期幾」，答句會出現 Monday～Sunday 等星期名稱，而非 9 p.m.。",
+          "C": "Where 詢問「地點」，與時間答句不符。",
+          "D": "How 詢問「方式或狀態」，與時間答句不符。"
+        },
+        phonetics: "What time is the meeting? It is at nine p.m. [wʌt taɪm ɪz ðə ˋmitɪŋ? ɪt ɪz æt naɪn ͵piˋɛm]（連讀：time_is [ˋtaɪmɪz]、It_is_at [ˋɪtɪzæt]）。"
+      },
+      {
+        id: 21,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ What day 詢問星期",
+        stem: "A: ________ is today?\nB: It is Thursday, and tomorrow is Friday.",
+        translation: "A：今天是星期幾？\nB：今天是星期四，明天是星期五。",
+        options: [
+          { key: "A", text: "What time" },
+          { key: "B", text: "What day" },
+          { key: "C", text: "What" },
+          { key: "D", text: "When" }
+        ],
+        answer: "B",
+        coreExplanation: "依據自修 P.187 文法句型第 4 點與 P.189「Monday」相關字彙，詢問今天是星期幾用「What day + is + it / today?」，答句回答星期名稱 Thursday。",
+        grammar: "Interrogative (What day) + be (is) + S (today)? → It is + Thursday.。",
+        distractors: {
+          "A": "What time 詢問「幾點鐘」，非星期幾。",
+          "C": "What 單獨使用無法精準指向「星期幾」的特定問答句型。",
+          "D": "When 雖可問時間，但本課核心句型明確對應「What day is today?」。"
+        },
+        phonetics: "What day is today? It is Thursday. [wʌt de ɪz təˋde? ɪt ɪz ˋθɝzde]（連讀：day_is [ˋdeɪz]、It_is [ˋɪtɪz]）。"
+      },
+      {
+        id: 22,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ 句型代換與 on + 星期幾",
+        stem: "A: What day is the group chat?\nB: It is ________ Wednesday.",
+        translation: "A：團體談話是在星期幾？\nB：它是在星期三。",
+        options: [
+          { key: "A", text: "at" },
+          { key: "B", text: "in" },
+          { key: "C", text: "on" },
+          { key: "D", text: "of" }
+        ],
+        answer: "C",
+        coreExplanation: "依據自修 P.187 文法句型第 4 點與 P.189 字彙解析，回答某事物在星期幾時，在星期名稱前須加上介系詞 on，「It is + on + 星期名稱」。",
+        grammar: "S (It) + be (is) + Prep. phrase (on Wednesday)。",
+        distractors: {
+          "A": "at 用於精確鐘點或 noon，不可用於星期名稱前。",
+          "B": "in 不可用於星期名稱前。",
+          "D": "of 表示所屬或部分，不可搭配星期名稱表示時間。"
+        },
+        phonetics: "It is on Wednesday. [ɪt ɪz ɑn ˋwɛnzde]（連讀：It_is_on [ˋɪtɪzɑn]）。"
+      },
+      {
+        id: 23,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ 句型代換與 at + 時間",
+        stem: "A: What time is the basketball game?\nB: It is ________ five o'clock in the afternoon.",
+        translation: "A：籃球比賽是幾點？\nB：它是在下午五點鐘。",
+        options: [
+          { key: "A", text: "on" },
+          { key: "B", text: "in" },
+          { key: "C", text: "at" },
+          { key: "D", text: "for" }
+        ],
+        answer: "C",
+        coreExplanation: "依據自修 P.187 文法句型第 3 點與 P.194「o'clock」例句，回答某事物發生的整點時間時，在時間前加介系詞 at，「It is + at + 數字 + o'clock」。",
+        grammar: "S (It) + be (is) + Prep. phrase (at five o'clock) + Adv. phrase (in the afternoon)。",
+        distractors: {
+          "A": "on 用於特定日期或星期，不用於鐘點前。",
+          "B": "in 用於上午、下午、晚上等時段（如 in the afternoon），不直接接五點鐘。",
+          "D": "for 接持續時間，不表示「在……點鐘」。"
+        },
+        phonetics: "It is at five o'clock. [ɪt ɪz æt faɪv əˋklɑk]（連讀：It_is_at [ˋɪtɪzæt]、o'clock [əˋklɑk]）。"
+      },
+      {
+        id: 24,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ everyone 單數動詞一致性",
+        stem: "Everyone in the group ________ very happy because the meeting tonight is fun.",
+        translation: "團體裡的每個人都很開心，因為今晚的會議很有趣。",
+        options: [
+          { key: "A", text: "am" },
+          { key: "B", text: "are" },
+          { key: "C", text: "is" },
+          { key: "D", text: "be" }
+        ],
+        answer: "C",
+        coreExplanation: "依據自修 P.194 字彙解析第 19 條，everyone（everybody）為不定代名詞，表「每個人」，在文法上須搭配「單數動詞」，故選 is。",
+        grammar: "S (Everyone in the group) + be (is) + S.C. (very happy)。",
+        distractors: {
+          "A": "am 僅搭配第一人稱單數主詞 I。",
+          "B": "are 為複數 be 動詞，受中文「每個人很多」影響而誤用為複數是常見迷思。",
+          "D": "be 為原形動詞，不可直接作謂語動詞。"
+        },
+        phonetics: "Everyone in the group is very happy. [ˋɛvrɪ͵wʌn ɪn ðə grup ɪz ˋvɛrɪ ˋhæpɪ]（連讀：Everyone_in [ˋɛvrɪwʌnɪn]、group_is [ˋgrupɪz]）。"
+      },
+      {
+        id: 25,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ prepare 動詞搭配句型",
+        stem: "Paul is ________ dinner ________ his children in the kitchen right now.",
+        translation: "Paul 此刻正在廚房裡為他的孩子們準備晚餐。",
+        options: [
+          { key: "A", text: "preparing; for" },
+          { key: "B", text: "prepare; to" },
+          { key: "C", text: "preparing; on" },
+          { key: "D", text: "prepare; for" }
+        ],
+        answer: "A",
+        coreExplanation: "依據自修 P.194 字彙解析第 17 條，現在進行式用「is + preparing」，且固定搭配「prepare B for A」表示「為 A 準備 B」，故選 preparing; for。",
+        grammar: "S (Paul) + be (is) + V-ing (preparing) + O (dinner) + Prep. phrase (for his children)。",
+        distractors: {
+          "B": "缺少 be 動詞 is，且搭配對象用 for 非 to。",
+          "C": "「為某人準備某物」介系詞應為 for，非 on。",
+          "D": "句中有 right now 且缺少 be 動詞，不可用原形動詞 prepare。"
+        },
+        phonetics: "Paul is preparing dinner for his children. [pɔl ɪz prɪˋpɛrɪŋ ˋdɪnɚ fɔr hɪz ˋtʃɪldrən]（連讀：Paul_is [ˋpɔlɪz]）。"
+      },
+      {
+        id: 26,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ say + A + to + B 句型",
+        stem: "Tommy, please ________ hello ________ Mrs. Smith when you see her.",
+        translation: "Tommy，當你看到 Smith 太太時，請跟她說聲哈囉。",
+        options: [
+          { key: "A", text: "say; to" },
+          { key: "B", text: "says; for" },
+          { key: "C", text: "saying; to" },
+          { key: "D", text: "say; with" }
+        ],
+        answer: "A",
+        coreExplanation: "依據自修 P.195 字彙解析第 21 條，「say + A + to + B」表示「對 B 說 A」，祈使句開頭用原形動詞 say，搭配介系詞 to。",
+        grammar: "Vocative (Tommy), please + V (say) + O (hello) + Prep. phrase (to Mrs. Smith)。",
+        distractors: {
+          "B": "祈使句用原形動詞 say，且對象介系詞應為 to 非 for。",
+          "C": "祈使句不可直接用現在分詞 saying。",
+          "D": "「對某人說」介系詞固定用 to，不用 with。"
+        },
+        phonetics: "Please say hello to Mrs. Smith. [pliz se həˋlo tu ˋmɪsɪz smɪθ]（連讀：say_hello [ˋsehəˋlo]）。"
+      },
+      {
+        id: 27,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ 定冠詞 the sun 與進行式",
+        stem: "Look! ________ sun ________ in the east, and it is getting warm.",
+        translation: "你看！太陽正在東方升起，天氣漸漸變暖了。",
+        options: [
+          { key: "A", text: "A; rise" },
+          { key: "B", text: "The; is rising" },
+          { key: "C", text: "×; rises" },
+          { key: "D", text: "The; are rising" }
+        ],
+        answer: "B",
+        coreExplanation: "依據自修 P.195 字彙解析第 22、23 條，世界上獨一無二的「太陽」前須加定冠詞 the；句首有 Look! 提示動作正在進行，主詞 The sun 為單數，用現在進行式 is rising。",
+        grammar: "Imperative (Look!), S (The sun) + be (is) + V-ing (rising) + Prep. phrase (in the east)。",
+        distractors: {
+          "A": "太陽前須加定冠詞 The，且 rise 應配合 Look! 改為現在進行式 is rising。",
+          "C": "sun 前不可省略冠詞，且 Look! 情境宜用現在進行式。",
+          "D": "The sun 為單數主詞，be 動詞須用 is，不可用 are。"
+        },
+        phonetics: "Look! The sun is rising in the east. [lʊk! ðə sʌn ɪz ˋraɪzɪŋ ɪn ðə ist]（連讀：sun_is [ˋsʌnɪz]、rising_in [ˋraɪzɪŋɪn]）。"
+      },
+      {
+        id: 28,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ dinner 零冠詞與 make dinner",
+        stem: "Look. Kim is ________ ________ in the kitchen for the family tonight.",
+        translation: "看。Kim 今晚正在廚房裡為家人做晚餐。",
+        options: [
+          { key: "A", text: "make; a dinner" },
+          { key: "B", text: "making; dinner" },
+          { key: "C", text: "makes; dinners" },
+          { key: "D", text: "making; a dinner" }
+        ],
+        answer: "B",
+        coreExplanation: "依據自修 P.196 字彙解析第 25 條，dinner 前通常不加 a，字尾也不加 -s；「make dinner」表示「做晚餐」，搭配 Look 與 is 構成現在進行式 is making dinner。",
+        grammar: "S (Kim) + be (is) + V-ing (making) + O (dinner) + Prep. phrase (in the kitchen)。",
+        distractors: {
+          "A": "缺少 be 動詞 is，且 dinner 前不加不定冠詞 a。",
+          "C": "句中有 Look 與 is，動詞應為進行式 making，且 dinner 通常不加 -s。",
+          "D": "正餐名詞 dinner 前不加不定冠詞 a。"
+        },
+        phonetics: "Kim is making dinner in the kitchen. [kɪm ɪz ˋmekɪŋ ˋdɪnɚ ɪn ðə ˋkɪtʃɪn]（連讀：Kim_is [ˋkɪmɪz]、dinner_in [ˋdɪnɚɪn]）。"
+      },
+      {
+        id: 29,
+        passageId: "passage-group-1",
+        dimension: "語意邏輯",
+        categoryTag: "中階應用 ｜ 綜合對話與時間星期邏輯",
+        stem: "A: The meeting is on Friday at 2 p.m.\nB: Wait a second. Today is Friday, and it is 1:55 p.m. now! ________!",
+        translation: "A：會議是在星期五下午兩點。\nB：等一下。今天是星期五，現在是下午一點五十五分！快一點！",
+        options: [
+          { key: "A", text: "By the way" },
+          { key: "B", text: "Good morning" },
+          { key: "C", text: "Hurry up" },
+          { key: "D", text: "Wake up" }
+        ],
+        answer: "C",
+        coreExplanation: "依據自修 P.191「Hurry up」與 P.193「p.m.」用法，會議五分鐘後就要開始，催促對方快一點用 Hurry up!。",
+        grammar: "Adv. phrase (Today is Friday), S (it) + be (is) + 1:55 p.m. + Adv. (now)! → Hurry up!。",
+        distractors: {
+          "A": "By the way 為補充話題片語，不符合即將遲到催促的語境。",
+          "B": "Good morning 用於早上打招呼，現在是下午一點五十五分。",
+          "D": "Wake up 意為「醒來」，對話者並未睡著。"
+        },
+        phonetics: "Today is Friday, and it is one fifty-five p.m. now! Hurry up! [təˋde ɪz ˋfraɪde, ənd ɪt ɪz wʌn ˋfɪftɪ faɪv ͵piˋɛm naʊ! ˋhɝɪ ʌp!]（連讀：Today_is [təˋdeɪz]、it_is [ˋɪtɪz]）。"
+      },
+      {
+        id: 30,
+        passageId: "passage-group-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ 句型代換與星期複數",
+        stem: "A: Do you have English club on Mondays?\nB: Yes, we have it ________ Monday.",
+        translation: "A：你們每週一有英語社團嗎？\nB：是的，我們每週一都有。",
+        options: [
+          { key: "A", text: "every" },
+          { key: "B", text: "each of" },
+          { key: "C", text: "at" },
+          { key: "D", text: "in" }
+        ],
+        answer: "A",
+        coreExplanation: "依據自修 P.189 字彙解析第 2 條，「on + 星期幾s = every + 星期幾」，表示「每星期幾」。題幹問句用 on Mondays，答句可代換為 every Monday。",
+        grammar: "S (we) + V (have) + O (it) + Adv. phrase (every Monday)。",
+        distractors: {
+          "B": "each of 後面通常接複數名詞或代名詞（如 each of the days），不直接接單數 Monday。",
+          "C": "星期名稱前不用 at。",
+          "D": "星期名稱前不用 in。"
+        },
+        phonetics: "We have it every Monday. [wi hæv ɪt ˋɛvrɪ ˋmʌnde]（連讀：have_it [ˋhævɪt]）。"
+      },
+      {
+        id: 31,
+        passageId: "passage-cloze-1",
+        dimension: "字彙",
+        categoryTag: "中階應用 ｜ 克漏字詞彙辨析（1/5）",
+        stem: "【克漏字第一篇 · 第 31 題】填入 (31) 最適合的字詞：",
+        translation: "【克漏字第一篇 · 第 31 題】選擇最適合填入空格 (31) 的選項。",
+        options: [
+          { key: "A", text: "week" },
+          { key: "B", text: "weekend" },
+          { key: "C", text: "noon" },
+          { key: "D", text: "life" }
+        ],
+        answer: "B",
+        coreExplanation: "依據左側【克漏字第一篇】上下文，前半句提到「星期一到星期五要上學」，後半句用 but 轉折表示「星期六和星期日不用上學」，這兩天合稱為 weekend（週末），故選 B。",
+        grammar: "S (Saturday and Sunday) + be (are) + S.C. (the weekend)。",
+        distractors: {
+          "A": "week 指一整個星期（七天），非特指六、日。",
+          "C": "noon 指中午時段，非星期六與星期日。",
+          "D": "life 指生活或生命，與語意不合。"
+        },
+        phonetics: "Saturday and Sunday are the weekend. [ˋsætɚde ənd ˋsʌnde ɑr ðə ˋwik͵ɛnd]（連讀：Saturday_and [ˋsætɚdeənd]）。"
+      },
+      {
+        id: 32,
+        passageId: "passage-cloze-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ 克漏字介系詞搭配（2/5）",
+        stem: "【克漏字第一篇 · 第 32 題】填入 (32) 最適合的介系詞：",
+        translation: "【克漏字第一篇 · 第 32 題】選擇最適合填入空格 (32) 的介系詞。",
+        options: [
+          { key: "A", text: "in" },
+          { key: "B", text: "at" },
+          { key: "C", text: "on" },
+          { key: "D", text: "to" }
+        ],
+        answer: "B",
+        coreExplanation: "依據自修 P.190 字彙解析第 5 條，noon 前固定搭配介系詞 at，「at noon」表示「在中午」。",
+        grammar: "S (We) + V (have) + O (lunch) + Prep. phrase (at noon)。",
+        distractors: {
+          "A": "in 不可用於 noon 前。",
+          "C": "on 用於星期或特定日期，不可用於 noon。",
+          "D": "to 不作中午時間介系詞。"
+        },
+        phonetics: "We have lunch at noon. [wi hæv lʌntʃ æt nun]（連讀：lunch_at [ˋlʌntʃæt]）。"
+      },
+      {
+        id: 33,
+        passageId: "passage-cloze-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ 克漏字動詞時態與片語（3/5）",
+        stem: "【克漏字第一篇 · 第 33 題】填入 (33) 最適合的片語形式：",
+        translation: "【克漏字第一篇 · 第 33 題】選擇最適合填入空格 (33) 的動詞片語。",
+        options: [
+          { key: "A", text: "is looking for" },
+          { key: "B", text: "look for" },
+          { key: "C", text: "are looking for" },
+          { key: "D", text: "waking up" }
+        ],
+        answer: "A",
+        coreExplanation: "依據自修 P.187 現在進行式與 P.191「look for」用法，主詞 Ben 為單數第三人稱，搭配現在進行式 is looking for，表示正在尋找他的籃球。",
+        grammar: "S (Ben) + be (is) + V-ing (looking for) + O (his basketball)。",
+        distractors: {
+          "B": "缺少 be 動詞 is，且主詞為單數 Ben。",
+          "C": "are 為複數 be 動詞，與單數主詞 Ben 不符。",
+          "D": "waking up 意為「醒來」，與尋找籃球語意不合。"
+        },
+        phonetics: "Ben is looking for his basketball. [bɛn ɪz ˋlʊkɪŋ fɔr hɪz ˋbæskɪt͵bɔl]（連讀：Ben_is [ˋbɛnɪz]）。"
+      },
+      {
+        id: 34,
+        passageId: "passage-cloze-1",
+        dimension: "語意邏輯",
+        categoryTag: "中階應用 ｜ 克漏字對話語意推理（4/5）",
+        stem: "【克漏字第一篇 · 第 34 題】填入 (34) 最適合的句子：",
+        translation: "【克漏字第一篇 · 第 34 題】選擇最適合填入空格 (34) 的句子。",
+        options: [
+          { key: "A", text: "What day is it?" },
+          { key: "B", text: "Hurry up!" },
+          { key: "C", text: "Good night." },
+          { key: "D", text: "It's in the city." }
+        ],
+        answer: "B",
+        coreExplanation: "依據左側文本，Ben 還在找球，球賽卻在下午兩點就要開始了，因此姊姊催促他「Hurry up!（快一點！）」。",
+        grammar: "Imperative (Hurry up!)。",
+        distractors: {
+          "A": "What day is it? 詢問星期幾，與催促趕快出門找球無關。",
+          "C": "Good night. 為睡前道晚安，此時是下午準備出門打球。",
+          "D": "It's in the city. 回答地點，不符合催促語境。"
+        },
+        phonetics: "Hurry up! [ˋhɝɪ ʌp!]（連讀：Hurry_up [ˋhɝɪjʌp]）。"
+      },
+      {
+        id: 35,
+        passageId: "passage-cloze-1",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ 克漏字時間介系詞（5/5）",
+        stem: "【克漏字第一篇 · 第 35 題】填入 (35) 最適合的介系詞：",
+        translation: "【克漏字第一篇 · 第 35 題】選擇最適合填入空格 (35) 的介系詞。",
+        options: [
+          { key: "A", text: "in" },
+          { key: "B", text: "on" },
+          { key: "C", text: "at" },
+          { key: "D", text: "to" }
+        ],
+        answer: "C",
+        coreExplanation: "依據自修 P.187 文法句型第 3 點與 P.193「p.m.」例句，具體時間點「2 p.m.」前須使用介系詞 at。",
+        grammar: "S (The game) + V (starts) + Prep. phrase (at 2 p.m.)。",
+        distractors: {
+          "A": "in 不可直接用於具體鐘點 2 p.m. 前。",
+          "B": "on 用於星期或特定日期，不用於鐘點前。",
+          "D": "to 不作鐘點時間介系詞。"
+        },
+        phonetics: "The game starts at two p.m. [ðə gem stɑrts æt tu ͵piˋɛm]（連讀：starts_at [ˋstɑrtsæt]）。"
+      },
+      {
+        id: 36,
+        passageId: "passage-cloze-2",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ 克漏字句型搭配（1/5）",
+        stem: "【克漏字第二篇 · 第 36 題】填入 (36) 最適合的選項：",
+        translation: "【克漏字第二篇 · 第 36 題】選擇最適合填入空格 (36) 的選項。",
+        options: [
+          { key: "A", text: "chat with" },
+          { key: "B", text: "chat about" },
+          { key: "C", text: "wake up" },
+          { key: "D", text: "shine in" }
+        ],
+        answer: "B",
+        coreExplanation: "依據自修 P.192 字彙解析第 12 條，空格後方接的是主題「our school life（我們的校園生活）」，故用「chat about + 事物」表示「談論有關……」。",
+        grammar: "V (chat) + Prep. (about) + O (our school life)。",
+        distractors: {
+          "A": "chat with 後面須接「人」，不可接 our school life。",
+          "C": "wake up 意為「醒來」，與談論校園生活語意不符。",
+          "D": "shine in 意為「在……中發光」，不符合語意。"
+        },
+        phonetics: "We chat about our school life. [wi tʃæt əˋbaʊt ˋaʊr skul laɪf]（連讀：chat_about [ˋtʃætəbaʊt]）。"
+      },
+      {
+        id: 37,
+        passageId: "passage-cloze-2",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ 克漏字介系詞與星期（2/5）",
+        stem: "【克漏字第二篇 · 第 37 題】填入 (37) 最適合的介系詞：",
+        translation: "【克漏字第二篇 · 第 37 題】選擇最適合填入空格 (37) 的介系詞。",
+        options: [
+          { key: "A", text: "at" },
+          { key: "B", text: "on" },
+          { key: "C", text: "in" },
+          { key: "D", text: "for" }
+        ],
+        answer: "B",
+        coreExplanation: "依據自修 P.189 字彙解析第 2 條，「在星期四」須使用介系詞 on，即「on Thursday」。",
+        grammar: "S (The meeting) + be (is) + Prep. phrase (on Thursday) + Prep. phrase (at 9 p.m.)。",
+        distractors: {
+          "A": "at 用於鐘點（如 at 9 p.m.），不用於星期名稱 Thursday 前。",
+          "C": "in 不可用於星期名稱 Thursday 前。",
+          "D": "for 不表示「在星期幾」。"
+        },
+        phonetics: "The meeting is on Thursday at nine p.m. [ðə ˋmitɪŋ ɪz ɑn ˋθɝzde æt naɪn ͵piˋɛm]（連讀：is_on [ˋɪzɑn]、Thursday_at [ˋθɝzdeæt]）。"
+      },
+      {
+        id: 38,
+        passageId: "passage-cloze-2",
+        dimension: "字彙",
+        categoryTag: "中階應用 ｜ 克漏字量詞片語（3/5）",
+        stem: "【克漏字第二篇 · 第 38 題】填入 (38) 最適合的詞彙：",
+        translation: "【克漏字第二篇 · 第 38 題】選擇最適合填入空格 (38) 的詞彙。",
+        options: [
+          { key: "A", text: "group" },
+          { key: "B", text: "week" },
+          { key: "C", text: "noon" },
+          { key: "D", text: "sun" }
+        ],
+        answer: "A",
+        coreExplanation: "依據自修 P.192 字彙解析第 11 條，「a group of + 複數名詞」表示「一群……」，空格後為 students from the USA，故選 group。",
+        grammar: "S (A group of students from the USA) + be (are) + Adv. (online)。",
+        distractors: {
+          "B": "week 意為「星期」，不可說 a week of students。",
+          "C": "noon 意為「中午」，與學生群體無關。",
+          "D": "sun 意為「太陽」，與語意不合。"
+        },
+        phonetics: "A group of students from the USA [ə grup ɑv ˋstjudənts frʌm ðə ͵ju͵ɛsˋe]（連讀：group_of [ˋgrupəv]）。"
+      },
+      {
+        id: 39,
+        passageId: "passage-cloze-2",
+        dimension: "語意邏輯",
+        categoryTag: "中階應用 ｜ 克漏字轉折片語（4/5）",
+        stem: "【克漏字第二篇 · 第 39 題】填入 (39) 最適合的片語：",
+        translation: "【克漏字第二篇 · 第 39 題】選擇最適合填入空格 (39) 的片語。",
+        options: [
+          { key: "A", text: "Hurry up" },
+          { key: "B", text: "By the way" },
+          { key: "C", text: "Wake up" },
+          { key: "D", text: "At noon" }
+        ],
+        answer: "B",
+        coreExplanation: "依據自修 P.192 字彙解析第 9 條，說話者剛說完會議時間，接著另提與前句無關的補充提醒「今天的晚餐在桌上」，適合用 By the way（順帶一提）引出。",
+        grammar: "Adv. phrase (By the way), S (dinner) + be (is) + Prep. phrase (on the table) + Adv. (tonight)。",
+        distractors: {
+          "A": "Hurry up 意為「快一點」，非引出補充話題的片語。",
+          "C": "Wake up 意為「醒來」，不符合語境。",
+          "D": "At noon 意為「在中午」，與今晚晚餐時間不符。"
+        },
+        phonetics: "By the way, dinner is on the table tonight. [baɪ ðə we, ˋdɪnɚ ɪz ɑn ðə ˋtebəl təˋnaɪt]（連讀：dinner_is_on [ˋdɪnɚɪzɑn]）。"
+      },
+      {
+        id: 40,
+        passageId: "passage-cloze-2",
+        dimension: "文法",
+        categoryTag: "中階應用 ｜ 克漏字時間副詞位置（5/5）",
+        stem: "【克漏字第二篇 · 第 40 題】填入 (40) 最適合的詞彙：",
+        translation: "【克漏字第二篇 · 第 40 題】選擇最適合填入空格 (40) 的詞彙。",
+        options: [
+          { key: "A", text: "tonight" },
+          { key: "B", text: "noon" },
+          { key: "C", text: "week" },
+          { key: "D", text: "group" }
+        ],
+        answer: "A",
+        coreExplanation: "依據自修 P.193 字彙解析第 13 條，tonight 為時間副詞，置於句尾且前面不須加介系詞，符合「今晚在桌上」的時間語意。",
+        grammar: "S (dinner) + be (is) + Prep. phrase (on the table) + Adv. (tonight)。",
+        distractors: {
+          "B": "noon 前須加介系詞 at 才可表時間，且與「晚餐」時段不符。",
+          "C": "week 為可數名詞「星期」，不能直接置於句尾作今晚的時間副詞。",
+          "D": "group 為名詞「團體」，語意不符。"
+        },
+        phonetics: "dinner is on the table tonight [ˋdɪnɚ ɪz ɑn ðə ˋtebəl təˋnaɪt]（連讀：is_on [ˋɪzɑn]）。"
+      },
+      {
+        id: 41,
+        passageId: "passage-read-1",
+        dimension: "細節理解",
+        categoryTag: "進階邏輯 ｜ 閱讀細節理解（1/5）",
+        stem: "【閱讀理解第一篇 · 第 41 題】What day is the English group chat?",
+        translation: "【閱讀理解第一篇 · 第 41 題】這場英語團體談話是在星期幾？",
+        options: [
+          { key: "A", text: "It is on Wednesday." },
+          { key: "B", text: "It is on Thursday." },
+          { key: "C", text: "It is on Friday." },
+          { key: "D", text: "It is on Sunday." }
+        ],
+        answer: "B",
+        coreExplanation: "依據左側【閱讀理解第一篇】文本明確指出：「The English group chat is on Thursday at 9 p.m.」，因此答案為 It is on Thursday。",
+        grammar: "Interrogative (What day) + be (is) + S (the English group chat)? → It is + on + Thursday.。",
+        distractors: {
+          "A": "文本寫的是 Thursday（星期四），非 Wednesday（星期三）。",
+          "C": "文本提到 Leo 以為是 Friday，但實際是在 Thursday，屬於干擾迷思。",
+          "D": "文本未提及 Sunday（星期日）有該場團體談話。"
+        },
+        phonetics: "It is on Thursday. [ɪt ɪz ɑn ˋθɝzde]（連讀：It_is_on [ˋɪtɪzɑn]）。"
+      },
+      {
+        id: 42,
+        passageId: "passage-read-1",
+        dimension: "細節理解",
+        categoryTag: "進階邏輯 ｜ 閱讀細節理解（2/5）",
+        stem: "【閱讀理解第一篇 · 第 42 題】What time does the English group chat start?",
+        translation: "【閱讀理解第一篇 · 第 42 題】這場英語團體談話在幾點開始？",
+        options: [
+          { key: "A", text: "It is at noon." },
+          { key: "B", text: "It is at 8 p.m." },
+          { key: "C", text: "It is at 9 p.m." },
+          { key: "D", text: "It is at 7 p.m." }
+        ],
+        answer: "C",
+        coreExplanation: "依據左側【閱讀理解第一篇】文本，團體談話的時間是「at 9 p.m.」，故選 It is at 9 p.m.。",
+        grammar: "S (It) + be (is) + Prep. phrase (at 9 p.m.)。",
+        distractors: {
+          "A": "noon 為中午，與文本 9 p.m.（晚上九點）不符。",
+          "B": "8 p.m. 為干擾數字，文本明載為 9 p.m.。",
+          "D": "7 p.m. 為 Leo 正在準備晚餐的時間，非會議時間。"
+        },
+        phonetics: "It is at nine p.m. [ɪt ɪz æt naɪn ͵piˋɛm]（連讀：It_is_at [ˋɪtɪzæt]）。"
+      },
+      {
+        id: 43,
+        passageId: "passage-read-1",
+        dimension: "語意邏輯",
+        categoryTag: "進階邏輯 ｜ 閱讀語意推論（3/5）",
+        stem: "【閱讀理解第一篇 · 第 43 題】What is Leo doing at 7 p.m.?",
+        translation: "【閱讀理解第一篇 · 第 43 題】Leo 在晚上七點正在做什麼？",
+        options: [
+          { key: "A", text: "He is making dinner." },
+          { key: "B", text: "He is waking up." },
+          { key: "C", text: "He is going to bed." },
+          { key: "D", text: "He is joining a club." }
+        ],
+        answer: "A",
+        coreExplanation: "依據左側【閱讀理解第一篇】文本，Leo 在晚上七點正在廚房為家人做晚餐（making dinner in the kitchen），故選 He is making dinner。",
+        grammar: "S (He) + be (is) + V-ing (making) + O (dinner) + Prep. phrase (in the kitchen)。",
+        distractors: {
+          "B": "waking up 意為「醒來」，與晚上七點做晚餐不符。",
+          "C": "going to bed 意為「去睡覺」，與文本內容不符。",
+          "D": "joining a club 意為「加入社團」，文本未提及。"
+        },
+        phonetics: "He is making dinner. [hi ɪz ˋmekɪŋ ˋdɪnɚ]（連讀：He_is [ˋhiɪz]）。"
+      },
+      {
+        id: 44,
+        passageId: "passage-read-1",
+        dimension: "細節理解",
+        categoryTag: "進階邏輯 ｜ 閱讀細節辨析（4/5）",
+        stem: "【閱讀理解第一篇 · 第 44 題】What is the group chat about?",
+        translation: "【閱讀理解第一篇 · 第 44 題】這場團體談話是關於什麼的？",
+        options: [
+          { key: "A", text: "It is about cooking dinner." },
+          { key: "B", text: "It is about school life." },
+          { key: "C", text: "It is about the weekend." },
+          { key: "D", text: "It is about the sun." }
+        ],
+        answer: "B",
+        coreExplanation: "依據左側【閱讀理解第一篇】文本：「They chat about their school life.」，可知談話主題是關於校園生活（school life），故選 B。",
+        grammar: "S (It) + be (is) + Prep. phrase (about school life)。",
+        distractors: {
+          "A": "做晚餐是 Leo 晚上七點在做的事，不是團體談話的主題。",
+          "C": "文本未提到談論週末。",
+          "D": "文本未提到談論太陽。"
+        },
+        phonetics: "It is about school life. [ɪt ɪz əˋbaʊt skul laɪf]（連讀：It_is_about [ˋɪtɪzəbaʊt]）。"
+      },
+      {
+        id: 45,
+        passageId: "passage-read-1",
+        dimension: "語意邏輯",
+        categoryTag: "進階邏輯 ｜ 閱讀綜合判斷（5/5）",
+        stem: "【閱讀理解第一篇 · 第 45 題】Why does Mia say 'Hurry up' to Leo?",
+        translation: "【閱讀理解第一篇 · 第 45 題】為什麼 Mia 對 Leo 說「快一點」？",
+        options: [
+          { key: "A", text: "Because Leo is sleeping at noon." },
+          { key: "B", text: "Because Leo is still looking for his watch at 8:55 p.m." },
+          { key: "C", text: "Because it is Sunday morning." },
+          { key: "D", text: "Because they have no school on Thursday." }
+        ],
+        answer: "B",
+        coreExplanation: "依據左側【閱讀理解第一篇】文本，晚上八點五十五分會議快開始了，但 Leo 還在找手錶（looking for his watch），所以 Mia 叫他 Hurry up，故選 B。",
+        grammar: "Conj. (Because) + S (Leo) + be (is) + Adv. (still) + V-ing (looking for) + O (his watch)。",
+        distractors: {
+          "A": "文本沒有提到 Leo 中午在睡覺。",
+          "C": "文本時間為星期四晚上，非星期日早上。",
+          "D": "星期四為上學日，非不用上學的日子。"
+        },
+        phonetics: "Leo is looking for his watch. [ˋlio ɪz ˋlʊkɪŋ fɔr hɪz wɑtʃ]（連讀：Leo_is [ˋlioɪz]）。"
+      },
+      {
+        id: 46,
+        passageId: "passage-read-2",
+        dimension: "細節理解",
+        categoryTag: "進階邏輯 ｜ 閱讀細節理解（1/5）",
+        stem: "【閱讀理解第二篇 · 第 46 題】What is the sun doing in the morning?",
+        translation: "【閱讀理解第二篇 · 第 46 題】太陽在早上正在做什麼？",
+        options: [
+          { key: "A", text: "It is rising in the east and shining." },
+          { key: "B", text: "It is having a meeting." },
+          { key: "C", text: "It is chatting with students." },
+          { key: "D", text: "It is preparing dinner." }
+        ],
+        answer: "A",
+        coreExplanation: "依據左側【閱讀理解第二篇】文本：「In the morning, the sun is rising in the east and shining brightly.」，故選 It is rising in the east and shining。",
+        grammar: "S (It) + be (is) + V-ing (rising in the east) + conj. (and) + V-ing (shining)。",
+        distractors: {
+          "B": "having a meeting 是人的活動，非太陽的動作。",
+          "C": "chatting with students 是學生的活動，非太陽的動作。",
+          "D": "preparing dinner 是人的活動，非太陽的動作。"
+        },
+        phonetics: "The sun is rising in the east. [ðə sʌn ɪz ˋraɪzɪŋ ɪn ðə ist]（連讀：sun_is [ˋsʌnɪz]、rising_in [ˋraɪzɪŋɪn]）。"
+      },
+      {
+        id: 47,
+        passageId: "passage-read-2",
+        dimension: "細節理解",
+        categoryTag: "進階邏輯 ｜ 閱讀細節理解（2/5）",
+        stem: "【閱讀理解第二篇 · 第 47 題】When do students usually meet in a group in the city?",
+        translation: "【閱讀理解第二篇 · 第 47 題】在這個城市裡，學生們通常在什麼時候以團體形式見面？",
+        options: [
+          { key: "A", text: "On weekends." },
+          { key: "B", text: "On Fridays at noon." },
+          { key: "C", text: "On Wednesdays at 4 p.m." },
+          { key: "D", text: "On Mondays at 7 a.m." }
+        ],
+        answer: "C",
+        coreExplanation: "依據左側【閱讀理解第二篇】文本：「On Wednesdays at 4 p.m., a group of students meet in the city.」，故選 On Wednesdays at 4 p.m.。",
+        grammar: "Prep. phrase (On Wednesdays) + Prep. phrase (at 4 p.m.)。",
+        distractors: {
+          "A": "文本說學生們週末去公園或一起生活，團體見面是在週三下午四點。",
+          "B": "文本未提及週五中午團體見面。",
+          "D": "文本未提及週一早上七點團體見面。"
+        },
+        phonetics: "On Wednesdays at four p.m. [ɑn ˋwɛnzdez æt fɔr ͵piˋɛm]（連讀：Wednesdays_at [ˋwɛnzdezæt]）。"
+      },
+      {
+        id: 48,
+        passageId: "passage-read-2",
+        dimension: "語意邏輯",
+        categoryTag: "進階邏輯 ｜ 閱讀語意推論（3/5）",
+        stem: "【閱讀理解第二篇 · 第 48 題】What does 'everyone' in the passage refer to?",
+        translation: "【閱讀理解第二篇 · 第 48 題】文章中的「everyone」指的是誰？",
+        options: [
+          { key: "A", text: "Only the teachers in the city." },
+          { key: "B", text: "The students who join the group." },
+          { key: "C", text: "People who never wake up." },
+          { key: "D", text: "Students from another week." }
+        ],
+        answer: "B",
+        coreExplanation: "依據左側【閱讀理解第二篇】文本，一群學生在城市裡聚會聊天、分享生活，everyone 指的就是「參加這個團體的學生們（The students who join the group）」。",
+        grammar: "S (The students) + rel. clause (who join the group)。",
+        distractors: {
+          "A": "文本主體為學生團體，非僅指城市裡的老師。",
+          "C": "與文本「早起迎接陽光與生活」語意相反。",
+          "D": "another week 為無意義干擾詞組。"
+        },
+        phonetics: "The students who join the group [ðə ˋstjudənts hu dʒɔɪn ðə grup]（連讀：join_the [ˋdʒɔɪnðə]）。"
+      },
+      {
+        id: 49,
+        passageId: "passage-read-2",
+        dimension: "細節理解",
+        categoryTag: "進階邏輯 ｜ 閱讀細節理解（4/5）",
+        stem: "【閱讀理解第二篇 · 第 49 題】Where do the students like to go on weekends?",
+        translation: "【閱讀理解第二篇 · 第 49 題】學生們週末喜歡去哪裡？",
+        options: [
+          { key: "A", text: "They like to stay in bed all day." },
+          { key: "B", text: "They like to go to the park or have dinner with family." },
+          { key: "C", text: "They only stay in the classroom." },
+          { key: "D", text: "They go to school at noon on Sunday." }
+        ],
+        answer: "B",
+        coreExplanation: "依據左側【閱讀理解第二篇】文本：「On weekends, they like to go to the park or have dinner with their family.」，故選 B。",
+        grammar: "S (They) + V (like) + O (to go to the park or have dinner with their family)。",
+        distractors: {
+          "A": "與文本週末外出活動的描述不符。",
+          "C": "週末不在教室上課。",
+          "D": "文本未提及週日中午去學校。"
+        },
+        phonetics: "They like to go to the park. [ðe laɪk tə go tə ðə pɑrk]（連讀：like_to [ˋlaɪktə]）。"
+      },
+      {
+        id: 50,
+        passageId: "passage-read-2",
+        dimension: "語意邏輯",
+        categoryTag: "進階邏輯 ｜ 閱讀主旨與態度推理（5/5）",
+        stem: "【閱讀理解第二篇 · 第 50 題】What is the main idea of the passage?",
+        translation: "【閱讀理解第二篇 · 第 50 題】這篇文章的主旨是什麼？",
+        options: [
+          { key: "A", text: "How to tell time with a watch in a meeting." },
+          { key: "B", text: "Why the sun rises in the west on Monday." },
+          { key: "C", text: "Daily time, weekly activities, and happy life in the city." },
+          { key: "D", text: "How to say good night at noon." }
+        ],
+        answer: "C",
+        coreExplanation: "依據左側【閱讀理解第二篇】全文，文章涵蓋早晨日出、週三下午團體聚會與週末家庭晚餐等日常時間與每週活動，展現城市中快樂的生活（happy life in the city），故選 C。",
+        grammar: "Noun phrase (Daily time, weekly activities, and happy life in the city)。",
+        distractors: {
+          "A": "文章並非教導如何在會議中看手錶報時。",
+          "B": "太陽從東方升起（in the east），非西方（west），且非週一限定。",
+          "D": "中午不說晚安，與全文主旨無關。"
+        },
+        phonetics: "happy life in the city [ˋhæpɪ laɪf ɪn ðə ˋsɪtɪ]（連讀：life_in [ˋlaɪfɪn]）。"
+      }
+    ];
+
+    // =========================================================================
+    // 應用程式狀態管理
+    // =========================================================================
+    let currentQuestions = [];
+    let userAnswers = {};
+    let isSubmitted = false;
+    let remainingSeconds = 50 * 60;
+    let initialSeconds = 50 * 60;
+    let timerInterval = null;
+    let isPaused = false;
+    let radarChartInstance = null;
+
+    const STORAGE_KEY = "eng_lesson5_exam_history_v1";
+
+    // 初始化
+    function initExam(shuffle = false) {
+      isSubmitted = false;
+      userAnswers = {};
+      document.getElementById("result-panel").style.display = "none";
+      document.getElementById("btn-submit").disabled = false;
+      document.getElementById("btn-submit").style.opacity = "1";
+
+      // 複製題庫
+      currentQuestions = JSON.parse(JSON.stringify(rawQuestionBank));
+
+      if (shuffle) {
+        // 洗牌題目順序
+        for (let i = currentQuestions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [currentQuestions[i], currentQuestions[j]] = [currentQuestions[j], currentQuestions[i]];
+        }
+        // 洗牌每題選項順序並重新指派 A, B, C, D 標籤
+        const keys = ["A", "B", "C", "D"];
+        currentQuestions.forEach((q) => {
+          const correctText = q.options.find((o) => o.key === q.answer).text;
+          const oldDistractors = { ...q.distractors };
+          const textToReason = {};
+          q.options.forEach((o) => {
+            if (o.key !== q.answer) {
+              textToReason[o.text] = oldDistractors[o.key];
+            }
+          });
+
+          for (let i = q.options.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+          }
+
+          const newDistractors = {};
+          q.options.forEach((o, idx) => {
+            o.key = keys[idx];
+            if (o.text === correctText) {
+              q.answer = keys[idx];
+            } else {
+              newDistractors[keys[idx]] = textToReason[o.text];
+            }
+          });
+          q.distractors = newDistractors;
+        });
+      }
+
+      renderNavGrid();
+      renderQuestions();
+      updateProgress();
+      resetTimer();
+    }
+
+    // 渲染左側題號快速導覽
+    function renderNavGrid() {
+      const navGrid = document.getElementById("nav-grid");
+      navGrid.innerHTML = "";
+      currentQuestions.forEach((q, idx) => {
+        const displayNum = idx + 1;
+        const btn = document.createElement("button");
+        btn.className = "nav-num-btn";
+        btn.id = `nav-btn-${idx}`;
+        btn.textContent = displayNum;
+        btn.onclick = () => {
+          const qCard = document.getElementById(`q-card-${idx}`);
+          if (qCard) {
+            qCard.style.display = "block";
+            qCard.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          highlightLeftPassage(q.passageId);
+        };
+        navGrid.appendChild(btn);
+      });
+    }
+
+    // 渲染右側題目列表
+    function renderQuestions() {
+      const container = document.getElementById("questions-container");
+      container.innerHTML = "";
+
+      currentQuestions.forEach((q, idx) => {
+        const displayNum = idx + 1;
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-card-${idx}`;
+
+        let optionsHtml = "";
+        q.options.forEach((opt) => {
+          optionsHtml += `
+            <div class="option-item" id="opt-${idx}-${opt.key}" onclick="selectOption(${idx}, '${opt.key}')">
+              <span class="radio-dot"></span>
+              <span><strong>(${opt.key})</strong> ${opt.text}</span>
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-badge" title="點擊對照左側文本" onclick="highlightLeftPassage('${q.passageId}')">第 ${displayNum} 題</span>
+            <span class="q-tag">${q.categoryTag}</span>
+          </div>
+          <div class="q-stem">${q.stem.replace(/\n/g, "<br>")}</div>
+          <div class="options-grid">${optionsHtml}</div>
+          <div class="explanation-box" id="exp-box-${idx}"></div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // 雙向聯動：點擊右側題號徽章高亮左側對應文本
+    function highlightLeftPassage(passageId) {
+      const el = document.getElementById(passageId);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.remove("highlight-passage");
+      void el.offsetWidth;
+      el.classList.add("highlight-passage");
+    }
+
+    // 選擇選項
+    window.selectOption = function (qIdx, optKey) {
+      if (isSubmitted) return;
+      userAnswers[qIdx] = optKey;
+
+      const q = currentQuestions[qIdx];
+      q.options.forEach((o) => {
+        const el = document.getElementById(`opt-${qIdx}-${o.key}`);
+        if (o.key === optKey) {
+          el.classList.add("selected");
+        } else {
+          el.classList.remove("selected");
+        }
+      });
+
+      const navBtn = document.getElementById(`nav-btn-${qIdx}`);
+      if (navBtn) navBtn.classList.add("answered");
+
+      updateProgress();
+    };
+
+    function updateProgress() {
+      const answeredCount = Object.keys(userAnswers).length;
+      const total = currentQuestions.length;
+      document.getElementById("progress-pill").textContent = `已作答：${answeredCount} / ${total}`;
+    }
+
+    // =========================================================================
+    // 倒數計時器邏輯
+    // =========================================================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      isPaused = false;
+      document.getElementById("btn-toggle-timer").textContent = "暫停";
+      timerInterval = setInterval(() => {
+        if (isPaused || isSubmitted) return;
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          document.getElementById("timer-display").textContent = formatTime(remainingSeconds);
+        } else {
+          clearInterval(timerInterval);
+          alert("測驗時間到！系統將自動提交試卷。");
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      const mins = Math.min(240, Math.max(0, parseInt(document.getElementById("timer-minutes").value, 10) || 50));
+      document.getElementById("timer-minutes").value = mins;
+      initialSeconds = mins * 60;
+      remainingSeconds = initialSeconds;
+      document.getElementById("timer-display").textContent = formatTime(remainingSeconds);
+      startTimer();
+    }
+
+    document.getElementById("btn-set-time").addEventListener("click", resetTimer);
+    document.getElementById("btn-toggle-timer").addEventListener("click", () => {
+      if (isSubmitted) return;
+      isPaused = !isPaused;
+      document.getElementById("btn-toggle-timer").textContent = isPaused ? "繼續" : "暫停";
+    });
+
+    // =========================================================================
+    // 交卷、批改與雷達圖分析
+    // =========================================================================
+    function submitExam() {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      document.getElementById("btn-submit").disabled = true;
+      document.getElementById("btn-submit").style.opacity = "0.5";
+
+      const total = currentQuestions.length;
+      let correctCount = 0;
+      const dimStats = {
+        "字彙": { correct: 0, total: 0 },
+        "文法": { correct: 0, total: 0 },
+        "語意邏輯": { correct: 0, total: 0 },
+        "細節理解": { correct: 0, total: 0 }
+      };
+      const wrongList = [];
+
+      currentQuestions.forEach((q, idx) => {
+        const displayNum = idx + 1;
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === q.answer;
+        const card = document.getElementById(`q-card-${idx}`);
+        const navBtn = document.getElementById(`nav-btn-${idx}`);
+
+        if (dimStats[q.dimension]) {
+          dimStats[q.dimension].total++;
+          if (isCorrect) dimStats[q.dimension].correct++;
+        }
+
+        // 鎖定選項並標記綠/紅
+        q.options.forEach((opt) => {
+          const optEl = document.getElementById(`opt-${idx}-${opt.key}`);
+          optEl.classList.add("locked");
+          if (opt.key === q.answer) {
+            optEl.classList.add("opt-correct");
+          } else if (opt.key === userAns && !isCorrect) {
+            optEl.classList.add("opt-wrong");
+          }
+        });
+
+        if (isCorrect) {
+          correctCount++;
+          card.classList.add("is-correct");
+          navBtn.className = "nav-num-btn correct";
+        } else {
+          card.classList.add("is-wrong");
+          navBtn.className = "nav-num-btn wrong";
+          wrongList.push({
+            num: displayNum,
+            question: q,
+            userAns: userAns || "未作答"
+          });
+        }
+
+        // 渲染逐題完整解析
+        const expBox = document.getElementById(`exp-box-${idx}`);
+        const correctOptObj = q.options.find((o) => o.key === q.answer);
+        let distractorsHtml = "";
+        q.options.forEach((o) => {
+          if (o.key !== q.answer) {
+            distractorsHtml += `<div style="margin-left: 14px; margin-top: 4px;">• <strong>(${o.key}) ${o.text}</strong>：${q.distractors[o.key]}</div>`;
+          }
+        });
+
+        expBox.style.display = "block";
+        expBox.innerHTML = `
+          <div class="exp-top-bar">
+            <span class="exp-ans-badge">【答案】(${q.answer}) ${correctOptObj.text}</span>
+            <span class="q-tag">【考點歸類】${q.dimension} ｜ ${q.categoryTag}</span>
+          </div>
+          <div class="exp-line"><span class="exp-label">【測驗卷原題目】</span>${q.stem}</div>
+          <div class="exp-line"><span class="exp-label">【繁體中文翻譯】</span>${q.translation}</div>
+          <div class="exp-line"><span class="exp-label">【核心考點說明】</span>${q.coreExplanation}</div>
+          <div class="exp-line"><span class="exp-label">【文法】</span>${q.grammar}</div>
+          <div class="exp-line"><span class="exp-label">【干擾項、誘答剖析】</span>${distractorsHtml}</div>
+          <div class="exp-line" style="margin-bottom:0;"><span class="exp-label">【音標】</span>${q.phonetics}</div>
+        `;
+      });
+
+      const score = Math.round((correctCount / total) * 100);
+      document.getElementById("score-value").textContent = score;
+      document.getElementById("score-detail").textContent = `答對 ${correctCount} / ${total} 題（答錯 ${total - correctCount} 題）`;
+      document.getElementById("btn-filter-wrong").textContent = `只看錯題 (${wrongList.length})`;
+
+      // 渲染各維度統計
+      const dimContainer = document.getElementById("dimension-stats");
+      dimContainer.innerHTML = "";
+      const radarLabels = ["字彙", "文法", "語意邏輯", "細節理解"];
+      const radarData = [];
+
+      radarLabels.forEach((dim) => {
+        const d = dimStats[dim];
+        const rate = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
+        radarData.push(rate);
+        dimContainer.innerHTML += `
+          <div class="dim-row">
+            <span>${dim} (${d.correct}/${d.total})</span>
+            <strong style="color: ${rate >= 80 ? '#10b981' : rate >= 60 ? '#f59e0b' : '#ef4444'}">${d.total > 0 ? rate + '%' : '未測驗'}</strong>
+          </div>
+        `;
+      });
+
+      document.getElementById("result-panel").style.display = "block";
+      document.querySelector(".left-pane").scrollTo({ top: 0, behavior: "smooth" });
+
+      renderRadarChart(radarLabels, radarData);
+      saveExamRecord(score, dimStats, wrongList);
+    }
+
+    function renderRadarChart(labels, data) {
+      const ctx = document.getElementById("radarChart").getContext("2d");
+      if (radarChartInstance) {
+        radarChartInstance.destroy();
+      }
+      radarChartInstance = new Chart(ctx, {
+        type: "radar",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "得分率 (%)",
+            data: data,
+            backgroundColor: "rgba(59, 130, 246, 0.25)",
+            borderColor: "#38bdf8",
+            pointBackgroundColor: "#38bdf8",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { stepSize: 20, color: "#94a3b8", backdropColor: "transparent" },
+              grid: { color: "#334155" },
+              angleLines: { color: "#334155" },
+              pointLabels: { color: "#f1f5f9", font: { size: 12, weight: "bold" } }
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    document.getElementById("btn-submit").addEventListener("click", submitExam);
+    document.getElementById("btn-reset-shuffle").addEventListener("click", () => {
+      initExam(true);
+    });
+
+    // 錯題篩選器
+    document.getElementById("btn-filter-all").addEventListener("click", () => {
+      document.querySelectorAll(".question-card").forEach((c) => (c.style.display = "block"));
+    });
+    document.getElementById("btn-filter-wrong").addEventListener("click", () => {
+      document.querySelectorAll(".question-card").forEach((c) => {
+        c.style.display = c.classList.contains("is-wrong") ? "block" : "none";
+      });
+    });
+
+    // =========================================================================
+    // 錯題匯出（Markdown 複製 & Word 下載）
+    // =========================================================================
+    function generateWrongMarkdown() {
+      let md = `# 國中英語 Lesson 5 錯題複習筆記（P.187～P.193）\n\n`;
+      let count = 0;
+      currentQuestions.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        if (userAns !== q.answer) {
+          count++;
+          const correctOpt = q.options.find((o) => o.key === q.answer);
+          md += `### 第 ${idx + 1} 題（${q.categoryTag}）\n`;
+          md += `- **【測驗卷原題目】**：${q.stem}\n`;
+          md += `- **【你的作答】**：${userAns || "未作答"} ｜ **【正確答案】**：(${q.answer}) ${correctOpt.text}\n`;
+          md += `- **【繁體中文翻譯】**：${q.translation}\n`;
+          md += `- **【核心考點說明】**：${q.coreExplanation}\n`;
+          md += `- **【文法】**：${q.grammar}\n`;
+          md += `- **【干擾項、誘答剖析】**：\n`;
+          q.options.forEach((o) => {
+            if (o.key !== q.answer) {
+              md += `  - (${o.key}) ${o.text}：${q.distractors[o.key]}\n`;
+            }
+          });
+          md += `- **【音標】**：${q.phonetics}\n\n---\n\n`;
+        }
+      });
+      if (count === 0) md += `恭喜！本次測驗全對，無錯題紀錄。\n`;
+      return md;
+    }
+
+    document.getElementById("btn-copy-md").addEventListener("click", () => {
+      const md = generateWrongMarkdown();
+      navigator.clipboard.writeText(md).then(() => {
+        alert("已成功複製錯題筆記（Markdown 格式）至剪貼簿！");
+      });
+    });
+
+    document.getElementById("btn-export-word").addEventListener("click", () => {
+      const md = generateWrongMarkdown().replace(/\n/g, "<br>");
+      const htmlContent = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>錯題筆記</title></head><body style="font-family: 'Microsoft JhengHei', sans-serif;">${md}</body></html>`;
+      const blob = new Blob(["\ufeff", htmlContent], { type: "application/msword" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "國中英語_Lesson5_錯題複習筆記.doc";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // =========================================================================
+    // 家長監控 localStorage 紀錄與隱藏入口（連點標題 5 下 / Ctrl+Shift+P）
+    // =========================================================================
+    function saveExamRecord(score, dimStats, wrongList) {
+      const now = new Date();
+      const timeStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+      const usedSec = Math.max(0, initialSeconds - remainingSeconds);
+      const record = {
+        submitTime: timeStr,
+        duration: formatTime(usedSec),
+        score: score,
+        dimensions: dimStats,
+        wrongNums: wrongList.map((w) => `第${w.num}題(選${w.userAns})`)
+      };
+
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      history.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    }
+
+    function openParentHistory() {
+      const pwd = prompt("請輸入家長監控密碼：");
+      if (pwd !== "1234") {
+        if (pwd !== null) alert("密碼錯誤！");
+        return;
+      }
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const body = document.getElementById("parent-history-body");
+      if (history.length === 0) {
+        body.innerHTML = "<p>目前尚無任何交卷紀錄。</p>";
+      } else {
+        let rows = history.map((r, i) => `
+          <tr>
+            <td>${history.length - i}</td>
+            <td>${r.submitTime}</td>
+            <td>${r.duration}</td>
+            <td><strong>${r.score} 分</strong></td>
+            <td>字彙:${r.dimensions["字彙"].correct}/${r.dimensions["字彙"].total} ｜ 文法:${r.dimensions["文法"].correct}/${r.dimensions["文法"].total} ｜ 邏輯:${r.dimensions["語意邏輯"].correct}/${r.dimensions["語意邏輯"].total}</td>
+            <td>${r.wrongNums.length > 0 ? r.wrongNums.join(", ") : "全對"}</td>
+          </tr>
+        `).join("");
+        body.innerHTML = `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>次序</th>
+                <th>01. 交卷時間</th>
+                <th>02. 耗時</th>
+                <th>03. 得分</th>
+                <th>04. 各維度統計</th>
+                <th>05. 錯題清單</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+      document.getElementById("parent-modal").style.display = "flex";
+    }
+
+    let titleClickCount = 0;
+    let titleClickTimer = null;
+    document.getElementById("secret-parent-title").addEventListener("click", () => {
+      titleClickCount++;
+      clearTimeout(titleClickTimer);
+      titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1500);
+      if (titleClickCount >= 5) {
+        titleClickCount = 0;
+        openParentHistory();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "p") {
+        e.preventDefault();
+        openParentHistory();
+      }
+    });
+
+    // =========================================================================
+    // 題庫驗證總表隱藏入口（左上角 ❖ 連點 5 下）
+    // =========================================================================
+    let verifyClickCount = 0;
+    let verifyClickTimer = null;
+    document.getElementById("secret-verify-btn").addEventListener("click", () => {
+      verifyClickCount++;
+      clearTimeout(verifyClickTimer);
+      verifyClickTimer = setTimeout(() => { verifyClickCount = 0; }, 1500);
+      if (verifyClickCount >= 5) {
+        verifyClickCount = 0;
+        openVerifyTable();
+      }
+    });
+
+    function openVerifyTable() {
+      const dist = { A: 0, B: 0, C: 0, D: 0 };
+      const rows = currentQuestions.map((q, i) => {
+        dist[q.answer]++;
+        const ansObj = q.options.find((o) => o.key === q.answer);
+        return `
+          <tr>
+            <td>第 ${i + 1} 題</td>
+            <td>${q.dimension}</td>
+            <td>${q.stem}</td>
+            <td><strong>(${q.answer}) ${ansObj.text}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("verify-body").innerHTML = `
+        <p style="margin-bottom: 10px;">
+          <strong>答案分布統計：</strong>
+          (A) ${dist.A} 題 ｜ (B) ${dist.B} 題 ｜ (C) ${dist.C} 題 ｜ (D) ${dist.D} 題
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 70px;">題號</th>
+              <th style="width: 90px;">考點維度</th>
+              <th>題幹</th>
+              <th style="width: 180px;">標準答案</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+      document.getElementById("verify-modal").style.display = "flex";
+    }
+
+    window.closeModal = function (id) {
+      document.getElementById(id).style.display = "none";
+    };
+
+    // 啟動測驗
+    initExam(false);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>國中英語自修數位筆記 — 第 187 頁 ～ 第 193 頁（Lesson 5）</title>
+  <style>
+    :root {
+      --primary: #1f4e78;
+      --primary-dark: #153654;
+      --primary-light: #eaf2f8;
+      --accent: #b85d19;
+      --accent-light: #fdf5ec;
+      --bg: #f2f5f8;
+      --card-bg: #ffffff;
+      --text: #1e242b;
+      --muted: #5c6672;
+      --border: #d5dde6;
+      --sidebar-width: 270px;
+      --handwritten-text: #b91c1c;
+      --handwritten-bg: #fef2f2;
+      --handwritten-border: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* 頂部控制列 */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 1100;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-control {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-control:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    /* 左側固定目錄側邊欄 */
+    .sidebar {
+      position: fixed;
+      top: 54px;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: var(--card-bg);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      overflow-y: auto;
+      z-index: 1000;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar.collapsed {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 10px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .page-nav-list {
+      list-style: none;
+    }
+
+    .page-nav-item {
+      margin-bottom: 6px;
+    }
+
+    .page-nav-link {
+      display: block;
+      padding: 9px 12px;
+      border-radius: 6px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .page-nav-link:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .page-nav-link.active {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* 主內容區容器 */
+    .main-container {
+      flex: 1;
+      margin-top: 54px;
+      margin-left: var(--sidebar-width);
+      padding: 24px 28px;
+      transition: margin-left 0.25s ease;
+      min-width: 0;
+    }
+
+    .main-container.full-width {
+      margin-left: 0;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* 頁面區塊 */
+    .page-block {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      scroll-margin-top: 72px;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .page-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-num-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .page-unit-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .page-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 自修章節卡片與元件 */
+    .sub-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 16px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .card-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .knowledge-panel {
+      background: var(--accent-light);
+      border: 1px solid #f2d4b0;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+
+    .knowledge-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .vocab-entry {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .vocab-entry-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .item-list {
+      list-style: none;
+      margin: 6px 0;
+    }
+
+    .item-list li {
+      margin-bottom: 6px;
+    }
+
+    .example-line {
+      color: #1f2937;
+      margin: 6px 0;
+      padding-left: 8px;
+      border-left: 2px solid #93c5fd;
+    }
+
+    .your-turn-line {
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin: 8px 0;
+      font-size: 14.5px;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 72px;
+      border-bottom: 1.5px solid #334155;
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    .data-table th,
+    .data-table td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #fafbfd;
+    }
+
+    .non-1200-note {
+      color: #8b4513;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* 手寫內容樣式 */
+    .handwritten {
+      display: inline-block;
+      color: var(--handwritten-text);
+      background: var(--handwritten-bg);
+      border: 1px dashed var(--handwritten-border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-weight: 700;
+      margin: 0 2px;
+    }
+
+    body.hide-handwritten .handwritten {
+      display: none;
+    }
+
+    /* 頁尾 */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 20px 12px 32px;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+
+    /* 窄螢幕／平板自動抽屜適應 */
+    @media (max-width: 860px) {
+      .sidebar {
+        transform: translateX(-100%);
+        box-shadow: 4px 0 14px rgba(0, 0, 0, 0.16);
+      }
+
+      .sidebar.drawer-open {
+        transform: translateX(0);
+      }
+
+      .main-container {
+        margin-left: 0;
+        padding: 18px 14px;
+      }
+
+      .page-block {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 頂部控制列（統一 ID） -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebarToggleBtn" class="btn-control" type="button" aria-label="切換目錄側邊欄">☰ 目錄</button>
+      <span class="topbar-title">英語自修數位筆記（Lesson 5：第 187～220 頁）</span>
+    </div>
+    <button id="handwrittenToggleBtn" class="btn-control" type="button">顯示／隱藏【手寫】筆記</button>
+  </header>
+
+  <!-- 2. 左側固定目錄側邊欄（完整 187～220 頁，移除重複 ID） -->
+  <aside id="sidebar" class="sidebar" aria-label="頁碼快速切換導覽">
+    <div class="sidebar-label">Lesson 5 頁碼導覽（187～220 頁）</div>
+    <ul id="pageNavList" class="page-nav-list">
+      <li class="page-nav-item"><a href="#page-187" class="page-nav-link" data-page="187">第 187 頁｜Lesson 5 學習目標與文法句型</a></li>
+      <li class="page-nav-item"><a href="#page-188" class="page-nav-link" data-page="188">第 188 頁｜字彙整理 (單字表)</a></li>
+      <li class="page-nav-item"><a href="#page-189" class="page-nav-link" data-page="189">第 189 頁｜字彙解析 (1～2)</a></li>
+      <li class="page-nav-item"><a href="#page-190" class="page-nav-link" data-page="190">第 190 頁｜字彙解析 (3～5)</a></li>
+      <li class="page-nav-item"><a href="#page-191" class="page-nav-link" data-page="191">第 191 頁｜字彙解析 (6～8)</a></li>
+      <li class="page-nav-item"><a href="#page-192" class="page-nav-link" data-page="192">第 192 頁｜字彙解析 (9～12)</a></li>
+      <li class="page-nav-item"><a href="#page-193" class="page-nav-link" data-page="193">第 193 頁｜字彙解析 (13～16)</a></li>
+      <li class="page-nav-item"><a href="#page-194" class="page-nav-link" data-page="194">第 194 頁｜字彙解析 (16續～19)</a></li>
+      <li class="page-nav-item"><a href="#page-195" class="page-nav-link" data-page="195">第 195 頁｜字彙解析 (20～23)</a></li>
+      <li class="page-nav-item"><a href="#page-196" class="page-nav-link" data-page="196">第 196 頁｜字彙解析 (23續～25) &amp; 字彙加油站</a></li>
+      <li class="page-nav-item"><a href="#page-197" class="page-nav-link" data-page="197">第 197 頁｜字彙選擇 &amp; Answers</a></li>
+      <li class="page-nav-item"><a href="#page-198" class="page-nav-link" data-page="198">第 198 頁｜Dialogue (上)</a></li>
+      <li class="page-nav-item"><a href="#page-199" class="page-nav-link" data-page="199">第 199 頁｜Dialogue (下) &amp; 對話解析</a></li>
+      <li class="page-nav-item"><a href="#page-200" class="page-nav-link" data-page="200">第 200 頁｜對話解析 (3～5)</a></li>
+      <li class="page-nav-item"><a href="#page-201" class="page-nav-link" data-page="201">第 201 頁｜對話解析 (6) &amp; 對話加油站</a></li>
+      <li class="page-nav-item"><a href="#page-202" class="page-nav-link" data-page="202">第 202 頁｜Reading &amp; 閱讀解析 (1)</a></li>
+      <li class="page-nav-item"><a href="#page-203" class="page-nav-link" data-page="203">第 203 頁｜閱讀解析 (2～4)</a></li>
+      <li class="page-nav-item"><a href="#page-204" class="page-nav-link" data-page="204">第 204 頁｜閱讀解析 (4續) &amp; 閱讀加油站</a></li>
+      <li class="page-nav-item"><a href="#page-205" class="page-nav-link" data-page="205">第 205 頁｜Grammar Focus (1～2)</a></li>
+      <li class="page-nav-item"><a href="#page-206" class="page-nav-link" data-page="206">第 206 頁｜Grammar Focus (2續～3)</a></li>
+      <li class="page-nav-item"><a href="#page-207" class="page-nav-link" data-page="207">第 207 頁｜Grammar Focus (3續～4)</a></li>
+      <li class="page-nav-item"><a href="#page-208" class="page-nav-link" data-page="208">第 208 頁｜Grammar Focus (4續) &amp; 文法加油站 (一1～6)</a></li>
+      <li class="page-nav-item"><a href="#page-209" class="page-nav-link" data-page="209">第 209 頁｜文法加油站 (一7～8、二) &amp; Answers</a></li>
+      <li class="page-nav-item"><a href="#page-210" class="page-nav-link" data-page="210">第 210 頁｜Pronunciation &amp; 發音加油站</a></li>
+      <li class="page-nav-item"><a href="#page-211" class="page-nav-link" data-page="211">第 211 頁｜English Club</a></li>
+      <li class="page-nav-item"><a href="#page-212" class="page-nav-link" data-page="212">第 212 頁｜On Target — 基礎練習篇 (一、二)</a></li>
+      <li class="page-nav-item"><a href="#page-213" class="page-nav-link" data-page="213">第 213 頁｜On Target — 基礎練習篇 (二續、三、四)</a></li>
+      <li class="page-nav-item"><a href="#page-214" class="page-nav-link" data-page="214">第 214 頁｜On Target — 基礎練習篇 (四續、五、六)</a></li>
+      <li class="page-nav-item"><a href="#page-215" class="page-nav-link" data-page="215">第 215 頁｜On Target — 進階挑戰篇 (一)</a></li>
+      <li class="page-nav-item"><a href="#page-216" class="page-nav-link" data-page="216">第 216 頁｜On Target — 進階挑戰篇 (二 閱讀測驗 A)</a></li>
+      <li class="page-nav-item"><a href="#page-217" class="page-nav-link" data-page="217">第 217 頁｜On Target — 進階挑戰篇 (二 閱讀測驗 B)</a></li>
+      <li class="page-nav-item"><a href="#page-218" class="page-nav-link" data-page="218">第 218 頁｜On Target — 七、閱讀測驗</a></li>
+      <li class="page-nav-item"><a href="#page-219" class="page-nav-link" data-page="219">第 219 頁｜Answers — 聽力篇 (一～三)</a></li>
+      <li class="page-nav-item"><a href="#page-220" class="page-nav-link" data-page="220">第 220 頁｜Answers — 聽力篇 (三續) &amp; 段考篇</a></li>
+    </ul>
+  </aside>
+
+  <!-- 右側主內容區 -->
+  <div id="mainContainer" class="main-container">
+    <main>
+
+      <!-- ▼▼▼ 第 187 頁 ▼▼▼ -->
+      <section id="page-187" class="page-block" data-page="187">
+        <div class="page-header">
+          <div class="page-title-group">
+            <span class="page-num-badge">第 187 頁</span>
+            <h2 class="page-unit-title">LESSON 5 What Are You Doing?</h2>
+          </div>
+          <span class="page-meta">來源：EMEET-Screenshot-20261128-211009.png（右側頁）</span>
+        </div>
+
+        <div class="card-panel">
+          <h3 class="sub-heading">一 學習目標</h3>
+          <ul class="item-list">
+            <li>1.能使用現在進行式描述正在持續進行的動作。</li>
+            <li>2.能聽說讀及拼寫本單元字彙並運用於現在進行式句型中。</li>
+            <li>3.能使用 What time...? 的問句與其回答。</li>
+            <li>4.能使用 What day...? 的問句與其回答。</li>
+            <li>5.能聽說讀及拼寫一週七天的英文名稱。</li>
+            <li>6.能分辨並正確唸出含 /t/ 和 /aɪ/ 的單字。</li>
+          </ul>
+        </div>
+
+        <div class="card-panel">
+          <h3 class="sub-heading">二 文法句型</h3>
+          <ul class="item-list">
+            <li>1.現在進行式的 Yes / No 問句：
+              <div class="example-line">問句：be 動詞＋主詞＋V-ing?</div>
+              <div class="example-line">簡答句：Yes, 主詞＋be 動詞.</div>
+              <div class="example-line">    No, 主詞＋be 動詞＋not.</div>
+            </li>
+            <li>2.現在進行式的 What 疑問句：
+              <div class="example-line">問句：What＋be 動詞＋主詞＋doing?</div>
+              <div class="example-line">答句：主詞＋be 動詞＋V-ing.</div>
+            </li>
+            <li>3.What time 問答句：
+              <div class="example-line">問句：What time＋is＋it / 名詞?</div>
+              <div class="example-line">答句：It is＋時間 / at＋時間.</div>
+            </li>
+            <li>4.What day 問答句：
+              <div class="example-line">問句：What day＋is＋it / 名詞?</div>
+              <div class="example-line">答句：It is＋星期名稱 / on＋星期名稱.</div>
+            </li>
+          </ul>
+          <p class="page-meta">（註：本頁右下角另有書本造型插圖，圖中無文字。）</p>
+        </div>
+      </section>
+      <!-- ▲▲▲ 第 187 頁結束 ▲▲▲ -->
+
+      <!-- ▼▼▼ 第 188 頁 ▼▼▼ -->
+      <section id="page-188" class="page-block" data-page="188">
+        <div class="page-header">
+          <div class="page-title-group">
+            <span class="page-num-badge">第 188 頁</span>
+            <h2 class="page-unit-title">字彙整理</h2>
+          </div>
+          <span class="page-meta">國中英語 188｜Track 35｜<span class="non-1200-note">●棕色字為非 1200 字</span>｜來源：EMEET-Screenshot-20261128-211114.png（左側頁）</span>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>單字</th>
+              <th>音標</th>
+              <th>詞性和字義</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>week</td>
+              <td>[wik]</td>
+              <td>名 星期</td>
+            </tr>
+            <tr>
+              <td>Monday</td>
+              <td>[ˈmʌnde] [ˈmʌndi]</td>
+              <td>名 星期一</td>
+            </tr>
+            <tr>
+              <td>Tuesday</td>
+              <td>[ˈtjuzde] [ˈtjuzdi]</td>
+              <td>名 星期二</td>
+            </tr>
+            <tr>
+              <td>Wednesday</td>
+              <td>[ˈwenzde] [ˈwenzdi]</td>
+              <td>名 星期三</td>
+            </tr>
+            <tr>
+              <td>basketball</td>
+              <td>[ˈbæskɪtˌbɔl]</td>
+              <td>名 籃球</td>
+            </tr>
+            <tr>
+              <td>Thursday</td>
+              <td>[ˈθɜrzde] [ˈθɜrzdi]</td>
+              <td>名 星期四</td>
+            </tr>
+            <tr>
+              <td>Friday</td>
+              <td>[ˈfraɪde] [ˈfraɪdi]</td>
+              <td>名 星期五</td>
+            </tr>
+            <tr>
+              <td>Saturday</td>
+              <td>[ˈsætɚde] [ˈsætɚdi]</td>
+              <td>名 星期六</td>
+            </tr>
+            <tr>
+              <td>birthday</td>
+              <td>[ˈbɜθˌde]</td>
+              <td>名 生日</td>
+            </tr>
+            <tr>
+              <td>party</td>
+              <td>[ˈpɑrti]</td>
+              <td>名 派對</td>
+            </tr>
+            <tr>
+              <td>Sunday</td>
+              <td>[ˈsʌnde] [ˈsʌndi]</td>
+              <td>名 星期日</td>
+            </tr>
+            <tr>
+              <td>day</td>
+              <td>[de]</td>
+              <td>名 日</td>
+            </tr>
+            <tr>
+              <td>weekend</td>
+              <td>[ˈwikˌɛnd]</td>
+              <td>名 週末</td>
+            </tr>
+            <tr>
+              <td>noon</td>
+              <td>[nun]</td>
+              <td>名 中午</td>
+            </tr>
+            <tr>
+              <td>wake up</td>
+              <td>[wek ˋʌp]</td>
+              <td>醒來</td>
+            </tr>
+            <tr>
+              <td>look for</td>
+              <td>[lʊk fɔr] [lʊk fɚ]</td>
+              <td>尋找</td>
+            </tr>
+            <tr>
+              <td>Hurry up.</td>
+              <td>[ˋhɜɪ ˋʌp]</td>
+              <td>快一點。</td>
+            </tr>
+            <tr>
+              <td>by the way</td>
+              <td>[baɪ ðə ˋwe]</td>
+              <td>順帶一提</td>
+            </tr>
+            <tr>
+              <td>join</td>
+              <td>[dʒɔɪn]</td>
+              <td>動 參加；加入</td>
+            </tr>
+            <tr>
+              <td>group</td>
+              <td>[grup]</td>
+              <td>名 團體</td>
+            </tr>
+            <tr>
+              <td>chat</td>
+              <td>[tʃæt]</td>
+              <td>名；動 談話</td>
+            </tr>
+            <tr>
+              <td>tonight</td>
+              <td>[təˋnaɪt]</td>
+              <td>副 今晚</td>
+            </tr>
+            <tr>
+              <td>meeting</td>
+              <td>[ˋmitɪŋ]</td>
+              <td>名 會議</td>
+            </tr>
+            <tr>
+              <td>p.m.</td>
+              <td>[ˋpiˋɛm]</td>
+              <td>副 下午；晚上</td>
+            </tr>
+            <tr>
+              <td>life</td>
+              <td>[laɪf]</td>
+              <td>名 生活</td>
+            </tr>
+            <tr>
+              <td>prepare</td>
+              <td>[prɪˋpɛr]</td>
+              <td>動 準備</td>
+            </tr>
+            <tr>
+              <td>o'clock</td>
+              <td>[əˋklɑk]</td>
+              <td>副 ……點鐘</td>
+            </tr>
+            <tr>
+              <td>everyone (everybody)</td>
+              <td>[ˋɛvrɪˌwʌn] ([ˋɛvrɪˌbɑdi])</td>
+              <td>代 每個人；各位</td>
+            </tr>
+            <tr>
+              <td>a.m.</td>
+              <td>[ˋeˋɛm]</td>
+              <td>副 上午；凌晨</td>
+            </tr>
+            <tr>
+              <td>city</td>
+              <td>[ˋsɪti]</td>
+              <td>名 城市</td>
+            </tr>
+            <tr>
+              <td>say</td>
+              <td>[se]</td>
+              <td>動 說</td>
+            </tr>
+            <tr>
+              <td>sun</td>
+              <td>[sʌn]</td>
+              <td>名 太陽</td>
+            </tr>
+            <tr>
+              <td>rise</td>
+              <td>[raɪz]</td>
+              <td>動 上升</td>
+            </tr>
+            <tr>
+              <td>shine</td>
+              <td>[ʃaɪn]</td>
+              <td>動 照耀；發光</td>
+            </tr>
+            <tr>
+              <td>dinner</td>
+              <td>[ˋdɪnɚ]</td>
+              <td>名 晚餐</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <!-- ▲▲▲ 第 188 頁結束 ▲▲▲ -->
+
+      <!-- ▼▼▼ 第 189 頁 ▼▼▼ -->
+      <section id="page-189" class="page-block" data-page="189">
+        <div class="page-header">
+          <div class="page-title-group">
+            <span class="page-num-badge">第 189 頁</span>
+            <h2 class="page-unit-title">字彙解析（1～2）</h2>
+          </div>
+          <span class="page-meta">Lesson 5 189｜來源：EMEET-Screenshot-20261128-211114.png（右側頁）</span>
+        </div>
+
+        <h3 class="sub-heading">字彙解析</h3>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">❶ week [wik] 名 星期</div>
+          <ul class="item-list">
+            <li>1. week 表「星期；週」，為可數名詞，複數形為 weeks。</li>
+            <li>2. in a week 表「一星期內」。</li>
+          </ul>
+          <div class="example-line">例 We will go to the USA this week. I am very happy. （我們這星期將要去美國了。我非常開心。）</div>
+          <div class="your-turn-line">Your turn There are seven days in a <span class="blank-slot">（原圖空白）</span>.（一個星期有七天。）</div>
+
+          <div class="knowledge-panel">
+            <span class="knowledge-tag">知識＋</span>
+            <p><strong>一星期七天的由來</strong></p>
+            <p>一星期七天的由來，據說與聖經中創世紀有關，也就是上帝工作了六天，而在第七天休息。但也有證據顯示，猶太人對星期的觀念可能是來自美索不達米亞的蘇美人及巴比倫人，他們將一年分成星期來計算，一星期有七天，其中一天是休息的日子。早在巴比倫的時代即以日、月配上當時所知的五個行星用來計日，七天為一週，分別為太陽日、月亮日、火星日、水星日、木星日、金星日、土星日。到了羅馬帝國時期，羅馬人沿用此習慣，但一度改成八天，直到西元 321 年，君士坦丁大帝將一星期七天置入羅馬曆，並且訂定星期日為一週的開始。後來，歐洲各國紛紛沿用，而隨著大英帝國在世界各地擴展殖民地，這項制度也擴展至世界各地，進而成為全世界共通的制度。</p>
+          </div>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">❷ Monday [ˈmʌnde ˈmʌndi] 名 星期一</div>
+          <ul class="item-list">
+            <li>1.為可數名詞，表「星期一；週一」，星期幾的名稱字首字母均須大寫。</li>
+            <li>2.須搭配介系詞 on，「on＋星期幾」表「在星期幾」。</li>
+            <li>3.「on＋星期幾s」＝「every＋星期幾」，表「每星期幾」。</li>
+          </ul>
+          <div class="example-line">相關字彙 Tuesday（星期二）；Wednesday（星期三）；Thursday（星期四）；Friday（星期五）；Saturday（星期六）；Sunday（星期日）。</div>
+          <div class="example-line">例 Mayday will have a concert in Taipei Arena on Monday. （五月天星期一將在臺北小巨蛋舉行演唱會。）</div>
+          <div class="your-turn-line">Your turn The meeting is <span class="blank-slot">（原圖空白）</span>.（這個會議是在星期一。）</div>
+
+          <div class="knowledge-panel">
+            <span class="knowledge-tag">知識＋</span>
+            <p><strong>星期一到星期日名稱的由來</strong></p>
+            <p>英國人接受了羅馬的一星期七天的曆制，但他們還是把星期的名字做了一些改變，像太陽日變成 Sunday（星期日），月亮日變成 Monday（星期一），而以下五個就改成北歐神話的神。</p>
+          </div>
+        </div>
+      </section>
+      <!-- ▲▲▲ 第 189 頁結束 ▲▲▲ -->
+
+      <!-- ▼▼▼ 第 190 頁 ▼▼▼ -->
+      <section id="page-190" class="page-block" data-page="190">
+        <div class="page-header">
+          <div class="page-title-group">
+            <span class="page-num-badge">第 190 頁</span>
+            <h2 class="page-unit-title">字彙解析（3～5）</h2>
+          </div>
+          <span class="page-meta">190 國中英語｜來源：EMEET-Screenshot-20261128-211210.png（左側頁）</span>
+        </div>
+
+        <div class="card-panel">
+          <ul class="item-list">
+            <li>Tuesday：意即「泰爾之日（Tyr's Day）」，源於北歐神話其中一位守護神泰爾（Tyr），象徵勇氣與英雄。在日耳曼民族裡泰爾則是個名為 Tiu 或 Twia 的天空之神。</li>
+            <li>Wednesday：意即「主神之日（Woden's Day）」，源於北歐神話裡的最高主神奧丁（Odin），或是盎格魯-撒克遜人信奉的最高主神沃登（Woden）。「沃登」這個名稱意為「暴虐的領袖」。</li>
+            <li>Thursday：意即「托爾之日（Thor's Day）」，源於北歐神話裡的雷神托爾（Thor），掌管雷電。（星期四）</li>
+            <li>Friday：意即「芙蕾雅之日（Freya's Day）」，源於北歐神話裡代表愛、婚姻和生育的女神芙（星期五）蕾雅（Freya）。</li>
+            <li>Saturday：意即「撒頓之日（Saturn's Day）」，撒頓（Saturn）是羅馬傳統宗教的一位掌管農業的（星期六）古老神祇，他的兒子就是羅馬最高主神朱比特（Jupiter）。由於羅馬人非常重視農業，因此自然會以農業之神命名一星期裡的其中一天，這就是一星期名稱的由來。</li>
+          </ul>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">❸ day [de] 名 日</div>
+          <ul class="item-list">
+            <li>1. day 為可數名詞，複數形為 days。</li>
+            <li>2. Have a nice day. 表「祝你有美好的一天。」。</li>
+          </ul>
+          <div class="example-line">例 January 1 is the first day of the year.（一月一日是一年的第一天。）</div>
+          <div class="example-line">相關片語 day and night（日以繼夜）；day after day（日復一日）。</div>
+          <div class="your-turn-line">Your turn There are 31 <span class="blank-slot">（原圖空白）</span> in December.（十二月有三十一天。）</div>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">❹ weekend [ˈwikˌɛnd] 名 週末</div>
+          <ul class="item-list">
+            <li>1. weekend 是可數名詞，複數形為 weekends。</li>
+            <li>2. weekend 須搭配介系詞 on，on the weekend 表「在週末」。</li>
+            <li>3. on weekends＝every weekend，表「每個週末」。</li>
+          </ul>
+          <div class="example-line">例 We like to eat out on weekends.（我們週末時喜歡去外面吃。）</div>
+          <div class="example-line">相關字彙 weekday（星期一到星期五的任一天）。</div>
+          <div class="your-turn-line">Your turn Grandma and Grandpa go hiking every <span class="blank-slot">（原圖空白）</span>.（爺爺跟奶奶每個週末都去健行。）</div>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">❺ noon [nʌn] 名 中午</div>
+          <ul class="item-list">
+            <li>at noon 表「在中午」。</li>
+          </ul>
+          <div class="example-line">例 Let's not meet at noon. It's too hot then.（我們不要在中午碰面。那時太熱了。）</div>
+        </div>
+      </section>
+      <!-- ▲▲▲ 第 190 頁結束 ▲▲▲ -->
+
+      <!-- ▼▼▼ 第 191 頁 ▼▼▼ -->
+      <section id="page-191" class="page-block" data-page="191">
+        <div class="page-header">
+          <div class="page-title-group">
+            <span class="page-num-badge">第 191 頁</span>
+            <h2 class="page-unit-title">字彙解析（6～8）</h2>
+          </div>
+          <span class="page-meta">Lesson 5 191｜來源：EMEET-Screenshot-20261128-211210.png（右側頁）</span>
+        </div>
+
+        <div class="card-panel">
+          <div class="your-turn-line">Your turn Can I talk to you about this problem <span class="blank-slot">（原圖空白）</span>?（我可以在中午和你談論這個問題嗎？）</div>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">❻ wake up [ˋwek ˋʌp] 醒來</div>
+          <ul class="item-list">
+            <li>1. wake 一字也可表示「醒來」，加上 up（起來）有加強語氣之意。</li>
+            <li>2. 祈使句 Wake up! 常用於叫人起床。</li>
+            <li>3. 要表示「叫醒或喚醒某人」可用「wake＋人＋up」或「wake up＋人」，但當人稱使用代名詞時，只能用「wake＋人＋up」表示。</li>
+          </ul>
+          <div class="example-line">例 (1) Wake up, John! Time for breakfast.（John，醒來！早餐時間到了。）</div>
+          <div class="example-line"> (2) Please wake me up at noon.（請在中午叫醒我。）</div>
+          <div class="your-turn-line">Your turn <span class="blank-slot">（原圖空白）</span> your brother and tell him about the news.（叫醒你哥哥並且告訴他這個消息。）</div>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">❼ look for [lʊk fɔr；ˋlʊk fɚ] 尋找</div>
+          <ul class="item-list">
+            <li>1. look for 是由動詞 look（看）和介系詞 for 所形成的動詞片語，後面接名詞。</li>
+            <li>2. look for 是指在「尋找」某人或某事物，但還沒找到。</li>
+          </ul>
+          <div class="example-line">例 Eric is looking for his pet dog, but he can't find it.（Eric 正在找他的寵物狗，但是他找不到。）</div>
+          <div class="example-line">相關字彙 find（尋找；找到；發現）。</div>
+          <div class="your-turn-line">Your turn A: What are you <span class="blank-slot">（原圖空白）</span>?（你在找什麼？）</div>
+          <div class="example-line">    B: My robot. It's my birthday gift from my uncle.（我的機器人。它是我叔叔送我的生日禮物。）</div>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">❽ Hurry up. [ˋhɜɪ ˋʌp] 快一點。</div>
+          <ul class="item-list">
+            <li>1. Hurry up. 是由動詞 hurry（趕緊；匆忙）和副詞 up 所形成的動詞片語。常在口語中用來催促某人。</li>
+            <li>2. in a hurry 表「匆忙地」。</li>
+          </ul>
+          <div class="example-line">例 Hurry up. The movie is on.（快一點。電影開演了。）</div>
+          <div class="your-turn-line">Your turn A: Patty, <span class="blank-slot">（原圖空白）</span>. We are late.（Patty，快一點。我們遲到了。）</div>
+          <div class="example-line">    B: OK. Coming.（好。來了。）</div>
+        </div>
+      </section>
+      <!-- ▲▲▲ 第 191 頁結束 ▲▲▲ -->
+
+      <!-- ▼▼▼ 第 192 頁 ▼▼▼ -->
+      <section id="page-192" class="page-block" data-page="192">
+        <div class="page-header">
+          <div class="page-title-group">
+            <span class="page-num-badge">第 192 頁</span>
+            <h2 class="page-unit-title">字彙解析（9～12）</h2>
+          </div>
+          <span class="page-meta">192 國中英語｜來源：EMEET-Screenshot-20261128-211224.png（左側頁）</span>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">❾ by the way [baɪ ðə ˋwe] 順帶一提</div>
+          <ul class="item-list">
+            <li>by the way 表示「順帶一提」某事，在對話中用於要另提一個和原本的話題無關的內容時，用來轉換語氣、岔開原本的話題；其後須加逗號。</li>
+          </ul>
+          <div class="example-line">例 Please close the door. By the way, remember to call Ryan.（請把門關上。順帶一提，記得打電話給 Ryan。）</div>
+          <div class="your-turn-line">Your turn I am going to bed now. <span class="blank-slot">（原圖空白）</span>, the apples are on the table.（我現在要上床睡覺了。順帶一提，蘋果在桌上。）</div>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">❿ join [dʒɔɪn] 動 參加；加入</div>
+          <ul class="item-list">
+            <li>1. join 表示「參加／加入（某團體或組織成為一員）」之意，例如 join a club（參加社團）、join the army（從軍）等。</li>
+            <li>2.「join＋人＋for＋名詞」表示「與某人一起進行……」。</li>
+          </ul>
+          <div class="example-line">例 Let's join the English club.（我們加入英語社吧。）</div>
+          <div class="your-turn-line">Your turn Can I <span class="blank-slot">（原圖空白）</span> you <span class="blank-slot">（原圖空白）</span> lunch?（我可以與你們共進午餐嗎？）</div>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">⓫ group [grup] 名 團體</div>
+          <ul class="item-list">
+            <li>a group of... 表「一群……」。</li>
+          </ul>
+          <div class="example-line">例 The group is very famous. They are good at telling jokes.（那個團體非常有名。他們很會說笑話。）</div>
+          <div class="your-turn-line">Your turn There is a <span class="blank-slot">（原圖空白）</span> of kids in the park.（公園裡有一群小朋友。）</div>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">⓬ chat [tʃæt] 名；動 談話</div>
+          <ul class="item-list">
+            <li>1. chat 可當名詞，表示「談話」，have a chat with... 表「與……交談」。</li>
+            <li>2. chat 也可當動詞，後接介系詞 with / to 後再加人，表「與……交談」；chat about... 表「談論有關……」。</li>
+          </ul>
+          <div class="example-line">例 The boy is chatting with Linda. Who is he?（那個男生正在跟 Linda 聊天。他是誰？）</div>
+          <div class="your-turn-line">Your turn Let's <span class="blank-slot">（原圖空白）</span> about your history report. It's very interesting.（我們來談談你的歷史報告吧。它非常有趣。）</div>
+        </div>
+      </section>
+      <!-- ▲▲▲ 第 192 頁結束 ▲▲▲ -->
+
+      <!-- ▼▼▼ 第 193 頁 ▼▼▼ -->
+      <section id="page-193" class="page-block" data-page="193">
+        <div class="page-header">
+          <div class="page-title-group">
+            <span class="page-num-badge">第 193 頁</span>
+            <h2 class="page-unit-title">字彙解析（13～16）</h2>
+          </div>
+          <span class="page-meta">Lesson 5 193｜來源：EMEET-Screenshot-20261128-211224.png（右側頁）</span>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">⓭ tonight [təˋnaɪt] 副 今晚</div>
+          <ul class="item-list">
+            <li>1. tonight 為時間副詞，通常放在句尾，前面不須加介系詞。</li>
+            <li>2. tonight 也可當名詞，視為單數，後面接單數動詞。</li>
+          </ul>
+          <div class="example-line">例 Do you have a good time at the party tonight?（今晚的派對你玩得開心嗎？）</div>
+          <div class="your-turn-line">Your turn Are you free <span class="blank-slot">（原圖空白）</span>? Let's go to the movies.（你今晚有空嗎？我們去看電影吧。）</div>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">⓮ meeting [ˋmitɪŋ] 名 會議</div>
+          <ul class="item-list">
+            <li>1. meeting 為可數名詞，是由動詞 meet（見面）後加上 -ing 所形成。</li>
+            <li>2. have / hold a meeting 表「舉行會議」。</li>
+          </ul>
+          <div class="example-line">例 The meeting is at 3 p.m. Don't be late.（會議是在下午三點。不要遲到了。）</div>
+          <div class="your-turn-line">Your turn A: What's the <span class="blank-slot">（原圖空白）</span> about?（這個會議是關於什麼？）</div>
+          <div class="example-line">    B: It's about our magic show.（它是關於我們的魔術表演。）</div>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">⓯ p.m. [ˋpiˋɛm] 副 下午；晚上</div>
+          <ul class="item-list">
+            <li>p.m. 是由拉丁文 post meridiem 縮寫而成，表「中午之後」，也就是「下午；晚上」。</li>
+            <li>例 Let's meet at the theater at 2 p.m.（我們下午兩點在戲院見面吧。）</li>
+            <li><strong>注意</strong> 若句中有 p.m.，則不會再加上 in the afternoon。</li>
+            <li>相關字彙 a.m.（上午；凌晨），是由拉丁文 ante meridiem 縮寫而成，同樣地，若句中有 a.m.，則不會再加上 in the morning。</li>
+          </ul>
+          <div class="your-turn-line">Your turn Hurry up. We have to get there before 10 <span class="blank-slot">（原圖空白）</span>.（趕快。我們必須在晚上十點之前抵達那裡。）</div>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">⓰ life [laɪf] 名 生活</div>
+          <ul class="item-list">
+            <li>1. life 為名詞，表「生活；生命」，其複數形為 lives。</li>
+            <li>2. in one's life 表「在某人的一生中」；live a... life 表「過著……的生活」；save one's life 表「救某人一命」。</li>
+          </ul>
+          <div class="example-line">例 (1) Life in the city is very convenient.（在都市的生活非常方便。）</div>
+          <div class="example-line"> (2) The doctor is trying to save the young man's life.（那位醫生正在試著救那位年輕人的命。）</div>
+        </div>
+      </section>
+      <!-- 2. <section>   </section> 區段內的內容 -->
+    <!-- ▼▼▼ 第 194 頁 ▼▼▼ -->
+    <section id="page-194" class="page-block" data-page="194">
+      <div class="page-header">
+        <span class="page-badge">第 194 頁</span>
+        <h2 class="unit-title">Lesson 5 — 字彙解析（16續～19）</h2>
+      </div>
+
+      <div class="card-panel">
+        <div class="your-turn-line">Your turn Mrs. Taylor and her family <span class="blank-slot">（原圖空白）</span> a happy <span class="blank-slot">（原圖空白）</span>. （Taylor 太太和她的家人過著幸福的生活。）</div>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">⓱ prepare [prɪˋpɛr] 動 準備</div>
+        <ul class="item-list">
+          <li>1. prepare 為動詞，表「準備；預備」，其進行式為 preparing。</li>
+          <li>2.「prepare for＋名詞」表「準備某事」；「prepare to＋原形動詞」表「準備去做某事」；「prepare B for A」表「為 A 準備 B」。</li>
+        </ul>
+        <div class="example-line">例 (1) Gina is preparing for her test tomorrow.（Gina 正在準備她明天的考試。）</div>
+        <div class="example-line"> (2) Mr. and Mrs. Clark are preparing to go on holiday.（Clark 夫婦正在準備去度假。）</div>
+        <div class="example-line"> (3) Paul is preparing dinner for his children.（Paul 正在為他的孩子們準備晚餐。）</div>
+        <div class="your-turn-line">Your turn A: What is Mom doing?（媽媽在做什麼？）</div>
+        <div class="example-line">    B: She is <span class="blank-slot">（原圖空白）</span> for the trip.（她正在為旅行做準備。）</div>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">⓲ o'clock [əˋklɑk] 副 ……點鐘</div>
+        <ul class="item-list">
+          <li>1. o'clock 為副詞，用來表示整點，用法為「數字＋o'clock」。</li>
+          <li>2. 若非整點，而是表示幾點幾分時，則不加 o'clock。例如 two thirty-five（2:35）。</li>
+          <li>3. 用 a.m. / p.m. 表示時間時，也不加 o'clock。</li>
+        </ul>
+        <div class="example-line">例 A: What time is it?（現在幾點？）</div>
+        <div class="example-line"> B: It's four o'clock.（現在四點鐘。）</div>
+        <div class="your-turn-line">Your turn There is a basketball game at <span class="blank-slot">（原圖空白）</span>. Let's watch it together.（五點鐘有一場籃球賽。我們一起看吧。）</div>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">⓳ everyone (everybody) [ˋɛvrɪˌwʌn] ([ˋɛvrɪˌbɑdi]) 代 每個人；各位</div>
+        <ul class="item-list">
+          <li>1. everyone＝everybody 為代名詞，表「每個人；各位」。</li>
+          <li>2. everyone (everybody) 須用單數動詞。</li>
+        </ul>
+        <div class="example-line">例 Everyone is very happy at the party.（在派對中，每個人都非常開心。）</div>
+        <div class="example-line">相關字彙 someone / somebody（某人）；anyone / anybody（任何人）；everything（每件事）；something（某事）；anything（任何事）。</div>
+        <div class="your-turn-line">Your turn <span class="blank-slot">（原圖空白）</span> quiet in the classroom.（在教室裡，每個人都很安靜。）</div>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 194 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 195 頁 ▼▼▼ -->
+    <section id="page-195" class="page-block" data-page="195">
+      <div class="page-header">
+        <span class="page-badge">第 195 頁</span>
+        <h2 class="unit-title">Lesson 5 — 字彙解析（20～23）</h2>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">⓴ city [ˋsɪti] 名 城市</div>
+        <ul class="item-list">
+          <li>1. city 為可數名詞，其複數形為 cities。</li>
+          <li>2. 若為專有名詞時，city 字首字母須大寫，例如 New York City（紐約市）。</li>
+          <li>3. city 通常搭配介系詞 in，in the city 表「在這個城市裡」。</li>
+        </ul>
+        <div class="example-line">例 There are many people and cars in the city.（這個城市有很多的人和車。）</div>
+        <div class="example-line">相關字彙 country（鄉下）。</div>
+        <div class="your-turn-line">Your turn We live in the <span class="blank-slot">（原圖空白）</span>, but our grandparents live in the country.（我們住在城市裡面，但是我們的祖父母住在鄉下。）</div>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">㉑ say [se] 動 說</div>
+        <ul class="item-list">
+          <li>1.「say＋A＋to＋B」表「對 B 說 A」。</li>
+          <li>2. You can say that again. 為慣用語，表「你說得對。」。</li>
+        </ul>
+        <div class="example-line">例 Tommy, say hello to Mrs. Smith.（Tommy，和 Smith 太太說聲哈囉。）</div>
+        <div class="example-line">相關字彙 talk（講話）；speak（說）；tell（告訴）。</div>
+        <div class="your-turn-line">Your turn Let's <span class="blank-slot">（原圖空白）</span> hi <span class="blank-slot">（原圖空白）</span> the kids. They are so cute.（我們跟那些小朋友說聲嗨吧。他們好可愛。）</div>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">㉒ sun [sʌn] 名 太陽</div>
+        <ul class="item-list">
+          <li>1. sun 指太陽時，前須加定冠詞 the。</li>
+          <li>2. in the sun 表「在陽光下」。</li>
+        </ul>
+        <div class="example-line">相關字彙 rise（上升）；set（下落）。</div>
+        <div class="example-line">例 Don't walk in the sun for too long.（別在陽光下走路走太久。）</div>
+        <div class="your-turn-line">Your turn Look! <span class="blank-slot">（原圖空白）</span> is rising in the east.（你看！太陽正從東方升起。）</div>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">㉓ rise [raɪz] 動 上升</div>
+        <ul class="item-list">
+          <li>1. rise 表示「上升；升起」時，後可加 up 加強語氣。</li>
+          <li>2. rise 也可表示「起床；起身」，口語上則常用 get up / stand up。</li>
+        </ul>
+        <div class="example-line">例 Look! The sun is rising slowly.（你看！太陽正在緩緩升起。）</div>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 195 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 196 頁 ▼▼▼ -->
+    <section id="page-196" class="page-block" data-page="196">
+      <div class="page-header">
+        <span class="page-badge">第 196 頁</span>
+        <h2 class="unit-title">Lesson 5 — 字彙解析（23續～25）＆ 字彙加油站</h2>
+      </div>
+
+      <div class="card-panel">
+        <div class="example-line">相關字彙 early / late riser（早／晚起的人）。</div>
+        <div class="your-turn-line">Your turn The balloon is <span class="blank-slot">（原圖空白）</span> into the sky.（氣球正上升到天空中。）</div>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">㉔ shine [ʃaɪn] 動 照耀；發光</div>
+        <ul class="item-list">
+          <li>1. shine 常用副詞 brightly（明亮地）來修飾，常譯為「閃閃發光」。</li>
+          <li>2. shine 也可表「把……擦亮」，例如 shine your shoes。</li>
+        </ul>
+        <div class="example-line">例 (1) Look at the moon! It's shining brightly.（你看月亮！它正在閃閃發光。）</div>
+        <div class="example-line"> (2) Jack is shining his shoes for the date with Luna.（Jack 正在為他和 Luna 的約會擦亮鞋子。）</div>
+        <div class="example-line">相關字彙 rise and shine（快起床）。</div>
+        <div class="your-turn-line">Your turn <span class="blank-slot">（原圖空白）</span> and <span class="blank-slot">（原圖空白）</span>! The sun is <span class="blank-slot">（原圖空白）</span> brightly.（快起床！太陽正在閃閃發光。）</div>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">㉕ dinner [ˋdɪnɚ] 名 晚餐</div>
+        <ul class="item-list">
+          <li>1. dinner 通常前面不加 a，字尾也通常不加 -s。</li>
+          <li>2. eat / have dinner 表「吃晚餐」；make dinner 表「做晚餐」。</li>
+        </ul>
+        <div class="example-line">例 A: Mom, is dinner ready?（媽媽，晚餐好了嗎？）</div>
+        <div class="example-line"> B: Yes, but you have to wash your hands first.（好了，但你必須先洗手。）</div>
+        <div class="example-line">相關字彙 supper（晚餐）；breakfast（早餐）；lunch（午餐）。</div>
+        <div class="your-turn-line">Your turn Look. Kim is making <span class="blank-slot">（原圖空白）</span> in the kitchen.（看。Kim 正在廚房做晚餐。）</div>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">字彙加油站</h3>
+        <p><strong>一、中翻英</strong></p>
+        <ul class="item-list">
+          <li>1. 會議 <span class="blank-slot">（原圖空白）</span></li>
+          <li>2. 今晚 <span class="blank-slot">（原圖空白）</span></li>
+          <li>3. 生日 <span class="blank-slot">（原圖空白）</span></li>
+          <li>4. 點鐘 <span class="blank-slot">（原圖空白）</span></li>
+          <li>5. 城市 <span class="blank-slot">（原圖空白）</span></li>
+          <li>6. 團體 <span class="blank-slot">（原圖空白）</span></li>
+        </ul>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 196 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 197 頁 ▼▼▼ -->
+    <section id="page-197" class="page-block" data-page="197">
+      <div class="page-header">
+        <span class="page-badge">第 197 頁</span>
+        <h2 class="unit-title">Lesson 5 — 字彙選擇 ＆ Answers</h2>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">二、字彙選擇</h3>
+        <ul class="item-list">
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 1. It's time for <span class="blank-slot">（原圖空白）</span>. I am so hungry（飢餓的）.
+            <div>(A) group          (B) city</div>
+            <div>(C) life           (D) dinner</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 2. Jasmine and I are <span class="blank-slot">（原圖空白）</span> about Amy's new friend. He is very handsome.
+            <div>(A) preparing        (B) chatting</div>
+            <div>(C) hurrying         (D) listening</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 3. John: The party is at 7:00. Can you <span class="blank-slot">（原圖空白）</span> us?
+            <div>Josh: Yes. I can't wait!</div>
+            <div>(A) wake          (B) hurry</div>
+            <div>(C) join           (D) rise</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 4. <span class="blank-slot">（原圖空白）</span> is having a good time. All of them are singing（唱歌）and dancing.
+            <div>(A) Everyone        (B) Dinner</div>
+            <div>(C) Life           (D) Group</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 5. We have no school on <span class="blank-slot">（原圖空白）</span>. We can go out and play.
+            <div>(A) meetings        (B) groups</div>
+            <div>(C) cities          (D) weekends</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">Answers</h3>
+        <p><strong>字彙解析</strong></p>
+        <p>1. week  2. on; Monday  3. days  4. weekend  5. at; noon<br>
+           6. Wake; up  7. looking; for  8. hurry; up  9. By; the; way  10. join; for<br>
+           11. group  12. chat  13. tonight  14. meeting  15. p.m.<br>
+           16. live; life  17. preparing  18. five; o'clock  19. Everyone / Everybody; is<br>
+           20. city  21. say; to  22. The; sun  23. rising; up<br>
+           24. Rise; shine; shining  25. dinner</p>
+        <p><strong>字彙加油站</strong></p>
+        <p>一、1. meeting  2. tonight  3. birthday<br>
+             4. o'clock  5. city  6. group<br>
+           二、1. D  2. B  3. C  4. A  5. D</p>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 197 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 198 頁 ▼▼▼ -->
+    <section id="page-198" class="page-block" data-page="198">
+      <div class="page-header">
+        <span class="page-badge">第 198 頁</span>
+        <h2 class="unit-title">Lesson 5 — Dialogue（上）</h2>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">Dialogue（Track 36）</h3>
+        <p><strong>學習目標</strong></p>
+        <ul class="item-list">
+          <li>1.學會現在進行式的用法。</li>
+          <li>2.學會 What time 問答句。</li>
+          <li>3.學會 What day 問答句。</li>
+        </ul>
+      </div>
+
+      <div class="card-panel">
+        <p><strong>(At Nick's home)</strong></p>
+        <div class="example-line">Mom: Wake up, Nick. ❶Time for school. What are you doing?</div>
+        <div class="example-line">Nick: I'm looking for my watch. Mom, ❷what time is it?</div>
+        <div class="example-line">Mom: It's seven twenty. Hurry up.</div>
+        <div class="example-line">Nick: OK, Mom. Oh, by the way, ❸can I join the group chat at school tonight?</div>
+        <div class="example-line">Mom: The group chat?</div>
+        <div class="example-line">Nick: Yes, it's a meeting with students from the USA.</div>
+        <div class="example-line">Mom: What time is the meeting?</div>
+        <div class="example-line">Nick: It's at 9 p.m.</div>
+        <div class="example-line">Mom: ❹What's the meeting about?</div>
+        <div class="example-line">Nick: It's about our school life.</div>
+        <div class="example-line">Mom: Great!</div>
+
+        <p><strong>(在 Nick 家)</strong></p>
+        <div class="example-line">媽媽：醒醒啊，Nick。上學的時間到了。你正在做什麼？</div>
+        <div class="example-line">Nick：我正在找我的手錶。媽媽，現在是幾點？</div>
+        <div class="example-line">媽媽：現在是七點二十分。快一點。</div>
+        <div class="example-line">Nick：好的，媽媽。噢，順帶一提，我今晚可以參加學校的團體談話嗎？</div>
+        <div class="example-line">媽媽：團體談話？</div>
+        <div class="example-line">Nick：是的，它是一場和來自美國的學生們的會議。</div>
+        <div class="example-line">媽媽：會議是在幾點？</div>
+        <div class="example-line">Nick：它是在晚上九點。</div>
+        <div class="example-line">媽媽：會議是關於什麼？</div>
+        <div class="example-line">Nick：它是關於我們的校園生活。</div>
+        <div class="example-line">媽媽：真棒！</div>
+
+        <p><strong>(In the classroom)</strong></p>
+        <div class="example-line">Rita: Nick, what are you doing?</div>
+        <div class="example-line">Nick: I'm preparing for the group chat.</div>
+        <div class="example-line">Rita: The group chat? ❺What day is today?</div>
+        <div class="example-line">Nick: It's Thursday.</div>
+        <div class="example-line">Rita: Isn't it on Friday?</div>
+
+        <p><strong>(在教室裡)</strong></p>
+        <div class="example-line">Rita：Nick，你正在做什麼？</div>
+        <div class="example-line">Nick：我正在準備團體談話。</div>
+        <div class="example-line">Rita：團體談話？今天是星期幾？</div>
+        <div class="example-line">Nick：今天是星期四。</div>
+        <div class="example-line">Rita：它不是在星期五嗎？</div>
+        <p class="page-meta">（註：本頁右上角另有視訊連線與教室對話插圖，圖中無文字。）</p>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 198 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 199 頁 ▼▼▼ -->
+    <section id="page-199" class="page-block" data-page="199">
+      <div class="page-header">
+        <span class="page-badge">第 199 頁</span>
+        <h2 class="unit-title">Lesson 5 — Dialogue（下）＆ 對話解析</h2>
+      </div>
+
+      <div class="card-panel">
+        <div class="example-line">Nick: No, it isn't. It's at 9 o'clock in the evening.</div>
+        <div class="example-line">Rita: Oh, no!</div>
+        <div class="example-line">(At 9 p.m. in Taiwan)</div>
+        <div class="example-line">Bella: OK, everyone. It's 8 a.m. in New York City. ❻Let's say good morning to our friends.</div>
+        <div class="example-line">Students in Taiwan: Good morning.</div>
+        <div class="example-line">Students in New York City: Good evening.</div>
+
+        <div class="example-line">Nick：不，它不是。它是在晚上九點鐘。</div>
+        <div class="example-line">Rita：噢，不！</div>
+        <div class="example-line">(臺灣晚上九點)</div>
+        <div class="example-line">Bella：好的，大家。現在紐約市是早上八點。我們一起向我們的朋友們說聲早安吧。</div>
+        <div class="example-line">在臺灣的學生：早安。</div>
+        <div class="example-line">在紐約市的學生：晚安。</div>
+      </div>
+
+      <h3 class="sub-heading">對話解析</h3>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">❶ Time for school.（上學的時間到了。）</div>
+        <ul class="item-list">
+          <li>1.媽媽提醒 Nick 到了該出門上學的時間了。</li>
+          <li>2.「time for＋名詞」表「……的時間到了」。名詞之前不加冠詞 a / an / the。完整的句型為「It is time for＋名詞.」，這邊省略了 It is。</li>
+          <li>3.這句話也可以換個說法「It is time to＋原形動詞＋……」，It is time to go to school.。</li>
+        </ul>
+        <div class="example-line">例 It's time for bed.（上床睡覺的時間到了。）<br> ＝It's time to go to bed.</div>
+        <div class="your-turn-line">Your turn It's <span class="blank-slot">（原圖空白）</span> <span class="blank-slot">（原圖空白）</span> tea.（喝茶的時間到了。）</div>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">❷ What time is it? It's seven twenty.（現在是幾點？現在是七點二十分。）</div>
+        <ul class="item-list">
+          <li>1. Nick 聽到媽媽提醒他出門上學，但是他找不到手錶無法出門，所以反問媽媽現在幾點了。</li>
+          <li>2.詢問時間的疑問句為 What time is it?。在英式英語，也可以用 What's the time?。</li>
+          <li>3.回答的句型為「It is＋時＋分.」。時和分可以用數字直接表示，seven 即是七點，twenty 即是二十分。</li>
+        </ul>
+        <div class="example-line">例 A: What time is it?（現在幾點？）<br> B: It's eight fifteen.（現在是八點十五分。）</div>
+        <div class="your-turn-line">Your turn A: <span class="blank-slot">（原圖空白）</span> is it?（現在幾點？）<br>    B: It's <span class="blank-slot">（原圖空白）</span>.（現在是九點二十五分。）</div>
+      </div>
+    </section>
+    <!-- 2. <section>   </section> 區段內的內容 -->
+    <!-- ▼▼▼ 第 200 頁 ▼▼▼ -->
+    <section id="page-200" class="page-block" data-page="200">
+      <div class="page-header">
+        <span class="page-badge">第 200 頁</span>
+        <h2 class="unit-title">Lesson 5 — 對話解析（3～5）</h2>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">❸ Can I join the group chat at school tonight?（我今晚可以參加學校的團體談話嗎？）</div>
+        <ul class="item-list">
+          <li>1. Nick 問媽媽他今晚可不可以參加學校的團體談話，助動詞 can 在此是表示「允許」，其後的一般動詞要用原形。</li>
+          <li>2. school 常用來指學校這個場域所進行的教育活動或上學（時間），而不是單指學校這個地點，此時 school 之前不必加上 a / an / the。例如 go to school（上學）及 after school（放學後）的 school，也都不必加上冠詞。</li>
+          <li>3. tonight 是時間副詞，通常置於句尾，此處說明團體談話的時間是今晚。</li>
+        </ul>
+        <div class="example-line">例 Can I go to Eva's house after school?（我放學後可以去 Eva 家嗎？）</div>
+        <div class="your-turn-line">Your turn <span class="blank-slot">（原圖空白）</span> I <span class="blank-slot">（原圖空白）</span> the meeting <span class="blank-slot">（原圖空白）</span>?（我今晚可以參加此會議嗎？）</div>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">❹ What's the meeting about?（會議是關於什麼？）</div>
+        <ul class="item-list">
+          <li>1. 在前文，Nick 提到要和美國的學生進行團體談話，媽媽使用這句話詢問會議是關於什麼。</li>
+          <li>2. about 是介系詞，「about＋名詞」表「關於……」。</li>
+        </ul>
+        <div class="example-line">例 A: What are these books about?（這些書是關於什麼？）</div>
+        <div class="example-line"> B: They are about the 12 signs of the zodiac.（它們是關於十二星座。）</div>
+        <div class="your-turn-line">Your turn A: <span class="blank-slot">（原圖空白）</span> the story <span class="blank-slot">（原圖空白）</span>?（這個故事是關於什麼？）</div>
+        <div class="example-line">    B: It's about a castle.（它是關於一個城堡。）</div>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">❺ What day is today? It's Thursday.（今天是星期幾？今天是星期四。）</div>
+        <ul class="item-list">
+          <li>1. Rita 看到 Nick 在準備團體談話，便問 Nick 今天星期幾，是為了要確認舉辦團體談話的時間。</li>
+          <li>2. What day is today? 詢問今天是星期幾，也可用 it 代替 today。回答的句型用「It's＋星期幾.」。</li>
+        </ul>
+        <div class="example-line">例 A: What day is today?（今天是星期幾？）</div>
+        <div class="example-line"> B: It's Monday.（今天是星期一。）</div>
+        <div class="your-turn-line">Your turn A: <span class="blank-slot">（原圖空白）</span> <span class="blank-slot">（原圖空白）</span> is today?（今天是星期幾？）</div>
+        <div class="example-line">    B: <span class="blank-slot">（原圖空白）</span> Tuesday.（今天是星期二。）</div>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 200 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 201 頁 ▼▼▼ -->
+    <section id="page-201" class="page-block" data-page="201">
+      <div class="page-header">
+        <span class="page-badge">第 201 頁</span>
+        <h2 class="unit-title">Lesson 5 — 對話解析（6）＆ 對話加油站</h2>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">❻ Let's say good morning to our friends.（我們一起向我們的朋友們說聲早安吧。）</div>
+        <ul class="item-list">
+          <li>1.「Let's＋原形動詞＋……」的句型表「我們一起……吧。」。Bella 用這句話提議同學們一起打招呼。</li>
+          <li>2.「say…＋to＋人」表「向某人說……」。</li>
+          <li>3. good morning 是說給美國學生聽的，課文裡提到現在紐約時間是早上八點。</li>
+        </ul>
+        <div class="example-line">例 Let's say good evening to Mr. Lin.（我們一起向林先生說聲晚安吧。）</div>
+        <div class="your-turn-line">Your turn <span class="blank-slot">（原圖空白）</span> <span class="blank-slot">（原圖空白）</span> good night <span class="blank-slot">（原圖空白）</span> our sons.（我們一起向兒子們說聲晚安吧。）</div>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">對話加油站</h3>
+        <p><strong>●綜合測驗</strong></p>
+        <ul class="item-list">
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 1. Bill, it's twelve o'clock. <span class="blank-slot">（原圖空白）</span> for lunch.
+            <div>(A) Day     (B) Minute     (C) Time     (D) Clock</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 2. A: What time is it? B: <span class="blank-slot">（原圖空白）</span> five thirty.
+            <div>(A) It's     (B) There's     (C) He's     (D) They're</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 3. A: <span class="blank-slot">（原圖空白）</span> I have some juice today?
+            <div>B: Yes. Let's make some apple juice.</div>
+            <div>(A) Am     (B) Let     (C) Are     (D) Can</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 4. A: <span class="blank-slot">（原圖空白）</span> the class about?
+            <div>B: It's about cooking.</div>
+            <div>(A) What     (B) What's     (C) Is it     (D) Is there</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 5. Let's <span class="blank-slot">（原圖空白）</span> the book this afternoon.
+            <div>(A) to read     (B) reading     (C) reads     (D) read</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">Answers</h3>
+        <p><strong>對話解析</strong></p>
+        <p>1. time; for     2. What; time; nine; twenty-five<br>
+           3. Can; join; tonight  4. What's; about<br>
+           5. What; day; It's   6. Let's; say; to</p>
+        <p><strong>對話加油站</strong></p>
+        <p>1. C  2. A  3. D  4. B  5. D</p>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 201 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 202 頁 ▼▼▼ -->
+    <section id="page-202" class="page-block" data-page="202">
+      <div class="page-header">
+        <span class="page-badge">第 202 頁</span>
+        <h2 class="unit-title">Lesson 5 — Reading ＆ 閱讀解析（1）</h2>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">Reading（Track 37）</h3>
+        <p><strong>學習目標</strong></p>
+        <ul class="item-list">
+          <li>1.學會現在進行式的用法。</li>
+          <li>2.學會時間的表達方法。</li>
+        </ul>
+      </div>
+
+      <div class="card-panel">
+        <p><strong>What Are My Friends Doing?</strong></p>
+        <div class="example-line">The sun is up. Rise and shine.</div>
+        <div class="example-line">❶Today is Monday. It's seven o'clock in the morning in Taipei. It's time for school. What are my friends, Daniel, Eric, and Miako, doing now?</div>
+        <div class="example-line">❷In New York City, Daniel is making dinner with his family. ❸It's Sunday evening there. Eric from Paris is sleeping. It's only 12 a.m. in Paris. Good morning, Miako. It's 8 a.m. in Tokyo. ❹She is on her way to school. Have a nice day!</div>
+
+        <p><strong>我的朋友們正在做什麼呢？</strong></p>
+        <div class="example-line">太陽出來了。快起床。今天是星期一。現在是臺北早上七點鐘。上學的時間到了。我的朋友們 Daniel、Eric 和 Miako 現在正在做什麼呢？</div>
+        <div class="example-line">在紐約市，Daniel 正在和他的家人做晚餐。現在那裡是星期日傍晚。在巴黎的 Eric 正在睡覺。巴黎現在才凌晨十二點。早安，Miako。現在是東京早上八點。她正在上學的途中。祝有美好的一天！</div>
+        <p class="page-meta">（註：本頁右上角另有世界地圖時區與人物插圖，圖中無文字。）</p>
+      </div>
+
+      <h3 class="sub-heading">閱讀解析</h3>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">❶ Today is Monday.（今天是星期一。）</div>
+        <ul class="item-list">
+          <li>1. Nick 為了要介紹他的外國朋友們正在做什麼事，首先說明時間點是臺北的星期一。</li>
+          <li>2. 要表示今天星期幾，常用的句型是「Today is＋星期幾.」。也可以用「It is＋星期幾（＋today）.」。</li>
+        </ul>
+        <div class="example-line">例 Today is Wednesday.＝It is Wednesday today.（今天是星期三。）</div>
+        <div class="your-turn-line">Your turn <span class="blank-slot">（原圖空白）</span> <span class="blank-slot">（原圖空白）</span> Sunday.（今天是星期日。）<br>    ＝ <span class="blank-slot">（原圖空白）</span> is Sunday <span class="blank-slot">（原圖空白）</span>.</div>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 202 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 203 頁 ▼▼▼ -->
+    <section id="page-203" class="page-block" data-page="203">
+      <div class="page-header">
+        <span class="page-badge">第 203 頁</span>
+        <h2 class="unit-title">Lesson 5 — 閱讀解析（2～4）</h2>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">❷ In New York City, Daniel is making dinner with his family.（在紐約市，Daniel 正在和他的家人做晚餐。）</div>
+        <ul class="item-list">
+          <li>1. Nick 依序先介紹住 New York City 的 Daniel。In New York City 是表示位置的介系詞片語，放在句首時須在其後加上逗號與句子其他部分隔開，若是放在句尾則不需逗號。</li>
+          <li>2. New York City 是城市名「紐約市」，是專有名詞，故前面不加冠詞，且每個字開頭的字母均須大寫。New York City 還有個綽號叫做 Big Apple。</li>
+          <li>3.「be 動詞＋V-ing」為現在進行式，表示動作正在進行。本句主詞 Daniel 為第三人稱單數，故 be 動詞用 is。is making dinner 表「現在正在做晚餐」。</li>
+          <li>4. with 為介系詞，表「與……一起」，with his family 表示 Daniel 是和他的家人一起做晚餐。</li>
+        </ul>
+        <div class="example-line">例 In Taichung City, Sharon is having lunch with her classmates.（在臺中市，Sharon 正在和她的同學們一起吃午餐。）</div>
+        <div class="your-turn-line">Your turn In Taipei <span class="blank-slot">（原圖空白）</span>, Tim <span class="blank-slot">（原圖空白）</span> <span class="blank-slot">（原圖空白）</span> cake <span class="blank-slot">（原圖空白）</span> his parents.（在臺北市，Tim 正在和他的父母一起吃蛋糕。）</div>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">❸ It's Sunday evening there.（現在那裡是星期日傍晚。）</div>
+        <ul class="item-list">
+          <li>1. Nick 在課文裡已經先提到 Daniel 正在做的事，現在要補上 Daniel 居住城市現在的時間。</li>
+          <li>2. evening 接在 Sunday 之後，可以更明確指出是星期日的哪個時段，同時呼應上一句中 Daniel 做晚餐的時間。there 為地方副詞，表「那裡」，在本句是指前一句提過的 New York City。</li>
+        </ul>
+        <div class="example-line">例 It's Monday morning here.（這裡是星期一早上。）</div>
+        <div class="your-turn-line">Your turn It's <span class="blank-slot">（原圖空白）</span> <span class="blank-slot">（原圖空白）</span> <span class="blank-slot">（原圖空白）</span>.（那裡是星期六下午。）</div>
+      </div>
+
+      <div class="vocab-entry">
+        <div class="vocab-entry-title">❹ She is on her way to school.（她正在上學的途中。）</div>
+        <ul class="item-list">
+          <li>1. 本句的「on＋the / 所有格＋way（＋to＋地點名詞）」表示「在（去……的）路上／途中」。須注意若地點為 here / home，因為是地方副詞，故不須加 to。</li>
+        </ul>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 203 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 204 頁 ▼▼▼ -->
+    <section id="page-204" class="page-block" data-page="204">
+      <div class="page-header">
+        <span class="page-badge">第 204 頁</span>
+        <h2 class="unit-title">Lesson 5 — 閱讀解析（4續）＆ 閱讀加油站</h2>
+      </div>
+
+      <div class="card-panel">
+        <ul class="item-list">
+          <li>2. school 表示「學校」時，為可數名詞，單數時前須加上冠詞、所有格或指示形容詞等；若表示「上學」時，為不可數名詞，故 on her way to school 表示「在上學的途中」。</li>
+        </ul>
+        <div class="example-line">例 Mark is on his way here. Let's walk to school with him later.（Mark 正在來這的路上。我們待會和他一起走路上學吧。）</div>
+        <div class="your-turn-line">Your turn It's 7 a.m., and we're <span class="blank-slot">（原圖空白）</span> the <span class="blank-slot">（原圖空白）</span> <span class="blank-slot">（原圖空白）</span> <span class="blank-slot">（原圖空白）</span>.（現在是早上七點，而我們正在上學的途中。）</div>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">閱讀加油站</h3>
+        <p><strong>●綜合測驗</strong></p>
+        <ul class="item-list">
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 1. Nancy <span class="blank-slot">（原圖空白）</span> having lunch in the dining room.
+            <div>(A) be     (B) am     (C) is     (D) are</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 2. Bella is dancing <span class="blank-slot">（原圖空白）</span> her friends.
+            <div>(A) from     (B) in     (C) with     (D) under</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 3. Alex is on the bus now. He's <span class="blank-slot">（原圖空白）</span> his way home.
+            <div>(A) on     (B) at     (C) in     (D) of</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 4. It's eleven o'clock. <span class="blank-slot">（原圖空白）</span> time for bed.
+            <div>(A) It     (B) It's     (C) Let     (D) Let's</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 5. It's <span class="blank-slot">（原圖空白）</span> there.
+            <div>(A) Friday night         (B) Friday's night</div>
+            <div>(C) Fridays' night         (D) Fridays nights</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">Answers</h3>
+        <p><strong>閱讀解析</strong></p>
+        <p>1. Today; is; It; today<br>
+           2. City; is; having / eating; with<br>
+           3. Saturday; afternoon; there<br>
+           4. on; way; to; school</p>
+        <p><strong>閱讀加油站</strong></p>
+        <p>1. C  2. C  3. A  4. B  5. A</p>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 204 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 205 頁 ▼▼▼ -->
+    <section id="page-205" class="page-block" data-page="205">
+      <div class="page-header">
+        <span class="page-badge">第 205 頁</span>
+        <h2 class="unit-title">Lesson 5 — Grammar Focus（1～2）</h2>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">Grammar Focus</h3>
+        <div class="vocab-entry-title">❶ 現在進行式</div>
+        <ul class="item-list">
+          <li>1. 現在進行式用來描述「現在正在進行中的動作」。</li>
+          <li>2. 句型為「主詞＋be 動詞＋V-ing（現在分詞）……」，表示「主詞正在……。」，</li>
+          <li>3. be 動詞的單複數要與主詞的單複數一致。</li>
+          <li>4. 改為否定句時，在 be 動詞之後加上 not。</li>
+        </ul>
+
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <td>I</td>
+              <td>am</td>
+              <td rowspan="3">(not)</td>
+              <td rowspan="3">reading.<br>cooking.</td>
+            </tr>
+            <tr>
+              <td>He</td>
+              <td>is</td>
+            </tr>
+            <tr>
+              <td>We</td>
+              <td>are</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="item-list">
+          <li>5. 將一般動詞改為現在分詞（V-ing），有以下幾種變化：
+            <div>(1) 大部分動詞直接加 -ing，例如 draw → drawing、eat → eating、play → playing。</div>
+            <div>(2) 動詞字尾為「不發音的 e」時，去 -e，再加 -ing，例如 close → closing、come → coming、make → making。</div>
+            <div>(3) 單音節的動詞「子音＋短母音＋子音」時，重複字尾的字母再加 -ing，例如 run → running、sit → sitting。</div>
+          </li>
+        </ul>
+        <div class="example-line">例 (1) Mary is talking to her teacher.（Mary 正在和她的老師說話。）</div>
+        <div class="example-line"> (2) They are not playing with a ball in the playground.（他們不在操場上玩球。）</div>
+
+        <div class="your-turn-line">
+          <p><strong>Your turn ●填充題：填入現在分詞</strong></p>
+          <ul class="item-list">
+            <li>1. Anna and her sisters are <span class="blank-slot">（原圖空白）</span> (sit) on the bed.</li>
+            <li>2. The two men are <span class="blank-slot">（原圖空白）</span> (wash) the car.</li>
+            <li>3. John is <span class="blank-slot">（原圖空白）</span> (close) the door.</li>
+            <li>4. Eric is not <span class="blank-slot">（原圖空白）</span> (eat) dinner.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="vocab-entry-title">❷ 現在進行式的 Yes / No 問句</div>
+        <ul class="item-list">
+          <li>1. 將現在進行式直述句的 be 動詞放到句首，即可將直述句改為疑問句。</li>
+        </ul>
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <td>Are</td>
+              <td>you</td>
+              <td rowspan="2">reading?</td>
+            </tr>
+            <tr>
+              <td>Is</td>
+              <td>he</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <!-- 2. <section>   </section> 區段內的內容 -->
+    <!-- ▼▼▼ 第 206 頁 ▼▼▼ -->
+    <section id="page-206" class="page-block" data-page="206">
+      <div class="page-header">
+        <span class="page-badge">第 206 頁</span>
+        <h2 class="unit-title">Lesson 5 — Grammar Focus（2續～3）</h2>
+      </div>
+
+      <div class="card-panel">
+        <ul class="item-list">
+          <li>2.回答時先用 Yes / No 表示肯定或否定，肯定簡答再接主詞和 be 動詞，否定簡答接主詞和 be 動詞＋not。肯定答句的主詞＋be 動詞不可縮寫。否定答句的第一人稱 am not 無縮寫。</li>
+        </ul>
+
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <td rowspan="3">Yes,</td>
+              <td>I am.</td>
+              <td rowspan="3">No,</td>
+              <td>I am</td>
+              <td rowspan="3">not.</td>
+            </tr>
+            <tr>
+              <td>we are.</td>
+              <td>we are</td>
+            </tr>
+            <tr>
+              <td>he is.</td>
+              <td>he is</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="example-line">例 (1) A: Are you sleeping?（你正在睡覺嗎？）<br>  B: No, I'm not.（不，我沒有。）</div>
+        <div class="example-line"> (2) A: Is he writing?（他正在寫字嗎？）<br>  B: Yes, he is.（是的，他是。）</div>
+
+        <div class="your-turn-line">
+          <p><strong>Your turn ●改為疑問句</strong></p>
+          <ul class="item-list">
+            <li>1. Joe is making a cake.<br><span class="blank-slot">（原圖空白）</span></li>
+            <li>2. Molly and Katy are drinking the milk.<br><span class="blank-slot">（原圖空白）</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="vocab-entry-title">❸ 現在進行式的 What 疑問句</div>
+        <ul class="item-list">
+          <li>1. What 是疑問詞，放在問句的句首，後面接「be 動詞＋主詞＋doing...?」，用來詢問「某人正在做什麼？」。</li>
+          <li>2. now 是時間副詞，放在句尾表示「現在、目前」。now 不只用在現在進行式疑問句，也能用在現在進行式直述句。</li>
+          <li>3.疑問句共通的原則是 be 動詞的位置在先，主詞的位置在後。be 動詞的單複數要與主詞的單複數一致。</li>
+        </ul>
+
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <td rowspan="3">What</td>
+              <td>are</td>
+              <td>you</td>
+              <td rowspan="3">doing</td>
+              <td rowspan="3">(now)?</td>
+            </tr>
+            <tr>
+              <td>is</td>
+              <td>he / she</td>
+            </tr>
+            <tr>
+              <td>are</td>
+              <td>you / they</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 206 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 207 頁 ▼▼▼ -->
+    <section id="page-207" class="page-block" data-page="207">
+      <div class="page-header">
+        <span class="page-badge">第 207 頁</span>
+        <h2 class="unit-title">Lesson 5 — Grammar Focus（3續～4）</h2>
+      </div>
+
+      <div class="card-panel">
+        <ul class="item-list">
+          <li>4.疑問詞 What 開頭的簡句，回答時用「主詞＋be 動詞＋V-ing（現在分詞）……」。</li>
+        </ul>
+
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <td>I</td>
+              <td>am</td>
+              <td>eating</td>
+              <td rowspan="3">(now).</td>
+            </tr>
+            <tr>
+              <td>He / She</td>
+              <td>is</td>
+              <td>dancing</td>
+            </tr>
+            <tr>
+              <td>We / They</td>
+              <td>are</td>
+              <td>running</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="example-line">例 (1) A: What are you doing?（你們正在做什麼？）<br>  B: We are drawing pictures.（我們正在畫圖。）</div>
+        <div class="example-line"> (2) A: What is she doing now?（她現在正在做什麼？）<br>  B: She is reading a newspaper now.（她現在正在看報紙。）</div>
+
+        <div class="your-turn-line">
+          <p><strong>Your turn ●依提示作答</strong></p>
+          <ul class="item-list">
+            <li>1. What is Allen doing?（用「吃一顆蘋果」詳答）<br><span class="blank-slot">（原圖空白）</span></li>
+            <li>2. What are they doing?（用「做晚餐」詳答）<br><span class="blank-slot">（原圖空白）</span></li>
+            <li>3. What are you doing?（用「下載一首歌」詳答）<br><span class="blank-slot">（原圖空白）</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="vocab-entry-title">❹ What time / day? 問答句</div>
+        <ul class="item-list">
+          <li>1.詢問現在幾點幾分的句型為：問句「What time＋is＋it?」及答句「It is＋時間.」。將現在幾點幾分的問答句型稍微改變一下，就可以用來詢問及回答「某事物幾點幾分開始」。問句「What time＋is＋it?」將主詞 it 改為事物；答句「It is＋時間.」在時間之前加入介系詞 at，表示「在」某時間。</li>
+        </ul>
+
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <td>What time</td>
+              <td>is</td>
+              <td>the class?</td>
+            </tr>
+            <tr>
+              <td>It</td>
+              <td>is</td>
+              <td>at</td>
+              <td>eleven (o'clock).<br>eight a.m. / p.m.<br>ten thirty.<br>nine forty-three.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="item-list">
+          <li>2.詢問及回答今天星期幾的句型為：問句「What day＋is＋it?」及答句「It is＋星期幾.」。要改為詢問「某事物是在星期幾」，只須將問句「What day＋is＋it?」中的主詞 it 改為事物；答句「It is＋星期幾.」在星期幾前加入介系詞 on，表示「在」星期幾。</li>
+        </ul>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 207 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 208 頁 ▼▼▼ -->
+    <section id="page-208" class="page-block" data-page="208">
+      <div class="page-header">
+        <span class="page-badge">第 208 頁</span>
+        <h2 class="unit-title">Lesson 5 — Grammar Focus（4續）＆ 文法加油站（一 1～6）</h2>
+      </div>
+
+      <div class="card-panel">
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <td>What day</td>
+              <td>is</td>
+              <td>the class?</td>
+            </tr>
+            <tr>
+              <td>It</td>
+              <td>is</td>
+              <td>on</td>
+              <td>Monday.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="example-line">例 (1) A: What time is the basketball game?（籃球比賽是幾點？）<br>  B: It is at nine thirty.（它是在九點三十分。）</div>
+        <div class="example-line"> (2) A: What day is your mother's birthday?（你媽媽的生日是星期幾？）<br>  B: It is on Friday.（它是在星期五。）</div>
+
+        <div class="your-turn-line">
+          <p><strong>Your turn ●引導式翻譯</strong></p>
+          <ul class="item-list">
+            <li>1. A: <span class="blank-slot">（原圖空白）</span> the PE class?（體育課是幾點？）<br> B: It's <span class="blank-slot">（原圖空白）</span> two o'clock.（它是在兩點。）</li>
+            <li>2. A: <span class="blank-slot">（原圖空白）</span> Museum Day?（博物館日是星期幾？）<br> B: It's <span class="blank-slot">（原圖空白）</span> Wednesday.（它是在星期三。）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">文法加油站</h3>
+        <p><strong>一、語法測驗</strong></p>
+        <ul class="item-list">
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 1. Sam and Lisa <span class="blank-slot">（原圖空白）</span> now.
+            <div>(A) dancing    (B) be dancing    (C) is dancing    (D) are dancing</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 2. A: What are you <span class="blank-slot">（原圖空白）</span>?
+            <div>B: Tea.</div>
+            <div>(A) drink     (B) drinking     (C) do       (D) doing</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 3. A: Are you reading the English book?
+            <div>B: No, <span class="blank-slot">（原圖空白）</span>.</div>
+            <div>(A) you're not   (B) you are     (C) I am      (D) we're not</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 4. A: <span class="blank-slot">（原圖空白）</span> is Teachers' Day?
+            <div>B: It's on Thursday.</div>
+            <div>(A) How      (B) Where      (C) What day    (D) What time</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 5. A: <span class="blank-slot">（原圖空白）</span> Kelly doing?
+            <div>B: She's playing with Spot.</div>
+            <div>(A) Is       (B) What's      (C) Who is     (D) Are</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 6. A: <span class="blank-slot">（原圖空白）</span> is the English class?
+            <div>B: It's at eight ten.</div>
+            <div>(A) How      (B) Where      (C) What day    (D) What time</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 208 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 209 頁 ▼▼▼ -->
+    <section id="page-209" class="page-block" data-page="209">
+      <div class="page-header">
+        <span class="page-badge">第 209 頁</span>
+        <h2 class="unit-title">Lesson 5 — 文法加油站（一 7～8、二）＆ Answers</h2>
+      </div>
+
+      <div class="card-panel">
+        <ul class="item-list">
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 7. New Year's Day is <span class="blank-slot">（原圖空白）</span> Tuesday.
+            <div>(A) at      (B) near     (C) on      (D) under</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 8. The math class is <span class="blank-slot">（原圖空白）</span> 11 a.m.
+            <div>(A) at      (B) near     (C) on      (D) under</div>
+          </li>
+        </ul>
+
+        <p><strong>二、依提示作答</strong></p>
+        <ul class="item-list">
+          <li>1. What is Bill doing now?（用「看電視」詳答）<br><span class="blank-slot">（原圖空白）</span></li>
+          <li>2. What are the students doing?（用「吃午餐」詳答）<br><span class="blank-slot">（原圖空白）</span></li>
+          <li>3. Yes, I'm having some juice.（造原問句）<br><span class="blank-slot">（原圖空白）</span></li>
+          <li>4. Mother's Day is on Sunday.（造原問句）<br><span class="blank-slot">（原圖空白）</span></li>
+          <li>5. What time is your cooking class?（用「下午兩點」詳答）<br><span class="blank-slot">（原圖空白）</span></li>
+        </ul>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">Answers</h3>
+        <p><strong>文法解析</strong></p>
+        <p>❶ 1. sitting  2. washing  3. closing  4. eating<br>
+           ❷ 1. Is Joe making a cake?  2. Are Molly and Katy drinking the milk?<br>
+           ❸ 1. He is eating an apple.  2. They are making dinner.<br>
+             3. I'm / We're downloading a song.<br>
+           ❹ 1. What; time; is; at  2. What; day; is; on</p>
+        <p><strong>文法加油站</strong></p>
+        <p>一、1. D  2. B  3. D  4. C<br>
+             6. D  7. C  8. A<br>
+           二、1. He is watching TV.<br>
+             2. They are having lunch.<br>
+             3. Are you having some juice?<br>
+             4. What day is Mother's Day?<br>
+             5. It's at 2 p.m.</p>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 209 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 210 頁 ▼▼▼ -->
+    <section id="page-210" class="page-block" data-page="210">
+      <div class="page-header">
+        <span class="page-badge">第 210 頁</span>
+        <h2 class="unit-title">Lesson 5 — Pronunciation ＆ 發音加油站</h2>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">Pronunciation</h3>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>i<br>/ɪ/</th>
+              <th>i_e<br>/aɪ/</th>
+              <th>ie<br>/aɪ/</th>
+              <th>igh<br>/aɪ/</th>
+              <th>y<br>/aɪ/</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>is</td>
+              <td>bike</td>
+              <td>die</td>
+              <td>high</td>
+              <td>fly</td>
+            </tr>
+            <tr>
+              <td>it</td>
+              <td>five</td>
+              <td>lie</td>
+              <td>light</td>
+              <td>my</td>
+            </tr>
+            <tr>
+              <td>his</td>
+              <td>ride</td>
+              <td>pie</td>
+              <td>night</td>
+              <td>try</td>
+            </tr>
+            <tr>
+              <td>sit</td>
+              <td>time</td>
+              <td>tie</td>
+              <td>right</td>
+              <td>why</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="item-list">
+          <li>1. /ɪ/ 是母音。發音方式和 /i/ 很類似。發 /i/ 的音時，前方的舌頭貼近口腔上面的上顎。發 /ɪ/ 的音時，前方的舌頭則是介於 /i/ 和 /e/ 的發音位置之間，舌頭及口腔肌肉都要放鬆。</li>
+          <li>2. /aɪ/ 是雙母音。由 /a/ 和 /ɪ/ 兩個母音組合而成。類似國語注音的 ㄞ。</li>
+        </ul>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">發音加油站</h3>
+        <p><strong>●聽 CD，圈選出所唸的單字。（Track 38）</strong></p>
+        <ul class="item-list">
+          <li>1. (A) bite     (B) mite     (C) bit</li>
+          <li>2. (A) try     (B) chip     (C) tie</li>
+          <li>3. (A) relate    (B) rely     (C) relay</li>
+          <li>4. (A) sigh     (B) say     (C) side</li>
+          <li>5. (A) lie      (B) like     (C) line</li>
+        </ul>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">Answers</h3>
+        <p>1. C  2. B  3. B  4. A  5. A</p>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 210 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 211 頁 ▼▼▼ -->
+    <section id="page-211" class="page-block" data-page="211">
+      <div class="page-header">
+        <span class="page-badge">第 211 頁</span>
+        <h2 class="unit-title">Lesson 5 — English Club</h2>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">English Club</h3>
+        <p>本課已學到用 What time is it? 詢問時間，而回答若是八點十分，最基本的方式是用 It's eight ten.，但回答的方式其實還有別的變化。</p>
+        <p>以 30 分為分界點，有以下兩種說法：</p>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">1. 小於 30 分</div>
+          <p class="page-meta">（註：上方附有顯示 8:15 的時鐘插圖，圖中無文字。）</p>
+          <p>上圖顯示是 15 分。我們可以說 It's eight fifteen. 或 It's fifteen after eight. 或 It's fifteen past eight.。後面兩種敘述字面上是「八點過十五分」，也就是 8:15。past 是介系詞，意思是「經過、超過」。</p>
+        </div>
+
+        <div class="vocab-entry">
+          <div class="vocab-entry-title">2. 大於 30 分</div>
+          <p class="page-meta">（註：上方附有顯示 8:50 的時鐘插圖，圖中無文字。）</p>
+          <p>上圖顯示是 50 分。我們可以說 It's eight fifty. 或 It's ten to nine.。後面的敘述字面上是「還有十分鐘就九點」，也就是 8:50。</p>
+        </div>
+      </div>
+    </section>
+    <!-- 2. <section>   </section> 區段內的內容 -->
+    <!-- ▼▼▼ 第 212 頁 ▼▼▼ -->
+    <section id="page-212" class="page-block" data-page="212">
+      <div class="page-header">
+        <span class="page-badge">第 212 頁</span>
+        <h2 class="unit-title">Lesson 5 — On Target（基礎練習篇 一、二）</h2>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">On Target</h3>
+        <p><strong>基礎練習篇</strong></p>
+
+        <p><strong>一、文意字彙</strong></p>
+        <ul class="item-list">
+          <li><span class="blank-slot">（原圖空白）</span> 1. It's 12:15 p.m. Let's have l<span class="blank-slot">（原圖空白）</span>ch together.</li>
+          <li><span class="blank-slot">（原圖空白）</span> 2. W<span class="blank-slot">（原圖空白）</span>y is the day after Tuesday.</li>
+          <li><span class="blank-slot">（原圖空白）</span> 3. Jack is p<span class="blank-slot">（原圖空白）</span>ring dinner in the kitchen now.</li>
+          <li><span class="blank-slot">（原圖空白）</span> 4. Look at the stars. They are s<span class="blank-slot">（原圖空白）</span>ning brightly in the sky.</li>
+          <li><span class="blank-slot">（原圖空白）</span> 5. The teacher is having a m<span class="blank-slot">（原圖空白）</span>g with the students.</li>
+          <li><span class="blank-slot">（原圖空白）</span> 6. A: Are you free t<span class="blank-slot">（原圖空白）</span>t? B: Yes. Let's go to the movies.</li>
+          <li><span class="blank-slot">（原圖空白）</span> 7. There are seven days in a w<span class="blank-slot">（原圖空白）</span>k.</li>
+          <li><span class="blank-slot">（原圖空白）</span> 8. A: I can't find my book. Can you help me l<span class="blank-slot">（原圖空白）</span>k for it? B: Sure.</li>
+          <li><span class="blank-slot">（原圖空白）</span> 9. It's 12:00 at n<span class="blank-slot">（原圖空白）</span>n. Let's eat something.</li>
+          <li><span class="blank-slot">（原圖空白）</span> 10. H<span class="blank-slot">（原圖空白）</span>y up! The bus is coming.</li>
+          <li><span class="blank-slot">（原圖空白）</span> 11. Today is M<span class="blank-slot">（原圖空白）</span>y. We have an English class today.</li>
+          <li><span class="blank-slot">（原圖空白）</span> 12. There is a g<span class="blank-slot">（原圖空白）</span>p of people in front of the theater.</li>
+          <li><span class="blank-slot">（原圖空白）</span> 13. I like to c<span class="blank-slot">（原圖空白）</span>t with my friends on the phone.</li>
+          <li><span class="blank-slot">（原圖空白）</span> 14. Taipei is a big c<span class="blank-slot">（原圖空白）</span>y in Taiwan.</li>
+          <li><span class="blank-slot">（原圖空白）</span> 15. E<span class="blank-slot">（原圖空白）</span>e in my class is very nice to me.</li>
+        </ul>
+
+        <p><strong>二、語法測驗</strong></p>
+        <ul class="item-list">
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 1. A: What <span class="blank-slot">（原圖空白）</span> is it? B: It's 4:30 p.m.
+            <div>(A) day     (B) time     (C) date     (D) week</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 2. A: <span class="blank-slot">（原圖空白）</span> is the party? B: It's on Saturday.
+            <div>(A) What time  (B) How     (C) What day   (D) Where</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 3. Listen! The birds <span class="blank-slot">（原圖空白）</span> in the tree.
+            <div>(A) sing     (B) is singing   (C) are singing  (D) singing</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 4. A: Are you <span class="blank-slot">（原圖空白）</span> your homework now? B: Yes, I am.
+            <div>(A) do      (B) doing     (C) does     (D) to do</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 212 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 213 頁 ▼▼▼ -->
+    <section id="page-213" class="page-block" data-page="213">
+      <div class="page-header">
+        <span class="page-badge">第 213 頁</span>
+        <h2 class="unit-title">Lesson 5 — On Target（基礎練習篇 二續、三、四）</h2>
+      </div>
+
+      <div class="card-panel">
+        <ul class="item-list">
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 5. My brother is <span class="blank-slot">（原圖空白）</span> on the sofa.
+            <div>(A) sit      (B) sits      (C) sitting    (D) to sit</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 6. A: Is your sister watching TV? B: No, <span class="blank-slot">（原圖空白）</span>.
+            <div>(A) she is    (B) she isn't   (C) she not    (D) isn't she</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 7. The baseball game is <span class="blank-slot">（原圖空白）</span> 7:00 p.m. <span class="blank-slot">（原圖空白）</span> Friday.
+            <div>(A) at; on    (B) on; at     (C) in; on     (D) at; in</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 8. A: What <span class="blank-slot">（原圖空白）</span> your parents doing? B: They're cooking.
+            <div>(A) am      (B) is       (C) are      (D) be</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 9. It's 8:00 a.m. It's time <span class="blank-slot">（原圖空白）</span> school.
+            <div>(A) to      (B) for      (C) at       (D) in</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 10. Look! The sun is <span class="blank-slot">（原圖空白）</span>.
+            <div>(A) rise     (B) rises     (C) rising     (D) to rise</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 11. We don't go to school <span class="blank-slot">（原圖空白）</span> weekends.
+            <div>(A) in      (B) at       (C) on       (D) for</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 12. Let's <span class="blank-slot">（原圖空白）</span> hello to our new teacher.
+            <div>(A) say     (B) saying     (C) says      (D) to say</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 13. A: <span class="blank-slot">（原圖空白）</span> is the meeting about? B: It's about our school trip.
+            <div>(A) How     (B) Where     (C) What     (D) Who</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 14. Tom is on <span class="blank-slot">（原圖空白）</span> way home now.
+            <div>(A) he      (B) him      (C) his      (D) he's</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 15. A: What day is today? B: <span class="blank-slot">（原圖空白）</span> Sunday.
+            <div>(A) Today    (B) It's      (C) This is    (D) That's</div>
+          </li>
+        </ul>
+
+        <p><strong>三、填入適當的介系詞（in, on, at, for, with）</strong></p>
+        <ul class="item-list">
+          <li>1. My birthday is <span class="blank-slot">（原圖空白）</span> Wednesday.</li>
+          <li>2. The movie is <span class="blank-slot">（原圖空白）</span> 6:30 p.m.</li>
+          <li>3. Amy is talking <span class="blank-slot">（原圖空白）</span> her friends in the classroom.</li>
+          <li>4. It's 7:00 a.m. It's time <span class="blank-slot">（原圖空白）</span> breakfast.</li>
+          <li>5. There are many tall buildings <span class="blank-slot">（原圖空白）</span> New York City.</li>
+        </ul>
+
+        <p><strong>四、完成句子與對話</strong></p>
+        <ul class="item-list">
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 1. A: What time is it? B: <span class="blank-slot">（原圖空白）</span>
+            <div>(A) It's Monday.         (B) It's at nine o'clock.</div>
+            <div>(C) It's nine o'clock.       (D) Today is Monday.</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 2. A: What are you doing? B: <span class="blank-slot">（原圖空白）</span>
+            <div>(A) I read a book.        (B) I'm reading a book.</div>
+            <div>(C) Yes, I am.          (D) No, I'm not.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 213 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 214 頁 ▼▼▼ -->
+    <section id="page-214" class="page-block" data-page="214">
+      <div class="page-header">
+        <span class="page-badge">第 214 頁</span>
+        <h2 class="unit-title">Lesson 5 — On Target（基礎練習篇 四續、五、六）</h2>
+      </div>
+
+      <div class="card-panel">
+        <ul class="item-list">
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 3. A: Is John playing basketball? B: <span class="blank-slot">（原圖空白）</span>
+            <div>(A) Yes, he does.        (B) No, he's playing baseball.</div>
+            <div>(C) Yes, he's.          (D) No, he isn't play.</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 4. A: What day is the concert? B: <span class="blank-slot">（原圖空白）</span>
+            <div>(A) It's Sunday.         (B) It's at 7 p.m.</div>
+            <div>(C) It's on Sunday.        (D) It's in Sunday.</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 5. A: <span class="blank-slot">（原圖空白）</span> B: Yes. Let's go!
+            <div>(A) What time is it?       (B) Are you ready for school?</div>
+            <div>(C) What are you doing?     (D) What day is today?</div>
+          </li>
+        </ul>
+
+        <p><strong>五、依提示作答</strong></p>
+        <ul class="item-list">
+          <li>1. What time is it?（用「八點四十五分」詳答）<br><span class="blank-slot">（原圖空白）</span></li>
+          <li>2. Today is Thursday.（依畫線部分造原問句；畫線處：Thursday）<br><span class="blank-slot">（原圖空白）</span></li>
+          <li>3. The girls are dancing in the park.（改為否定句）<br><span class="blank-slot">（原圖空白）</span></li>
+          <li>4. Is Mr. Wang reading a newspaper?（先肯定簡答，再詳答）<br><span class="blank-slot">（原圖空白）</span></li>
+          <li>5. What are you doing?（用「寫信」詳答）<br><span class="blank-slot">（原圖空白）</span></li>
+        </ul>
+
+        <p><strong>六、整句式翻譯</strong></p>
+        <ul class="item-list">
+          <li>1. A：現在是幾點？ B：現在是早上七點十分。<br><span class="blank-slot">（原圖空白）</span></li>
+          <li>2. 順帶一提，我今晚可以加入你們的團體聊天嗎？<br><span class="blank-slot">（原圖空白）</span></li>
+          <li>3. 太陽出來了。快起床！上學的時間到了。<br><span class="blank-slot">（原圖空白）</span></li>
+          <li>4. A：那個會議是星期幾？ B：它是在星期五。<br><span class="blank-slot">（原圖空白）</span></li>
+          <li>5. 我的父母正在廚房做晚餐。<br><span class="blank-slot">（原圖空白）</span></li>
+        </ul>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 214 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 215 頁 ▼▼▼ -->
+    <section id="page-215" class="page-block" data-page="215">
+      <div class="page-header">
+        <span class="page-badge">第 215 頁</span>
+        <h2 class="unit-title">Lesson 5 — On Target（進階挑戰篇 一）</h2>
+      </div>
+
+      <div class="card-panel">
+        <p><strong>進階挑戰篇</strong></p>
+        <p><strong>一、克漏字測驗</strong></p>
+
+        <div class="example-line">
+            It is 8:00 p.m. in Taipei. Kevin is in his room. He <u> 1. </u> on the phone with his friend, Lisa. Lisa is in London now. What time is it in London? It's 12:00 <u> 2. </u> noon! Lisa is having lunch with her family.
+        </div>
+        <div class="example-line">
+            "What <u> 3. </u> you doing, Kevin?" asks Lisa. "I'm preparing <u> 4. </u> my English test tomorrow," says Kevin. "Oh, I see. Good luck! By the way, <u> 5. </u> is your birthday?" "It's on Saturday," says Kevin. "Happy early birthday!" says Lisa.
+        </div>
+
+        <ul class="item-list">
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 1. (A) talk    (B) talks    (C) is talking  (D) are talking</li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 2. (A) in     (B) on     (C) at      (D) for</li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 3. (A) am     (B) is     (C) are     (D) be</li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 4. (A) to     (B) for     (C) at      (D) with</li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 5. (A) what time (B) what day  (C) where    (D) how</li>
+        </ul>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 215 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 216 頁 ▼▼▼ -->
+    <section id="page-216" class="page-block" data-page="216">
+      <div class="page-header">
+        <span class="page-badge">第 216 頁</span>
+        <h2 class="unit-title">Lesson 5 — On Target（進階挑戰篇 二 閱讀測驗 A）</h2>
+      </div>
+
+      <div class="card-panel">
+        <p><strong>二、閱讀測驗</strong></p>
+        <p><strong>【A】</strong></p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th colspan="3">Happy Summer Camp Schedule（夏令營時間表）</th>
+            </tr>
+            <tr>
+              <th>Day</th>
+              <th>Time</th>
+              <th>Activity（活動）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Monday</td>
+              <td>9:00 a.m. – 11:30 a.m.</td>
+              <td>Basketball Game</td>
+            </tr>
+            <tr>
+              <td>Tuesday</td>
+              <td>2:00 p.m. – 4:00 p.m.</td>
+              <td>Cooking Class</td>
+            </tr>
+            <tr>
+              <td>Wednesday</td>
+              <td>10:00 a.m. – 12:00 p.m.</td>
+              <td>Music Show</td>
+            </tr>
+            <tr>
+              <td>Thursday</td>
+              <td>3:30 p.m. – 5:00 p.m.</td>
+              <td>Drawing Class</td>
+            </tr>
+            <tr>
+              <td>Friday</td>
+              <td>7:00 p.m. – 9:00 p.m.</td>
+              <td>Welcome Party</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ul class="item-list">
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 1. What day is the Cooking Class?
+            <div>(A) Monday.          (B) Tuesday.</div>
+            <div>(C) Wednesday.         (D) Thursday.</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 2. What time is the Welcome Party?
+            <div>(A) At 9:00 a.m.        (B) At 2:00 p.m.</div>
+            <div>(C) At 3:30 p.m.        (D) At 7:00 p.m.</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 3. It's 10:30 a.m. on Wednesday. What are the students doing?
+            <div>(A) They are playing basketball. (B) They are cooking.</div>
+            <div>(C) They are watching a music show. (D) They are drawing pictures.</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 4. Which（哪一個）is true（正確的）?
+            <div>(A) The Basketball Game is on Friday.</div>
+            <div>(B) The Drawing Class is in the morning.</div>
+            <div>(C) The Music Show is two hours long.</div>
+            <div>(D) The Welcome Party is at noon.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 216 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 217 頁 ▼▼▼ -->
+    <section id="page-217" class="page-block" data-page="217">
+      <div class="page-header">
+        <span class="page-badge">第 217 頁</span>
+        <h2 class="unit-title">Lesson 5 — On Target（進階挑戰篇 二 閱讀測驗 B）</h2>
+      </div>
+
+      <div class="card-panel">
+        <p><strong>【B】</strong></p>
+
+        <div class="example-line">
+            Today is Sunday. It is a sunny day. The Brown family is at the park. Mr. Brown is reading a newspaper under a big tree. Mrs. Brown is sitting on a bench and listening to music. Their son, Peter, is playing with a cute dog. Their daughter, Jenny, is riding a bike with her friends. Everyone is having a good time at the park!
+        </div>
+
+        <ul class="item-list">
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 1. Where is the Brown family?
+            <div>(A) At school.         (B) At home.</div>
+            <div>(C) At the park.        (D) At the theater.</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 2. What is Mr. Brown doing?
+            <div>(A) He is listening to music.  (B) He is reading a newspaper.</div>
+            <div>(C) He is riding a bike.    (D) He is playing with a dog.</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 3. Who is riding a bike?
+            <div>(A) Mr. Brown.         (B) Mrs. Brown.</div>
+            <div>(C) Peter.           (D) Jenny.</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 4. Which is NOT true?
+            <div>(A) Today is Sunday.</div>
+            <div>(B) Mrs. Brown is sitting on a bench.</div>
+            <div>(C) Peter is playing with a cat.</div>
+            <div>(D) Everyone is happy at the park.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- 2. <section>   </section> 區段內的內容 -->
+    <!-- ▼▼▼ 第 218 頁 ▼▼▼ -->
+    <section id="page-218" class="page-block" data-page="218">
+      <div class="page-header">
+        <span class="page-badge">第 218 頁</span>
+        <h2 class="unit-title">Lesson 5 — On Target（七、閱讀測驗）</h2>
+      </div>
+
+      <div class="card-panel">
+        <p><strong>七、閱讀測驗</strong></p>
+
+        <div class="example-line">
+          <div>(Ted is talking to Ann on his smartphone.)</div>
+          <div>Ann: What's up?</div>
+          <div>Ted: My watch is missing.</div>
+          <div>Ann: Is it on your desk?</div>
+          <div>Ted: No, it isn't.</div>
+          <div>Ann: Is it in your pocket?</div>
+          <div>Ted: No, it isn't.</div>
+          <div>Ann: What is your mother doing?</div>
+          <div>Ted: She is reading a <u>magazine</u> about tea.</div>
+          <div>Ann: What is your father doing?</div>
+          <div>Ted: He is playing basketball with his brother, Bob, in the park.</div>
+          <div>Ann: What is your sister doing?</div>
+          <div>Ted: She is watching a TV program about Paris in the living room.</div>
+          <div>Ann: What is your brother doing?</div>
+          <div>Ted: He is listening to a song.</div>
+          <div>Ann: What is your cat doing?</div>
+          <div>Ted: It's playing.</div>
+          <div>Ann: What is it playing with?</div>
+          <div>Ted: MY WATCH! Thank you!</div>
+        </div>
+
+        <p class="page-meta">
+          <span>missing 不見的</span> <span>pocket 口袋</span> <span>program 節目</span> <span>hand 手</span>
+        </p>
+
+        <ul class="item-list">
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 1. What is a "<u>magazine</u>"?
+            <div>(A) A toy.          (B) A book.</div>
+            <div>(C) A bird.          (D) An animal.</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 2. Who is NOT at home?
+            <div>(A) Ted.          (B) Ted's father.</div>
+            <div>(C) Ted's mother.      (D) Ted's sister.</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 3. Where is Ted's sister?
+            <div>(A) In the living room.    (B) In the bedroom.</div>
+            <div>(C) In the bathroom.     (D) In the dining room.</div>
+          </li>
+          <li>( <span class="blank-slot">（原圖空白）</span> ) 4. Which is true?
+            <div>(A) Bob is Ted's uncle.    (B) Ted's brother is playing basketball.</div>
+            <div>(C) Ted is playing with his cat. (D) Ted's cat is looking for Ted's watch.</div>
+          </li>
+        </ul>
+
+        <p class="page-meta"><span>which 何者</span></p>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 218 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 219 頁 ▼▼▼ -->
+    <section id="page-219" class="page-block" data-page="219">
+      <div class="page-header">
+        <span class="page-badge">第 219 頁</span>
+        <h2 class="unit-title">Lesson 5 — Answers（聽力篇 一～三）</h2>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="sub-heading">Answers</h3>
+        <p><strong>聽力篇</strong></p>
+
+        <p><strong>一、辨識句意</strong></p>
+        <p>〈音檔內容〉</p>
+        <ul class="item-list">
+          <li>1. Jill is looking for her smartphone.  2. Helen is making dinner in the kitchen.</li>
+          <li>3. It's 2 p.m. in Paris.</li>
+        </ul>
+
+        <p><strong>二、基本問答</strong></p>
+        <p>〈音檔內容〉</p>
+        <ul class="item-list">
+          <li>1. What day is it? Is it Thursday?</li>
+          <li>2. It's time for school. What are you doing?</li>
+          <li>3. What time is the meeting?</li>
+          <li>4. You are reading a book. What is the book about?</li>
+          <li>5. Are you making a cake for Mom?</li>
+        </ul>
+
+        <p><strong>三、言談理解</strong></p>
+        <p>〈音檔內容〉</p>
+        <ul class="item-list">
+          <li>1. W: What are you doing, Parker?
+            <div>B: I'm in a meeting with students from Tokyo.</div>
+            <div>W: What's the meeting about?</div>
+            <div>B: It's about some English books.</div>
+            <div>Q: What is Parker doing?</div>
+          </li>
+          <li>2. M: What day is today? Is it Thursday, Lisa?
+            <div>G: No, it's Wednesday.</div>
+            <div>M: Your birthday is on Thursday, and your mom's birthday is on Saturday.</div>
+            <div>G: Yes. I'm happy.</div>
+            <div>Q: What day is Lisa's birthday?</div>
+          </li>
+          <li>3. W: Time for bed. What are you doing, Ed?
+            <div>B: I'm preparing for my math class. What time is it, Mom?</div>
+            <div>W: It's eleven thirty. What time is the class?</div>
+            <div>B: It's at eight ten in the morning.</div>
+            <div>W: It's too late now. Time for bed.</div>
+            <div>Q: What is Ed doing?</div>
+          </li>
+          <li>4. M: Good morning, Donna. It's 9 a.m. in Taiwan. I'm playing basketball in the park. What are you doing in Tokyo now?
+            <div>W: It's 10 a.m. I'm drawing now.</div>
+            <div>M: Is it for your class?</div>
+            <div>W: No, it's for my friend, Tina. Her birthday is on Monday.</div>
+            <div>Q: What time is it in Tokyo?</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 219 頁結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ 第 220 頁 ▼▼▼ -->
+    <section id="page-220" class="page-block" data-page="220">
+      <div class="page-header">
+        <span class="page-badge">第 220 頁</span>
+        <h2 class="unit-title">Lesson 5 — Answers（聽力篇 三續）＆ 段考篇</h2>
+      </div>
+
+      <div class="card-panel">
+        <ul class="item-list">
+          <li>5. W: It's 5:30 p.m. now. Betty is reading a Chinese book in her bedroom. Betty's father is watching a basketball game in the living room. Betty's mother is dancing in the park. Betty's sister is making dinner in the kitchen.
+            <div>Q: Who is NOT at home now?</div>
+          </li>
+        </ul>
+
+        <p><strong>〈答案〉</strong></p>
+        <p>一、1. A  2. C  3. B<br>
+           二、1. C  2. B  3. A  4. C  5. B<br>
+           三、1. C  2. B  3. C  4. B  5. A</p>
+
+        <p><strong>段考篇</strong></p>
+        <p><strong>一、文意字彙</strong></p>
+        <p>1. Wednesday  2. weekend  3. tonight  4. preparing  5. Everyone<br>
+           6. Saturday   7. o'clock   8. Thursday  9. Friday    10. dinner</p>
+
+        <p><strong>二、語法測驗</strong></p>
+        <p>1. D  2. B  3. C  4. A  5. B<br>
+           6. A  7. B  8. C  9. A  10. B</p>
+
+        <p><strong>三、完成句子與對話</strong></p>
+        <p>1. D  2. C  3. A  4. C  5. C</p>
+
+        <p><strong>四、依提示作答</strong></p>
+        <p>1. What is Jeff doing?<br>
+           2. They are sitting on the bed now.<br>
+           3. No, she isn't making dinner.<br>
+           4. What is Amber reading?<br>
+           5. Yes, he is.</p>
+
+        <p><strong>五、整句式翻譯</strong></p>
+        <p>1. It's a meeting with doctors from Paris.<br>
+           2. She is looking for her brother at Mia's birthday party.<br>
+           3. By the way, I'm having / eating dinner with my aunt.<br>
+           4. They are my good friends from different cities.<br>
+           5. Let's say good-bye to those students from New York City.</p>
+
+        <p><strong>六、克漏字測驗</strong></p>
+        <p>1. B  2. D  3. A  4. B</p>
+
+        <p><strong>七、閱讀測驗</strong></p>
+        <p>1. B  2. B  3. A  4. A</p>
+      </div>
+    </section>
+    <!-- ▲▲▲ 第 220 頁結束 ▲▲▲ -->
+    <!-- ▲▲▲ 第 217 頁結束 ▲▲▲ -->
+    <!-- ▲▲▲ 第 211 頁結束 ▲▲▲ -->
+    <!-- ▲▲▲ 第 205 頁結束 ▲▲▲ -->
+
+    <!-- ▲▲▲ 第 199 頁結束 ▲▲▲ -->
+      <!-- ▲▲▲ 第 193 頁結束 ▲▲▲ -->
+
+    </main>
+
+    <footer>
+      本批次轉錄範圍：第 187 頁 ～ 第 193 頁，共 7 頁（187、188、189、190、191、192、193 頁）轉錄完畢
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const mainContainer = document.getElementById('mainContainer');
+      const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+      const handwrittenToggleBtn = document.getElementById('handwrittenToggleBtn');
+      const navLinks = document.querySelectorAll('.page-nav-link');
+      const pageBlocks = document.querySelectorAll('.page-block');
+
+      function isNarrowScreen() {
+        return window.innerWidth <= 860;
+      }
+
+      // 切換側邊欄（寬螢幕收合／展開；窄螢幕抽屜開／關）
+      sidebarToggleBtn.addEventListener('click', function () {
+        if (isNarrowScreen()) {
+          sidebar.classList.toggle('drawer-open');
+        } else {
+          sidebar.classList.toggle('collapsed');
+          mainContainer.classList.toggle('full-width');
+        }
+      });
+
+      // 點擊左側目錄頁碼後，收合側邊欄以利全螢幕閱讀
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (isNarrowScreen()) {
+            sidebar.classList.remove('drawer-open');
+          } else {
+            sidebar.classList.add('collapsed');
+            mainContainer.classList.add('full-width');
+          }
+        });
+      });
+
+      // 顯示／隱藏【手寫】筆記
+      handwrittenToggleBtn.addEventListener('click', function () {
+        document.body.classList.toggle('hide-handwritten');
+      });
+
+      // 閱讀進度即時高亮（Scroll Spy）並自動捲動至側邊欄視野內
+      function updateScrollSpy() {
+        const currentScroll = window.scrollY + 110;
+        let activeId = pageBlocks.length > 0 ? pageBlocks[0].id : '';
+
+        pageBlocks.forEach(function (block) {
+          if (currentScroll >= block.offsetTop) {
+            activeId = block.id;
+          }
+        });
+
+        navLinks.forEach(function (link) {
+          const isMatch = link.getAttribute('href') === '#' + activeId;
+          link.classList.toggle('active', isMatch);
+          if (isMatch) {
+            link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollSpy, { passive: true });
+      window.addEventListener('resize', updateScrollSpy, { passive: true });
+      updateScrollSpy();
+    })();
+  </script>
+</body>
+</html>
