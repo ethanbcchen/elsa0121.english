@@ -1,0 +1,3321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英語學習數位筆記（Lesson 5：第 125～129 頁）</title>
+  <style>
+    :root {
+      --primary: #2e6f40;
+      --primary-light: #e8f3eb;
+      --primary-dark: #1f4d2c;
+      --accent: #d97706;
+      --bg-body: #f4f6f5;
+      --bg-card: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border-color: #d1d5db;
+      --handwritten-color: #1d4ed8;
+      --handwritten-bg: #eff6ff;
+      --sidebar-width: 280px;
+      --topbar-height: 56px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* 密碼鎖定遮罩 */
+    #authOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.92);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .auth-box {
+      background: #ffffff;
+      padding: 28px 24px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .auth-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }
+
+    .auth-box p {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .auth-box input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      text-align: center;
+      letter-spacing: 0.2em;
+    }
+
+    .auth-box button {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--primary);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .auth-box button:hover {
+      background: var(--primary-dark);
+    }
+
+    .auth-error {
+      color: #dc2626;
+      font-size: 0.85rem;
+      margin-top: 8px;
+      min-height: 1.2em;
+    }
+
+    /* 1. 頂部控制列 */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-height);
+      background: var(--primary-dark);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .topbar-title {
+      font-weight: 700;
+      font-size: 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-control {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .btn-control:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* 2. 左側固定目錄側邊欄 */
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-height);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: #ffffff;
+      border-right: 1px solid var(--border-color);
+      overflow-y: auto;
+      z-index: 900;
+      transition: transform 0.25s ease;
+      padding: 14px 10px;
+    }
+
+    body.sidebar-collapsed .sidebar {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      padding: 4px 10px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 8px;
+    }
+
+    .page-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page-nav-item {
+      margin-bottom: 4px;
+    }
+
+    .page-nav-link {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      line-height: 1.4;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .page-nav-link:hover {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .page-nav-link.active {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* 主內容區 */
+    .main-wrapper {
+      margin-top: var(--topbar-height);
+      margin-left: var(--sidebar-width);
+      padding: 24px 20px 48px;
+      transition: margin-left 0.25s ease;
+      max-width: 1120px;
+    }
+
+    body.sidebar-collapsed .main-wrapper {
+      margin-left: 0;
+    }
+
+    /* 頁面區塊 */
+    .page-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      scroll-margin-top: calc(var(--topbar-height) + 16px);
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .page-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .page-meta {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* 課次封面與目標 */
+    .lesson-hero {
+      background: linear-gradient(135deg, #eef7f0 0%, #dceee0 100%);
+      border: 1px solid #b7dec0;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .lesson-tag {
+      display: inline-block;
+      background: #4b9c3e;
+      color: #fff;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .lesson-title {
+      margin: 0;
+      font-size: 1.55rem;
+      color: #1c3b24;
+      line-height: 1.3;
+    }
+
+    .box-section {
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      background: #fafafa;
+    }
+
+    .box-section-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 單字總表 */
+    .vocab-overview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .vocab-overview-table th,
+    .vocab-overview-table td {
+      border: 1px solid #d1d5db;
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .vocab-overview-table th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .pos-tag {
+      display: inline-block;
+      background: #4b5563;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-right: 4px;
+      font-weight: 600;
+    }
+
+    .phonetic {
+      color: #4b5563;
+      font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+      font-size: 0.9em;
+    }
+
+    /* 字彙學 Bar 條目卡片 */
+    .section-banner {
+      background: linear-gradient(90deg, #558b2f, #7cb342);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      letter-spacing: 0.05em;
+    }
+
+    .word-entry {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .word-entry-grid {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      border-bottom: 1px dashed #d1d5db;
+    }
+
+    .word-head {
+      background: #f3f7f4;
+      padding: 14px 16px;
+      border-right: 1px solid #e5e7eb;
+    }
+
+    .word-term {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .word-meaning {
+      font-size: 0.92rem;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .word-body {
+      padding: 14px 16px;
+      font-size: 0.94rem;
+    }
+
+    .word-body p,
+    .word-body ul,
+    .word-body ol {
+      margin: 0 0 8px;
+    }
+
+    .word-body ul,
+    .word-body ol {
+      padding-left: 20px;
+    }
+
+    .word-body li {
+      margin-bottom: 4px;
+    }
+
+    .related-badge {
+      display: inline-block;
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+
+    .ex-badge {
+      display: inline-block;
+      background: #059669;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+
+    .practice-box {
+      background: #fffbeb;
+      padding: 12px 16px;
+      font-size: 0.94rem;
+    }
+
+    .practice-badge {
+      display: inline-block;
+      background: #d97706;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
+    .blank-line {
+      display: inline-block;
+      min-width: 110px;
+      border-bottom: 1.5px solid #374151;
+      text-align: center;
+      padding: 0 6px;
+      color: #6b7280;
+      font-size: 0.85rem;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px;
+      font-size: 0.92rem;
+    }
+
+    .mini-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+    }
+
+    .mini-table td:first-child {
+      background: #f1f5f9;
+      font-weight: 600;
+      width: 34%;
+    }
+
+    /* 手寫標記樣式 */
+    .handwritten {
+      display: inline-block;
+      color: var(--handwritten-color);
+      background: var(--handwritten-bg);
+      border: 1px dashed #93c5fd;
+      border-radius: 4px;
+      padding: 0 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    body.hide-handwritten .handwritten {
+      display: none;
+    }
+
+    .blank-status {
+      color: #6b7280;
+      font-style: italic;
+      font-size: 0.86rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 18px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* 窄螢幕自動適應 */
+    @media (max-width: 860px) {
+      .sidebar {
+        transform: translateX(-100%);
+        box-shadow: 4px 0 16px rgba(0, 0, 0, 0.2);
+      }
+
+      body.sidebar-open-mobile .sidebar {
+        transform: translateX(0);
+      }
+
+      .main-wrapper {
+        margin-left: 0;
+        padding: 16px 12px 36px;
+      }
+
+      .word-entry-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .word-head {
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 閱讀密碼鎖定層（密碼：1234） -->
+  <div id="authOverlay">
+    <div class="auth-box">
+      <h2>個人數位筆記驗證</h2>
+      <p>請輸入閱讀密碼以檢視本批轉錄內容</p>
+      <input type="password" id="passwordInput" placeholder="請輸入密碼" autocomplete="off" />
+      <button type="button" id="unlockBtn">解鎖進入</button>
+      <div id="authError" class="auth-error"></div>
+    </div>
+  </div>
+
+  <!-- 1. 頂部控制列（統一 ID） -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebarToggleBtn" class="btn-control" type="button" aria-label="切換目錄側邊欄">☰ 目錄</button>
+      <span class="topbar-title">英語學習數位筆記（Lesson 5：第 125～129 頁）</span>
+    </div>
+    <button id="handwrittenToggleBtn" class="btn-control" type="button">顯示／隱藏【手寫】筆記</button>
+  </header>
+
+  <!-- 2. 左側固定目錄側邊欄 -->
+  <aside id="sidebar" class="sidebar" aria-label="頁碼快速切換導覽">
+    <div class="sidebar-label">Lesson 5 頁碼導覽（125～129 頁）</div>
+    <ul id="pageNavList" class="page-nav-list">
+      <li class="page-nav-item"><a href="#page-125" class="page-nav-link active" data-page="125">第 125 頁｜Lesson 5 學習目標與生字大集合</a></li>
+      <li class="page-nav-item"><a href="#page-126" class="page-nav-link" data-page="126">第 126 頁｜字彙學 Bar（1～4）</a></li>
+      <li class="page-nav-item"><a href="#page-127" class="page-nav-link" data-page="127">第 127 頁｜字彙學 Bar（5～8）</a></li>
+      <li class="page-nav-item"><a href="#page-128" class="page-nav-link" data-page="128">第 128 頁｜字彙學 Bar（9～12）</a></li>
+      <li class="page-nav-item"><a href="#page-129" class="page-nav-link" data-page="129">第 129 頁｜字彙學 Bar（13～18）</a></li>
+      <li class="page-nav-item"><a href="#page-130" class="page-nav-link" data-page="130">第 130 頁｜字彙學 Bar（19～20）與 Try it</a></li>
+      <li class="page-nav-item"><a href="#page-131" class="page-nav-link" data-page="131">第 131 頁｜閱讀學 Bar — Reading 1 原文與中譯</a></li>
+      <li class="page-nav-item"><a href="#page-132" class="page-nav-link" data-page="132">第 132 頁｜Reading 1 句型與片語解析（1～2）</a></li>
+      <li class="page-nav-item"><a href="#page-133" class="page-nav-link" data-page="133">第 133 頁｜Reading 1 句型與片語解析（3～4）</a></li>
+      <li class="page-nav-item"><a href="#page-130" class="page-nav-link" data-page="130">第 130 頁｜字彙學 Bar（19～20）與 Try it</a></li>
+      <li class="page-nav-item"><a href="#page-131" class="page-nav-link" data-page="131">第 131 頁｜閱讀學 Bar — Reading 1 原文與中譯</a></li>
+      <li class="page-nav-item"><a href="#page-132" class="page-nav-link" data-page="132">第 132 頁｜Reading 1 句型與片語解析（1～2）</a></li>
+      <li class="page-nav-item"><a href="#page-133" class="page-nav-link" data-page="133">第 133 頁｜Reading 1 句型與片語解析（3～4）</a></li>
+      <li class="page-nav-item"><a href="#page-134" class="page-nav-link" data-page="134">第 134 頁｜閱讀學Bar：Reading 1 閱讀解析 (5) 與 Try it</a></li>
+      <li class="page-nav-item"><a href="#page-135" class="page-nav-link" data-page="135">第 135 頁｜Reading 2（情境說明、文章架構與插圖）</a></li>
+      <li class="page-nav-item"><a href="#page-136" class="page-nav-link" data-page="136">第 136 頁｜Reading 2 閱讀解析 (1～3)</a></li>
+      <li class="page-nav-item"><a href="#page-137" class="page-nav-link" data-page="137">第 137 頁｜Reading 2 閱讀解析 (4～5)</a></li>
+      <li class="page-nav-item"><a href="#page-138" class="page-nav-link" data-page="138">第 138 頁｜Reading 2 閱讀解析 (6) 與 Try it</a></li>
+      <li class="page-nav-item"><a href="#page-139" class="page-nav-link" data-page="139">第 139 頁｜文法學Bar：1 介系詞片語作後位修飾</a></li>
+      <li class="page-nav-item"><a href="#page-140" class="page-nav-link" data-page="140">第 140 頁｜文法學Bar：1 介系詞片語作後位修飾（續）與 2 認識關係子句</a></li>
+      <li class="page-nav-item"><a href="#page-141" class="page-nav-link" data-page="141">第 141 頁｜文法學Bar：2 認識關係子句（續）與 3 關係子句修飾當受詞的名詞</a></li>
+      <li class="page-nav-item"><a href="#page-142" class="page-nav-link" data-page="142">第 142 頁｜文法學Bar：4 關係子句修飾當主詞的名詞與 5 關係子句的非限定用法</a></li>
+      <li class="page-nav-item"><a href="#page-143" class="page-nav-link" data-page="143">第 143 頁｜文法學Bar：Try it（填充題、依提示作答）</a></li>
+      <li class="page-nav-item"><a href="#page-144" class="page-nav-link" data-page="144">第 144 頁｜考前重點整理（重要片語、文法與句型、本課佳句）</a></li>
+      <li class="page-nav-item"><a href="#page-145" class="page-nav-link" data-page="145">第 145 頁｜段考模擬試題（一、文意字彙；二、字彙選擇；三、語法測驗）</a></li>
+      <li class="page-nav-item"><a href="#page-146" class="page-nav-link" data-page="146">第 146 頁｜段考模擬試題（三、語法測驗 8～15 續；四、完成句子與對話 1～3）</a></li>
+      <li class="page-nav-item"><a href="#page-147" class="page-nav-link" data-page="147">第 147 頁｜段考模擬試題（五、依提示作答 1～5；六、翻譯【A】【B】）</a></li>
+      <li class="page-nav-item"><a href="#page-148" class="page-nav-link" data-page="148">第 148 頁｜段考模擬試題（七、克漏字測驗 1～5；八、閱讀測驗 1～3 題組）</a></li>
+      <li class="page-nav-item"><a href="#page-149" class="page-nav-link" data-page="149">第 149 頁｜段考模擬試題（八、閱讀測驗 1～3 題目續、4～5 題組）</a></li>
+      <li class="page-nav-item"><a href="#page-150" class="page-nav-link" data-page="150">第 150 頁｜閱讀素養 Level Up（克拉 carat 的由來與閱讀測驗 1～3）</a></li>
+    </ul>
+  </aside>
+
+  <!-- 主內容區 -->
+  <main class="main-wrapper">
+
+    <!-- ==================== 第 125 頁 ==================== -->
+    <section id="page-125" class="page-block" data-page="125">
+      <div class="page-header">
+        <span class="page-badge">第 125 頁</span>
+        <span class="page-meta">Lesson 5｜The Amazing Candy That Cleans Your Teeth（學習目標 &amp; 生字大集合）</span>
+      </div>
+
+      <div class="lesson-hero">
+        <span class="lesson-tag">Lesson 5</span>
+        <h1 class="lesson-title">The Amazing Candy That Cleans Your Teeth</h1>
+      </div>
+
+      <div class="box-section">
+        <div class="box-section-title">學習目標</div>
+        <ol style="margin: 0; padding-left: 22px;">
+          <li>學會介系詞片語作後位修飾的結構。</li>
+          <li>學會使用關係代名詞 who、which、that 的主格用法。</li>
+        </ol>
+        <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">［插圖說明：一名戴著毛帽、手持彩色棒棒糖的小孩照片］</p>
+      </div>
+
+      <div class="box-section">
+        <div class="box-section-title">生字大集合</div>
+        <table class="vocab-overview-table">
+          <thead>
+            <tr>
+              <th style="width: 26%;">單字／片語與音標</th>
+              <th style="width: 24%;">詞性與中文解釋</th>
+              <th style="width: 26%;">單字／片語與音標</th>
+              <th style="width: 24%;">詞性與中文解釋</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. foreign <span class="phonetic">[ˋfɔrɪn]</span></td>
+              <td><span class="pos-tag">形</span>外國的</td>
+              <td>15. grown-up <span class="phonetic">[ˋgron͵ʌp]</span></td>
+              <td><span class="pos-tag">名</span>大人；成年人</td>
+            </tr>
+            <tr>
+              <td>2. lollipop <span class="phonetic">[ˋlɑlɪ͵pɑp]</span></td>
+              <td><span class="pos-tag">名</span>棒棒糖</td>
+              <td>16. leader <span class="phonetic">[ˋlidɚ]</span></td>
+              <td><span class="pos-tag">名</span>領導者</td>
+            </tr>
+            <tr>
+              <td>3. pink <span class="phonetic">[pɪŋk]</span></td>
+              <td><span class="pos-tag">名</span>；<span class="pos-tag">形</span>粉紅色（的）</td>
+              <td>17. simple <span class="phonetic">[ˋsɪmpḷ]</span></td>
+              <td><span class="pos-tag">形</span>單純的；簡單的</td>
+            </tr>
+            <tr>
+              <td>4. purple <span class="phonetic">[ˋpɝpḷ]</span></td>
+              <td><span class="pos-tag">名</span>；<span class="pos-tag">形</span>紫色（的）</td>
+              <td>18. repeat <span class="phonetic">[rɪˋpit]</span></td>
+              <td><span class="pos-tag">動</span>重複；複誦</td>
+            </tr>
+            <tr>
+              <td>5. natural <span class="phonetic">[ˋnætʃərəl]</span></td>
+              <td><span class="pos-tag">形</span>天然的</td>
+              <td>19. dentist <span class="phonetic">[ˋdɛntɪst]</span></td>
+              <td><span class="pos-tag">名</span>牙醫</td>
+            </tr>
+            <tr>
+              <td>6. center <span class="phonetic">[ˋsɛntɚ]</span></td>
+              <td><span class="pos-tag">名</span>中心；中央</td>
+              <td>20. knowledge <span class="phonetic">[ˋnɑlɪdʒ]</span></td>
+              <td><span class="pos-tag">名</span>知識</td>
+            </tr>
+            <tr>
+              <td>7. boss <span class="phonetic">[bɔs]</span></td>
+              <td><span class="pos-tag">名</span>老闆</td>
+              <td>21. fail <span class="phonetic">[fel]</span></td>
+              <td><span class="pos-tag">動</span>失敗；不及格</td>
+            </tr>
+            <tr>
+              <td>8. married <span class="phonetic">[ˋmærɪd]</span></td>
+              <td><span class="pos-tag">形</span>已婚的</td>
+              <td>22. deal / dealt with <span class="phonetic">[dil wɪð] / [dɛlt wɪð]</span></td>
+              <td>處理</td>
+            </tr>
+            <tr>
+              <td>9. -sounding <span class="phonetic">[ˋsaʊndɪŋ]</span></td>
+              <td><span class="pos-tag">形</span>聽起來……的</td>
+              <td>23. club <span class="phonetic">[klʌb]</span></td>
+              <td><span class="pos-tag">名</span>社團</td>
+            </tr>
+            <tr>
+              <td>10. have a sweet tooth <span class="phonetic">[hæv ə ͵swit ˋtuθ]</span></td>
+              <td>愛吃甜食</td>
+              <td>24. popcorn <span class="phonetic">[ˋpɑp͵kɔrn]</span></td>
+              <td><span class="pos-tag">名</span>爆米花</td>
+            </tr>
+            <tr>
+              <td>11. rise <span class="phonetic">[raɪz]</span></td>
+              <td><span class="pos-tag">名</span>；<span class="pos-tag">動</span>上漲；升高</td>
+              <td>25. school fair <span class="phonetic">[ˋskul ͵fɛr]</span></td>
+              <td>園遊會</td>
+            </tr>
+            <tr>
+              <td>12. success <span class="phonetic">[səkˋsɛs]</span></td>
+              <td><span class="pos-tag">名</span>成功</td>
+              <td>26. fulfill <span class="phonetic">[fʊlˋfɪl]</span></td>
+              <td><span class="pos-tag">動</span>執行；實踐</td>
+            </tr>
+            <tr>
+              <td>13. mark <span class="phonetic">[mɑrk]</span></td>
+              <td><span class="pos-tag">名</span>目標；標記</td>
+              <td>27. pop <span class="phonetic">[pɑp]</span></td>
+              <td><span class="pos-tag">動</span>爆開</td>
+            </tr>
+            <tr>
+              <td>14. belong to <span class="phonetic">[bəˋlɔŋ tə]</span></td>
+              <td>屬於</td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="blank-status">（本頁無手寫筆記或作答痕跡）</div>
+    </section>
+
+    <!-- ==================== 第 126 頁 ==================== -->
+    <section id="page-126" class="page-block" data-page="126">
+      <div class="page-header">
+        <span class="page-badge">第 126 頁</span>
+        <span class="page-meta">國中英語｜字彙學 Bar（單字 1～4）</span>
+      </div>
+
+      <div class="section-banner">字彙學 Bar</div>
+
+      <!-- 單字 1 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">1. foreign <span class="phonetic">[ˋfɔrɪn]</span></div>
+            <div class="word-meaning"><span class="pos-tag">形</span>外國的</div>
+          </div>
+          <div class="word-body">
+            <p>除了表「外國的」，也可表「異質的；外來的」。</p>
+            <p><span class="related-badge">相關字彙</span> foreigner（外國人）。</p>
+            <p><span class="ex-badge">例</span> We got foreign aid from many countries for this big earthquake.<br />
+            （這次嚴重的地震我們得到來自許多國家的外援。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> Joseph could speak five <span class="blank-line">（原圖空白）</span> languages when he was ten.<br />
+          （Joseph 十歲時就會說五種外語。）
+        </div>
+      </div>
+
+      <!-- 單字 2 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">2. lollipop <span class="phonetic">[ˋlɑlɪ͵pɑp]</span></div>
+            <div class="word-meaning"><span class="pos-tag">名</span>棒棒糖</div>
+            <div class="word-term" style="margin-top: 10px;">popcorn <span class="phonetic">[ˋpɑp͵kɔrn]</span></div>
+            <div class="word-meaning"><span class="pos-tag">名</span>爆米花</div>
+          </div>
+          <div class="word-body">
+            <ol>
+              <li>lollipop 為可數名詞。</li>
+              <li>popcorn 為不可數名詞。「a bag / bowl / tub of popcorn」表「一袋／碗／桶爆米花」。</li>
+            </ol>
+            <p><span class="ex-badge">例</span> (1) Most children like lollipops.<br />
+            （大部分的孩子們都愛棒棒糖。）</p>
+            <p style="padding-left: 28px;">(2) I like the popcorn that is made by my mother.<br />
+            （我喜歡媽媽做的爆米花。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> (1) <span class="blank-line">（原圖空白）</span> usually come in various colors and flavors to attract children.<br />
+          （棒棒糖通常有各種顏色跟口味來吸引孩子。）<br />
+          (2) People often eat <span class="blank-line">（原圖空白）</span> at the movies.<br />
+          （人們看電影時常常吃爆米花。）
+        </div>
+      </div>
+
+      <!-- 單字 3 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">3. pink <span class="phonetic">[pɪŋk]</span></div>
+            <div class="word-meaning"><span class="pos-tag">名</span>；<span class="pos-tag">形</span>粉紅色（的）</div>
+            <div class="word-term" style="margin-top: 10px;">purple <span class="phonetic">[ˋpɝpḷ]</span></div>
+            <div class="word-meaning"><span class="pos-tag">名</span>；<span class="pos-tag">形</span>紫色（的）</div>
+          </div>
+          <div class="word-body">
+            <ol>
+              <li>兩字皆可當名詞或形容詞。</li>
+              <li>「in＋顏色」表「穿著……顏色（的衣服）」。</li>
+            </ol>
+            <p><span class="ex-badge">例</span> (1) Hanna likes warm colors, like orange and pink.<br />
+            （Hanna 喜歡暖色，如橙色和粉紅色。）</p>
+            <p style="padding-left: 28px;">(2) There are a lot of purple flowers in the garden.<br />
+            （花園裡有很多紫色的花。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> Sandy doesn't have any <span class="blank-line">（原圖空白）</span> or <span class="blank-line">（原圖空白）</span> dresses.<br />
+          （Sandy 沒有任何粉紅色或紫色的洋裝。）
+        </div>
+      </div>
+
+      <!-- 單字 4 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">4. natural <span class="phonetic">[ˋnætʃərəl]</span></div>
+            <div class="word-meaning"><span class="pos-tag">形</span>天然的</div>
+          </div>
+          <div class="word-body">
+            <p>可形容事物是「天然的；非人造的」，也可用來形容「（能力）天生的；（特性）固有的」。</p>
+            <p><span class="related-badge">相關字彙</span> nature（大自然）。</p>
+            <p><span class="ex-badge">例</span> Natural resources are limited. We should cherish them.<br />
+            （天然資源是有限的。我們應該要珍惜。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> We all need healthy diets to help our bodies build <span class="blank-line">（原圖空白）</span> defenses.<br />
+          （我們都需要健康飲食來幫助我們的身體建立天然的抵抗力。）
+        </div>
+      </div>
+      <div class="blank-status">（本頁無手寫筆記或作答痕跡）</div>
+    </section>
+
+    <!-- ==================== 第 127 頁 ==================== -->
+    <section id="page-127" class="page-block" data-page="127">
+      <div class="page-header">
+        <span class="page-badge">第 127 頁</span>
+        <span class="page-meta">Lesson 5｜字彙學 Bar（單字 5～8）</span>
+      </div>
+
+      <!-- 單字 5 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">5. center <span class="phonetic">[ˋsɛntɚ]</span></div>
+            <div class="word-meaning"><span class="pos-tag">名</span>中心；中央</div>
+          </div>
+          <div class="word-body">
+            <p>為可數名詞，但常作單數使用，常見用法有：</p>
+            <table class="mini-table">
+              <tbody>
+                <tr>
+                  <td>in the center of...</td>
+                  <td>多用於具體地點，指在某個空間或區域的中央位置。</td>
+                </tr>
+                <tr>
+                  <td>at the center of...</td>
+                  <td>多用於抽象情況或活動，指處於某件事的核心或焦點。</td>
+                </tr>
+              </tbody>
+            </table>
+            <p><span class="ex-badge">例</span> (1) There is a large oak table in the center of Mike's office.<br />
+            （Mike 的辦公室中央有一張很大的橡木桌子。）</p>
+            <p style="padding-left: 28px;">(2) Jeffrey seems to be at the center of the scandal.<br />
+            （Jeffrey 似乎是這個醜聞的中心人物。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> The fountain is <span class="blank-line">（原圖空白）</span> of the square.<br />
+          （噴泉在廣場的中央。）
+        </div>
+      </div>
+
+      <!-- 單字 6 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">6. boss <span class="phonetic">[bɔs]</span></div>
+            <div class="word-meaning"><span class="pos-tag">名</span>老闆</div>
+            <div class="word-term" style="margin-top: 10px;">dentist <span class="phonetic">[ˋdɛntɪst]</span></div>
+            <div class="word-meaning"><span class="pos-tag">名</span>牙醫</div>
+          </div>
+          <div class="word-body">
+            <ol>
+              <li>兩個字皆為可數名詞。</li>
+              <li>boss 的複數形為 bosses，表「老闆；上司；負責人」。</li>
+              <li>go to the dentist / dentist's 表「去牙醫診所（看牙）」。</li>
+            </ol>
+            <p><span class="ex-badge">例</span> (1) Mr. Taylor used to be the boss of a large company.<br />
+            （Taylor 先生曾經是一間大公司的老闆。）</p>
+            <p style="padding-left: 28px;">(2) I'm going to the dentist / dentist's this Friday.<br />
+            （我這星期五要去看牙醫。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> Amber reminded her <span class="blank-line">（原圖空白）</span> that he had an appointment with the <span class="blank-line">（原圖空白）</span>.<br />
+          （Amber 提醒她老闆他和牙醫有約診。）
+        </div>
+      </div>
+
+      <!-- 單字 7 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">7. married <span class="phonetic">[ˋmærɪd]</span></div>
+            <div class="word-meaning"><span class="pos-tag">形</span>已婚的</div>
+          </div>
+          <div class="word-body">
+            <p>為動詞 marry（結婚）的過去分詞當形容詞用，表「已婚的；有配偶的」。</p>
+            <p><span class="ex-badge">例</span> Wesley is married with two kids.<br />
+            （Wesley 已婚，有兩個孩子。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> A: Are you <span class="blank-line">（原圖空白）</span> or single?<br />
+          （你是已婚還是單身？）<br />
+          B: I've been <span class="blank-line">（原圖空白）</span> for two years.<br />
+          （我已經結婚兩年了。）
+        </div>
+      </div>
+
+      <!-- 單字 8 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">8. success <span class="phonetic">[səkˋsɛs]</span></div>
+            <div class="word-meaning"><span class="pos-tag">名</span>成功</div>
+          </div>
+          <div class="word-body">
+            <ol>
+              <li>可作可數及不可數名詞，複數形為 successes。</li>
+              <li>「success in＋N / V-ing」表「在……上成功」。</li>
+            </ol>
+            <p><span class="ex-badge">例</span> Liam's team had success in developing new markets.<br />
+            （Liam 的團隊在開發新市場上取得成功。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> The graduation party was a huge <span class="blank-line">（原圖空白）</span>. It was all thanks to Ms. Huang.<br />
+          （那場畢業派對辦得非常成功。這都要歸功於黃老師。）
+        </div>
+      </div>
+      <div class="blank-status">（本頁無手寫筆記或作答痕跡）</div>
+    </section>
+
+    <!-- ==================== 第 128 頁 ==================== -->
+    <section id="page-128" class="page-block" data-page="128">
+      <div class="page-header">
+        <span class="page-badge">第 128 頁</span>
+        <span class="page-meta">國中英語｜字彙學 Bar（單字 9～12）</span>
+      </div>
+
+      <!-- 單字 9 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">9. mark <span class="phonetic">[mɑrk]</span></div>
+            <div class="word-meaning"><span class="pos-tag">名</span>目標；標記</div>
+          </div>
+          <div class="word-body">
+            <ol>
+              <li>為可數名詞，表「目標；標記；記號；痕跡」。</li>
+              <li>make one's mark 表「變得成功、出名；嶄露頭角；留下深遠的影響」。</li>
+            </ol>
+            <p><span class="ex-badge">例</span> (1) Those marks on the road mean the area will be closed.<br />
+            （路上的那些記號表示該地區將被封閉。）</p>
+            <p style="padding-left: 28px;">(2) There are several dirty marks on my jacket.<br />
+            （我的夾克上有幾個汙漬。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> Jack <span class="blank-line">（原圖空白）</span> as a novelist in the 1980s.<br />
+          （Jack 在一九八〇年代以小說家的身分嶄露頭角。）
+        </div>
+      </div>
+
+      <!-- 單字 10 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">10. belong to <span class="phonetic">[bəˋlɔŋ tə]</span></div>
+            <div class="word-meaning">屬於</div>
+          </div>
+          <div class="word-body">
+            <p>「belong to＋人」表「屬於……；歸……所有」；而「belong to＋團體」則表「是……的一員」。</p>
+            <p><span class="ex-badge">例</span> (1) The ring belongs to my sister, not me.<br />
+            （這個戒指是屬於我姐姐的，不是我。）</p>
+            <p style="padding-left: 28px;">(2) Lewis belongs to the golf club.<br />
+            （Lewis 是這個高爾夫球俱樂部的一員。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> A: Who does this bike <span class="blank-line">（原圖空白）</span>?（這輛腳踏車屬於誰？）<br />
+          B: Oh, that's my brother's.（噢，那是我哥哥的。）
+        </div>
+      </div>
+
+      <!-- 單字 11 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">11. grown-up <span class="phonetic">[ˋgron͵ʌp]</span></div>
+            <div class="word-meaning"><span class="pos-tag">名</span>大人；成年人</div>
+            <div class="word-term" style="margin-top: 10px;">leader <span class="phonetic">[ˋlidɚ]</span></div>
+            <div class="word-meaning"><span class="pos-tag">名</span>領導者</div>
+          </div>
+          <div class="word-body">
+            <ol>
+              <li>grown-up 為可數名詞，複數形為 grown-ups，表「大人；成年人」，尤用於對小孩說話時使用。<br />
+              <span class="related-badge">相關字彙</span> adult（成年人）。</li>
+              <li>leader 為可數名詞，表「領導者；領袖」，或競賽中的「領先者」。</li>
+            </ol>
+            <p><span class="ex-badge">例</span> (1) My parents never treat me like a grown-up though I am 23.<br />
+            （雖然我已經二十三歲了，我父母從不把我當作成年人。）</p>
+            <p style="padding-left: 28px;">(2) As a leader, you have to take responsibility for this case.<br />
+            （身為領導者，你必須為這個案件負責任。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> (1) There should always be at least one <span class="blank-line">（原圖空白）</span> on duty in the playground.<br />
+          （遊樂場應該至少都要有一個大人在值班。）<br />
+          (2) Mr. Robinson is a natural <span class="blank-line">（原圖空白）</span> and has a great influence over politics.<br />
+          （Robinson 先生是個天生的領導者，並在政治上具有很大的影響力。）
+        </div>
+      </div>
+
+      <!-- 單字 12 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">12. simple <span class="phonetic">[ˋsɪmpḷ]</span></div>
+            <div class="word-meaning"><span class="pos-tag">形</span>單純的；簡單的</div>
+          </div>
+          <div class="word-body">
+            <p>「be 動詞＋simple＋to V」表「做……是簡單的」。</p>
+            <p><span class="ex-badge">例</span> My husband and I enjoy our simple life in the country.<br />
+            （我先生和我很享受我們在鄉下的簡單生活。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> Luke said it was <span class="blank-line">（原圖空白）</span> operate the machine.<br />
+          （Luke 說操作這個機器很簡單。）
+        </div>
+      </div>
+      <div class="blank-status">（本頁無手寫筆記或作答痕跡）</div>
+    </section>
+
+    <!-- ==================== 第 129 頁 ==================== -->
+    <section id="page-129" class="page-block" data-page="129">
+      <div class="page-header">
+        <span class="page-badge">第 129 頁</span>
+        <span class="page-meta">Lesson 5｜字彙學 Bar（單字 13～18）</span>
+      </div>
+
+      <!-- 單字 13 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">13. repeat <span class="phonetic">[rɪˋpit]</span></div>
+            <div class="word-meaning"><span class="pos-tag">動</span>重複；複誦</div>
+          </div>
+          <div class="word-body">
+            <p>repeat oneself 表「重複說同樣的事情」。</p>
+            <p><span class="ex-badge">例</span> Ben kept repeating himself during the meeting.<br />
+            （Ben 在會議中一直重複自己說過的話。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> I didn't get your point. Can you <span class="blank-line">（原圖空白）</span> your question?<br />
+          （我沒有聽懂你的重點。你可以重複你的問題嗎？）
+        </div>
+      </div>
+
+      <!-- 單字 14 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">14. knowledge <span class="phonetic">[ˋnɑlɪdʒ]</span></div>
+            <div class="word-meaning"><span class="pos-tag">名</span>知識</div>
+          </div>
+          <div class="word-body">
+            <p>表「獲得」知識的動詞可用 get / gain / acquire。</p>
+            <p><span class="ex-badge">例</span> Students can gain knowledge by reading books.<br />
+            （學生可以透過閱讀書籍獲得知識。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> Sharon gets all her <span class="blank-line">（原圖空白）</span> about coffee from watching YouTube videos.<br />
+          （Sharon 對咖啡的所有知識都是看 YouTube 影片得來的。）
+        </div>
+      </div>
+
+      <!-- 單字 15 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">15. fail <span class="phonetic">[fel]</span></div>
+            <div class="word-meaning"><span class="pos-tag">動</span>失敗；不及格</div>
+          </div>
+          <div class="word-body">
+            <ol>
+              <li>指「失敗；未做到」，也可表「不及格；未通過」。</li>
+              <li>「fail＋to V」表「未能……」。</li>
+            </ol>
+            <p><span class="ex-badge">例</span> Cindy failed to find a job as a fashion designer.<br />
+            （Cindy 未能找到一份時尚設計師的工作。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> Edison <span class="blank-line">（原圖空白）</span> his driving test, but I passed.<br />
+          （Edison 考駕照失敗，但我通過了。）
+        </div>
+      </div>
+
+      <!-- 單字 16 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">16. deal / dealt with <span class="phonetic">[dil wɪð] / [dɛlt wɪð]</span></div>
+            <div class="word-meaning">處理</div>
+          </div>
+          <div class="word-body">
+            <ol>
+              <li>「deal with＋事」表「處理某事／某問題」。</li>
+              <li>「deal with＋人」則表「與某人打交道；對付某人」。</li>
+            </ol>
+            <p><span class="ex-badge">例</span> Tina has got used to dealing with difficult customers.<br />
+            （Tina 已經習慣與難纏的顧客打交道。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> We can't <span class="blank-line">（原圖空白）</span> this problem on our own. Let's ask John for help.<br />
+          （我們無法自己處理這個問題。我們向 John 求助吧。）
+        </div>
+      </div>
+
+      <!-- 單字 17 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">17. club <span class="phonetic">[klʌb]</span></div>
+            <div class="word-meaning"><span class="pos-tag">名</span>社團</div>
+          </div>
+          <div class="word-body">
+            <p>為可數名詞，常搭配動詞 join 表「加入某社團」。</p>
+            <p><span class="ex-badge">例</span> I want to join the movie club with Ed.<br />
+            （我想和 Ed 一起加入電影社。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> Leo doesn't belong to the tennis <span class="blank-line">（原圖空白）</span> now.<br />
+          （Leo 現在不屬於網球社了。）
+        </div>
+      </div>
+
+      <!-- 單字 18 -->
+      <div class="word-entry">
+        <div class="word-entry-grid">
+          <div class="word-head">
+            <div class="word-term">18. school fair <span class="phonetic">[ˋskul ͵fɛr]</span></div>
+            <div class="word-meaning">園遊會</div>
+          </div>
+          <div class="word-body">
+            <p>fair 當名詞時表「市集；露天遊樂會」等，school fair 指在學校舉辦的「園遊會」，其他常見的還有 book fair（書展）、toy fair（玩具展）等。</p>
+            <p><span class="ex-badge">例</span> We'll have fun at the school fair this Saturday.<br />
+            （我們這星期六會在學校園遊會玩得開心。）</p>
+          </div>
+        </div>
+        <div class="practice-box">
+          <span class="practice-badge">練</span> There are many games and activities at the <span class="blank-line">（原圖空白）</span>.<br />
+          （校園園遊會有很多遊戲和活動。）
+        </div>
+      </div>
+      <div class="blank-status">（本頁無手寫筆記或作答痕跡）</div>
+    </section>
+
+    
+
+<!-- ▼▼▼ （第 130～133 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+<!-- ==================== 第 130 頁 ==================== -->
+<section id="page-130" class="page-block" data-page="130">
+  <div class="page-header">
+    <span class="page-badge">第 130 頁</span>
+    <span class="page-meta">國中英語｜字彙學 Bar（單字 19～20）與 Try it</span>
+  </div>
+
+  <!-- 單字 19 -->
+  <div class="word-entry">
+    <div class="word-entry-grid">
+      <div class="word-head">
+        <div class="word-term">19. fulfill <span class="phonetic">[fʊlˋfɪl]</span></div>
+        <div class="word-meaning"><span class="pos-tag">動</span>執行；實踐</div>
+      </div>
+      <div class="word-body">
+        <p>表「執行；實踐；滿足」等。fulfill a goal / dream 表「實踐目標／夢想」，fulfill a need 表「滿足需求」。</p>
+        <p><span class="ex-badge">例</span> Being poor didn't stop Meg from fulfilling her dream of being a lawyer.<br />
+        （貧窮並沒有阻擋 Meg 實踐當律師的夢想。）</p>
+      </div>
+    </div>
+    <div class="practice-box">
+      <span class="practice-badge">練</span> Jennifer is working hard to <span class="blank-line">（原圖空白）</span> her ambition to be a dancer.<br />
+      （Jennifer 正在努力實踐她成為舞者的抱負。）
+    </div>
+  </div>
+
+  <!-- 單字 20 -->
+  <div class="word-entry">
+    <div class="word-entry-grid">
+      <div class="word-head">
+        <div class="word-term">20. pop <span class="phonetic">[pɑp]</span></div>
+        <div class="word-meaning"><span class="pos-tag">動</span>爆開</div>
+      </div>
+      <div class="word-body">
+        <p>表「（使）爆開；（使）發出砰的一聲」，過去式及過去分詞均為 popped。</p>
+        <p><span class="ex-badge">例</span> When I tried to get the cork out of the bottle, it popped.<br />
+        （當我試著拔出瓶塞時，它砰一聲開了。）</p>
+      </div>
+    </div>
+    <div class="practice-box">
+      <span class="practice-badge">練</span> Ray <span class="blank-line">（原圖空白）</span> all the balloons at his birthday party.<br />
+      （Ray 把他生日派對上所有的氣球都弄爆了。）
+    </div>
+  </div>
+
+  <!-- Try it -->
+  <div class="box-section">
+    <div class="box-section-title">Try it</div>
+
+    <p style="font-weight: 700; margin: 8px 0;">一、中翻英</p>
+    <table class="vocab-overview-table" style="margin-bottom: 16px;">
+      <tbody>
+        <tr>
+          <td style="width: 33.3%;">1. 老闆 <span class="blank-line">（原圖空白）</span></td>
+          <td style="width: 33.3%;">2. 爆米花 <span class="blank-line">（原圖空白）</span></td>
+          <td style="width: 33.3%;">3. 知識 <span class="blank-line">（原圖空白）</span></td>
+        </tr>
+        <tr>
+          <td>4. 執行 <span class="blank-line">（原圖空白）</span></td>
+          <td>5. 中心 <span class="blank-line">（原圖空白）</span></td>
+          <td>6. 目標；標記 <span class="blank-line">（原圖空白）</span></td>
+        </tr>
+        <tr>
+          <td>7. 領導者 <span class="blank-line">（原圖空白）</span></td>
+          <td>8. 失敗 <span class="blank-line">（原圖空白）</span></td>
+          <td>9. 粉紅色 <span class="blank-line">（原圖空白）</span></td>
+        </tr>
+        <tr>
+          <td>10. 爆開 <span class="blank-line">（原圖空白）</span></td>
+          <td>11. 社團 <span class="blank-line">（原圖空白）</span></td>
+          <td>12. 紫色 <span class="blank-line">（原圖空白）</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-weight: 700; margin: 8px 0;">二、文意字彙</p>
+    <ol style="margin: 0; padding-left: 22px;">
+      <li>My tooth hurt. I need to go to the d <span class="blank-line">（原圖空白）</span> t right now!</li>
+      <li>Jack isn't single（單身的）. He is m <span class="blank-line">（原圖空白）</span> d. Jill is his wife.</li>
+      <li>Sorry, can you r <span class="blank-line">（原圖空白）</span> t what you just said? I didn't hear you very well.</li>
+      <li>Don't touch those comic books on the desk. They b <span class="blank-line">（原圖空白）</span> g to my sister.</li>
+      <li>The books were written in s <span class="blank-line">（原圖空白）</span> e English. Even kids can read them easily.</li>
+      <li>My job gives me chances to go to f <span class="blank-line">（原圖空白）</span> n countries. I am very happy to be able to go abroad.</li>
+    </ol>
+  </div>
+
+  <div class="blank-status">（本頁無手寫筆記或作答痕跡）</div>
+</section>
+
+<!-- ==================== 第 131 頁 ==================== -->
+<section id="page-131" class="page-block" data-page="131">
+  <div class="page-header">
+    <span class="page-badge">第 131 頁</span>
+    <span class="page-meta">Lesson 5｜閱讀學 Bar — Reading 1 原文與中譯</span>
+  </div>
+
+  <div class="section-banner">閱讀學 Bar</div>
+
+  <div class="box-section">
+    <div class="box-section-title">Reading 1</div>
+    <p style="margin: 0 0 10px;"><strong>【情境說明】</strong><br />
+    你有聽過祖莉棒棒糖（Zollipops）嗎？它們是不含糖分、天然又健康的潔牙棒棒糖。</p>
+    <p style="margin: 0; font-size: 0.85rem; color: #6b7280;">［插圖說明：五位青少年／兒童手持不同顏色棒棒糖的合照］</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px;">
+    <div class="box-section" style="margin-bottom: 0; background: #ffffff;">
+      <div class="box-section-title">Zollipops—For a Healthy Smile!</div>
+      <p>① When Alina Morse's name is brought up, it is very possible that the foreign-sounding word “Zollipops” will also be said. Zollipops are a kind of candy which cleans your teeth. They are lollipops with no sugar in them. ② They are loved by people who have a sweet tooth but still care about the health of their teeth. ③ Although they come in colors like pink, purple, and yellow, they are healthy and natural.</p>
+      <p>Zollipops are made, packaged, and sold by Zolli Candy. The company has made millions of dollars since 2014. ④ Zollipops are sold at thousands of stores in the USA and around the world, and the number is still on the rise.</p>
+      <p style="margin-bottom: 0;">Alina Morse is at the center of it all. She is the boss who owns Zolli Candy. When she was asked to tell people about her Zollipops, she answered, “Amazing. Clean. Smiles.” The three words are truly behind the meaning of Zollipops.<br />
+      What does this boss look like? If you think she might be someone who is a middle-aged married woman, then Alina Morse will surely surprise you.</p>
+    </div>
+
+    <div class="box-section" style="margin-bottom: 0; background: #f9fafb;">
+      <div class="box-section-title">祖莉棒棒糖—為了一個健康的笑容！</div>
+      <p>當提到 Alina Morse 的名字時，很有可能也會說到「祖莉棒棒糖（Zollipops）」這個聽起來像外語的字。祖莉棒棒糖是一種潔牙糖果。它們是不含糖分的棒棒糖。它們深受愛吃甜食但仍在意牙齒健康的人們所喜愛。雖然它們有諸如粉紅色、紫色和黃色等顏色，但它們既健康又天然。</p>
+      <p>祖莉棒棒糖是由祖莉糖果公司製作、包裝和販售的。這間公司自二〇一四年以來已賺進了數百萬美元。祖莉棒棒糖在全美及世界各地數千家商店裡販售，而這個數字仍在攀升中。</p>
+      <p style="margin-bottom: 0;">Alina Morse 是這一切的中心。她就是擁有祖莉糖果公司的老闆。當她被要求向人們介紹她的祖莉棒棒糖時，她回答：「令人驚喜的。潔淨的。笑容。」這三個字正是祖莉棒棒糖背後的涵義。<br />
+      這位老闆是什麼模樣呢？如果你認為她可能是一位中年已婚婦女，那麼 Alina Morse 必定會令你驚訝。</p>
+    </div>
+  </div>
+
+  <div class="blank-status">（本頁無手寫筆記或作答痕跡）</div>
+</section>
+
+<!-- ==================== 第 132 頁 ==================== -->
+<section id="page-132" class="page-block" data-page="132">
+  <div class="page-header">
+    <span class="page-badge">第 132 頁</span>
+    <span class="page-meta">國中英語｜Reading 1 句型與片語解析（1～2）</span>
+  </div>
+
+  <!-- 重點 1 -->
+  <div class="word-entry">
+    <div class="word-body" style="border-bottom: 1px dashed #d1d5db;">
+      <p style="font-weight: 700; color: var(--primary-dark);">① When Alina Morse's name is brought up, it is very possible that the foreign-sounding word “Zollipops” will also be said.<br />
+      （當提到 Alina Morse 的名字時，很有可能也會說到「祖莉棒棒糖（Zollipops）」這個聽起來像外語的字。）</p>
+      <ol>
+        <li>bring up＋名詞＝bring＋名詞／代名詞＋up 表「開始談論……；提出（話題）」，後方可接人或事物。</li>
+        <li>It＋be 動詞＋possible＋（that）＋子句 表「……是有可能的」，it 為虛主詞，用來代替後方 that 子句提及的事物，亦可加入程度副詞修飾形容詞 possible 表達可能性的高低。</li>
+        <li>foreign-sounding 是「形容詞＋現在分詞」組成的複合字，表「聽起來像外語的」。</li>
+      </ol>
+      <p><span class="ex-badge">例</span> (1) Kate just lost her mom. Let's not bring up last night's party in front of her.<br />
+      （Kate 剛失去了她的母親。我們不要在她面前談論昨晚的派對。）</p>
+      <p style="padding-left: 28px; margin-bottom: 0;">(2) It is possible that it will rain tonight.<br />
+      （今晚有可能會下雨。）</p>
+    </div>
+    <div class="practice-box">
+      <span class="practice-badge">練</span> 1. Most people hate to <span class="handwritten">【手寫】bring</span> <span class="blank-line">（原圖空白）</span> <span class="handwritten">【手寫】up</span> their work during the lunch break.<br />
+      （在午休時間，大多數的人都討厭提起他們的工作。）<br />
+      2. <span class="handwritten">【手寫】It</span> is very <span class="handwritten">【手寫】possible</span> <span class="handwritten">【手寫】that</span> James forgot the meeting.<br />
+      （James 很有可能忘了會議。）
+    </div>
+  </div>
+
+  <!-- 重點 2 -->
+  <div class="word-entry">
+    <div class="word-body" style="border-bottom: 1px dashed #d1d5db;">
+      <p style="font-weight: 700; color: var(--primary-dark);">② They are loved by people who have a sweet tooth but still care about the health of their teeth.<br />
+      （它們深受愛吃甜食但仍在意牙齒健康的人們所喜愛。）</p>
+      <ol>
+        <li><strong>have a sweet tooth</strong> 表「愛吃甜食」，動詞 have 須隨主詞或時態作變化，而 a sweet tooth 則保持同一形式。</li>
+        <li><strong>care about</strong>＋名詞／V-ing... 表「在意……；關心……」。</li>
+        <li>用 <strong>所有物＋of＋所有者</strong> 表無生命名詞的所有格。作主詞時，由「所有物」決定動詞單複數。the health of their teeth 表「牙齒的健康」。</li>
+      </ol>
+      <p><span class="ex-badge">例</span> (1) My brother has a sweet tooth. Chocolate and candy are his favorites.<br />
+      （我弟弟愛吃甜食。巧克力和糖果是他的最愛。）</p>
+      <p style="padding-left: 28px;">(2) Kevin never cares about others. He only cares about himself.<br />
+      （Kevin 從來都不關心他人。他只在意他自己。）</p>
+      <p style="padding-left: 28px; margin-bottom: 0;">(3) The cover of the book is dirty because coffee was spilled on it.<br />
+      （這本書的封面很髒，因為咖啡灑在上面了。）</p>
+    </div>
+    <div class="practice-box">
+      <span class="practice-badge">練</span> 1. Many children <span class="handwritten">【手寫】(h)</span> <span class="handwritten">【手寫】have</span> <span class="handwritten">【手寫】a</span> sweet <span class="handwritten">【手寫】tooth</span>.<br />
+      （許多孩子都愛吃甜食。）<br />
+      2. David doesn't <span class="handwritten">【手寫】care</span> <span class="handwritten">【手寫】about</span> <span class="handwritten">【手寫】money</span>. He just wants to be happy.<br />
+      （David 不在意金錢。他只想要快樂。）<br />
+      3. The shape <span class="handwritten">【手寫】of</span> the bottle <span class="blank-line">（原圖空白）</span> special. It looks like Taipei 101.<br />
+      （這個瓶子的形狀很特別。它看起來像臺北 101。）
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 第 133 頁 ==================== -->
+<section id="page-133" class="page-block" data-page="133">
+  <div class="page-header">
+    <span class="page-badge">第 133 頁</span>
+    <span class="page-meta">Lesson 5｜Reading 1 句型與片語解析（3～4）</span>
+  </div>
+
+  <!-- 重點 3 -->
+  <div class="word-entry">
+    <div class="word-body" style="border-bottom: 1px dashed #d1d5db;">
+      <p style="font-weight: 700; color: var(--primary-dark);">③ Although they come in colors like pink, purple, and yellow, they are healthy and natural.<br />
+      （雖然它們有諸如粉紅色、紫色和黃色等顏色，但它們既健康又天然。）</p>
+      <ol>
+        <li>物＋come in＋顏色／尺寸／款式 表「某物具有特定的顏色、尺寸或款式」，常譯為「有……」。</li>
+        <li>like 在此為介系詞，表「例如；諸如」，通常可與 such as 替換，兩者差別為 like 較口語，而 such as 較正式。</li>
+      </ol>
+      <p><span class="ex-badge">例</span> (1) These shirts come in red and green.<br />
+      （這些襯衫有紅色和綠色的。）</p>
+      <p style="padding-left: 28px; margin-bottom: 0;">(2) Carol is scared of some animals like chickens, sparrows, and pigeons.<br />
+      （Carol 害怕一些動物，例如雞、麻雀和鴿子。）</p>
+    </div>
+    <div class="practice-box">
+      <span class="practice-badge">練</span> 1. The skirts also <span class="handwritten">【手寫】come</span> in <span class="blank-line">（原圖空白）</span> medium and large sizes.<br />
+      （這些裙子也有中號和大號的。）<br />
+      2. Remember to bring some snacks <span class="handwritten">【手寫】like</span> bread or cookies for the hiking trip tomorrow.<br />
+      （明天記得為遠足旅行帶一些零食，例如麵包或餅乾。）
+    </div>
+  </div>
+
+  <!-- 重點 4 -->
+  <div class="word-entry">
+    <div class="word-body" style="border-bottom: 1px dashed #d1d5db;">
+      <p style="font-weight: 700; color: var(--primary-dark);">④ Zollipops are sold at thousands of stores in the USA and around the world, and the number is still on the rise.<br />
+      （祖莉棒棒糖在全美及世界各地數千家商店裡販售，而這個數字仍在攀升中。）</p>
+      <ol>
+        <li>thousands of＋複數名詞 表「數以千計的……」，也可用來表達「很多的……」，作此解時，thousand 恆用複數，後方的複數名詞不須加上定冠詞或所有格。</li>
+        <li>the number 指前半句提及的 thousands of stores，即全美和世界各地販售 Zollipops 的商店數量。</li>
+        <li>on the rise 表「在攀升；在增加」，常置於句尾；on the decline 則表「在下跌；在減少」。</li>
+      </ol>
+      <p><span class="ex-badge">例</span> (1) Elsa is often late for class, and she always has thousands of reasons for it.<br />
+      （Elsa 上課經常遲到，並且她總是有很多遲到的理由。）</p>
+      <p style="padding-left: 28px; margin-bottom: 0;">(2) Because of the flu, the demand for face masks is on the rise.<br />
+      （由於流感，對口罩的需求正在上升。）</p>
+    </div>
+    <div class="practice-box">
+      <span class="practice-badge">練</span> 1. It is said that there are <span class="handwritten">【手寫】thousands</span> of <span class="handwritten">【手寫】the</span> <span class="blank-line">（原圖空白）</span> living in the cave.<br />
+      （據說這個洞穴裡住著數以千計的蝙蝠。）<br />
+      2. House prices in Taipei are always <span class="handwritten">【手寫】on</span> the <span class="handwritten">【手寫】rise</span>. It's getting hard to buy one.<br />
+      （臺北的房價總是在上漲。要買一間房子變得困難。）
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 完整 <section> 區塊（第 134 頁） ==================== -->
+  <!-- ▼▼▼ （第 134 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 134 頁 ==================== -->
+  <section id="page-134" class="page-block" data-page="134">
+    <div class="page-header">
+      <span class="page-badge">第 134 頁</span>
+      <span class="page-unit">閱讀學Bar｜Reading 1 閱讀解析 (5) 與 Try it</span>
+    </div>
+
+    <!-- 解析 5 -->
+    <div class="vocab-entry">
+      <div class="vocab-entry-header">
+        <span class="entry-num">5</span>
+        <span>When she was asked to tell people about her Zollipops, she answered, "Amazing. Clean. Smiles."（當她被要求向人們介紹她的祖莉棒棒糖時，她回答：「令人驚喜的。潔淨的。笑容。」）</span>
+      </div>
+      <div class="vocab-entry-body">
+        <ol class="usage-list">
+          <li>ask＋人＋to V 表「要求某人做某事」，本句 she was asked to tell people 為被動用法，省略 by people 以避免和後方的 people 重複，即 she was asked by people to tell people... 的省略用法。</li>
+          <li>tell＋人＋about＋事 表「告訴某人某事；對某人講述某事」。</li>
+        </ol>
+
+        <div class="example-box">
+          <span class="tag-example">例</span>(1) The mayor has been asked to apologize for what he said.
+          <div class="zh-trans">（那位市長已被要求為他所說過的話道歉。）</div>
+          <div style="padding-left: 1.5rem; margin-top: 0.25rem;">(2) Owen told his parents about the problem at school.</div>
+          <div class="zh-trans">（Owen 把學校的問題告訴了父母。）</div>
+        </div>
+
+        <div class="yourturn-box" style="margin-top: 0.65rem;">
+          <div>
+            <span class="tag-yourturn">練</span>1. My parents <span class="blank-line"><span class="handwritten">【手寫】ask</span></span> me <span class="blank-line"><span class="handwritten">【手寫】to</span></span> <span class="blank-line">（原圖空白）</span> my bedroom twice a month.
+            <div class="zh-trans">（我的父母要求我每個月打掃我的臥室兩次。）</div>
+          </div>
+          <div style="margin-top: 0.45rem;">
+            <span style="padding-left: 1.55rem;">2. Please <span class="blank-line"><span class="handwritten">【手寫】tell</span></span> us more <span class="blank-line"><span class="handwritten">【手寫】about</span></span> yourself. How old are you? Where are you from?</span>
+            <div class="zh-trans">（請告訴我們更多關於你自己的事。你幾歲？你來自哪裡？）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Try it -->
+    <div class="section-box">
+      <div class="section-box-title">Try it ▶</div>
+
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">一、引導式翻譯</h3>
+
+      <div style="margin-bottom: 0.85rem;">
+        <div>1. Betty 非常在乎她的成績。</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;">Betty <span class="blank-line">（原圖空白）</span> her grades very much.</div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <div>2. 這件粉紅色大衣只有一個尺寸。</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;">This pink coat only <span class="blank-line">（原圖空白）</span> one size.</div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <div>3. 流感的病例數量仍在增加。</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;">The number of flu cases is still <span class="blank-line">（原圖空白）</span>.</div>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <div>4. 不要在我面前提起 Jason。</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;">Never <span class="blank-line">（原圖空白）</span> Jason in front of me.</div>
+      </div>
+
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">二、語法測驗</h3>
+
+      <div style="margin-bottom: 0.9rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 1. Do you know where I can buy the buttons <span class="blank-line">（原圖空白）</span> the shirt?</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) up</div>
+          <div>(B) of</div>
+          <div>(C) to</div>
+          <div>(D) about</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.9rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 2. The visitors were asked <span class="blank-line">（原圖空白）</span> off their shoes before they went into the temple.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) take</div>
+          <div>(B) took</div>
+          <div>(C) to take</div>
+          <div>(D) taking</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.9rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 3. There are <span class="blank-line">（原圖空白）</span> in the gym cheering for their favorite basketball players.</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(160px, 1fr)); gap: 0.3rem 1.5rem; padding-left: 1.5rem;">
+          <div>(A) thousand of fan</div>
+          <div>(B) thousands of fans</div>
+          <div>(C) thousand of the fan</div>
+          <div>(D) thousands of the fans</div>
+        </div>
+      </div>
+
+      <div>
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 4. Both my sister and my mother <span class="blank-line">（原圖空白）</span>. They eat some cake after dinner every day.</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(160px, 1fr)); gap: 0.3rem 1.5rem; padding-left: 1.5rem;">
+          <div>(A) has sweet teeth</div>
+          <div>(B) have sweet teeth</div>
+          <div>(C) has a sweet tooth</div>
+          <div>(D) have a sweet tooth</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 完整 <section> 區塊（第 135 頁） ==================== -->
+  <!-- ▼▼▼ （第 135 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 135 頁 ==================== -->
+  <section id="page-135" class="page-block" data-page="135">
+    <div class="page-header">
+      <span class="page-badge">第 135 頁</span>
+      <span class="page-unit">Reading 2｜情境說明、雙欄文章與插圖</span>
+    </div>
+
+    <h2 class="vocab-section-title" style="margin-bottom: 1rem;">Reading 2</h2>
+
+    <div class="section-box">
+      <div class="section-box-title">【情境說明】</div>
+      <p style="margin-bottom: 0.85rem;">介紹祖莉棒棒糖創辦人 Alina Morse 的青少年創業背景，以及她透過研究與努力推出產品的歷程。</p>
+
+      <div class="illust-card" style="margin-bottom: 1rem; text-align: left;">
+        <div style="font-weight: 700; color: var(--primary-color); margin-bottom: 0.2rem;">［插圖］</div>
+        <p>一位年輕女性手拿棒棒糖、背景為彩色糖果與圓點圖案的人物照片。</p>
+      </div>
+
+      <table class="vocab-table">
+        <thead>
+          <tr>
+            <th style="width: 50%; text-align: center;">英文段落重點摘要（標記 1～6）</th>
+            <th style="width: 50%; text-align: center;">中文對應段落重點摘要</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>第一段（標記 1）：探討年輕創業家翻轉傳統商業世界，引出青少年企業家（kidpreneurs）概念與 Alina Morse 的例子。</td>
+            <td>對應首段：說明青少年在商業領域嶄露頭角，並點出 Alina Morse 作為代表案例。</td>
+          </tr>
+          <tr>
+            <td>第二段（標記 2）：敘述 Alina 七歲時在銀行拿到棒棒糖後，因父親提醒對牙齒有害而萌生製作有益牙齒棒棒糖的想法。</td>
+            <td>對應次段：描述起心動念與向父親提問的經過。</td>
+          </tr>
+          <tr>
+            <td>第三段（標記 3～4）：說明她持續追問獲得父親支持後，查詢網路資訊並請教牙醫與醫師，經反覆嘗試與多次失敗後成功研發產品並創立公司獲得營收。</td>
+            <td>對應第三段：概述蒐集資料、諮詢專業人士、實驗失敗與不放棄，最終創立公司與取得成果的過程。</td>
+          </tr>
+          <tr>
+            <td>第四段（標記 5～6）：補充商業成功之外的公益行動，包括向全美學校提供有益牙齒的棒棒糖、教導護牙觀念，並作總結。</td>
+            <td>對應末段：概述回饋校園、宣導牙齒保健與總結句意旨。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 完整 <section> 區塊（第 136 頁） ==================== -->
+  <!-- ▼▼▼ （第 136 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 136 頁 ==================== -->
+  <section id="page-136" class="page-block" data-page="136">
+    <div class="page-header">
+      <span class="page-badge">第 136 頁</span>
+      <span class="page-unit">Reading 2｜閱讀解析 (1～3)</span>
+    </div>
+
+    <!-- 解析 1 -->
+    <div class="vocab-entry">
+      <div class="vocab-entry-header">
+        <span class="entry-num">1</span>
+        <span>They are turning a business world which used to belong to grown-ups into a playground for wise and hard-working teenagers.（他們正在將從前屬於大人的企業界轉變成一個給有智慧又勤勉的青少年的專屬遊樂場。）</span>
+      </div>
+      <div class="vocab-entry-body">
+        <ol class="usage-list">
+          <li>turn＋（人事物）＋into＋受詞 表「使（某人事物）變成／成為……」。</li>
+          <li>used to＋原形動詞 表「過去經常……」，用來描述過去的習慣或狀態，現在已不再發生。</li>
+        </ol>
+
+        <div class="example-box">
+          <span class="tag-example">例</span>(1) Suddenly, the magician turned the rabbit into a dove.
+          <div class="zh-trans">（突然地，那位魔術師將一隻兔子變成一隻鴿子。）</div>
+          <div style="padding-left: 1.5rem; margin-top: 0.25rem;">(2) Diana used to drink a cup of coffee before work.</div>
+          <div class="zh-trans">（Diana 過去上班前經常喝一杯咖啡。）</div>
+        </div>
+
+        <div class="yourturn-box" style="margin-top: 0.65rem;">
+          <div>
+            <span class="tag-yourturn">練</span>1. The workers <span class="blank-line"><span class="handwritten">【手寫】turn</span></span> the ruins <span class="blank-line"><span class="handwritten">【手寫】into</span></span> a modern building in only three months.
+            <div class="zh-trans">（工人們僅用了三個月的時間就將這片廢墟變成了一座現代建築。）</div>
+          </div>
+          <div style="margin-top: 0.45rem;">
+            <span style="padding-left: 1.55rem;">2. There <span class="blank-line"><span class="handwritten">【手寫】used</span></span> <span class="blank-line"><span class="handwritten">【手寫】to</span></span> <span class="blank-line"><span class="handwritten">【手寫】many</span></span> many fish in the pond, but now we can only see trash.（池塘裡曾經有很多魚，但是現在我們只能看到垃圾。）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 解析 2 -->
+    <div class="vocab-entry">
+      <div class="vocab-entry-header">
+        <span class="entry-num">2</span>
+        <span>It all started with a simple visit to a bank when Alina was seven.（這一切都始於 Alina 七歲時一次單純的銀行拜訪。）</span>
+      </div>
+      <div class="vocab-entry-body">
+        <ol class="usage-list">
+          <li>start with＋受詞＝begin with＋受詞 表「從……開始」；介系詞 with 表「和……一起；跟隨」。</li>
+          <li>a visit to＋地 表「拜訪某地；參觀某地」，作此解時，visit 為名詞。pay a visit to＋地 表「去某地拜訪／參觀」。</li>
+        </ol>
+
+        <div class="example-box">
+          <span class="tag-example">例</span>(1) Please open your book and turn to page 34. Let's start with Lesson 2 today.
+          <div class="zh-trans">（請打開課本並翻到第 34 頁。我們今天從第二課開始吧。）</div>
+          <div style="padding-left: 1.5rem; margin-top: 0.25rem;">(2) Ricky plans to pay a visit to Sagrada Familia this year.</div>
+          <div class="zh-trans">（Ricky 計畫今年去參觀聖家堂。）</div>
+        </div>
+
+        <div class="yourturn-box" style="margin-top: 0.65rem;">
+          <div>
+            <span class="tag-yourturn">練</span>1. Please introduce yourself. Let's (s)<span class="blank-line"><span class="handwritten">【手寫】start</span></span> <span class="blank-line"><span class="handwritten">【手寫】with</span></span> Eva.
+            <div class="zh-trans">（請自我介紹。我們先從 Eva 開始。）</div>
+          </div>
+          <div style="margin-top: 0.45rem;">
+            <span style="padding-left: 1.55rem;">2. The students learned a lot from their <span class="blank-line"><span class="handwritten">【手寫】visit</span></span> <span class="blank-line"><span class="handwritten">【手寫】to</span></span> the factory.</span>
+            <div class="zh-trans">（學生們從參觀工廠中學到了很多。）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 解析 3 -->
+    <div class="vocab-entry">
+      <div class="vocab-entry-header">
+        <span class="entry-num">3</span>
+        <span>After that, she started making lollipops at home and asked her friends to try them.（在那之後，她開始在家裡製作棒棒糖並請她的朋友們試吃。）</span>
+      </div>
+      <div class="vocab-entry-body">
+        <ol class="usage-list">
+          <li>that 指「Alina 在網路上搜尋資訊並諮詢牙醫與熟知此議題的醫師」這件事情。</li>
+          <li>start＋V-ing / to V 表「開始……；著手……」。</li>
+        </ol>
+
+        <div class="example-box">
+          <span class="tag-example">例</span>The students started chatting / to chat after the teacher left the classroom.
+          <div class="zh-trans">（在老師離開教室後，學生們就開始聊天。）</div>
+        </div>
+
+        <div class="yourturn-box" style="margin-top: 0.65rem;">
+          <div>
+            <span class="tag-yourturn">練</span>There is garbage everywhere on the floor. Let's <span class="blank-line"><span class="handwritten">【手寫】start</span></span> <span class="blank-line"><span class="handwritten">【手寫】cleaning</span></span> up.
+            <div class="zh-trans">（地上到處都是垃圾。我們開始清理吧。）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 完整 <section> 區塊（第 137 頁） ==================== -->
+  <!-- ▼▼▼ （第 137 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 137 頁 ==================== -->
+  <section id="page-137" class="page-block" data-page="137">
+    <div class="page-header">
+      <span class="page-badge">第 137 頁</span>
+      <span class="page-unit">Reading 2｜閱讀解析 (4～5)</span>
+    </div>
+
+    <!-- 解析 4 -->
+    <div class="vocab-entry">
+      <div class="vocab-entry-header">
+        <span class="entry-num">4</span>
+        <span>She set up a candy company, and soon, these sweet and healthy treats brought in millions of dollars!（她設立一間糖果公司，而很快地，這些又甜又健康的零食帶來了數百萬元的收入！）</span>
+      </div>
+      <div class="vocab-entry-body">
+        <ol class="usage-list">
+          <li>set up a(n)＋公司／組織＝start a(n)＋公司／組織 表「設立／創辦一間公司或組織」。</li>
+          <li>bring in＋數額 表「賺取特定數額或利潤」；另外，bring in＋顧客／企業 亦有「吸引某顧客／企業」之意。</li>
+          <li>
+            <table class="vocab-table" style="margin: 0.4rem 0;">
+              <tbody>
+                <tr>
+                  <td style="width: 45%; text-align: center;">millions of＋複數名詞</td>
+                  <td style="width: 55%; text-align: center;">數以百萬計的……；許多的……</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center;">數字＋million＋複數名詞</td>
+                  <td style="text-align: center;">……百萬個……</td>
+                </tr>
+              </tbody>
+            </table>
+          </li>
+        </ol>
+
+        <div class="example-box">
+          <span class="tag-example">例</span>(1) The young man has always dreamed of setting up his own computer company.
+          <div class="zh-trans">（這個年輕人一直夢想著設立自己的電腦公司。）</div>
+          <div style="padding-left: 1.5rem; margin-top: 0.25rem;">(2) The products we sold today brought in two million dollars.</div>
+          <div class="zh-trans">（我們今天賣掉的產品帶來了二百萬元的收入。）</div>
+          <div style="padding-left: 1.5rem; margin-top: 0.25rem;">(3) The house in the countryside only costs three million dollars. It's not expensive.</div>
+          <div class="zh-trans">（鄉村的那間房子只要價三百萬元。它並不貴。）</div>
+        </div>
+
+        <div class="yourturn-box" style="margin-top: 0.65rem;">
+          <div>
+            <span class="tag-yourturn">練</span>1. William <span class="blank-line"><span class="handwritten">【手寫】set</span></span> <span class="blank-line"><span class="handwritten">【手寫】up</span></span> a small business at the age of eighteen.
+            <div class="zh-trans">（William 在 18 歲時創辦了一家小企業。）</div>
+          </div>
+          <div style="margin-top: 0.45rem;">
+            <span style="padding-left: 1.55rem;">2. To <span class="blank-line"><span class="handwritten">【手寫】bring</span></span> <span class="blank-line"><span class="handwritten">【手寫】in</span></span> more customers, we can hand out flyers in front of our store.</span>
+            <div class="zh-trans">（為了吸引更多顧客，我們可以在店門口發傳單。）</div>
+          </div>
+          <div style="margin-top: 0.45rem;">
+            <span style="padding-left: 1.55rem;">3. These factories can make <span class="blank-line"><span class="handwritten">【手寫】millions</span></span> <span class="blank-line"><span class="handwritten">【手寫】of</span></span> <span class="blank-line"><span class="handwritten">【手寫】dolls</span></span> every month.</span>
+            <div class="zh-trans">（這些工廠每個月可以生產數以百萬計的娃娃。）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 解析 5 -->
+    <div class="vocab-entry">
+      <div class="vocab-entry-header">
+        <span class="entry-num">5</span>
+        <span>She gives thousands of her <span class="handwritten">【手寫於上方：有益牙齒】</span>tooth-friendly lollipops to schools and <span class="handwritten">【手寫於上方：教導 (v.)】</span>teaches kids how to care for their teeth.</span>
+      </div>
+      <div class="vocab-entry-body">
+        <div class="zh-trans" style="padding-left: 0; margin-bottom: 0.5rem;">（她贈送了數以千計有益牙齒的棒棒糖給學校，並教導孩子們如何保護牙齒。）</div>
+        <ol class="usage-list">
+          <li>teach＋人＋(how) to V 表「教某人（如何）做……」；teach＋人＋事 則表「教某人某事」。</li>
+          <li>care for＋物 表「保護／保養……」，表達採取某些措施以保持某物處於良好的狀態。</li>
+        </ol>
+
+        <div class="example-box">
+          <span class="tag-example">例</span>(1) My grandma taught me how to make delicious snacks.
+          <div class="zh-trans">（我奶奶教我如何製作美味的點心。）</div>
+          <div style="padding-left: 1.5rem; margin-top: 0.25rem;">(2) The magician is teaching his students some new tricks.</div>
+          <div class="zh-trans">（魔術師正在教他的學生一些新把戲。）</div>
+          <div style="padding-left: 1.5rem; margin-top: 0.25rem;">(3) Dad has a set of golf clubs, but he has no idea how to care for them.</div>
+          <div class="zh-trans">（爸爸有一套高爾夫球桿，但他不知道如何保養它們。）</div>
+        </div>
+
+        <div class="yourturn-box" style="margin-top: 0.65rem;">
+          <div>
+            <span class="tag-yourturn">練</span>1. Frank is good at <span class="blank-line"><span class="handwritten">【手寫】teach</span></span> learners <span class="blank-line"><span class="handwritten">【手寫】how</span></span> <span class="blank-line"><span class="handwritten">【手寫】to</span></span> <span class="blank-line"><span class="handwritten">【手寫】drive</span></span>.
+            <div class="zh-trans">（Frank 擅長教學員如何開車。）</div>
+          </div>
+          <div style="margin-top: 0.45rem;">
+            <span style="padding-left: 1.55rem;">2. We might have to spend some time <span class="blank-line"><span class="handwritten">【手寫】care</span></span> <span class="blank-line"><span class="handwritten">【手寫】for</span></span> the sofa every year.</span>
+            <div class="zh-trans">（我們每年可能都得花一些時間來保養這張沙發。）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 完整 <section> 區塊（第 138 頁） ==================== -->
+  <!-- ▼▼▼ （第 138 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 138 頁 ==================== -->
+  <section id="page-138" class="page-block" data-page="138">
+    <div class="page-header">
+      <span class="page-badge">第 138 頁</span>
+      <span class="page-unit">Reading 2｜閱讀解析 (6) 與 Try it</span>
+    </div>
+
+    <!-- 解析 6 -->
+    <div class="vocab-entry">
+      <div class="vocab-entry-header">
+        <span class="entry-num">6</span>
+        <span>All in all, Zollipops are one sweet deal!（總而言之，祖莉棒棒糖是一門很棒的生意！）</span>
+      </div>
+      <div class="vocab-entry-body">
+        <p style="margin-bottom: 0.5rem;">all in all 表「總的來說；總而言之」，常用於引導對於前述內容的評論。</p>
+
+        <div class="example-box">
+          <span class="tag-example">例</span>Gina is often late for work, but all in all, she is a nice colleague.
+          <div class="zh-trans">（Gina 上班經常遲到，但總的來說，她是個好同事。）</div>
+        </div>
+
+        <div class="yourturn-box" style="margin-top: 0.65rem;">
+          <div>
+            <span class="tag-yourturn">練</span><span class="blank-line"><span class="handwritten">【手寫】All</span></span> <span class="blank-line"><span class="handwritten">【手寫】in</span></span> <span class="blank-line"><span class="handwritten">【手寫】all</span></span>, the novel is really interesting to me.
+            <div class="zh-trans">（總而言之，這本小說對我來說非常有趣。）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Try it -->
+    <div class="section-box">
+      <div class="section-box-title">Try it ▶</div>
+
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">一、引導式翻譯</h3>
+
+      <div style="margin-bottom: 0.85rem;">
+        <div>1. 何不今天去參觀博物館？</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;">Why not pay a <span class="blank-line">（原圖空白）</span> the museum today?</div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <div>2. 故事裡，南瓜變成了馬車。</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;">In the story, the pumpkin <span class="blank-line">（原圖空白）</span> a carriage.</div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <div>3. 總的來說，我認為我們的兒子做得很好。</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;"><span class="blank-line">（原圖空白）</span>, I think our son has done a very good job.</div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <div>4. 這個小吃攤每週可以帶來很多收入。</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;">The food stand can <span class="blank-line">（原圖空白）</span> a lot of income every week.</div>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <div>5. 桌上有好多菜肴。我們從魚開始吃吧。</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;">There are so many dishes on the table. Let's (s)<span class="blank-line">（原圖空白）</span> the fish.</div>
+      </div>
+
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">二、語法測驗</h3>
+
+      <div style="margin-bottom: 0.9rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 1. Hank is nice. He taught me <span class="blank-line">（原圖空白）</span> the guitar for free.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) play</div>
+          <div>(B) played</div>
+          <div>(C) to play</div>
+          <div>(D) playing</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.9rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 2. The guy won <span class="blank-line">（原圖空白）</span> dollars on his own. How lucky he is!</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) two million</div>
+          <div>(B) two millions</div>
+          <div>(C) two million of</div>
+          <div>(D) two millions of</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.9rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 3. Danny works really hard, but he doesn't care <span class="blank-line">（原圖空白）</span> his health at all.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) in</div>
+          <div>(B) to</div>
+          <div>(C) for</div>
+          <div>(D) with</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.9rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 4. You could ask Mrs. Chen <span class="blank-line">（原圖空白）</span> you some advice（建議）. She is a smart woman.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) give</div>
+          <div>(B) gives</div>
+          <div>(C) to give</div>
+          <div>(D) giving</div>
+        </div>
+      </div>
+
+      <div>
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 5. Rita used to <span class="blank-line">（原圖空白）</span> her son to school every day, but now she doesn't do that anymore.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) drive</div>
+          <div>(B) drove</div>
+          <div>(C) driving</div>
+          <div>(D) be driven</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 完整 <section> 區塊（第 139 頁） ==================== -->
+  <!-- ▼▼▼ （第 139 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 139 頁 ==================== -->
+  <section id="page-139" class="page-block" data-page="139">
+    <div class="page-header">
+      <span class="page-badge">第 139 頁</span>
+      <span class="page-unit">文法學Bar｜1 介系詞片語作後位修飾</span>
+    </div>
+
+    <h2 class="vocab-section-title" style="margin-bottom: 1rem;">文法學Bar</h2>
+
+    <div class="vocab-entry">
+      <div class="vocab-entry-header">
+        <span class="entry-num">1</span>
+        <span>介系詞片語作後位修飾</span>
+      </div>
+      <div class="vocab-entry-body">
+        <table class="vocab-table" style="margin-bottom: 0.75rem;">
+          <tbody>
+            <tr>
+              <td style="width: 25%;">I know</td>
+              <td style="width: 35%;">the boy</td>
+              <td style="width: 40%; color: #be185d; font-weight: 600;">in red shorts.</td>
+            </tr>
+            <tr>
+              <td>I need</td>
+              <td>a house</td>
+              <td style="color: #be185d; font-weight: 600;">with four bedrooms.</td>
+            </tr>
+            <tr>
+              <td>We like</td>
+              <td>the cake</td>
+              <td style="color: #be185d; font-weight: 600;">on the table.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="vocab-table" style="margin-bottom: 0.85rem;">
+          <tbody>
+            <tr>
+              <td style="width: 28%;">The woman</td>
+              <td style="width: 42%; color: #be185d; font-weight: 600;">with straight hair</td>
+              <td style="width: 30%;">is my mom.</td>
+            </tr>
+            <tr>
+              <td>The book</td>
+              <td style="color: #be185d; font-weight: 600;">about animals</td>
+              <td>is interesting.</td>
+            </tr>
+            <tr>
+              <td>The popcorn</td>
+              <td style="color: #be185d; font-weight: 600;">in the pot</td>
+              <td>smells good.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ol class="usage-list">
+          <li>介系詞片語是由 介系詞＋名詞 所組成，可當作「形容詞」或「副詞」使用。</li>
+          <li>當作「形容詞」用時，用法為 名詞＋介系詞片語，被修飾的名詞可以是主詞或受詞，此用法稱為「後位修飾」。</li>
+        </ol>
+
+        <div class="example-box" style="margin-bottom: 0.85rem;">
+          <span class="tag-example">例</span>(1) John likes reading <u>under the tree</u>.（John 喜歡在那棵樹下閱讀。）
+          <div class="zh-trans" style="color: var(--text-muted); font-size: 0.9rem;">→ 作副詞用（修飾動詞 reading）</div>
+          <div style="padding-left: 1.55rem; margin-top: 0.35rem;">(2) The books <u>on the bed</u> are about science.（那些在床上的書是關於科學的。）</div>
+          <div class="zh-trans" style="color: var(--text-muted); font-size: 0.9rem; padding-left: 2.8rem;">→ 作形容詞用（修飾當主詞的名詞 The books）</div>
+          <div style="padding-left: 1.55rem; margin-top: 0.35rem;">(3) I need the books <u>under the bed</u>.（我需要床下的那些書。）</div>
+          <div class="zh-trans" style="color: var(--text-muted); font-size: 0.9rem; padding-left: 2.8rem;">→ 作形容詞用（修飾當受詞的名詞 the books）</div>
+        </div>
+
+        <p style="margin-bottom: 0.5rem;">3. 依語意不同會使用不同的介系詞。</p>
+
+        <div style="margin-bottom: 0.45rem; font-weight: 600;">(1) in 的用法：</div>
+        <table class="vocab-table" style="margin-bottom: 0.9rem;">
+          <thead>
+            <tr>
+              <th style="width: 20%;">用法</th>
+              <th style="width: 30%;">介系詞片語舉例</th>
+              <th style="width: 50%;">例句</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>＋衣著</td>
+              <td>in a dress、in jeans</td>
+              <td>The girl in a pink dress is my sister.<br>（那個穿著粉紅色洋裝的女孩是我妹妹。）</td>
+            </tr>
+            <tr>
+              <td>＋位置</td>
+              <td>in the book、in the store</td>
+              <td>The man in the book is crazy.<br>（書中的那個男人很瘋狂。）</td>
+            </tr>
+            <tr>
+              <td>＋時間</td>
+              <td>in May、in the morning</td>
+              <td>Our picnic in May was a lot of fun.<br>（我們五月的野餐非常好玩。）</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-bottom: 0.45rem; font-weight: 600;">(2) with 的用法：</div>
+        <table class="vocab-table">
+          <thead>
+            <tr>
+              <th style="width: 20%;">用法</th>
+              <th style="width: 30%;">介系詞片語舉例</th>
+              <th style="width: 50%;">例句</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>＋飾品</td>
+              <td>with a bell、with glasses</td>
+              <td>The cat with a bell is cute.<br>（那隻戴著鈴鐺的貓很可愛。）</td>
+            </tr>
+            <tr>
+              <td>＋特徵</td>
+              <td>with big eyes</td>
+              <td>I don't know the girl with big eyes.<br>（我不認識那個大眼睛的女孩。）</td>
+            </tr>
+            <tr>
+              <td>＋附件</td>
+              <td>with a pool</td>
+              <td>They are looking for a house with a pool.<br>（他們在找有泳池的房子。）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 完整 <section> 區塊（第 140 頁） ==================== -->
+  <!-- ▼▼▼ （第 140 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 140 頁 ==================== -->
+  <section id="page-140" class="page-block" data-page="140">
+    <div class="page-header">
+      <span class="page-badge">第 140 頁</span>
+      <span class="page-unit">文法學Bar｜1 介系詞片語作後位修飾（續）與 2 認識關係子句</span>
+    </div>
+
+    <div class="vocab-entry">
+      <div class="vocab-entry-body">
+        <div style="margin-bottom: 0.45rem; font-weight: 600;">(3) 其他介系詞</div>
+        <table class="vocab-table" style="margin-bottom: 0.85rem;">
+          <tbody>
+            <tr>
+              <td style="width: 10%; text-align: center; vertical-align: middle;" rowspan="2"><span class="entry-num">1</span></td>
+              <td style="font-weight: 600;">with 或 without 表示「有／無」</td>
+            </tr>
+            <tr>
+              <td>
+                Life without music is boring.<br>
+                <span class="zh-trans" style="padding-left: 0;">（沒有音樂的生活很無聊。）</span>
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: center; vertical-align: middle;" rowspan="2"><span class="entry-num">2</span></td>
+              <td style="font-weight: 600;">about 表示「關於」</td>
+            </tr>
+            <tr>
+              <td>
+                The movie about lions is famous.<br>
+                <span class="zh-trans" style="padding-left: 0;">（那部關於獅子的電影很有名。）</span>
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: center; vertical-align: middle;" rowspan="2"><span class="entry-num">3</span></td>
+              <td style="font-weight: 600;">地方介系詞 on、under、between、at 等</td>
+            </tr>
+            <tr>
+              <td>
+                The dog under the sofa is mine.<br>
+                <span class="zh-trans" style="padding-left: 0;">（那隻在沙發下的狗是我的。）</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="yourturn-box" style="margin-bottom: 1.25rem;">
+          <div style="font-weight: 600; margin-bottom: 0.5rem;">
+            <span class="tag-yourturn">練</span>用介系詞片語合併句子
+          </div>
+
+          <div style="margin-bottom: 0.85rem;">
+            <div>1. {<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">The actress is Rachel.<br>The actress has beautiful black hair.</span></div>
+            <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+          </div>
+
+          <div style="margin-bottom: 0.85rem;">
+            <div>2. {<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">Peter is reading a story.<br>The story is about an old temple.</span></div>
+            <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+          </div>
+
+          <div style="margin-bottom: 0.85rem;">
+            <div>3. {<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">The woman is a math teacher.<br>The woman is wearing jeans.</span></div>
+            <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+          </div>
+
+          <div>
+            <div>4. {<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">The snacks look yummy.<br>The snacks are in the big bowl.</span></div>
+            <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 文法點 2 -->
+    <div class="vocab-entry">
+      <div class="vocab-entry-header">
+        <span class="entry-num">2</span>
+        <span>認識關係子句（關係代名詞當主詞）</span>
+      </div>
+      <div class="vocab-entry-body">
+        <ol class="usage-list">
+          <li>
+            關係子句：
+            <div style="margin-top: 0.25rem;">關係子句是由關係代名詞（who、which、that）引導的子句，因為它用來修飾名詞（先行詞），所以也稱為「形容詞子句」。</div>
+          </li>
+          <li>
+            關係代名詞（簡稱「關代」）：
+            <div style="margin-top: 0.25rem;">關係代名詞會依先行詞的種類而不同。</div>
+            <div style="margin-top: 0.45rem;">(1) 先行詞是「人」，關係代名詞用 who / that。</div>
+            <div class="example-box" style="margin-top: 0.35rem; margin-bottom: 0.55rem;">
+              <span class="tag-example">例</span>The man <span style="color: #be185d; font-weight: 600;">who / that</span> is singing on the stage is my dad.
+              <div style="padding-left: 1.55rem; font-size: 0.85rem; color: var(--text-muted);">先行詞</div>
+              <div class="zh-trans">（那個正在舞臺上唱歌的男人是我爸爸。）</div>
+            </div>
+            <div>(2) 先行詞是「物」，關係代名詞用 which / that。</div>
+            <div class="example-box" style="margin-top: 0.35rem;">
+              <span class="tag-example">例</span>Jack likes the robot <span style="color: #be185d; font-weight: 600;">which / that</span> can fly.
+              <div style="padding-left: 1.55rem; font-size: 0.85rem; color: var(--text-muted);">先行詞</div>
+              <div class="zh-trans">（Jack 喜歡那個會飛的機器人。）</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== 完整 <section> 區塊（第 141 頁） ==================== -->
+  <!-- ▼▼▼ （第 141 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 141 頁 ==================== -->
+  <section id="page-141" class="page-block" data-page="141">
+    <div class="page-header">
+      <span class="page-badge">第 141 頁</span>
+      <span class="page-unit">文法學Bar｜2 認識關係子句（續）與 3 關係子句修飾當受詞的名詞</span>
+    </div>
+
+    <div class="vocab-entry">
+      <div class="vocab-entry-body">
+        <div style="margin-bottom: 0.35rem;">(3) 先行詞是「人＋物」，關係代名詞用 that。</div>
+        <div class="example-box" style="margin-bottom: 0.65rem;">
+          <span class="tag-example">例</span><u>The girl and her dog</u> that are jogging along the river look happy.
+          <div style="padding-left: 1.55rem; font-size: 0.85rem; color: var(--text-muted);">先行詞</div>
+          <div class="zh-trans">（正沿著河慢跑的那女孩和她的狗看起來很開心。）</div>
+        </div>
+
+        <div style="margin-bottom: 0.35rem;">(4) 疑問詞 who / which 已出現在句首時，為避免重複，關係代名詞通常用 that。</div>
+        <div class="example-box" style="margin-bottom: 0.75rem;">
+          <span class="tag-example">例</span>Who is the boy that is waiting outside?
+          <div class="zh-trans">（在外面等待的那個男孩是誰？）</div>
+        </div>
+
+        <p style="margin-bottom: 0.45rem;">3. 和「介系詞片語」一樣，關係子句所修飾的名詞可以是主要子句的主詞或受詞。</p>
+        <div class="example-box" style="margin-bottom: 0.5rem;">
+          <span class="tag-example">例</span>(1) <u>The girls</u> <strong>that are dancing</strong> are my sisters.
+          <div class="zh-trans">（那些正在跳舞的女孩都是我的妹妹。）</div>
+          <div class="zh-trans" style="color: var(--text-muted); font-size: 0.9rem;">→ 形容詞子句修飾主要子句的主詞 The girls</div>
+          <div style="padding-left: 1.55rem; margin-top: 0.35rem;">(2) I don't know <u>the boy</u> <strong>who is reading</strong>.</div>
+          <div class="zh-trans">（我不認識那個正在閱讀的男孩。）</div>
+          <div class="zh-trans" style="color: var(--text-muted); font-size: 0.9rem; padding-left: 2.8rem;">→ 形容詞子句修飾主要子句的受詞 the boy</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 文法點 3 -->
+    <div class="vocab-entry">
+      <div class="vocab-entry-header">
+        <span class="entry-num">3</span>
+        <span>關係子句修飾當受詞的名詞</span>
+      </div>
+      <div class="vocab-entry-body">
+        <table class="vocab-table" style="margin-bottom: 0.75rem;">
+          <tbody>
+            <tr>
+              <td rowspan="4" style="width: 18%; text-align: center; vertical-align: middle; font-weight: 600;">We like</td>
+              <td style="width: 24%;">the girl</td>
+              <td rowspan="2" style="width: 24%; text-align: center; vertical-align: middle; color: #be185d; font-weight: 600;">who / that</td>
+              <td style="width: 34%; color: #be185d; font-weight: 600;">has long hair.</td>
+            </tr>
+            <tr>
+              <td>the girls</td>
+              <td style="color: #be185d; font-weight: 600;">have long hair.</td>
+            </tr>
+            <tr>
+              <td>the book</td>
+              <td rowspan="2" style="text-align: center; vertical-align: middle; color: #be185d; font-weight: 600;">which / that</td>
+              <td style="color: #be185d; font-weight: 600;">is about animals.</td>
+            </tr>
+            <tr>
+              <td>the books</td>
+              <td style="color: #be185d; font-weight: 600;">are about animals.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ol class="usage-list">
+          <li>
+            在本句型中，關係子句放在主要子句的後方，修飾主要子句中的受詞。
+            <div style="margin-top: 0.25rem; font-weight: 600;">句型：主要子句（主詞＋動詞＋受詞）＋關係子句.</div>
+          </li>
+          <li>
+            關係子句中的動詞單複數須根據先行詞的單複數決定。
+            <div style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.65rem 0.85rem; margin-top: 0.45rem;">
+              <div style="padding-left: 5.5rem; font-size: 0.85rem; color: #be185d;">因先行詞為 the girl，關係子句要用單數動詞 has ↓</div>
+              <div>We like the girl { <u>who / that has big eyes.</u> }</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">主要子句   關係子句（修飾 the girl）</div>
+              <div style="padding-left: 5.5rem; font-size: 0.85rem; color: var(--text-muted);">→ who / that 在關係子句中當主詞，代替 the girl</div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="example-box" style="margin-top: 0.65rem; margin-bottom: 0.75rem;">
+          <div>
+            <span class="tag-example">例</span>{<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">We love the movie.（我們喜愛這部電影。）<br>The movie is about bears.（這部電影是關於熊的。）</span>
+          </div>
+          <div style="padding-left: 1.55rem; margin-top: 0.25rem;">→ We love the movie which / that is about bears.</div>
+          <div class="zh-trans">（我們喜愛這部關於熊的電影。）</div>
+        </div>
+
+        <div class="yourturn-box">
+          <div style="font-weight: 600; margin-bottom: 0.5rem;">
+            <span class="tag-yourturn">練</span>完成句子
+          </div>
+
+          <div style="margin-bottom: 0.65rem;">
+            1. We have decided to buy the washing machine <span class="blank-line">（原圖空白）</span> (be) really quiet.
+          </div>
+
+          <div style="margin-bottom: 0.65rem;">
+            2. Shelly is always nice to the boys <span class="blank-line">（原圖空白）</span> (live) next to her now.
+          </div>
+
+          <div>
+            3. The kids are scared of the movie <span class="blank-line">（原圖空白）</span> (have) many monsters.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== 完整 <section> 區塊（第 142 頁） ==================== -->
+  <!-- ▼▼▼ （第 142 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 142 頁 ==================== -->
+  <section id="page-142" class="page-block" data-page="142">
+    <div class="page-header">
+      <span class="page-badge">第 142 頁</span>
+      <span class="page-unit">文法學Bar｜4 關係子句修飾當主詞的名詞與 5 關係子句的非限定用法</span>
+    </div>
+
+    <!-- 文法點 4 -->
+    <div class="vocab-entry">
+      <div class="vocab-entry-header">
+        <span class="entry-num">4</span>
+        <span>關係子句修飾當主詞的名詞</span>
+      </div>
+      <div class="vocab-entry-body">
+        <table class="vocab-table" style="margin-bottom: 0.75rem;">
+          <tbody>
+            <tr>
+              <td style="width: 18%;">The girl</td>
+              <td rowspan="2" style="width: 22%; text-align: center; vertical-align: middle; color: #be185d; font-weight: 600;">who / that</td>
+              <td style="width: 34%; color: #be185d; font-weight: 600;">is studying</td>
+              <td style="width: 26%; color: #be185d; font-weight: 600;">is my cousin.</td>
+            </tr>
+            <tr>
+              <td>The girls</td>
+              <td style="color: #be185d; font-weight: 600;">are practicing together</td>
+              <td style="color: #be185d; font-weight: 600;">love to sing.</td>
+            </tr>
+            <tr>
+              <td>The cat</td>
+              <td rowspan="2" style="text-align: center; vertical-align: middle; color: #be185d; font-weight: 600;">which / that</td>
+              <td style="color: #be185d; font-weight: 600;">has green eyes</td>
+              <td style="color: #be185d; font-weight: 600;">looks cute.</td>
+            </tr>
+            <tr>
+              <td>The cats</td>
+              <td style="color: #be185d; font-weight: 600;">have big ears</td>
+              <td style="color: #be185d; font-weight: 600;">are mine.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ol class="usage-list">
+          <li>
+            在本句型中，關係子句放在主要子句的主詞和動詞之間，修飾主要子句中的主詞。
+            <div style="margin-top: 0.25rem; font-weight: 600;">句型：主要子句（主詞）＋關係子句＋主要子句（動詞）....</div>
+          </li>
+          <li>
+            關係子句的動詞、主要子句的動詞皆須根據主要子句主詞（先行詞）的單複數決定。
+            <div style="background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.65rem 0.85rem; margin-top: 0.45rem;">
+              <div style="display: flex; gap: 1.5rem; font-size: 0.85rem; color: #be185d;">
+                <div>先行詞為 The boy，關係子句<br>中的動詞用單數 is<br>↓</div>
+                <div>主要子句主詞為 The boy，<br>故用單數動詞 looks<br>↓</div>
+              </div>
+              <div>The boy { <u>who / that is playing basketball</u> } looks young.</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">主要子句  關係子句（修飾 The boy）   主要子句</div>
+              <div style="padding-left: 5rem; font-size: 0.85rem; color: var(--text-muted);">→ who / that 在關係子句中當主詞，代替 The boy</div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="example-box" style="margin-top: 0.65rem; margin-bottom: 0.75rem;">
+          <div>
+            <span class="tag-example">例</span>{<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">The girl is nice.（那女孩人很好。）<br>The girl shares cookies with friends.（那女孩和朋友們分享餅乾。）</span>
+          </div>
+          <div style="padding-left: 1.55rem; margin-top: 0.25rem;">→ The girl who / that shares cookies with friends is nice.</div>
+          <div class="zh-trans">（那個和朋友們分享餅乾的女孩人很好。）</div>
+        </div>
+
+        <div class="yourturn-box" style="margin-bottom: 1.25rem;">
+          <div style="font-weight: 600; margin-bottom: 0.5rem;">
+            <span class="tag-yourturn">練</span>完成句子
+          </div>
+
+          <div style="margin-bottom: 0.65rem;">
+            1. The woman <span class="blank-line">（原圖空白）</span> (be) talking on the phone <span class="blank-line">（原圖空白）</span> (be) my cousin.
+          </div>
+
+          <div style="margin-bottom: 0.65rem;">
+            2. The house <span class="blank-line">（原圖空白）</span> (have) four bedrooms <span class="blank-line">（原圖空白）</span> (be) cheaper.
+          </div>
+
+          <div>
+            3. The boy <span class="blank-line">（原圖空白）</span> (practice) for the race every day will win.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 文法點 5 -->
+    <div class="vocab-entry">
+      <div class="vocab-entry-header">
+        <span class="entry-num">5</span>
+        <span>關係子句的非限定用法（補述用法）</span>
+      </div>
+      <div class="vocab-entry-body">
+        <ol class="usage-list">
+          <li>限定用法用來限定先行詞的範圍，屬於必要資訊，為本課重點；非限定用法則用來補充說明先行詞，也稱為「補述用法」。</li>
+          <li>若關係子句在句中時，其前後都須加逗號；若關係子句在句尾時，僅須在其前加逗號。</li>
+          <li>此用法中，關係代名詞 who / which 不可用 that 代替。</li>
+        </ol>
+
+        <div class="example-box" style="margin-top: 0.65rem; margin-bottom: 0.75rem;">
+          <span class="tag-example">例</span>(1) Lisa, who is a mother of three, seldom has her own time.
+          <div class="zh-trans">（Lisa，一位三個孩子的母親，很少有自己的時間。）</div>
+          <div style="padding-left: 1.55rem; margin-top: 0.35rem;">(2) Taipei 101, which was built in 2004, still draws a lot of visitors every year.</div>
+          <div class="zh-trans">（臺北 101，建於 2004 年，每年仍然吸引很多的觀光客。）</div>
+        </div>
+
+        <div class="yourturn-box">
+          <div style="font-weight: 600; margin-bottom: 0.5rem;">
+            <span class="tag-yourturn">練</span>
+          </div>
+
+          <div style="margin-bottom: 0.75rem;">
+            <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 1. Mike <span class="blank-line">（原圖空白）</span> is an English teacher, helps poor people very often.</p>
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+              <div>(A) who</div>
+              <div>(B) , who</div>
+              <div>(C) that</div>
+              <div>(D) , that</div>
+            </div>
+          </div>
+
+          <div>
+            <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 2. Monica plans to visit her aunt <span class="blank-line">（原圖空白）</span> lives in London.</p>
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+              <div>(A) ×</div>
+              <div>(B) which</div>
+              <div>(C) , that</div>
+              <div>(D) , who</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 完整 <section> 區塊（第 143 頁） ==================== -->
+  <!-- ▼▼▼ （第 143 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 143 頁 ==================== -->
+  <section id="page-143" class="page-block" data-page="143">
+    <div class="page-header">
+      <span class="page-badge">第 143 頁</span>
+      <span class="page-unit">文法學Bar｜Try it（填充題、依提示作答）</span>
+    </div>
+
+    <div class="section-box">
+      <div class="section-box-title">Try it ▶</div>
+
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">一、填充題（填入正確的介系詞或關係代名詞）</h3>
+
+      <div style="margin-bottom: 0.75rem;">
+        1. Gary is too young. The book <span class="blank-line">（原圖空白）</span> science is too hard for him.
+      </div>
+
+      <div style="margin-bottom: 0.75rem;">
+        2. Nina and I didn't know the man <span class="blank-line">（原圖空白）</span> glasses.
+      </div>
+
+      <div style="margin-bottom: 0.75rem;">
+        3. The girl <span class="blank-line">（原圖空白）</span> big blue eyes is Alice. She is the smartest girl in my class.
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <div>4. A: Who is the man <span class="blank-line">（原圖空白）</span> is playing with the dogs?</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;">B: Do you mean the one <span class="blank-line">（原圖空白）</span> black? He is Alex.</div>
+      </div>
+
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">二、依提示作答</h3>
+
+      <div style="margin-bottom: 0.95rem;">
+        <div>1. {<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">The woman looks like a movie star.<br>The woman is wearing a white dress.（用介系詞片語合併句子）</span></div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+
+      <div style="margin-bottom: 0.95rem;">
+        <div>2. {<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">The song means a lot to me.<br>The song is about animals.（用介系詞片語合併句子）</span></div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+
+      <div style="margin-bottom: 0.95rem;">
+        <div>3. {<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">The girl is fixing the bicycle.<br>The bicycle was a gift from her grandpa.（用第二句當關係子句合併句子）</span></div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+
+      <div style="margin-bottom: 0.95rem;">
+        <div>4. {<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">The dog is Jason's.<br>The dog can shake hands.（用第二句當關係子句合併句子）</span></div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+
+      <div>
+        <div>5. {<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">Who's the man?<br>The man has long hair.（用介系詞片語合併句子）</span></div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 完整 <section> 區塊（第 144 頁） ==================== -->
+  <!-- ▼▼▼ （第 144 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 144 頁 ==================== -->
+  <section id="page-144" class="page-block" data-page="144">
+    <div class="page-header">
+      <span class="page-badge">第 144 頁</span>
+      <span class="page-unit">考前重點整理｜重要片語、文法與句型、本課佳句</span>
+    </div>
+
+    <h2 class="vocab-section-title" style="margin-bottom: 1rem;">考前重點整理</h2>
+
+    <!-- 一、重要片語與慣用語 -->
+    <div class="section-box" style="margin-bottom: 1rem;">
+      <div class="section-box-title">一、重要片語與慣用語</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(200px, 1fr)); gap: 0.45rem 1.5rem;">
+        <div>1. bring up（提出〈話題〉）</div>
+        <div>2. have a sweet tooth（愛吃甜食）</div>
+        <div>3. on the rise（在攀升；在增加）</div>
+        <div>4. the meaning of...（……的意思；意義）</div>
+        <div>5. make one's mark（嶄露頭角）</div>
+        <div>6. belong to（屬於）</div>
+        <div>7. set up（建立）</div>
+        <div>8. care for（保護；保養）</div>
+      </div>
+    </div>
+
+    <!-- 二、文法與句型 -->
+    <div class="section-box" style="margin-bottom: 1rem;">
+      <div class="section-box-title">二、文法與句型</div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <div style="font-weight: 700; color: var(--primary-color); margin-bottom: 0.35rem;">1. 介系詞片語作後位修飾</div>
+
+        <div style="padding-left: 1rem; margin-bottom: 0.5rem;">
+          <div>(1) in＋衣著／位置／時間</div>
+          <div class="example-box" style="margin-top: 0.25rem;">
+            <span class="tag-example">例</span>The man in brown pants is my uncle.
+            <div class="zh-trans">（那個穿棕色長褲的男人是我叔叔。）</div>
+          </div>
+        </div>
+
+        <div style="padding-left: 1rem; margin-bottom: 0.5rem;">
+          <div>(2) with＋飾品／特徵／附件</div>
+          <div class="example-box" style="margin-top: 0.25rem;">
+            <span class="tag-example">例</span>The dog with a short tail is lovely.
+            <div class="zh-trans">（那隻有著短尾巴的狗很可愛。）</div>
+          </div>
+        </div>
+
+        <div style="padding-left: 1rem;">
+          <div>(3) about＋內容</div>
+          <div class="example-box" style="margin-top: 0.25rem;">
+            <span class="tag-example">例</span>Hugo seldom reads books about science.
+            <div class="zh-trans">（Hugo 很少閱讀關於自然科學的書。）</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-weight: 700; color: var(--primary-color); margin-bottom: 0.35rem;">2. 關係子句：先行詞是人，關係代名詞用 who / that；先行詞是物，用 which / that；先行詞是「人＋物」時，用 that。</div>
+
+        <div style="padding-left: 1rem; margin-bottom: 0.5rem;">
+          <div>(1) 修飾當受詞的名詞：主要子句（主詞＋動詞＋受詞）＋關係子句.</div>
+          <div class="example-box" style="margin-top: 0.25rem;">
+            <span class="tag-example">例</span>Ben likes the girl who sings the best.
+            <div class="zh-trans">（Ben 喜歡那個歌唱得最好的女孩。）</div>
+          </div>
+        </div>
+
+        <div style="padding-left: 1rem;">
+          <div>(2) 修飾當主詞的名詞：主要子句（主詞）＋關係子句＋主要子句（動詞）....</div>
+          <div class="example-box" style="margin-top: 0.25rem;">
+            <span class="tag-example">例</span>The boy and his cat that are in the room look bored.
+            <div class="zh-trans">（在房間裡的那個男孩和他的貓看起來很無聊。）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 三、本課佳句 -->
+    <div class="section-box">
+      <div class="section-box-title">三、本課佳句</div>
+
+      <div style="margin-bottom: 0.65rem;">
+        <div>1. They are loved by people who have a sweet tooth but still care about the health of their teeth.</div>
+        <div class="zh-trans">（它們深受愛吃甜食但仍在意牙齒健康的人們所喜愛。）</div>
+      </div>
+
+      <div style="margin-bottom: 0.65rem;">
+        <div>2. If you think she might be someone who is a middle-aged married woman, then Alina Morse will surely surprise you.</div>
+        <div class="zh-trans">（如果你認為她可能是一位中年已婚婦女，那麼 Alina Morse 必定會令你驚訝。）</div>
+      </div>
+
+      <div style="margin-bottom: 0.65rem;">
+        <div>3. They are turning a business world which used to belong to grown-ups into a playground for wise and hard-working teenagers.</div>
+        <div class="zh-trans">（他們正在將從前屬於大人的企業界轉變成一個給有智慧又勤勉的青少年的專屬遊樂場。）</div>
+      </div>
+
+      <div>
+        <div>4. She set up a candy company, and soon, these sweet and healthy treats brought in millions of dollars!</div>
+        <div class="zh-trans">（她設立一間糖果公司，而很快地，這些又甜又健康的零食帶來了數百萬元的收入！）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 完整 <section> 區塊（第 145 頁） ==================== -->
+  <!-- ▼▼▼ （第 145 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 145 頁 ==================== -->
+  <section id="page-145" class="page-block" data-page="145">
+    <div class="page-header">
+      <span class="page-badge">第 145 頁</span>
+      <span class="page-unit">段考模擬試題｜一、文意字彙；二、字彙選擇；三、語法測驗</span>
+    </div>
+
+    <div class="illust-card" style="margin-bottom: 1rem; text-align: left;">
+      <div style="font-weight: 700; color: var(--primary-color); margin-bottom: 0.2rem;">［插圖］</div>
+      <p>標題橫幅「段考模擬試題」左側搭配建築物／電腦與地球圖示。</p>
+    </div>
+
+    <div class="section-box">
+      <div class="section-box-title">段考模擬試題</div>
+
+      <!-- 一、文意字彙 -->
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">一、文意字彙</h3>
+
+      <div style="display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.65rem;">
+        <span class="blank-line" style="min-width: 72px;">（原圖空白）</span>
+        <span>1. Our hotel is in the city c<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>r, so it's easy to get around.</span>
+      </div>
+
+      <div style="display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.65rem;">
+        <span class="blank-line" style="min-width: 72px;">（原圖空白）</span>
+        <span>2. Although Ray's teeth hurt a lot, he still didn't want to go to the d<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>t.</span>
+      </div>
+
+      <div style="display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.65rem;">
+        <span class="blank-line" style="min-width: 72px;">（原圖空白）</span>
+        <span>3. Hank is a great team l<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>r. He knows how to bring everyone together.</span>
+      </div>
+
+      <div style="display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.65rem;">
+        <span class="blank-line" style="min-width: 72px;">（原圖空白）</span>
+        <span>4. The house used to b<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>g to Sam, but he gave it to his daughter last year.</span>
+      </div>
+
+      <div style="display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 1.25rem;">
+        <span class="blank-line" style="min-width: 72px;">（原圖空白）</span>
+        <span>5. Andy has more k<span class="blank-line" style="min-width: 64px;">（原圖空白）</span>e of Chinese than his friends because he has studied the language for years.</span>
+      </div>
+
+      <!-- 二、字彙選擇 -->
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">二、字彙選擇</h3>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.25rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 1. Emma: Which <span class="blank-line">（原圖空白）</span> language do you want to learn, English or Chinese?</p>
+        <p style="padding-left: 3.2rem; margin-bottom: 0.3rem;">Luis: English. Maybe I'll go study in the UK in the future.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) married</div>
+          <div>(B) purple</div>
+          <div>(C) natural</div>
+          <div>(D) foreign</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 2. The cook tried to keep the dish as <span class="blank-line">（原圖空白）</span> as possible. He didn't use much oil or salt.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) middle</div>
+          <div>(B) natural</div>
+          <div>(C) foreign</div>
+          <div>(D) purple</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 3. The party was not a <span class="blank-line">（原圖空白）</span>. Many people felt bored and even left very early.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) success</div>
+          <div>(B) boss</div>
+          <div>(C) leader</div>
+          <div>(D) club</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 4. Could you please <span class="blank-line">（原圖空白）</span> that? I didn't hear it clearly.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) define</div>
+          <div>(B) fulfill</div>
+          <div>(C) repeat</div>
+          <div>(D) rise</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 5. Nick <span class="blank-line">（原圖空白）</span> to lose weight because he had a sweet tooth and didn't do any exercise.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) failed</div>
+          <div>(B) rose</div>
+          <div>(C) belonged</div>
+          <div>(D) dealt</div>
+        </div>
+      </div>
+
+      <!-- 三、語法測驗 -->
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">三、語法測驗</h3>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 1. The young man <span class="blank-line">（原圖空白）</span> a coat is our new leader. We all like him a lot.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) wears</div>
+          <div>(B) on</div>
+          <div>(C) in</div>
+          <div>(D) of</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 2. The information <span class="blank-line">（原圖空白）</span> was collected by Alex's team is very helpful.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) who</div>
+          <div>(B) ×</div>
+          <div>(C) itself</div>
+          <div>(D) which</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 3. Jane wants to find someone <span class="blank-line">（原圖空白）</span> can speak English well to help her.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) who</div>
+          <div>(B) which</div>
+          <div>(C) when</div>
+          <div>(D) this</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 4. <span class="blank-line">（原圖空白）</span> with long hair are from the USA, not the UK.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) The kid</div>
+          <div>(B) The girls</div>
+          <div>(C) Emily</div>
+          <div>(D) We</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 5. Gary plans to keep a cat. That's why there are so many books <span class="blank-line">（原圖空白）</span> cats on his desk.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) from</div>
+          <div>(B) about</div>
+          <div>(C) in</div>
+          <div>(D) to</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 6. Nick has decided to talk to the girl who <span class="blank-line">（原圖空白）</span> a pink dress.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) in</div>
+          <div>(B) being in</div>
+          <div>(C) wears in</div>
+          <div>(D) is wearing</div>
+        </div>
+      </div>
+
+      <div>
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 7. The girl and her dog <span class="blank-line">（原圖空白）</span> are jumping up and down in the park are cute.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) which</div>
+          <div>(B) what</div>
+          <div>(C) that</div>
+          <div>(D) ×</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 完整 <section> 區塊（第 146 頁） ==================== -->
+  <!-- ▼▼▼ （第 146 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 146 頁 ==================== -->
+  <section id="page-146" class="page-block" data-page="146">
+    <div class="page-header">
+      <span class="page-badge">第 146 頁</span>
+      <span class="page-unit">段考模擬試題｜三、語法測驗（續）；四、完成句子與對話</span>
+    </div>
+
+    <div class="section-box">
+      <!-- 三、語法測驗（續） -->
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">三、語法測驗（續）</h3>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.25rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 8. Shelly: Who's the girl <span class="blank-line">（原圖空白）</span> a big smile in the photo?</p>
+        <p style="padding-left: 3.2rem; margin-bottom: 0.3rem;">Eric: She's my cousin, Amanda.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) with</div>
+          <div>(B) of</div>
+          <div>(C) in</div>
+          <div>(D) about</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 9. It's strange that we haven't got the packages that <span class="blank-line">（原圖空白）</span> over a week ago.</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(160px, 1fr)); gap: 0.3rem 1.5rem; padding-left: 1.5rem;">
+          <div>(A) sent</div>
+          <div>(B) were sent</div>
+          <div>(C) be sent</div>
+          <div>(D) were sending</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 10. <span class="blank-line">（原圖空白）</span> of <span class="blank-line">（原圖空白）</span> come to this art museum every year.</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(160px, 1fr)); gap: 0.3rem 1.5rem; padding-left: 1.5rem;">
+          <div>(A) Million; visitors</div>
+          <div>(B) Millions; visitor</div>
+          <div>(C) Millions; visitors</div>
+          <div>(D) Million; visitor</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 11. We were surprised to learn that the girl <span class="blank-line">（原圖空白）</span> the book comes from the moon.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) on</div>
+          <div>(B) to</div>
+          <div>(C) for</div>
+          <div>(D) in</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 12. My mom likes the apartment <span class="blank-line">（原圖空白）</span> a large kitchen, but it is too expensive for us.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) about</div>
+          <div>(B) in</div>
+          <div>(C) has</div>
+          <div>(D) with</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 13. The company <span class="blank-line">（原圖空白）</span> many activities（活動）that <span class="blank-line">（原圖空白）</span> its workers get closer.</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(160px, 1fr)); gap: 0.3rem 1.5rem; padding-left: 1.5rem;">
+          <div>(A) holds; helps</div>
+          <div>(B) hold; help</div>
+          <div>(C) holds; help</div>
+          <div>(D) holds; helping</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 14. The man that lives next to my grandparents <span class="blank-line">（原圖空白）</span> interesting and kind.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) are</div>
+          <div>(B) is</div>
+          <div>(C) be</div>
+          <div>(D) being</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 15. The old jeans were turned <span class="blank-line">（原圖空白）</span> a fashionable bag by Mia.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) into</div>
+          <div>(B) around</div>
+          <div>(C) for</div>
+          <div>(D) by</div>
+        </div>
+      </div>
+
+      <!-- 四、完成句子與對話 -->
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">四、完成句子與對話</h3>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.25rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 1. Mike: What's wrong? You look worried.</p>
+        <p style="padding-left: 3.2rem; margin-bottom: 0.3rem;">Penny: <span class="blank-line">（原圖空白）</span></p>
+        <div style="display: grid; grid-template-columns: repeat(1, minmax(200px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) I've made my mark in the world.</div>
+          <div>(B) The problem has nothing to do with me.</div>
+          <div>(C) You might be asked to explain it to many people.</div>
+          <div>(D) I still don't know how to deal with the problem.</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.25rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 2. Yvonne: Which one is Willy?</p>
+        <p style="padding-left: 3.2rem; margin-bottom: 0.3rem;">Kate: <span class="blank-line">（原圖空白）</span></p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(160px, 1fr)); gap: 0.3rem 1.5rem; padding-left: 1.5rem;">
+          <div>(A) He used to be my boss.</div>
+          <div>(B) He is the one with glasses.</div>
+          <div>(C) I think he's married.</div>
+          <div>(D) He is wise and hard-working.</div>
+        </div>
+      </div>
+
+      <div>
+        <p style="margin-bottom: 0.25rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 3. Nick: <span class="blank-line">（原圖空白）</span> He is the best writer in the world!</p>
+        <p style="padding-left: 3.2rem; margin-bottom: 0.3rem;">Carl: Are you serious? Most of his books are boring to me.</p>
+        <div style="display: grid; grid-template-columns: repeat(1, minmax(200px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) Do you know the man who doesn't write?</div>
+          <div>(B) I failed to finish reading the book in a week.</div>
+          <div>(C) I bought some books that were on sale yesterday.</div>
+          <div>(D) I've read every book that was written by Martin Moore.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 完整 <section> 區塊（第 147 頁） ==================== -->
+  <!-- ▼▼▼ （第 147 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 147 頁 ==================== -->
+  <section id="page-147" class="page-block" data-page="147">
+    <div class="page-header">
+      <span class="page-badge">第 147 頁</span>
+      <span class="page-unit">段考模擬試題｜五、依提示作答；六、翻譯</span>
+    </div>
+
+    <div class="section-box">
+      <!-- 五、依提示作答 -->
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">五、依提示作答</h3>
+
+      <div style="margin-bottom: 0.95rem;">
+        <div>1. {<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">The boy is my cousin.<br>The boy is wearing a black jacket.（用介系詞片語合併句子）</span></div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+
+      <div style="margin-bottom: 0.95rem;">
+        <div>2. {<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">The man and his dog look happy.<br>The man and his dog are playing with a ball.（用第二句當關係子句合併句子）</span></div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+
+      <div style="margin-bottom: 0.95rem;">
+        <div>3. {<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">Sam was afraid of the dog.<br>The dog has big eyes.（用介系詞片語合併句子）</span></div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+
+      <div style="margin-bottom: 0.95rem;">
+        <div>4. {<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">This is the store.<br>The store only sells natural popcorn.（用第二句當關係子句合併句子）</span></div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <div>5. {<span style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">The engineer is Nick.<br>The engineer fixed the old machine.（用第二句當關係子句合併句子）</span></div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+
+      <!-- 六、翻譯 -->
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">六、翻譯</h3>
+
+      <div style="font-weight: 600; margin-bottom: 0.45rem;">【A】引導式翻譯</div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <div>1. 他們試圖傷害我，因為我是此事件的中心人物。</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;">They tried to hurt me because I was <span class="blank-line">（原圖空白）</span> the <span class="blank-line">（原圖空白）</span> of the event.</div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <div>2. 那些動物從不屬於這間動物園。</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;">Those animals never <span class="blank-line">（原圖空白）</span> the zoo.</div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <div>3. 總而言之，那個產品依然是市面上最節能的。</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;"><span class="blank-line">（原圖空白）</span>, the product is still the most energy-efficient on the market.</div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <div>4. 身為成年人不代表你必須獨自處理所有事情。</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;">Being a grown-up doesn't mean you have to <span class="blank-line">（原圖空白）</span> everything alone.</div>
+      </div>
+
+      <div style="margin-bottom: 1.15rem;">
+        <div>5. 我們都知道 Henry 很愛吃甜食。</div>
+        <div style="padding-left: 1.25rem; margin-top: 0.25rem;">We all know that Henry <span class="blank-line">（原圖空白）</span> a sweet <span class="blank-line">（原圖空白）</span>.</div>
+      </div>
+
+      <div style="font-weight: 600; margin-bottom: 0.45rem;">【B】整句式翻譯</div>
+
+      <div style="margin-bottom: 0.9rem;">
+        <div>1. 那個穿著粉紅色洋裝的女人是我的老闆。（... in...）</div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+
+      <div style="margin-bottom: 0.9rem;">
+        <div>2. 我當時在找那個被 Tom 丟掉的鍋子。</div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+
+      <div style="margin-bottom: 0.9rem;">
+        <div>3. 那個幫助了我實現我的夢想的男人有很多汽車的知識。</div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+
+      <div style="margin-bottom: 0.9rem;">
+        <div>4. 那個男孩一直重複問同樣的問題，直到他終於明白。</div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+
+      <div>
+        <div>5. 我們相信那個看起來很勤勉的青少年可以在世界上嶄露頭角。</div>
+        <div style="margin-top: 0.35rem;"><span class="blank-line" style="width: 100%;">（原圖空白）</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 完整 <section> 區塊（第 148 頁） ==================== -->
+  <!-- ▼▼▼ （第 148 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 148 頁 ==================== -->
+  <section id="page-148" class="page-block" data-page="148">
+    <div class="page-header">
+      <span class="page-badge">第 148 頁</span>
+      <span class="page-unit">段考模擬試題｜七、克漏字測驗；八、閱讀測驗</span>
+    </div>
+
+    <div class="section-box">
+      <!-- 七、克漏字測驗 -->
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">七、克漏字測驗</h3>
+
+      <div style="margin-bottom: 0.5rem;">
+        <span class="entry-num">1～5</span>
+      </div>
+
+      <div class="example-box" style="margin-bottom: 0.65rem;">
+        <p style="margin-bottom: 0.45rem;">Noom is an app <span class="blank-line">1.（原圖空白）</span> helps people keep track of their weight, check what they eat every day, and connect with others who want to do the same. Many apps for losing weight only <span class="blank-line">2.（原圖空白）</span> to stay healthy. Noom is different. It helps people change their eating habits for a long time. By marking foods green, yellow, or red, Noom shows which foods are better and which are worse. It teaches people how to choose more natural foods. At the same time, it talks about why people sometimes fail to follow their eating plan. By using Noom and talking with other members, <span class="blank-line">3.（原圖空白）</span>. Millions <span class="blank-line">4.（原圖空白）</span> people have tried Noom, and the number of people who use it <span class="blank-line">5.（原圖空白）</span> still <span class="blank-line">5.（原圖空白）</span> the rise. Although Noom sounds like a useful app, remember that what matters most is knowing yourself and finding the best plan.</p>
+        <div style="font-size: 0.9rem; color: var(--text-muted); text-align: right;">keep track of 紀錄；追蹤 connect 連結 member 會員</div>
+      </div>
+
+      <div style="margin-bottom: 0.75rem;">
+        <p style="margin-bottom: 0.25rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 1.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) when</div>
+          <div>(B) who</div>
+          <div>(C) it</div>
+          <div>(D) that</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.75rem;">
+        <p style="margin-bottom: 0.25rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 2.</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 0.3rem 1.5rem; padding-left: 1.5rem;">
+          <div>(A) work hard to make their mark</div>
+          <div>(B) ask people not to eat some foods</div>
+          <div>(C) put people in the center of a market</div>
+          <div>(D) explain how to fulfill different plans</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.75rem;">
+        <p style="margin-bottom: 0.25rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 3.</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 0.3rem 1.5rem; padding-left: 1.5rem;">
+          <div>(A) people may fail over and over</div>
+          <div>(B) people will become wise leaders</div>
+          <div>(C) people can deal with their problems better</div>
+          <div>(D) people can get excited about eating</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.75rem;">
+        <p style="margin-bottom: 0.25rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 4.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) of</div>
+          <div>(B) in</div>
+          <div>(C) ×</div>
+          <div>(D) over</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <p style="margin-bottom: 0.25rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 5.</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) is; over</div>
+          <div>(B) are; at</div>
+          <div>(C) is; on</div>
+          <div>(D) are; on</div>
+        </div>
+      </div>
+
+      <!-- 八、閱讀測驗 -->
+      <h3 style="font-size: 1rem; color: var(--primary-color); margin-bottom: 0.65rem;">八、閱讀測驗</h3>
+
+      <div style="margin-bottom: 0.5rem;">
+        <span class="entry-num">1～3</span>
+      </div>
+
+      <div class="example-box">
+        <p style="margin-bottom: 0.3rem;">Michael: Do you see the woman in the white skirt over there?</p>
+        <p style="margin-bottom: 0.3rem; padding-left: 1rem;">Nancy: Yes. She looks young, beautiful, and smart.</p>
+        <p style="margin-bottom: 0.3rem;">Michael: Smart? Are you serious? She is far from smart.</p>
+        <p style="margin-bottom: 0.3rem; padding-left: 1rem;">Nancy: What happened? Who is she?</p>
+        <p style="margin-bottom: 0.3rem;">Michael: Lillian Baker, the new leader of my group. She doesn't have much experience or knowledge about making videos.</p>
+        <p style="margin-bottom: 0.3rem; padding-left: 1rem;">Nancy: Has she ever worked for any companies that make videos?</p>
+        <p style="margin-bottom: 0.3rem;">Michael: I don't know, but it looks like she hasn't. Everyone was happy at first because we hoped she could bring us fresh ideas. But the truth is she has no idea what we are doing. She works hard and gathers a lot of information, but it doesn't help much. Most of the group members can't stand her anymore.</p>
+        <p style="margin-bottom: 0.3rem; padding-left: 1rem;">Nancy: You should tell your supervisor and ask him to fix <u>the problem</u>.</p>
+        <p style="margin-bottom: 0.3rem;">Michael: But he is the one who chose Lillian to be the new group leader.</p>
+        <p style="margin-bottom: 0.3rem; padding-left: 1rem;">Nancy: What's the problem? Maybe he just doesn't know enough about her.</p>
+        <p style="margin-bottom: 0.45rem;">Michael: Let me remind you that my supervisor's name is Noah Baker. To be honest, I believe that's the only reason Lillian became our group leader.</p>
+        <div style="font-size: 0.9rem; color: var(--text-muted); text-align: right;">truth 真相 gather 收集 member 成員 supervisor 主管 remind 提醒</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 完整 <section> 區塊（第 149 頁） ==================== -->
+  <!-- ▼▼▼ （第 149 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 149 頁 ==================== -->
+  <section id="page-149" class="page-block" data-page="149">
+    <div class="page-header">
+      <span class="page-badge">第 149 頁</span>
+      <span class="page-unit">段考模擬試題｜八、閱讀測驗（續）</span>
+    </div>
+
+    <div class="section-box">
+      <!-- 八、閱讀測驗（1～3 題目續） -->
+      <div style="margin-bottom: 0.75rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 1. What is "<u>the problem</u>"?</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 0.3rem 1.5rem; padding-left: 1.5rem;">
+          <div>(A) Michael's group is too stupid.</div>
+          <div>(B) Lillian Baker is not a good leader.</div>
+          <div>(C) Michael wants to be the group leader.</div>
+          <div>(D) Lillian Baker tells many lies.</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.75rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 2. Which is NOT true about Lillian?</p>
+        <div style="display: grid; grid-template-columns: repeat(1, minmax(220px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) She is the new leader of Michael's group.</div>
+          <div>(B) Her group members don't really like her.</div>
+          <div>(C) She is young and able to come up with fresh ideas.</div>
+          <div>(D) She doesn't have much experience of making videos.</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 3. In Michael's eyes, why was Lillian chosen to be his group leader?</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 0.3rem 1.5rem; padding-left: 1.5rem;">
+          <div>(A) She is Noah's relative.</div>
+          <div>(B) She is young and wise.</div>
+          <div>(C) She knows Nancy very well.</div>
+          <div>(D) She is Noah's supervisor.</div>
+        </div>
+      </div>
+
+      <!-- 八、閱讀測驗（4～5 題組） -->
+      <div style="margin-bottom: 0.5rem;">
+        <span class="entry-num">4～5</span>
+      </div>
+
+      <div class="example-box" style="margin-bottom: 0.75rem;">
+        <p style="margin-bottom: 0.45rem;">Hi Aunt Lily,</p>
+        <p style="margin-bottom: 0.45rem; text-indent: 1.5em;">Thank you for the delicious pancakes with different fruits. They tasted great! I shared them with Cathy, and she loved them, too. Do you remember Cathy? She is the girl who visited your flower shop with me last month.</p>
+        <p style="margin-bottom: 0.45rem; text-indent: 1.5em;">After trying them, she came up with an idea about what to sell at the school fair. We want to sell food, but we are not good at cooking. We tried making popcorn and hot dogs, but neither turned out well. Cathy thinks your pancakes will make our stand the most popular at the school fair.</p>
+        <p style="margin-bottom: 0.45rem; text-indent: 1.5em;">So, we are wondering if you can teach us how to make them. The school fair is on November 10, so we still have ten days to prepare. If you can give us a hand, I'll tell Cathy the good news right away.</p>
+        <p style="margin-bottom: 0.25rem;">Best,</p>
+        <p style="margin-bottom: 0.45rem;">Nicole</p>
+        <div style="font-size: 0.9rem; color: var(--text-muted); text-align: right;">neither 兩者皆不 wonder 想知道</div>
+      </div>
+
+      <div style="margin-bottom: 0.75rem;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.3rem;">
+          <span>(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 4. What is the main purpose of the e-mail?</span>
+          <span style="font-size: 0.9rem; color: var(--text-muted);">purpose 目的</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(1, minmax(220px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) To thank Aunt Lily.</div>
+          <div>(B) To ask Aunt Lily for help.</div>
+          <div>(C) To buy flowers from Aunt Lily.</div>
+          <div>(D) To invite Aunt Lily to a school fair.</div>
+        </div>
+      </div>
+
+      <div>
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 5. Which is NOT true?</p>
+        <div style="display: grid; grid-template-columns: repeat(1, minmax(220px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) Aunt Lily is good at making pancakes.</div>
+          <div>(B) Aunt Lily has met Cathy at her store before.</div>
+          <div>(C) Nicole came up with the idea of selling pancakes.</div>
+          <div>(D) Nicole and Cathy have tried to make two kinds of food.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 完整 <section> 區塊（第 150 頁） ==================== -->
+  <!-- ▼▼▼ （第 150 頁）的 <section> 區塊請貼在這裡 ▼▼▼ -->
+
+  <!-- ==================== 第 150 頁 ==================== -->
+  <section id="page-150" class="page-block" data-page="150">
+    <div class="page-header">
+      <span class="page-badge">第 150 頁</span>
+      <span class="page-unit">閱讀素養 Level Up｜克拉 carat 的由來與閱讀測驗 1～3</span>
+    </div>
+
+    <h2 class="vocab-section-title" style="margin-bottom: 1rem;">閱讀素養 Level Up</h2>
+
+    <div class="section-box">
+      <div style="display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 0.75rem;">
+        <div style="flex: 1;">
+          <p style="margin-bottom: 0.65rem; text-indent: 1.5em;">When it comes to weight, units like grams and kilograms are most commonly used, but there are many others. For example, you may have heard of the unit “carat（克拉）” for diamonds. A carat is about 0.2 grams. So, if you weigh 50 kg, you weigh about 250,000 carats. Of course, people don't use carats that way because they are only used for diamonds and other jewelry. However, have you ever thought about where this unit comes from and why it is used for diamonds?</p>
+        </div>
+        <div class="illust-card" style="width: 190px; flex-shrink: 0;">
+          <div style="font-weight: 700; color: var(--primary-color); margin-bottom: 0.2rem;">［插圖］</div>
+          <p>一顆切割完成的鑽石。</p>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 0.5rem;">
+        <div style="flex: 1;">
+          <p style="margin-bottom: 0.5rem; text-indent: 1.5em;">The word “carat” comes from Ceratonia siliqua, the carob tree（長角豆樹）. In the past, people didn't have the measuring units we use today. People believed that all carob seeds had the same weight. So, in the 1570s, businessmen who sold diamonds started to use <u>them</u> to measure the weight of diamonds. In 1907, the General Conference on Weights and Measures（國際度量衡大會）decided to use the carat (ct) as the official unit for diamonds, and many countries agreed to use it. Although we now know that carob seeds do not all weigh the same, the carat is still the most commonly used unit for diamonds and other jewelry.</p>
+        </div>
+        <div class="illust-card" style="width: 190px; flex-shrink: 0;">
+          <div style="font-weight: 700; color: var(--primary-color); margin-bottom: 0.2rem;">［插圖］</div>
+          <p>深色長角豆莢與幾顆種子。</p>
+        </div>
+      </div>
+
+      <div style="font-size: 0.9rem; color: var(--text-muted); text-align: right; margin-bottom: 1rem;">
+        unit 單位 diamond 鑽石 weigh 有……重 jewelry 寶石<br>
+        measure / measuring 計量（的）；測量（的） seed 種子 official 正式的
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.3rem;">
+          <span>(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 1. What does “<u>them</u>” refer to?</span>
+          <span style="font-size: 0.9rem; color: var(--text-muted);">refer to 意指</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(200px, 1fr)); gap: 0.3rem 1.5rem; padding-left: 1.5rem;">
+          <div>(A) Grams and kilograms.</div>
+          <div>(B) The seeds of carob trees.</div>
+          <div>(C) The fruit of carob trees.</div>
+          <div>(D) Different measuring units.</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <p style="margin-bottom: 0.3rem;">(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 2. Why did people start to use the carat as a unit of weight for diamonds?</p>
+        <div style="display: grid; grid-template-columns: repeat(1, minmax(220px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) They often found diamonds near carob trees.</div>
+          <div>(B) They thought grams were not useful for diamonds.</div>
+          <div>(C) They believed every carob seed had the same weight.</div>
+          <div>(D) The General Conference on Weights and Measures told them to use it.</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.3rem;">
+          <span>(<span class="blank-line" style="min-width: 48px;">（原圖空白）</span>) 3. According to the reading, which is NOT true?</span>
+          <span style="font-size: 0.9rem; color: var(--text-muted);">according to 根據</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(1, minmax(220px, 1fr)); gap: 0.3rem 1rem; padding-left: 1.5rem;">
+          <div>(A) Carats are also used for other jewelry.</div>
+          <div>(B) It's correct that every carob seed has the same weight.</div>
+          <div>(C) Many countries use the carat to measure diamonds.</div>
+          <div>(D) One gram is about five carats, and one kilogram is about 5,000 carats.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+<!-- ▲▲▲ 貼到這裡結束 ▲▲▲ -->
+
+    <!-- 批次完整性宣告 -->
+    <footer class="footer-note">
+      第 1 批（第 125～129 頁，共 5 頁）轉錄完畢
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      // 1. 密碼驗證（密碼：1234）
+      const authOverlay = document.getElementById('authOverlay');
+      const passwordInput = document.getElementById('passwordInput');
+      const unlockBtn = document.getElementById('unlockBtn');
+      const authError = document.getElementById('authError');
+
+      function checkPassword() {
+        if (passwordInput.value === '1234') {
+          authOverlay.style.display = 'none';
+          sessionStorage.setItem('notes_unlocked', '1');
+        } else {
+          authError.textContent = '密碼錯誤，請重新輸入。';
+          passwordInput.value = '';
+          passwordInput.focus();
+        }
+      }
+
+      if (sessionStorage.getItem('notes_unlocked') === '1') {
+        authOverlay.style.display = 'none';
+      } else {
+        passwordInput.focus();
+      }
+
+      unlockBtn.addEventListener('click', checkPassword);
+      passwordInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') checkPassword();
+      });
+
+      // 2. 側邊欄收合與窄螢幕自適應
+      const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+      const navLinks = document.querySelectorAll('.page-nav-link');
+
+      function isMobileView() {
+        return window.innerWidth <= 860;
+      }
+
+      sidebarToggleBtn.addEventListener('click', function () {
+        if (isMobileView()) {
+          document.body.classList.toggle('sidebar-open-mobile');
+        } else {
+          document.body.classList.toggle('sidebar-collapsed');
+        }
+      });
+
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (isMobileView()) {
+            document.body.classList.remove('sidebar-open-mobile');
+          } else {
+            document.body.classList.add('sidebar-collapsed');
+          }
+        });
+      });
+
+      // 3. 顯示／隱藏【手寫】筆記切換按鈕
+      const handwrittenToggleBtn = document.getElementById('handwrittenToggleBtn');
+      handwrittenToggleBtn.addEventListener('click', function () {
+        document.body.classList.toggle('hide-handwritten');
+      });
+
+      // 4. Scroll Spy（閱讀進度即時高亮 & 側邊欄自動捲動至視野內）
+      const sections = document.querySelectorAll('.page-block');
+      const sidebar = document.getElementById('sidebar');
+
+      function updateActiveNav() {
+        let currentPage = null;
+        const offset = 120;
+
+        sections.forEach(function (sec) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= offset) {
+            currentPage = sec.getAttribute('data-page');
+          }
+        });
+
+        if (!currentPage && sections.length > 0) {
+          currentPage = sections[0].getAttribute('data-page');
+        }
+
+        navLinks.forEach(function (link) {
+          const isMatch = link.getAttribute('data-page') === currentPage;
+          link.classList.toggle('active', isMatch);
+          if (isMatch && sidebar) {
+            const linkRect = link.getBoundingClientRect();
+            const sideRect = sidebar.getBoundingClientRect();
+            if (linkRect.top < sideRect.top || linkRect.bottom > sideRect.bottom) {
+              link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+    })();
+  </script>
+</body>
+</html>

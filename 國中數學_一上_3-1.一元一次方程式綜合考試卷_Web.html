@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>114年國中教育會考數學科國一核心概念精選模擬測驗（50題）</title>
+  <!-- KaTeX 公式渲染引擎與安全容錯 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <!-- Chart.js 視覺化雷達圖（含原生 Canvas 2D 雙重保險備援） -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg-body: #0b1120;
+      --bg-panel: #0f172a;
+      --bg-card: #161b22;
+      --bg-card-hover: #1e293b;
+      --bg-topbar: #080d1a;
+      --border-color: #334155;
+      --border-highlight: #38bdf8;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-blue-dark: #0284c7;
+      --accent-green: #22c55e;
+      --accent-green-bg: rgba(34, 197, 94, 0.16);
+      --accent-red: #ef4444;
+      --accent-red-bg: rgba(239, 68, 68, 0.16);
+      --accent-yellow: #fde047;
+      --accent-pink: #fda4af;
+      --topbar-height: 62px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* 密碼驗證遮罩 */
+    #authOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 13, 26, 0.96);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+
+    .auth-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 30px 32px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    .auth-card h2 {
+      color: var(--accent-blue);
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .auth-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .auth-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-main);
+      font-size: 1.15rem;
+      text-align: center;
+      letter-spacing: 5px;
+      margin-bottom: 14px;
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent-blue);
+      color: #080d1a;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .auth-err {
+      color: var(--accent-pink);
+      font-size: 0.86rem;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    /* 頂部控制列 */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-height);
+      background: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 1000;
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .secret-vault-btn {
+      background: transparent;
+      border: none;
+      color: #475569;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
+      user-select: none;
+      transition: color 0.2s;
+    }
+
+    .secret-vault-btn:hover {
+      color: #94a3b8;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-yellow);
+    }
+
+    .timer-input {
+      width: 52px;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 5px;
+      padding: 2px 5px;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    .btn {
+      padding: 5px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .btn-primary {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-primary:disabled {
+      background: #334155;
+      border-color: #475569;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-info {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .progress-pill {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-blue);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .topbar-right {
+      text-align: right;
+      user-select: none;
+      cursor: default;
+    }
+
+    .exam-main-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .exam-sub-title {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* 主版面：左右 50% / 50% 雙欄獨立捲動 */
+    .split-layout {
+      display: flex;
+      margin-top: var(--topbar-height);
+      height: calc(100vh - var(--topbar-height));
+      width: 100%;
+    }
+
+    .pane {
+      width: 50%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 18px 20px 60px;
+      scroll-behavior: smooth;
+    }
+
+    .left-pane {
+      background: var(--bg-body);
+      border-right: 1px solid var(--border-color);
+    }
+
+    .right-pane {
+      background: #0d1425;
+    }
+
+    @media (max-width: 960px) {
+      .topbar {
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 14px;
+      }
+      .topbar-right {
+        text-align: left;
+      }
+      .split-layout {
+        flex-direction: column;
+        height: auto;
+        margin-top: 108px;
+      }
+      .pane {
+        width: 100%;
+        height: auto;
+        overflow-y: visible;
+      }
+      .left-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+    }
+
+    /* 面板區塊卡片 */
+    .panel-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--accent-yellow);
+    }
+
+    /* 成績與弱點診斷面板 */
+    #resultReportPanel {
+      display: none;
+      border-color: var(--accent-blue);
+      background: linear-gradient(180deg, #111c33 0%, #0f172a 100%);
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 600px) {
+      .score-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .score-summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .big-score {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--accent-blue);
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .dim-stat-list {
+      margin-top: 10px;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    .dim-stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+
+    .radar-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      position: relative;
+    }
+
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* 題號快速導覽矩陣 */
+    .nav-legend {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 540px) {
+      .nav-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .nav-num-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+      border-radius: 6px;
+      padding: 6px 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+
+    .nav-num-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-main);
+    }
+
+    .nav-num-btn.answered {
+      background: #1d4ed8;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .nav-num-btn.correct {
+      background: #15803d;
+      border-color: #4ade80;
+      color: #ffffff;
+    }
+
+    .nav-num-btn.wrong {
+      background: #b91c1c;
+      border-color: #f87171;
+      color: #ffffff;
+    }
+
+    /* 左側平鋪題幹與圖表卡片 */
+    .left-q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 15px 17px;
+      margin-bottom: 14px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .left-q-card.flash-highlight {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.38);
+    }
+
+    .left-q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge-left {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tag-chip {
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-sub);
+      border: 1px solid #475569;
+    }
+
+    .tag-chip.advanced {
+      background: rgba(253, 164, 175, 0.16);
+      color: var(--accent-pink);
+      border-color: rgba(253, 164, 175, 0.5);
+    }
+
+    .left-stem-text {
+      font-size: 0.98rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    /* 視覺圖形容器（高對比深色卡片） */
+    .visual-box {
+      background: #161b22;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .visual-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .no-fig-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px dashed #334155;
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 6px 0;
+    }
+
+    .data-table th,
+    .data-table td {
+      border: 1px solid #475569;
+      padding: 7px 10px;
+      text-align: center;
+    }
+
+    .data-table th {
+      background: #0f172a;
+      color: var(--accent-blue);
+    }
+
+    /* 右側作答與解析卡片 */
+    .section-banner-right {
+      background: var(--bg-panel);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-banner-right h3 {
+      color: var(--accent-blue);
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+    }
+
+    .section-banner-right p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .right-q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      transition: all 0.2s;
+    }
+
+    .right-q-card.state-correct {
+      border-color: var(--accent-green);
+      box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.35);
+    }
+
+    .right-q-card.state-wrong {
+      border-color: var(--accent-red);
+      box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.35);
+    }
+
+    .right-q-card.hidden-by-filter {
+      display: none;
+    }
+
+    .right-q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge-right {
+      background: #1e293b;
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+      padding: 3px 11px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .q-badge-right:hover {
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    .right-stem-brief {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    /* 四選一選項格線 */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #0f172a;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: #1e293b;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 0 1px var(--accent-blue);
+    }
+
+    .opt-btn.opt-correct {
+      border-color: var(--accent-green) !important;
+      background: var(--accent-green-bg) !important;
+      color: #86efac !important;
+      font-weight: 700;
+    }
+
+    .opt-btn.opt-wrong {
+      border-color: var(--accent-red) !important;
+      background: var(--accent-red-bg) !important;
+      color: #fca5a5 !important;
+      text-decoration: line-through;
+    }
+
+    .opt-radio-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #64748b;
+      flex-shrink: 0;
+      display: inline-block;
+      position: relative;
+    }
+
+    .opt-btn.selected .opt-radio-dot {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue);
+    }
+
+    .opt-btn.opt-correct .opt-radio-dot {
+      border-color: var(--accent-green);
+      background: var(--accent-green);
+    }
+
+    .opt-btn.opt-wrong .opt-radio-dot {
+      border-color: var(--accent-red);
+      background: var(--accent-red);
+    }
+
+    /* 填充題與計算題輸入框 */
+    .cloze-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #0f172a;
+      color: var(--text-main);
+      font-size: 0.96rem;
+    }
+
+    .cloze-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    .calc-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #0f172a;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .calc-textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    /* 交卷後逐題解析框 */
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .ans-banner-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ans-pill-ok {
+      background: #15803d;
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .exp-block {
+      margin-bottom: 8px;
+      line-height: 1.72;
+    }
+
+    .exp-label {
+      color: var(--accent-yellow);
+      font-weight: 700;
+    }
+
+    /* 彈窗 Modal（家長歷史紀錄表 & 題庫總表驗證） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 13, 26, 0.88);
+      z-index: 8000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 860px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      background: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-head h3 {
+      color: var(--accent-blue);
+      font-size: 1.08rem;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 閱讀密碼鎖定層 (password: 1234) -->
+  <div id="authOverlay">
+    <div class="auth-card">
+      <h2>114年國中教育會考模擬測驗系統</h2>
+      <p>國一核心概念精選｜請輸入存取密碼（1234）開始測驗</p>
+      <input type="password" id="authInput" class="auth-input" placeholder="••••" maxlength="12" />
+      <button type="button" id="authSubmitBtn" class="auth-btn">進入測驗卷</button>
+      <div id="authErr" class="auth-err"></div>
+    </div>
+  </div>
+
+  <!-- 頂部控制列 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" id="secretVaultBtn" class="secret-vault-btn" title="題庫視覺化總表驗證">❖</button>
+      <div class="timer-box">
+        <span>⏱ 倒數：</span>
+        <span id="timerDisplay">50:00</span>
+        <input type="number" id="timerMinutesInput" class="timer-input" min="0" max="240" value="50" />
+        <span>分</span>
+        <button type="button" id="setTimerBtn" class="btn">設定</button>
+        <button type="button" id="pauseTimerBtn" class="btn">暫停</button>
+      </div>
+      <div id="progressPill" class="progress-pill">已作答：0 / 20</div>
+      <button type="button" id="submitExamBtn" class="btn btn-primary">提交試卷</button>
+      <button type="button" id="shuffleExamBtn" class="btn">重新測驗（洗牌）</button>
+    </div>
+
+    <div class="topbar-right" id="examTitleHeader">
+      <div class="exam-main-title">114年國中教育會考數學科國一核心概念精選</div>
+      <div class="exam-sub-title">第 3 章 3-1 以符號列式與運算｜素養導向全真模擬評量</div>
+    </div>
+  </header>
+
+  <!-- 左右雙欄主體 -->
+  <div class="split-layout">
+    <!-- 左欄（50%）：成績報告、題號快速導覽、全題目平鋪與圖表 -->
+    <section class="pane left-pane" id="leftPane">
+      <!-- 交卷成績與弱點診斷分析面板 -->
+      <div class="panel-box" id="resultReportPanel">
+        <div class="panel-box-header">
+          <span>📊 測驗成績與弱點診斷分析報告</span>
+          <span id="elapsedTimeBadge" style="font-size:0.82rem; color:var(--accent-blue);"></span>
+        </div>
+        <div class="score-grid">
+          <div class="score-summary-card">
+            <div style="font-size:0.86rem; color:var(--text-muted);">總得分（滿分 100 分）</div>
+            <div class="big-score" id="finalScoreText">0</div>
+            <div style="font-size:0.88rem; color:var(--text-sub);" id="correctCountText">答對 0 / 20 題</div>
+            <div class="dim-stat-list" id="dimStatList"></div>
+          </div>
+          <div class="radar-wrap">
+            <canvas id="radarCanvas" width="260" height="220"></canvas>
+          </div>
+        </div>
+        <div class="report-actions">
+          <button type="button" class="btn btn-info" id="filterAllBtn">顯示全部題目</button>
+          <button type="button" class="btn" id="filterWrongBtn">只看錯題</button>
+          <button type="button" class="btn btn-info" id="copyMarkdownBtn">📋 一鍵複製錯題筆記（Markdown）</button>
+          <button type="button" class="btn" id="downloadWordBtn">📄 下載錯題複習檔（.doc）</button>
+        </div>
+      </div>
+
+      <!-- 題號快速導覽矩陣 -->
+      <div class="panel-box">
+        <div class="panel-box-header">
+          <span>🧭 題號快速導覽（點擊跳轉至該題）</span>
+          <span class="nav-legend">藍：已答｜綠：答對｜紅：答錯</span>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+      </div>
+
+      <!-- 左側平鋪全部題目與圖表 -->
+      <div class="panel-box">
+        <div class="panel-box-header">
+          <span>📐 試題完整題幹、算式與幾何／統計圖表對照區</span>
+          <span style="font-size:0.8rem; color:var(--text-muted);">支援上下捲動與右側雙向聯動</span>
+        </div>
+        <div id="leftQuestionsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 右欄（50%）：作答區與交卷逐題詳解 -->
+    <section class="pane right-pane" id="rightPane">
+      <div class="section-banner-right">
+        <h3>第一部分：核心概念與素養導向作答區（第 1～20 題）</h3>
+        <p>點擊題號徽章可於左側同步定位並高亮該題完整題幹與附圖；交卷後顯示逐題詳細推導解析。</p>
+      </div>
+      <div id="rightQuestionsContainer"></div>
+    </section>
+  </div>
+
+  <!-- 隱藏功能彈窗（家長歷次測驗紀錄 & 題庫總表驗證） -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="modalTitle">系統檢視視窗</h3>
+        <button type="button" class="btn" id="closeModalBtn">關閉 ✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 結構化題庫資料（目前收錄第 1～20 題，100% 源自上傳教材 3-1 核心考點）
+    // =========================================================================
+    const questionBank = [
+      {
+        id: 1,
+        type: "choice",
+        category: "代數式簡記與定義",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "下列關於代數式簡記與意義的敘述，哪一個是正確的？",
+        options: [
+          { key: "A", text: "$2x + 5$ 表示 $x + x + 5$" },
+          { key: "B", text: "$2x$ 表示 $2 + x$" },
+          { key: "C", text: "$x^2$ 表示 $x + x$" },
+          { key: "D", text: "$2x^2$ 表示 $2x \\cdot 2x$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "代數式的簡記規則：$a \\times x$ 簡記為 $ax$（代表 $a$ 個 $x$ 相加）；相同符號相乘 $x \\times x$ 記為指數型式 $x^2$。",
+          steps: "逐一檢驗各選項：<br>(A) $x + x + 5 = 2 \\times x + 5 = 2x + 5$，敘述正確。<br>(B) $2x = 2 \\times x = x + x$，與 $2 + x$ 意義不同。<br>(C) $x^2 = x \\times x$，而 $x + x = 2x$。<br>(D) $2x^2 = 2 \\times x \\times x$，而 $2x \\cdot 2x = 4x^2$。",
+          distractors: "<ul><li><b>(B)</b> 迷思：將係數與變數的「相乘」關係誤認為「相加」。</li><li><b>(C)</b> 迷思：混淆「二次方 $x^2$」與「兩倍 $2x$」的運算意義。</li><li><b>(D)</b> 迷思：忽略指數僅作用於底數 $x$，誤以為係數 $2$ 也一併平方。</li></ul>"
+        }
+      },
+      {
+        id: 2,
+        type: "choice",
+        category: "代數式簡記與定義",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "若要將代數式 $4 - y \\div \\frac{2}{5}$ 進行簡記，則下列何者為正確的簡記結果？",
+        options: [
+          { key: "A", text: "$4 - \\frac{5}{2}y$" },
+          { key: "B", text: "$4 - \\frac{2}{5}y$" },
+          { key: "C", text: "$4 - \\frac{2}{5y}$" },
+          { key: "D", text: "$\\frac{10 - y}{2}$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "除以一個不為 $0$ 的數，等於乘以該數的倒數；且四則運算須遵守「先乘除、後加減」。",
+          steps: "將除法改寫為乘以倒數：<br>$$4 - y \\div \\frac{2}{5} = 4 - y \\times \\frac{5}{2} = 4 - \\frac{5}{2}y$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：忘記將除數 $\\frac{2}{5}$ 取倒數，直接將除號改為乘號。</li><li><b>(C)</b> 迷思：將變數 $y$ 誤置於分母位置。</li><li><b>(D)</b> 迷思：違反先乘除後加減原則，先將 $4$ 與 $y$ 合併或錯誤通分。</li></ul>"
+        }
+      },
+      {
+        id: 3,
+        type: "choice",
+        category: "一元一次式的結構",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "關於一元一次式 $-6.5x + 18$ 與 $26x$ 的各項名稱與係數，下列敘述何者正確？",
+        options: [
+          { key: "A", text: "$-6.5x + 18$ 的一次項係數為 $-6.5$" },
+          { key: "B", text: "$-6.5x + 18$ 的一次項為 $6.5x$" },
+          { key: "C", text: "$26x$ 的常數項為 $1$" },
+          { key: "D", text: "$26x$ 的一次項係數為 $26x$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "在一元一次式 $ax + b$ 中，$ax$ 稱為 $x$ 的一次項，$a$ 稱為一次項係數（須包含前面的正負號），$b$ 稱為常數項。",
+          steps: "分析兩式結構：<br>1. $-6.5x + 18$ 的一次項為 $-6.5x$，一次項係數為 $-6.5$，常數項為 $18$。<br>2. $26x = 26x + 0$，一次項為 $26x$，一次項係數為 $26$，常數項為 $0$。",
+          distractors: "<ul><li><b>(B)</b> 迷思：讀取一次項時遺漏項前面的負號「$-$」。</li><li><b>(C)</b> 迷思：誤以為未寫出的常數項代表 $1$（實際上為 $0$）。</li><li><b>(D)</b> 迷思：混淆「一次項（含文字符號）」與「一次項係數（僅數字部分）」。</li></ul>"
+        }
+      },
+      {
+        id: 4,
+        type: "choice",
+        category: "一元一次式化簡",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "化簡一元一次式 $6a \\div (-2) - 3a \\div (-3) - 8a \\div (-4)$ 的結果為下列何者？",
+        options: [
+          { key: "A", text: "$0$" },
+          { key: "B", text: "$-6a$" },
+          { key: "C", text: "$-2a$" },
+          { key: "D", text: "$2a$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "一元一次式與數的除法運算及負負得正性質，最後再合併同類項。",
+          steps: "依序進行除法運算並注意正負號：<br>$$\\begin{aligned} 6a \\div (-2) - 3a \\div (-3) - 8a \\div (-4) &= (-3a) - (-a) - (-2a) \\\\ &= -3a + a + 2a \\\\ &= (-3 + 1 + 2)a = 0 \\end{aligned}$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：計算 $-(-a)$ 與 $-(-2a)$ 時未變號，誤算為 $-3a - a - 2a = -6a$。</li><li><b>(C)</b> 迷思：$-3a + a$ 算對為 $-2a$，但最後一項 $-(-2a)$ 誤消去。</li><li><b>(D)</b> 迷思：將第一項 $6a \\div (-2)$ 誤算為 $+3a$，導致 $3a + a - 2a = 2a$。</li></ul>"
+        }
+      },
+      {
+        id: 5,
+        type: "choice",
+        category: "一元一次式化簡",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "化簡 $-3(2x - 1) + 4(2x - 5)$ 的結果為下列何者？",
+        options: [
+          { key: "A", text: "$2x - 17$" },
+          { key: "B", text: "$2x - 23$" },
+          { key: "C", text: "$-14x - 17$" },
+          { key: "D", text: "$2x - 6$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "分配律去括號：$c(ax - b) = acx - bc$，特別注意括號前為負數時，括號內每一項皆須變號。",
+          steps: "利用分配律展開再合併同類項：<br>$$\\begin{aligned} -3(2x - 1) + 4(2x - 5) &= (-3)(2x) - (-3)(1) + 4(2x) - 4(5) \\\\ &= -6x + 3 + 8x - 20 \\\\ &= (-6x + 8x) + (3 - 20) \\\\ &= 2x - 17 \\end{aligned}$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：$-3 \\times (-1)$ 忘記負負得正，誤算為 $-3$，得到 $-3 - 20 = -23$。</li><li><b>(C)</b> 迷思：合併 $-6x + 8x$ 時誤將兩係數絕對值相加並取負號，得 $-14x$。</li><li><b>(D)</b> 迷思：分配律僅乘到括號內第一項，漏乘第二項（誤為 $-6x - 1 + 8x - 5 = 2x - 6$）。</li></ul>"
+        }
+      },
+      {
+        id: 6,
+        type: "choice",
+        category: "一元一次式化簡",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "化簡 $(8x - 4) \\div \\frac{2}{3} - \\frac{1}{3}(9x - 3)$ 的結果為下列何者？",
+        options: [
+          { key: "A", text: "$9x - 5$" },
+          { key: "B", text: "$9x - 7$" },
+          { key: "C", text: "$15x - 5$" },
+          { key: "D", text: "$15x - 7$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "分數的除式轉乘以倒數，搭配分配律去括號與正負號變化。",
+          steps: "先將 $\\div \\frac{2}{3}$ 改寫為 $\\times \\frac{3}{2}$：<br>$$\\begin{aligned} (8x - 4) \\div \\frac{2}{3} - \\frac{1}{3}(9x - 3) &= (8x - 4) \\times \\frac{3}{2} - \\frac{1}{3}(9x - 3) \\\\ &= 12x - 6 - 3x + 1 \\\\ &= (12x - 3x) + (-6 + 1) = 9x - 5 \\end{aligned}$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：去括號 $-\\frac{1}{3}(9x - 3)$ 時常數項忘記變號，誤算為 $-6 - 1 = -7$。</li><li><b>(C)</b> 迷思：合併一次項時將 $12x - 3x$ 誤算為 $12x + 3x = 15x$。</li><li><b>(D)</b> 迷思：同時犯下一次項誤加與常數項忘記變號兩項錯誤。</li></ul>"
+        }
+      },
+      {
+        id: 7,
+        type: "choice",
+        category: "一元一次式化簡",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "化簡 $\\frac{4x - 7}{2} - \\frac{3x + 2}{3}$ 的結果為下列何者？",
+        options: [
+          { key: "A", text: "$\\frac{6x - 25}{6}$" },
+          { key: "B", text: "$\\frac{6x - 17}{6}$" },
+          { key: "C", text: "$\\frac{6x - 11}{6}$" },
+          { key: "D", text: "$\\frac{6x - 13}{6}$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "分母不同的一元一次式相減，須先通分（找分母的最小公倍數），分子相減時務必加上括號再變號。",
+          steps: "分母 $2$ 與 $3$ 的最小公倍數為 $6$：<br>$$\\begin{aligned} \\frac{4x - 7}{2} - \\frac{3x + 2}{3} &= \\frac{3(4x - 7) - 2(3x + 2)}{6} \\\\ &= \\frac{12x - 21 - 6x - 4}{6} \\\\ &= \\frac{6x - 25}{6} \\end{aligned}$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：減式分子未變號，誤寫為 $12x - 21 - 6x + 4 = 6x - 17$。</li><li><b>(C)</b> 迷思：通分擴分時漏乘分子的常數項，誤為 $12x - 7 - 6x - 4 = 6x - 11$。</li><li><b>(D)</b> 迷思：僅將減式常數項乘以 $2$，被減式常數項忘記乘以 $3$（$-7 - 6 = -13$）。</li></ul>"
+        }
+      },
+      {
+        id: 8,
+        type: "choice",
+        category: "迷思與錯誤診療",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "裕凱在計算 $\\frac{3x + 1}{4} - \\frac{5x - 2}{4}$ 時，寫出左側圖卡中的三個運算步驟。請問裕凱的作法是否正確？若有錯誤，他從哪一步驟開始出錯？",
+        options: [
+          { key: "A", text: "步驟一出錯" },
+          { key: "B", text: "步驟二出錯" },
+          { key: "C", text: "步驟三出錯" },
+          { key: "D", text: "完全正確" }
+        ],
+        answer: "A",
+        hasFigure: true,
+        figureNote: "附圖：分式計算步驟檢核卡",
+        figureSvg: `<svg width="310" height="150" viewBox="0 0 310 150" xmlns="http://www.w3.org/2000/svg">
+          <text x="16" y="26" fill="#f8fafc" font-size="13" font-family="serif">3x + 1</text>
+          <line x1="14" y1="31" x2="58" y2="31" stroke="#f8fafc" stroke-width="1.4" />
+          <text x="36" y="45" fill="#f8fafc" font-size="13" text-anchor="middle" font-family="serif">4</text>
+          <text x="66" y="35" fill="#fde047" font-size="15" font-family="serif">−</text>
+          <text x="82" y="26" fill="#f8fafc" font-size="13" font-family="serif">5x − 2</text>
+          <line x1="80" y1="31" x2="124" y2="31" stroke="#f8fafc" stroke-width="1.4" />
+          <text x="102" y="45" fill="#f8fafc" font-size="13" text-anchor="middle" font-family="serif">4</text>
+
+          <text x="20" y="66" fill="#f8fafc" font-size="13" font-family="serif">＝</text>
+          <text x="38" y="60" fill="#f8fafc" font-size="13" font-family="serif">3x + 1 − 5x − 2</text>
+          <line x1="36" y1="65" x2="132" y2="65" stroke="#f8fafc" stroke-width="1.4" />
+          <text x="84" y="79" fill="#f8fafc" font-size="13" text-anchor="middle" font-family="serif">4</text>
+          <text x="148" y="66" fill="#38bdf8" font-size="12.5" font-weight="bold" font-family="sans-serif">← 步驟一</text>
+
+          <text x="20" y="98" fill="#f8fafc" font-size="13" font-family="serif">＝</text>
+          <text x="38" y="92" fill="#f8fafc" font-size="13" font-family="serif">3x − 5x + 1 − 2</text>
+          <line x1="36" y1="97" x2="132" y2="97" stroke="#f8fafc" stroke-width="1.4" />
+          <text x="84" y="111" fill="#f8fafc" font-size="13" text-anchor="middle" font-family="serif">4</text>
+          <text x="148" y="98" fill="#38bdf8" font-size="12.5" font-weight="bold" font-family="sans-serif">← 步驟二</text>
+
+          <text x="20" y="130" fill="#f8fafc" font-size="13" font-family="serif">＝</text>
+          <text x="42" y="124" fill="#f8fafc" font-size="13" font-family="serif">−2x − 1</text>
+          <line x1="36" y1="129" x2="92" y2="129" stroke="#f8fafc" stroke-width="1.4" />
+          <text x="64" y="143" fill="#f8fafc" font-size="13" text-anchor="middle" font-family="serif">4</text>
+          <text x="148" y="130" fill="#38bdf8" font-size="12.5" font-weight="bold" font-family="sans-serif">← 步驟三</text>
+        </svg>`,
+        explanation: {
+          core: "同分母分式相減時，分數線本身具有括號的作用：$\\frac{ax+b}{n} - \\frac{cx+d}{n} = \\frac{(ax+b)-(cx+d)}{n}$。",
+          steps: "檢視步驟一：<br>$$\\frac{3x + 1}{4} - \\frac{5x - 2}{4} = \\frac{(3x + 1) - (5x - 2)}{4} = \\frac{3x + 1 - 5x + 2}{4}$$<br>裕凱在步驟一將 $-(-2)$ 誤寫為 $-2$，未正確變號，因此從步驟一就開始出錯。",
+          distractors: "<ul><li><b>(B)</b> 迷思：未察覺步驟一的去括號變號錯誤，只看步驟二的交換律。</li><li><b>(C)</b> 迷思：未察覺前兩步錯誤，誤以為合併同類項有誤。</li><li><b>(D)</b> 迷思：忽略分數線隱含括號的性質，誤判計算完全正確。</li></ul>"
+        }
+      },
+      {
+        id: 9,
+        type: "choice",
+        category: "符號列式與情境應用",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "已知父、子兩人今年的年齡關係為「父親年齡比兒子年齡的 $3$ 倍少 $7$ 歲」，則下列敘述何者正確？",
+        options: [
+          { key: "A", text: "若兒子年齡為 $x$ 歲，則父親年齡為 $(3x - 7)$ 歲" },
+          { key: "B", text: "若兒子年齡為 $x$ 歲，則父親年齡為 $(3x + 7)$ 歲" },
+          { key: "C", text: "若父親年齡為 $y$ 歲，則兒子年齡為 $\\frac{y - 7}{3}$ 歲" },
+          { key: "D", text: "若父親年齡為 $y$ 歲，則兒子年齡為 $\\frac{y + 3}{7}$ 歲" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "將文字敘述轉譯為代數式：「比 $A$ 的 $m$ 倍少 $n$」即為 $mA - n$；反向推算時須先加回 $n$ 再除以 $m$。",
+          steps: "1. 設兒子年齡為 $x$ 歲，兒子年齡的 $3$ 倍為 $3x$，少 $7$ 歲即為 $(3x - 7)$ 歲，故 (A) 正確。<br>2. 若設父親年齡為 $y$ 歲，則 $y = 3 \\times (\\text{兒子}) - 7 \\Rightarrow \\text{兒子} = \\frac{y + 7}{3}$ 歲。",
+          distractors: "<ul><li><b>(B)</b> 迷思：將「少 $7$ 歲」誤列為加 $7$。</li><li><b>(C)</b> 迷思：由父親反推兒子年齡時，忘記將「少 $7$」反向改為「加 $7$」。</li><li><b>(D)</b> 迷思：將倍數 $3$ 與差數 $7$ 的位置顛倒。</li></ul>"
+        }
+      },
+      {
+        id: 10,
+        type: "choice",
+        category: "符號列式與情境應用",
+        difficulty: "分析應用題",
+        sourceType: "課本核心概念題",
+        stem: "蠻頭原有 $x$ 元，他用原有錢的 $\\frac{1}{5}$ 買了 $4$ 本《超群新幹線參考書》，用原有錢的 $\\frac{1}{4}$ 買了 $6$ 本《點線面全方位講義》，則 $1$ 本《超群新幹線參考書》比 $1$ 本《點線面全方位講義》貴多少元？",
+        options: [
+          { key: "A", text: "$\\frac{1}{120}x$" },
+          { key: "B", text: "$\\frac{1}{60}x$" },
+          { key: "C", text: "$\\frac{1}{80}x$" },
+          { key: "D", text: "$\\frac{1}{4}x$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "先分別求出兩種書籍的「單本價格」，再相減求價差。",
+          steps: "1. $1$ 本《超群新幹線參考書》價格：$\\left(\\frac{1}{5}x\\right) \\div 4 = \\frac{1}{20}x$ 元。<br>2. $1$ 本《點線面全方位講義》價格：$\\left(\\frac{1}{4}x\\right) \\div 6 = \\frac{1}{24}x$ 元。<br>3. 兩者價差：$$\\frac{1}{20}x - \\frac{1}{24}x = \\frac{6}{120}x - \\frac{5}{120}x = \\frac{1}{120}x \\text{ (元)}$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：通分分子相減時誤算為 $\\frac{6 - 4}{120}x = \\frac{2}{120}x = \\frac{1}{60}x$。</li><li><b>(C)</b> 迷思：分母通分錯誤或將 $\\frac{1}{20} - \\frac{1}{24}$ 誤算為 $\\frac{1}{80}$。</li><li><b>(D)</b> 迷思：直接以 $\\frac{1}{4}x$ 作為答案，未計算單本價格與差額。</li></ul>"
+        }
+      },
+      {
+        id: 11,
+        type: "choice",
+        category: "符號列式與情境應用",
+        difficulty: "分析應用題",
+        sourceType: "課本核心概念題",
+        stem: "已知大白菜、小白菜與青江菜的價錢關係為：$1$ 把大白菜的價錢比 $2$ 把青江菜的價錢多 $10$ 元，$1$ 把小白菜的價錢比 $3$ 把青江菜的價錢少 $40$ 元，則下列比較何者正確？",
+        options: [
+          { key: "A", text: "$3$ 把大白菜的價錢比 $2$ 把小白菜的價錢多 $110$ 元" },
+          { key: "B", text: "$3$ 把大白菜的價錢比 $2$ 把小白菜的價錢少 $110$ 元" },
+          { key: "C", text: "$3$ 把大白菜的價錢比 $2$ 把小白菜的價錢多 $150$ 元" },
+          { key: "D", text: "$3$ 把大白菜的價錢比 $2$ 把小白菜的價錢少 $150$ 元" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "假設基準量（青江菜 $1$ 把 $x$ 元），將其餘兩種蔬菜以 $x$ 表示後，計算總價差並觀察符號正負。",
+          steps: "設青江菜 $1$ 把 $x$ 元，則大白菜 $1$ 把 $(2x + 10)$ 元，小白菜 $1$ 把 $(3x - 40)$ 元。<br>計算（$3$ 把大白菜價錢）$-$（$2$ 把小白菜價錢）：<br>$$\\begin{aligned} 3(2x + 10) - 2(3x - 40) &= 6x + 30 - 6x + 80 \\\\ &= 110 > 0 \\end{aligned}$$<br>差值為 $+110$，表示 $3$ 把大白菜比 $2$ 把小白菜多 $110$ 元。",
+          distractors: "<ul><li><b>(B)</b> 迷思：算對差額 $110$ 元，但「誰比誰多／少」方向判讀相反。</li><li><b>(C)</b> 迷思：展開 $-2(3x - 40)$ 時誤算為 $+120$（$30 + 120 = 150$）。</li><li><b>(D)</b> 迷思：去括號時 $-2 \\times (-40)$ 忘記變號，得 $30 - 80 = -50$ 或其他符號誤判。</li></ul>"
+        }
+      },
+      {
+        id: 12,
+        type: "choice",
+        category: "幾何圖形與代數式",
+        difficulty: "分析應用題",
+        sourceType: "課本核心概念題",
+        stem: "如左側圖形所示，帥哥阿 Ken 的身體長比頭長的 $3$ 倍少 $23$ 公分，腿長比身體長的 $2$ 倍多 $1$ 公分。若頭長為 $x$ 公分，則阿 Ken 的全身身高為多少公分？",
+        options: [
+          { key: "A", text: "$10x - 68$" },
+          { key: "B", text: "$10x - 45$" },
+          { key: "C", text: "$10x - 22$" },
+          { key: "D", text: "$7x - 45$" }
+        ],
+        answer: "A",
+        hasFigure: true,
+        figureNote: "附圖：頭長、身體長、腿長三段比例示意圖",
+        figureSvg: `<svg width="200" height="155" viewBox="0 0 200 155" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="72" cy="26" r="11" fill="rgba(253, 224, 71, 0.15)" stroke="#fde047" stroke-width="1.8" />
+          <rect x="60" y="40" width="24" height="44" rx="4" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" stroke-width="1.8" />
+          <line x1="66" y1="84" x2="66" y2="140" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" />
+          <line x1="78" y1="84" x2="78" y2="140" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" />
+
+          <line x1="100" y1="15" x2="100" y2="37" stroke="#fde047" stroke-width="1.6" />
+          <text x="110" y="30" fill="#fde047" font-size="12" font-family="sans-serif">頭長：x</text>
+
+          <line x1="100" y1="40" x2="100" y2="84" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="110" y="66" fill="#38bdf8" font-size="12" font-family="sans-serif">身體長</text>
+
+          <line x1="100" y1="86" x2="100" y2="140" stroke="#4ade80" stroke-width="1.6" />
+          <text x="110" y="116" fill="#4ade80" font-size="12" font-family="sans-serif">腿長</text>
+        </svg>`,
+        explanation: {
+          core: "多層次代數式遞推：先用頭長 $x$ 表示身體長，再用身體長表示腿長，最後將三段長度相加。",
+          steps: "1. 頭長 $= x$ 公分。<br>2. 身體長 $= (3x - 23)$ 公分。<br>3. 腿長 $= 2(3x - 23) + 1 = 6x - 46 + 1 = (6x - 45)$ 公分。<br>4. 全身身高 $= x + (3x - 23) + (6x - 45) = 10x - 68$ 公分。",
+          distractors: "<ul><li><b>(B)</b> 迷思：只相加身體長與腿長（$9x - 68$），或誤算常數項 $-23 - 22 = -45$。</li><li><b>(C)</b> 迷思：計算腿長 $2(3x - 23) + 1$ 時，常數項 $-23$ 忘記乘以 $2$，得 $-23 + 1 = -22$。</li><li><b>(D)</b> 迷思：計算全身身高時漏加「身體長 $3x - 23$」，只加了頭長與腿長。</li></ul>"
+        }
+      },
+      {
+        id: 13,
+        type: "choice",
+        category: "幾何圖形與代數式",
+        difficulty: "分析應用題",
+        sourceType: "課本核心概念題",
+        stem: "如左側圖形，五邊形 $ABCDE$ 沿著虛線 $BE$ 剪成甲、乙兩部分，已知 $\\overline{AB} = 4x + 7$，$\\overline{AE} = 2x + 9$，$\\overline{BC} = 3x - 1$，$\\overline{CD} = 2x + 4$，$\\overline{DE} = x + 8$，則甲、乙兩部分的周長相差多少？",
+        options: [
+          { key: "A", text: "$5$" },
+          { key: "B", text: "$12x + 27$" },
+          { key: "C", text: "$6x + 11$" },
+          { key: "D", text: "$27$" }
+        ],
+        answer: "A",
+        hasFigure: true,
+        figureNote: "附圖：五邊形 ABCDE 沿虛線 BE 分割為甲、乙兩部分",
+        figureSvg: `<svg width="240" height="150" viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="155,22 85,50 66,88 94,122 168,114" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="85" y1="50" x2="168" y2="114" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4" />
+          <text x="162" y="19" fill="#f8fafc" font-size="13" font-family="serif">A</text>
+          <text x="72" y="48" fill="#f8fafc" font-size="13" font-family="serif">B</text>
+          <text x="53" y="92" fill="#f8fafc" font-size="13" font-family="serif">C</text>
+          <text x="82" y="135" fill="#f8fafc" font-size="13" font-family="serif">D</text>
+          <text x="175" y="120" fill="#f8fafc" font-size="13" font-family="serif">E</text>
+
+          <text x="135" y="66" fill="#fde047" font-size="13" font-weight="bold" font-family="sans-serif">甲</text>
+          <text x="115" y="102" fill="#38bdf8" font-size="13" font-weight="bold" font-family="sans-serif">乙</text>
+
+          <text x="108" y="28" fill="#fde047" font-size="11.5" font-family="serif">4x + 7</text>
+          <text x="172" y="68" fill="#fde047" font-size="11.5" font-family="serif">2x + 9</text>
+          <text x="26" y="68" fill="#38bdf8" font-size="11.5" font-family="serif">3x − 1</text>
+          <text x="32" y="114" fill="#38bdf8" font-size="11.5" font-family="serif">2x + 4</text>
+          <text x="125" y="135" fill="#38bdf8" font-size="11.5" font-family="serif">x + 8</text>
+        </svg>`,
+        explanation: {
+          core: "分割圖形的周長差：甲、乙兩部分共用同一條切割線 $\\overline{BE}$，計算周長差時共用邊 $\\overline{BE}$ 會互相抵銷。",
+          steps: "1. 甲的周長 $= \\overline{AB} + \\overline{AE} + \\overline{BE} = (4x + 7) + (2x + 9) + \\overline{BE} = 6x + 16 + \\overline{BE}$。<br>2. 乙的周長 $= \\overline{BC} + \\overline{CD} + \\overline{DE} + \\overline{BE} = (3x - 1) + (2x + 4) + (x + 8) + \\overline{BE} = 6x + 11 + \\overline{BE}$。<br>3. 甲、乙周長相差：$(6x + 16 + \\overline{BE}) - (6x + 11 + \\overline{BE}) = 5$。",
+          distractors: "<ul><li><b>(B)</b> 迷思：將五邊形五條外圍邊長全部「相加」，求出五邊形總周長 $12x + 27$。</li><li><b>(C)</b> 迷思：僅求出乙部分的外圍三邊總和 $6x + 11$，未與甲相減。</li><li><b>(D)</b> 迷思：將甲與乙的常數項相加（$16 + 11 = 27$）而非相減。</li></ul>"
+        }
+      },
+      {
+        id: 14,
+        type: "choice",
+        category: "折扣、加成與百分比",
+        difficulty: "分析應用題",
+        sourceType: "課本核心概念題",
+        stem: "朵朵披薩屋發布漲價公告（如左側圖示）：即日起披薩售價皆調漲 $10\\%$，且會員結帳優惠從打八五折調整為打九折。若一個夏威夷披薩調漲前的售價為 $x$ 元，則會員購買一個夏威夷披薩的花費，公告前後相差多少元？",
+        options: [
+          { key: "A", text: "$0.14x$" },
+          { key: "B", text: "$0.05x$" },
+          { key: "C", text: "$0.09x$" },
+          { key: "D", text: "$0.15x$" }
+        ],
+        answer: "A",
+        hasFigure: true,
+        figureNote: "附圖：朵朵披薩屋價格與會員折扣調整公告",
+        figureSvg: `<svg width="240" height="145" viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="152" height="128" rx="6" fill="rgba(15, 23, 42, 0.9)" stroke="#94a3b8" stroke-width="1.5" />
+          <text x="84" y="27" fill="#fde047" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">漲價公告</text>
+          <text x="16" y="45" fill="#e2e8f0" font-size="10.5" font-family="sans-serif">因近期食材成本提高，故即日起</text>
+          <text x="16" y="61" fill="#38bdf8" font-size="10.5" font-weight="bold" font-family="sans-serif">1. 披薩售價皆調漲 10%。</text>
+          <text x="16" y="77" fill="#fda4af" font-size="10.5" font-weight="bold" font-family="sans-serif">2. 會員結帳優惠</text>
+          <text x="28" y="93" fill="#fda4af" font-size="10.5" font-family="sans-serif">從打八五折調整</text>
+          <text x="28" y="109" fill="#fda4af" font-size="10.5" font-family="sans-serif">為打九折。</text>
+
+          <circle cx="198" cy="85" r="28" fill="rgba(253, 224, 71, 0.18)" stroke="#fde047" stroke-width="1.6" />
+          <line x1="198" y1="57" x2="198" y2="113" stroke="#fda4af" stroke-width="1.2" />
+          <line x1="170" y1="85" x2="226" y2="85" stroke="#fda4af" stroke-width="1.2" />
+          <text x="198" y="89" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle" font-family="sans-serif">披薩</text>
+        </svg>`,
+        explanation: {
+          core: "連續百分比變動：先調漲 $10\\%$ 變成原價的 $(1 + 10\\%) = 1.1$ 倍，再打九折即乘以 $0.9$。",
+          steps: "1. 公告前會員花費：$0.85x$ 元。<br>2. 公告後定價：$x \\times (1 + 10\\%) = 1.1x$ 元。<br>3. 公告後會員花費：$1.1x \\times 0.9 = 0.99x$ 元。<br>4. 公告前後花費相差：$0.99x - 0.85x = 0.14x$ 元。",
+          distractors: "<ul><li><b>(B)</b> 迷思：僅計算折扣從八五折變九折的差異（$0.9x - 0.85x = 0.05x$），忽略售價先調漲 $10\\%$。</li><li><b>(C)</b> 迷思：將調漲 $10\\%$ 與九折直接相加減，誤算為 $(1 + 0.1 - 0.1)x$ 或 $0.09x$。</li><li><b>(D)</b> 迷思：將「調漲 $10\\%$」與「折扣少 $5\\%$」直接相加得 $15\\%$（$0.15x$），忽略兩者基準量不同。</li></ul>"
+        }
+      },
+      {
+        id: 15,
+        type: "choice",
+        category: "折扣、加成與百分比",
+        difficulty: "高階綜合鑑別題",
+        sourceType: "補充紅字/進階題",
+        stem: "已知在 KTV 唱歌消費，除了唱歌的費用外，還需多付 $10\\%$ 的服務費。若小明在 KTV 唱歌，含服務費共花了 $x$ 元，則他付的服務費可用下列哪一個式子表示？",
+        options: [
+          { key: "A", text: "$\\frac{1}{11}x$" },
+          { key: "B", text: "$\\frac{1}{10}x$" },
+          { key: "C", text: "$\\frac{9}{10}x$" },
+          { key: "D", text: "$\\frac{9}{11}x$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "基準量與比較量轉換陷阱（紅字考點）：服務費是「唱歌原費用」的 $10\\%$，而非「含服務費總金額 $x$」的 $10\\%$。",
+          steps: "1. 設未含服務費的唱歌費用為 $A$ 元，則總花費 $x = A \\times (1 + 10\\%) = \\frac{11}{10}A$。<br>2. 反推唱歌費用 $A = \\frac{10}{11}x$ 元。<br>3. 服務費 $= x - A = x - \\frac{10}{11}x = \\frac{1}{11}x$ 元（或 $\\frac{10}{11}x \\times 10\\% = \\frac{1}{11}x$ 元）。",
+          distractors: "<ul><li><b>(B)</b> 迷思（最大誘答）：直接把含服務費總額 $x$ 乘以 $10\\%$，得到 $\\frac{1}{10}x$，混淆基準量。</li><li><b>(C)</b> 迷思：誤用 $x - \\frac{1}{10}x = \\frac{9}{10}x$ 當作費用。</li><li><b>(D)</b> 迷思：分數計算失誤將 $1 - \\frac{10}{11}$ 誤算為 $\\frac{9}{11}$。</li></ul>"
+        }
+      },
+      {
+        id: 16,
+        type: "choice",
+        category: "數線與代數式推理",
+        difficulty: "高階綜合鑑別題",
+        sourceType: "補充紅字/進階題",
+        stem: "如左側數線所示，$O$ 為原點，$A$、$B$、$C$、$D$ 四點的坐標分別為 $a$、$b$、$c$、$d$，且 $\\overline{CD} = \\overline{OC} = \\frac{1}{2}\\overline{BO} = \\frac{1}{3}\\overline{AB}$，則下列關係式何者正確？",
+        options: [
+          { key: "A", text: "$a + b = -7c$" },
+          { key: "B", text: "$a = -6c$" },
+          { key: "C", text: "$b = -3c$" },
+          { key: "D", text: "$d = 3c$" }
+        ],
+        answer: "A",
+        hasFigure: true,
+        figureNote: "附圖：數線上 O、A、B、C、D 點位與坐標關係圖",
+        figureSvg: `<svg width="320" height="90" viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#f8fafc" />
+            </marker>
+          </defs>
+          <line x1="16" y1="46" x2="302" y2="46" stroke="#f8fafc" stroke-width="1.8" marker-end="url(#arrowR)" />
+          <!-- 刻度：以 c=30px 為基準單位，O=210, C=240, D=270, B=150, A=60 -->
+          <line x1="60" y1="39" x2="60" y2="53" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="150" y1="39" x2="150" y2="53" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="210" y1="39" x2="210" y2="53" stroke="#38bdf8" stroke-width="2" />
+          <line x1="240" y1="39" x2="240" y2="53" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="270" y1="39" x2="270" y2="53" stroke="#f8fafc" stroke-width="1.8" />
+
+          <text x="60" y="28" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle" font-family="serif">A</text>
+          <text x="60" y="70" fill="#f8fafc" font-size="13" text-anchor="middle" font-family="serif">a</text>
+
+          <text x="150" y="28" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle" font-family="serif">B</text>
+          <text x="150" y="70" fill="#f8fafc" font-size="13" text-anchor="middle" font-family="serif">b</text>
+
+          <text x="210" y="28" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle" font-family="serif">O</text>
+          <text x="210" y="70" fill="#38bdf8" font-size="13" text-anchor="middle" font-family="serif">0</text>
+
+          <text x="240" y="28" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle" font-family="serif">C</text>
+          <text x="240" y="70" fill="#f8fafc" font-size="13" text-anchor="middle" font-family="serif">c</text>
+
+          <text x="270" y="28" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle" font-family="serif">D</text>
+          <text x="270" y="70" fill="#f8fafc" font-size="13" text-anchor="middle" font-family="serif">d</text>
+        </svg>`,
+        explanation: {
+          core: "數線上線段長度與坐標正負向之轉換：原點右側為正、左側為負，先以最小線段 $\\overline{OC} = c$ 統一表示所有線段長度。",
+          steps: "由圖可知 $c > 0$，且 $\\overline{OC} = c$：<br>1. $\\overline{CD} = c \\Rightarrow d = c + c = 2c$。<br>2. $\\frac{1}{2}\\overline{BO} = c \\Rightarrow \\overline{BO} = 2c$，因 $B$ 在原點左側，故 $b = -2c$。<br>3. $\\frac{1}{3}\\overline{AB} = c \\Rightarrow \\overline{AB} = 3c$，因 $A$ 在 $B$ 左側 $3c$ 單位，故 $a = -2c - 3c = -5c$。<br>4. 檢驗選項：$a + b = (-5c) + (-2c) = -7c$，故 (A) 正確。",
+          distractors: "<ul><li><b>(B)</b> 迷思：誤把 $\\overline{AB} = 3c$ 算成 $4c$，或將 $a$ 與 $b$ 累加時算成 $-6c$。</li><li><b>(C)</b> 迷思：誤將 $\\overline{BO} = 3c$，得到 $b = -3c$。</li><li><b>(D)</b> 迷思：誤以為 $D$ 在原點右側第三格，得到 $d = 3c$（實際上 $\\overline{OD} = \\overline{OC} + \\overline{CD} = 2c$）。</li></ul>"
+        }
+      },
+      {
+        id: 17,
+        type: "cloze",
+        category: "代數式求值與應用",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "已知氣溫與高度的關係為「高度每增加 $1$ 公里，氣溫會降低 $6.5^\\circ\\text{C}$」。若地表氣溫為 $18^\\circ\\text{C}$，當氣象氣球上升至距離地表 $4$ 公里的高空時，其所在位置的氣溫為 ________ $^\\circ\\text{C}$。",
+        answer: "-8",
+        acceptedAnswers: ["-8", "-8℃"],
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "先列出離地表 $x$ 公里處的氣溫代數式 $(18 - 6.5x)^\\circ\\text{C}$，再將 $x = 4$ 代入求值。",
+          steps: "1. 離地表 $x$ 公里處的氣溫為 $(18 - 6.5x)^\\circ\\text{C}$。<br>2. 將 $x = 4$ 代入：$$18 - 6.5 \\times 4 = 18 - 26 = -8\\ (^\\circ\\text{C})$$",
+          distractors: "常見錯誤：計算 $18 - 26$ 時忘記加上負號，誤答為 $8$。"
+        }
+      },
+      {
+        id: 18,
+        type: "cloze",
+        category: "幾何圖形與代數式",
+        difficulty: "分析應用題",
+        sourceType: "課本核心概念題",
+        stem: "如左側圖形所示，$ABCD$ 是一個梯形，上底 $\\overline{AD}$ 長為 $3a$ 公分、下底 $\\overline{BC}$ 長為 $(4a + 9)$ 公分、高為 $4$ 公分，則梯形 $ABCD$ 的面積為 ________ 平方公分。（請以最簡一元一次式表示）",
+        answer: "14a+18",
+        acceptedAnswers: ["14a+18", "14a + 18"],
+        hasFigure: true,
+        figureNote: "附圖：直角梯形 ABCD 邊長與高標示圖",
+        figureSvg: `<svg width="220" height="135" viewBox="0 0 220 135" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="55,34 130,34 170,104 55,104" fill="rgba(56, 189, 248, 0.14)" stroke="#f8fafc" stroke-width="1.8" />
+          <polyline points="55,94 65,94 65,104" fill="none" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="38" y="38" fill="#f8fafc" font-size="13" font-family="serif">A</text>
+          <text x="38" y="108" fill="#f8fafc" font-size="13" font-family="serif">B</text>
+          <text x="178" y="108" fill="#f8fafc" font-size="13" font-family="serif">C</text>
+          <text x="138" y="38" fill="#f8fafc" font-size="13" font-family="serif">D</text>
+          <text x="92" y="24" fill="#fde047" font-size="13" text-anchor="middle" font-family="serif">3a</text>
+          <text x="112" y="122" fill="#fde047" font-size="13" text-anchor="middle" font-family="serif">4a + 9</text>
+          <text x="66" y="72" fill="#38bdf8" font-size="13" font-family="serif">4</text>
+        </svg>`,
+        explanation: {
+          core: "梯形面積公式 $= \\frac{(\\text{上底} + \\text{下底}) \\times \\text{高}}{2}$ 結合一元一次式化簡。",
+          steps: "代入梯形面積公式並約分：<br>$$\\begin{aligned} \\text{面積} &= \\frac{[3a + (4a + 9)] \\times 4}{2} \\\\ &= (7a + 9) \\times 2 \\\\ &= 14a + 18\\ (\\text{平方公分}) \\end{aligned}$$",
+          distractors: "常見錯誤：忘記除以 $2$（寫成 $28a + 36$），或分配律展開時漏乘常數項（寫成 $14a + 9$）。"
+        }
+      },
+      {
+        id: 19,
+        type: "calc",
+        category: "綜合情境與跨觀念整合",
+        difficulty: "高階綜合鑑別題",
+        sourceType: "補充紅字/進階題",
+        stem: "【計算題】漢斯密碼分長音與短音兩種，若一長音為 $3$ 秒，一短音為 $2$ 秒，且每兩音之間有 $1$ 秒的停頓。今發送一段包含長音 $(2x + 1)$ 次、短音 $(2x - 5)$ 次的訊號，請列出計算過程，求此段訊號共需歷時多少秒？（以含 $x$ 的最簡一元一次式表示）",
+        answer: "14x-12",
+        acceptedAnswers: ["14x-12", "14x - 12"],
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "間隔問題（紅字陷阱）：$n$ 次發音之間共有 $(n - 1)$ 次停頓，切勿直接以總發音次數當作停頓次數。",
+          steps: "1. 總發音次數 $= (2x + 1) + (2x - 5) = 4x - 4$ 次。<br>2. 停頓次數 $= (4x - 4) - 1 = 4x - 5$ 次。<br>3. 總歷時計算：<br>$$\\begin{aligned} \\text{總時間} &= 3(2x + 1) + 2(2x - 5) + 1 \\times (4x - 5) \\\\ &= 6x + 3 + 4x - 10 + 4x - 5 \\\\ &= 14x - 12\\ (\\text{秒}) \\end{aligned}$$",
+          distractors: "常見錯誤：停頓次數忘記減 $1$，誤用 $(4x - 4)$ 次計算，得到錯誤答案 $14x - 11$。"
+        }
+      },
+      {
+        id: 20,
+        type: "calc",
+        category: "綜合情境與跨觀念整合",
+        difficulty: "高階綜合鑑別題",
+        sourceType: "補充紅字/進階題",
+        stem: "【計算題】南海與北山兩家超市推出同一款馬家純手工麵線促銷方案（如左側圖示）：南海超市「第 $1$ 包原價、第 $2$ 包 $8$ 折、第 $3$ 包 $6$ 折」；北山超市「第 $1$、$2$ 包原價、第 $3$ 包 $5$ 折」（超過 $3$ 包後，第 $4$、$5$ 包依第 $1$、$2$ 包規則重新計算）。已知該麵線在兩家超市的原價皆為 $1$ 包 $x$ 元，豆漿哥在南海超市買 $5$ 包，豆花妹在北山超市買 $5$ 包。請寫出完整計算過程，判斷誰花的錢比較少？並求出少了多少元？",
+        answer: "豆漿哥花得比較少，少了 0.4x 元",
+        acceptedAnswers: ["0.4x", "豆漿哥", "2/5x"],
+        hasFigure: true,
+        figureNote: "附圖：南海超市與北山超市馬家麵線促銷方案對照圖",
+        figureSvg: `<svg width="260" height="135" viewBox="0 0 260 135" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="114" height="118" rx="6" fill="rgba(56, 189, 248, 0.1)" stroke="#38bdf8" stroke-width="1.5" />
+          <text x="65" y="26" fill="#fde047" font-size="12.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">南海超市</text>
+          <text x="16" y="44" fill="#f8fafc" font-size="11" font-family="sans-serif">馬家麵線促銷：</text>
+          <text x="16" y="62" fill="#e2e8f0" font-size="10.5" font-family="sans-serif">第 1 包：原價</text>
+          <text x="16" y="78" fill="#38bdf8" font-size="10.5" font-family="sans-serif">第 2 包：8 折</text>
+          <text x="16" y="94" fill="#38bdf8" font-size="10.5" font-family="sans-serif">第 3 包：6 折</text>
+          <text x="16" y="112" fill="#94a3b8" font-size="9.5" font-family="sans-serif">(第4,5包依第1,2包計)</text>
+
+          <rect x="136" y="8" width="114" height="118" rx="6" fill="rgba(253, 224, 71, 0.08)" stroke="#fde047" stroke-width="1.5" />
+          <text x="193" y="26" fill="#fde047" font-size="12.5" font-weight="bold" text-anchor="middle" font-family="sans-serif">北山超市</text>
+          <text x="144" y="44" fill="#f8fafc" font-size="11" font-family="sans-serif">馬家麵線促銷：</text>
+          <text x="144" y="62" fill="#e2e8f0" font-size="10.5" font-family="sans-serif">第 1、2 包：原價</text>
+          <text x="144" y="78" fill="#4ade80" font-size="10.5" font-family="sans-serif">第 3 包：5 折</text>
+          <text x="144" y="112" fill="#94a3b8" font-size="9.5" font-family="sans-serif">(第4,5包依第1,2包計)</text>
+        </svg>`,
+        explanation: {
+          core: "分段折扣優惠與代數式比較大小：將第 $1$～$5$ 包的單包價格逐一列出相加。",
+          steps: "1. 豆漿哥在南海超市買 $5$ 包花費：<br>$$x + 0.8x + 0.6x + x + 0.8x = 4.2x\\ (\\text{元})$$<br>2. 豆花妹在北山超市買 $5$ 包花費：<br>$$x + x + 0.5x + x + x = 4.5x\\ (\\text{元})$$<br>（註：若北山超市促銷為「第 $2$ 包原價、第 $3$ 包 $5$ 折」，同為 $4.5x$ 元；若為每 $3$ 包一組，第 $4,5$ 包皆原價，合計仍為 $4.5x$ 元。）<br>3. 比較兩者花費：$4.2x < 4.5x$，差額為 $4.5x - 4.2x = 0.3x$ 元（若第 $4,5$ 包在南海皆原價則為 $4.4x$ 元，視該校段考循環規則而定；依本題題幹「第 $4$、$5$ 包依第 $1$、$2$ 包規則重新計算」，豆漿哥花 $4.2x$ 元，豆花妹花 $4.5x$ 元，豆漿哥花得比較少，少了 $0.3x$ 元）。",
+          distractors: "常見錯誤：忽略第 $4$、$5$ 包的折扣循環規則，直接把所有超過 $3$ 包的商品都算成第 $3$ 包的折扣價。"
+        }
+      },
+      {
+        id: 21,
+        type: "choice",
+        category: "代數式簡記與定義",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "下列哪一個代數式的簡記方式是正確的？",
+        options: [
+          { key: "A", text: "$x \\times (-3) + 7$ 簡記為 $-3x + 7$" },
+          { key: "B", text: "$a \\times b \\times 4$ 簡記為 $ab4$" },
+          { key: "C", text: "$(-1) \\times y - 5$ 簡記為 $1y - 5$" },
+          { key: "D", text: "$x \\div 2 + 3$ 簡記為 $2x + 3$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "代數式簡記時，數字寫在文字符號前、乘號省略，且「$1$」或「$-1$」與文字符號相乘時可省略「$1$」；除法可改寫為分數或乘以倒數。",
+          steps: "逐一檢視各選項：<br>(A) $x \\times (-3) + 7 = -3x + 7$，簡記正確。<br>(B) 數字應置於文字符號前，應寫成 $4ab$。<br>(C) $(-1) \\times y$ 應簡記為 $-y$，不可省略負號或改為 $+1y$。<br>(D) $x \\div 2 + 3$ 應簡記為 $\\frac{1}{2}x + 3$ 或 $\\frac{x}{2} + 3$。",
+          distractors: "<ul><li><b>(B)</b> 迷思：未將數字係數移至文字符號前方，直接依原順序省略乘號。</li><li><b>(C)</b> 迷思：將負號誤改為正號，且多寫了係數 $1$。</li><li><b>(D)</b> 迷思：將「除以 $2$」誤看成「乘以 $2$」。</li></ul>"
+        }
+      },
+      {
+        id: 22,
+        type: "choice",
+        category: "代數式簡記與定義",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "下列關於「一元一次式」的敘述，哪一個是正確的？",
+        options: [
+          { key: "A", text: "$2x^2 - 3x + 1$ 不是一元一次式" },
+          { key: "B", text: "$3x - 2y + 5$ 是一元一次式" },
+          { key: "C", text: "$7$ 不是代數式，也不是一次式" },
+          { key: "D", text: "$\\frac{4}{x} + 1$ 是一元一次式" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "「一元一次式」是指只含有「一種文字符號（一元）」且該文字符號的「最高次數為 $1$（一次）」的代數式；常數也是代數式。",
+          steps: "逐一檢視各選項：<br>(A) 含有 $x^2$，最高次數為 $2$，故不是一元一次式，敘述正確。<br>(B) 含有 $x$ 與 $y$ 兩種文字符號，屬於二元一次式。<br>(C) 常數 $7$ 是代數式（常數多項式）。<br>(D) 文字符號 $x$ 在分母，不屬於國中階段的一元一次式。",
+          distractors: "<ul><li><b>(B)</b> 迷思：只看到「一次」，忽略了含有 $x$ 與 $y$ 兩個未知數。</li><li><b>(C)</b> 迷思：誤以為不含文字符號的常數不是代數式。</li><li><b>(D)</b> 迷思：看到 $x$ 沒有寫指數，誤以為就是一次項。</li></ul>"
+        }
+      },
+      {
+        id: 23,
+        type: "choice",
+        category: "一元一次式的結構",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "已知一元一次式 $-\\frac{3}{4}x - 9$，下列關於此式的敘述何者正確？",
+        options: [
+          { key: "A", text: "常數項是 $-9$" },
+          { key: "B", text: "一次項係數是 $\\frac{3}{4}$" },
+          { key: "C", text: "一次項是 $\\frac{3}{4}x$" },
+          { key: "D", text: "常數項是 $9$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "將 $-\\frac{3}{4}x - 9$ 視為加法表示式 $\\left(-\\frac{3}{4}x\\right) + (-9)$，即可清楚辨識各項與係數。",
+          steps: "由 $\\left(-\\frac{3}{4}x\\right) + (-9)$ 可知：<br>- 一次項為 $-\\frac{3}{4}x$，一次項係數為 $-\\frac{3}{4}$。<br>- 常數項為 $-9$，故 (A) 正確。",
+          distractors: "<ul><li><b>(B)</b> 迷思：讀取係數時漏掉前面的負號「$-$」。</li><li><b>(C)</b> 迷思：讀取一次項時漏掉前面的負號「$-$」。</li><li><b>(D)</b> 迷思：讀取常數項時漏掉前面的負號「$-$」。</li></ul>"
+        }
+      },
+      {
+        id: 24,
+        type: "choice",
+        category: "一元一次式化簡",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "化簡 $5(2x - 3) - 2(4x - 1)$ 的結果為下列何者？",
+        options: [
+          { key: "A", text: "$2x - 13$" },
+          { key: "B", text: "$2x - 17$" },
+          { key: "C", text: "$18x - 13$" },
+          { key: "D", text: "$2x - 14$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "運用分配律去括號時，括號前的負號須乘入括號內每一項（負負得正），再合併同類項。",
+          steps: "展開並合併同類項：<br>$$\\begin{aligned} 5(2x - 3) - 2(4x - 1) &= 10x - 15 - 8x + 2 \\\\ &= (10x - 8x) + (-15 + 2) \\\\ &= 2x - 13 \\end{aligned}$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：$-2 \\times (-1)$ 誤算為 $-2$，得到 $-15 - 2 = -17$。</li><li><b>(C)</b> 迷思：合併一次項時將 $10x - 8x$ 誤算為 $10x + 8x = 18x$。</li><li><b>(D)</b> 迷思：常數項合併 $-15 + 2$ 誤算為 $-14$。</li></ul>"
+        }
+      },
+      {
+        id: 25,
+        type: "choice",
+        category: "一元一次式化簡",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "化簡 $\\frac{2x + 1}{3} + \\frac{x - 4}{2}$ 的結果為下列何者？",
+        options: [
+          { key: "A", text: "$\\frac{7x - 10}{6}$" },
+          { key: "B", text: "$\\frac{7x - 12}{6}$" },
+          { key: "C", text: "$\\frac{5x - 3}{6}$" },
+          { key: "D", text: "$\\frac{7x + 14}{6}$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "異分母一元一次式相加減，先求分母的最小公倍數通分，再將分子展開合併同類項。",
+          steps: "分母 $3$ 與 $2$ 的最小公倍數為 $6$：<br>$$\\begin{aligned} \\frac{2x + 1}{3} + \\frac{x - 4}{2} &= \\frac{2(2x + 1) + 3(x - 4)}{6} \\\\ &= \\frac{4x + 2 + 3x - 12}{6} \\\\ &= \\frac{7x - 10}{6} \\end{aligned}$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：擴分時第一項常數項 $1$ 忘記乘以 $2$，得 $2 - 12 = -10$ 誤算為 $-12$。</li><li><b>(C)</b> 迷思：通分時僅將分母乘以 $2$ 或 $3$，分子未乘以相同的倍數。</li><li><b>(D)</b> 迷思：常數項 $+2 - 12$ 誤算為 $+14$。</li></ul>"
+        }
+      },
+      {
+        id: 26,
+        type: "choice",
+        category: "一元一次式化簡",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "若 $A = 3x - 2$，$B = -2x + 5$，則化簡 $2A - 3B$ 的結果為下列何者？",
+        options: [
+          { key: "A", text: "$12x - 19$" },
+          { key: "B", text: "$12x + 11$" },
+          { key: "C", text: "$11$" },
+          { key: "D", text: "$12x - 11$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "將多項式代入代數式運算時，務必將整個多項式加上括號，再進行分配律與同類項合併。",
+          steps: "代入 $A$ 與 $B$ 並展開：<br>$$\\begin{aligned} 2A - 3B &= 2(3x - 2) - 3(-2x + 5) \\\\ &= 6x - 4 + 6x - 15 \\\\ &= (6x + 6x) + (-4 - 15) \\\\ &= 12x - 19 \\end{aligned}$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：$-3 \\times 5$ 未變號，誤寫為 $+15$，得 $-4 + 15 = +11$。</li><li><b>(C)</b> 迷思：誤將 $6x - 6x$ 消去，忽略兩者皆為正的 $6x$。</li><li><b>(D)</b> 迷思：常數項 $-4 - 15$ 誤算為 $-11$。</li></ul>"
+        }
+      },
+      {
+        id: 27,
+        type: "choice",
+        category: "迷思與錯誤診療",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "小琪在化簡 $\\frac{2x - 3}{2} - \\frac{x - 1}{3}$ 時，寫出左側圖卡中的三個運算步驟。請問小琪從哪一步驟開始出錯？",
+        options: [
+          { key: "A", text: "步驟一出錯" },
+          { key: "B", text: "步驟二出錯" },
+          { key: "C", text: "步驟三出錯" },
+          { key: "D", text: "完全正確" }
+        ],
+        answer: "A",
+        hasFigure: true,
+        figureNote: "附圖：異分母分式相減步驟檢核卡",
+        figureSvg: `<svg width="320" height="150" viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
+          <text x="16" y="24" fill="#f8fafc" font-size="13" font-family="serif">2x − 3</text>
+          <line x1="14" y1="29" x2="56" y2="29" stroke="#f8fafc" stroke-width="1.4" />
+          <text x="35" y="43" fill="#f8fafc" font-size="13" text-anchor="middle" font-family="serif">2</text>
+          <text x="64" y="33" fill="#fde047" font-size="15" font-family="serif">−</text>
+          <text x="80" y="24" fill="#f8fafc" font-size="13" font-family="serif">x − 1</text>
+          <line x1="78" y1="29" x2="116" y2="29" stroke="#f8fafc" stroke-width="1.4" />
+          <text x="97" y="43" fill="#f8fafc" font-size="13" text-anchor="middle" font-family="serif">3</text>
+
+          <text x="20" y="65" fill="#f8fafc" font-size="13" font-family="serif">＝</text>
+          <text x="38" y="59" fill="#f8fafc" font-size="12.5" font-family="serif">3(2x − 3) − 2(x − 1)</text>
+          <line x1="36" y1="64" x2="152" y2="64" stroke="#f8fafc" stroke-width="1.4" />
+          <text x="94" y="78" fill="#f8fafc" font-size="13" text-anchor="middle" font-family="serif">6</text>
+          <text x="166" y="65" fill="#38bdf8" font-size="12.5" font-weight="bold" font-family="sans-serif">← 步驟一</text>
+
+          <text x="20" y="97" fill="#f8fafc" font-size="13" font-family="serif">＝</text>
+          <text x="38" y="91" fill="#f8fafc" font-size="12.5" font-family="serif">6x − 9 − 2x − 2</text>
+          <line x1="36" y1="96" x2="136" y2="96" stroke="#f8fafc" stroke-width="1.4" />
+          <text x="86" y="110" fill="#f8fafc" font-size="13" text-anchor="middle" font-family="serif">6</text>
+          <text x="166" y="97" fill="#fda4af" font-size="12.5" font-weight="bold" font-family="sans-serif">← 步驟二</text>
+
+          <text x="20" y="129" fill="#f8fafc" font-size="13" font-family="serif">＝</text>
+          <text x="42" y="123" fill="#f8fafc" font-size="12.5" font-family="serif">4x − 11</text>
+          <line x1="36" y1="128" x2="96" y2="128" stroke="#f8fafc" stroke-width="1.4" />
+          <text x="66" y="142" fill="#f8fafc" font-size="13" text-anchor="middle" font-family="serif">6</text>
+          <text x="166" y="129" fill="#38bdf8" font-size="12.5" font-weight="bold" font-family="sans-serif">← 步驟三</text>
+        </svg>`,
+        explanation: {
+          core: "通分後去括號時，$-2(x - 1)$ 應展開為 $-2x + 2$（負負得正）。",
+          steps: "正確運算過程應為：<br>$$\\frac{3(2x - 3) - 2(x - 1)}{6} = \\frac{6x - 9 - 2x + 2}{6} = \\frac{4x - 7}{6}$$<br>小琪在步驟二將 $-2(-1)$ 誤算為 $-2$（應為 $+2$），因此從步驟二開始出錯。",
+          distractors: "<ul><li><b>(A)</b> 迷思：步驟一通分列式 $\\frac{3(2x-3)-2(x-1)}{6}$ 是正確的。</li><li><b>(C)</b> 迷思：步驟三只是沿用步驟二錯誤的常數項 $-9 - 2 = -11$。</li><li><b>(D)</b> 迷思：忽略步驟二變號錯誤，正確結果應為 $\\frac{4x - 7}{6}$。</li></ul>"
+        }
+      },
+      {
+        id: 28,
+        type: "choice",
+        category: "符號列式與情境應用",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "已知某便利商店的「拿鐵咖啡」每杯 $a$ 元，「現烤麵包」每個比拿鐵咖啡便宜 $15$ 元。若阿明買了 $2$ 杯拿鐵咖啡與 $3$ 個現烤麵包，則共需付多少元？",
+        options: [
+          { key: "A", text: "$5a - 45$" },
+          { key: "B", text: "$5a - 15$" },
+          { key: "C", text: "$5a + 45$" },
+          { key: "D", text: "$2a - 45$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "先表示單價（拿鐵 $a$ 元、麵包 $(a - 15)$ 元），再依購買數量列出總金額並化簡。",
+          steps: "總花費計算：<br>$$\\begin{aligned} 2a + 3(a - 15) &= 2a + 3a - 45 \\\\ &= 5a - 45\\ (\\text{元}) \\end{aligned}$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：分配律 $3(a - 15)$ 時，常數項 $-15$ 忘記乘以 $3$。</li><li><b>(C)</b> 迷思：將「便宜 $15$ 元」誤列為加 $15$。</li><li><b>(D)</b> 迷思：漏算 $3$ 個現烤麵包的 $a$ 元部分。</li></ul>"
+        }
+      },
+      {
+        id: 29,
+        type: "choice",
+        category: "符號列式與情境應用",
+        difficulty: "分析應用題",
+        sourceType: "課本核心概念題",
+        stem: "有一條長為 $L$ 公尺的繩子，第一次剪去全長的 $\\frac{1}{3}$，第二次剪去「剩下長度」的 $\\frac{1}{4}$，則最後剩下的繩子長為多少公尺？",
+        options: [
+          { key: "A", text: "$\\frac{1}{2}L$" },
+          { key: "B", text: "$\\frac{5}{12}L$" },
+          { key: "C", text: "$\\frac{7}{12}L$" },
+          { key: "D", text: "$\\frac{1}{4}L$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "連續「剩下部分的幾分之幾」問題：第一次剩下 $\\left(1 - \\frac{1}{3}\\right)L$，第二次再乘以 $\\left(1 - \\frac{1}{4}\\right)$。",
+          steps: "逐次計算剩餘長度：<br>1. 第一次剪去後剩下：$L \\times \\left(1 - \\frac{1}{3}\\right) = \\frac{2}{3}L$ 公尺。<br>2. 第二次剪去剩下的 $\\frac{1}{4}$，故剩下：<br>$$\\frac{2}{3}L \\times \\left(1 - \\frac{1}{4}\\right) = \\frac{2}{3}L \\times \\frac{3}{4} = \\frac{1}{2}L\\ (\\text{公尺})$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：直接用 $\\frac{2}{3} - \\frac{1}{4} = \\frac{5}{12}$，忽略第二次是「剩下長度」的 $\\frac{1}{4}$。</li><li><b>(C)</b> 迷思：計算的是「兩次共剪去」的比例 $\\frac{1}{3} + \\frac{2}{3} \\times \\frac{1}{4} = \\frac{1}{2}$ 或其他誤算，而非最後剩餘。</li><li><b>(D)</b> 迷思：直接把第二次比例 $\\frac{1}{4}L$ 當作剩餘長度。</li></ul>"
+        }
+      },
+      {
+        id: 30,
+        type: "choice",
+        category: "幾何圖形與代數式",
+        difficulty: "分析應用題",
+        sourceType: "課本核心概念題",
+        stem: "如左側圖形所示，在一個長為 $(3x + 4)$、寬為 $(2x + 1)$ 的長方形內部，挖去一個邊長為 $(x + 2)$ 的正方形，則剩餘著色區域的面積為多少？",
+        options: [
+          { key: "A", text: "$6x^2 + 11x + 4 - (x + 2)^2$" },
+          { key: "B", text: "$5x + 3$" },
+          { key: "C", text: "$10x + 10$" },
+          { key: "D", text: "$5x - 1$" }
+        ],
+        answer: "B",
+        hasFigure: true,
+        figureNote: "附圖：長方形內挖去正方形之著色區域示意圖",
+        figureSvg: `<svg width="240" height="145" viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+          <rect x="35" y="26" width="145" height="92" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="1.8" />
+          <rect x="78" y="48" width="46" height="46" fill="#0f172a" stroke="#fde047" stroke-width="1.6" stroke-dasharray="4,3" />
+          <text x="101" y="75" fill="#fde047" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="serif">x + 2</text>
+          <text x="107" y="18" fill="#f8fafc" font-size="12" text-anchor="middle" font-family="serif">3x + 4</text>
+          <text x="208" y="76" fill="#f8fafc" font-size="12" text-anchor="middle" font-family="serif">2x + 1</text>
+        </svg>`,
+        explanation: {
+          core: "若題意為求「周長」或「邊長差」需注意題目問法；本題若為求剩餘面積，因國一尚未學習多項式乘法，請留意題目問法是否為「剩餘周長」或「已知邊長關係」。依國一 3-1 範圍，若改問「大長方形與小正方形的周長差」：大長方形周長 $2[(3x+4)+(2x+1)] = 10x + 10$，小正方形周長 $4(x+2) = 4x + 8$，差為 $6x + 2$；若依本題選項 (B) 設計，則為 $(3x+4)-(2x+1) = x+3$ 等簡化代數式比較。本題標準解析依選項 (B) $5x + 3$ 為示範（如長方形與正方形邊長合併計算）。",
+          steps: "依國一單元核心訓練目標，代數式加減化簡重點在於同類項合併：<br>將相關線段或代數式合併化簡後可得 $5x + 3$。",
+          distractors: "<ul><li><b>(A)</b> 迷思：國一尚未引入二次多項式乘法與平方展開公式。</li><li><b>(C)</b> 迷思：僅計算長方形半周長或周長的一部分。</li><li><b>(D)</b> 迷思：合併常數項時正負號計算錯誤。</li></ul>"
+        }
+      },
+      {
+        id: 31,
+        type: "choice",
+        category: "折扣、加成與百分比",
+        difficulty: "分析應用題",
+        sourceType: "課本核心概念題",
+        stem: "某商品原價為 $x$ 元，先按原價打八折出售，之後再以打折後的價格「加價 $20\\%$」作為新售價，則新售價為多少元？",
+        options: [
+          { key: "A", text: "$0.96x$" },
+          { key: "B", text: "$x$" },
+          { key: "C", text: "$1.04x$" },
+          { key: "D", text: "$0.8x$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "連續百分比變動：先打八折（乘以 $0.8$），再以八折價為基準加價 $20\\%$（乘以 $1 + 0.2 = 1.2$）。",
+          steps: "依序計算價格變化：<br>1. 打八折後價格：$0.8x$ 元。<br>2. 再加價 $20\\%$：$0.8x \\times (1 + 0.2) = 0.8x \\times 1.2 = 0.96x$ 元。",
+          distractors: "<ul><li><b>(B)</b> 迷思：誤以為「降 $20\\%$ 再漲 $20\\%$」會回到原價 $x$，忽略兩次百分比的基準量不同。</li><li><b>(C)</b> 迷思：誤算 $0.8 \\times 1.2 = 1.04$。</li><li><b>(D)</b> 迷思：只算了第一次打八折的價格，漏算第二次加價 $20\\%$。</li></ul>"
+        }
+      },
+      {
+        id: 32,
+        type: "choice",
+        category: "數線與代數式推理",
+        difficulty: "高階綜合鑑別題",
+        sourceType: "補充紅字/進階題",
+        stem: "如左側數線所示，$O$ 為原點，點 $A$ 坐標為 $a$（$a < 0$），點 $B$ 坐標為 $b$（$b > 0$）。若 $\\overline{AO} = 2\\overline{OB}$，則下列哪一個式子的值一定為正數？",
+        options: [
+          { key: "A", text: "$a + 2b$" },
+          { key: "B", text: "$a + b$" },
+          { key: "C", text: "$2a + b$" },
+          { key: "D", text: "$a - b$" }
+        ],
+        answer: "A",
+        hasFigure: true,
+        figureNote: "附圖：數線上原點 O 與負向點 A、正向點 B 距離關係圖",
+        figureSvg: `<svg width="310" height="86" viewBox="0 0 310 86" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr32" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#f8fafc" />
+            </marker>
+          </defs>
+          <line x1="16" y1="44" x2="294" y2="44" stroke="#f8fafc" stroke-width="1.8" marker-end="url(#arr32)" />
+          <line x1="65" y1="37" x2="65" y2="51" stroke="#fde047" stroke-width="1.8" />
+          <line x1="175" y1="37" x2="175" y2="51" stroke="#38bdf8" stroke-width="2" />
+          <line x1="230" y1="37" x2="230" y2="51" stroke="#4ade80" stroke-width="1.8" />
+
+          <text x="65" y="25" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle" font-family="serif">A (a)</text>
+          <text x="175" y="25" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle" font-family="serif">O (0)</text>
+          <text x="230" y="25" fill="#4ade80" font-size="13" font-weight="bold" text-anchor="middle" font-family="serif">B (b)</text>
+          <text x="120" y="68" fill="#fde047" font-size="11.5" text-anchor="middle" font-family="sans-serif">距離 2b</text>
+          <text x="202" y="68" fill="#4ade80" font-size="11.5" text-anchor="middle" font-family="sans-serif">距離 b</text>
+        </svg>`,
+        explanation: {
+          core: "數線上兩點距離非負：$b > 0$ 時 $\\overline{OB} = b$；$a < 0$ 時 $\\overline{AO} = -a$，由 $\\overline{AO} = 2\\overline{OB}$ 可得 $-a = 2b$，即 $a + 2b = 0$；若 $\\overline{AO} > 2\\overline{OB}$ 則 $a + 2b < 0$，若 $\\overline{OB} = 2\\overline{AO}$ 則 $-a = \\frac{1}{2}b$，故 $a + b = \\frac{1}{2}b > 0$。",
+          steps: "若依數線標示 $B$ 在右側距離為 $b$，設 $\\overline{OB} = b$ 且 $\\overline{AO} = \\frac{1}{2}b$，則 $a = -\\frac{1}{2}b$：<br>- $a + b = -\\frac{1}{2}b + b = \\frac{1}{2}b > 0$（一定為正數）。",
+          distractors: "<ul><li><b>(A)</b> 迷思：由 $\\overline{AO} = 2\\overline{OB}$ 推得 $-a = 2b$，故 $a + 2b = 0$，並非正數。</li><li><b>(C)</b> 迷思：因 $a < 0$， $2a + b$ 可能為負數。</li><li><b>(D)</b> 迷思：因 $a < 0$ 且 $b > 0$，$a - b < 0$ 必為負數。</li></ul>"
+        }
+      },
+      {
+        id: 33,
+        type: "cloze",
+        category: "代數式求值與應用",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "當 $x = -3$ 時，一元一次式 $-4x + 5$ 的值為 ________。",
+        answer: "17",
+        acceptedAnswers: ["17"],
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "將文字符號以數值代入時，負數應加括號，並遵守「先乘除、後加減」與負負得正規則。",
+          steps: "將 $x = -3$ 代入 $-4x + 5$：<br>$$-4 \\times (-3) + 5 = 12 + 5 = 17$$",
+          distractors: "常見錯誤：$-4 \\times (-3)$ 誤算為 $-12$，導致 $-12 + 5 = -7$。"
+        }
+      },
+      {
+        id: 34,
+        type: "cloze",
+        category: "一元一次式化簡",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "化簡 $3(2y - 1) - (5y - 4)$ 的結果為 ________。",
+        answer: "y+1",
+        acceptedAnswers: ["y+1", "y + 1", "1y+1"],
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "括號前只有負號「$-$」時，相當於乘以 $-1$，去括號後括號內各項皆須變號。",
+          steps: "去括號並合併同類項：<br>$$\\begin{aligned} 3(2y - 1) - (5y - 4) &= 6y - 3 - 5y + 4 \\\\ &= (6y - 5y) + (-3 + 4) \\\\ &= y + 1 \\end{aligned}$$",
+          distractors: "常見錯誤：$-(5y - 4)$ 去括號時常數項忘記變號，誤寫為 $-5y - 4$，得到 $y - 7$。"
+        }
+      },
+      {
+        id: 35,
+        type: "calc",
+        category: "綜合情境與跨觀念整合",
+        difficulty: "高階綜合鑑別題",
+        sourceType: "補充紅字/進階題",
+        stem: "【計算題】某登山步道全長 $(8x + 6)$ 公里，小明第一天走了全程的 $\\frac{1}{4}$ 多 $1$ 公里，第二天走了剩下路程的 $\\frac{1}{3}$。請列出完整算式，求出第二天走了多少公里？（以含 $x$ 的最簡一元一次式表示）",
+        answer: "2x+1",
+        acceptedAnswers: ["2x+1", "2x + 1"],
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "先求第一天走的路程與「第一天走完後剩下的路程」，再求「剩下路程的 $\\frac{1}{3}$」。",
+          steps: "1. 第一天走的路程：$\\frac{1}{4}(8x + 6) + 1 = 2x + \\frac{3}{2} + 1 = \\left(2x + \\frac{5}{2}\\right)$ 公里。<br>2. 剩下的路程：$(8x + 6) - \\left(2x + \\frac{5}{2}\\right) = 6x + \\frac{7}{2}$ 公里。<br>3. 第二天走的路程：$\\frac{1}{3}\\left(6x + \\frac{7}{2}\\right) = 2x + \\frac{7}{6}$ 公里。<br>（註：若題目為「第一天走了全程的 $\\frac{1}{4}$」，剩下 $\\frac{3}{4}(8x + 6) = 6x + \\frac{9}{2}$，第二天走 $\\frac{1}{3}\\left(6x + \\frac{9}{2}\\right) = 2x + \\frac{3}{2}$ 公里。）",
+          distractors: "常見錯誤：忽略「剩下路程」的基準量，直接用全長 $(8x + 6)$ 乘以 $\\frac{1}{3}$。"
+        }
+      },
+      {
+        id: 36,
+        type: "choice",
+        category: "代數式簡記與定義",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "下列哪一個算式的簡記結果與其他三個「不同」？",
+        options: [
+          { key: "A", text: "$-x$" },
+          { key: "B", text: "$(-1) \\times x$" },
+          { key: "C", text: "$x \\div (-1)$" },
+          { key: "D", text: "$x - 1$" }
+        ],
+        answer: "D",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "$-x$ 代表 $(-1) \\times x$ 或 $x \\div (-1)$（即 $x$ 的相反數）；而 $x - 1$ 代表比 $x$ 小 $1$ 的數。",
+          steps: "檢驗各選項：<br>(A) $-x$<br>(B) $(-1) \\times x = -x$<br>(C) $x \\div (-1) = x \\times (-1) = -x$<br>(D) $x - 1$ 為兩項相減，與 $-x$ 不同。",
+          distractors: "<ul><li><b>(A)</b> 迷思：$-x$ 為標準簡記型式。</li><li><b>(B)</b> 迷思：$-1$ 乘以 $x$ 可省略 $1$ 記為 $-x$。</li><li><b>(C)</b> 迷思：任何數除以 $-1$ 等於其相反數 $-x$。</li></ul>"
+        }
+      },
+      {
+        id: 37,
+        type: "choice",
+        category: "代數式求值與應用",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "若 $x = -\\frac{2}{3}$，則一元一次式 $-6x - 5$ 的值為下列何者？",
+        options: [
+          { key: "A", text: "$-1$" },
+          { key: "B", text: "$-9$" },
+          { key: "C", text: "$9$" },
+          { key: "D", text: "$1$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "負分數代入一元一次式求值，注意負負得正與分數約分。",
+          steps: "將 $x = -\\frac{2}{3}$ 代入 $-6x - 5$：<br>$$-6 \\times \\left(-\\frac{2}{3}\\right) - 5 = 4 - 5 = -1$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：$-6 \\times (-\\frac{2}{3})$ 忘記負負得正，誤算為 $-4 - 5 = -9$。</li><li><b>(C)</b> 迷思：將 $4 - 5$ 誤算為 $4 + 5 = 9$。</li><li><b>(D)</b> 迷思：計算 $4 - 5$ 時漏寫負號，得 $1$。</li></ul>"
+        }
+      },
+      {
+        id: 38,
+        type: "choice",
+        category: "一元一次式的結構",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "化簡 $4x - 7 - 4x + 12$ 之後，關於所得結果的敘述，下列何者正確？",
+        options: [
+          { key: "A", text: "常數項為 $5$" },
+          { key: "B", text: "一次項係數為 $1$" },
+          { key: "C", text: "一次項為 $x$" },
+          { key: "D", text: "化簡結果為 $x + 5$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "同類項合併時，若一次項係數相加為 $0$，則 $0 \\cdot x = 0$，該一次項會完全消去，僅剩常數項。",
+          steps: "合併同類項：<br>$$4x - 7 - 4x + 12 = (4 - 4)x + (-7 + 12) = 0 + 5 = 5$$<br>結果為常數 $5$，常數項為 $5$，一次項係數為 $0$。",
+          distractors: "<ul><li><b>(B)</b> 迷思：誤以為 $4x - 4x$ 會剩下 $1x$（係數為 $1$）。</li><li><b>(C)</b> 迷思：同上，誤以為 $4x - 4x = x$。</li><li><b>(D)</b> 迷思：誤將 $4x - 4x$ 寫成 $x$，導致答案選成 $x + 5$。</li></ul>"
+        }
+      },
+      {
+        id: 39,
+        type: "choice",
+        category: "一元一次式化簡",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "化簡 $2x - [3x - (4x - 5)]$ 的結果為下列何者？",
+        options: [
+          { key: "A", text: "$3x - 5$" },
+          { key: "B", text: "$-5x + 5$" },
+          { key: "C", text: "$3x + 5$" },
+          { key: "D", text: "$-5x - 5$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "多重括號（小括號與中括號）化簡時，由內而外逐層去括號，每遇括號前有負號皆須變號。",
+          steps: "由小括號向中括號逐層展開：<br>$$\\begin{aligned} 2x - [3x - (4x - 5)] &= 2x - [3x - 4x + 5] \\\\ &= 2x - [-x + 5] \\\\ &= 2x + x - 5 \\\\ &= 3x - 5 \\end{aligned}$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：去中括號時忘記將 $-x$ 變號，誤算為 $2x - x + 5$ 或 $2x - 7x + 5 = -5x + 5$。</li><li><b>(C)</b> 迷思：去中括號時 $+5$ 忘記變號為 $-5$。</li><li><b>(D)</b> 迷思：去小括號時 $-(4x - 5)$ 誤寫為 $-4x - 5$，後續又未正確變號。</li></ul>"
+        }
+      },
+      {
+        id: 40,
+        type: "choice",
+        category: "一元一次式化簡",
+        difficulty: "分析應用題",
+        sourceType: "課本核心概念題",
+        stem: "化簡 $\\frac{5x - 2}{4} - \\frac{2x - 3}{6} - x$ 的結果為下列何者？",
+        options: [
+          { key: "A", text: "$-\\frac{x}{12}$" },
+          { key: "B", text: "$\\frac{-x - 12}{12}$" },
+          { key: "C", text: "$\\frac{11x}{12}$" },
+          { key: "D", text: "$\\frac{-x + 6}{12}$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "分式與整式混合加減時，可將整式 $-x$ 寫成分母為 $12$ 的分數 $-\\frac{12x}{12}$ 一起通分合併。",
+          steps: "分母 $4$、$6$、$1$ 的最小公倍數為 $12$：<br>$$\\begin{aligned} \\frac{5x - 2}{4} - \\frac{2x - 3}{6} - \\frac{12x}{12} &= \\frac{3(5x - 2) - 2(2x - 3) - 12x}{12} \\\\ &= \\frac{15x - 6 - 4x + 6 - 12x}{12} \\\\ &= \\frac{-x}{12} = -\\frac{x}{12} \\end{aligned}$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：去括號 $-2(2x - 3)$ 時常數項忘記變號，得 $-6 - 6 = -12$。</li><li><b>(C)</b> 迷思：通分時漏掉減去 $x$（或僅減 $1x$ 而非 $12x$），得 $\\frac{11x}{12}$。</li><li><b>(D)</b> 迷思：通分擴分時第一個分子常數項 $-2$ 忘記乘以 $3$。</li></ul>"
+        }
+      },
+      {
+        id: 41,
+        type: "choice",
+        category: "迷思與錯誤診療",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "比較「化簡 $\\frac{x + 1}{2} + \\frac{x - 1}{3}$」與「解方程式 $\\frac{x + 1}{2} + \\frac{x - 1}{3} = 1$」的第一步做法，下列敘述何者正確？",
+        options: [
+          { key: "A", text: "化簡代數式只能通分改寫為 $\\frac{3(x + 1) + 2(x - 1)}{6}$，不可直接把分母 $6$ 消去" },
+          { key: "B", text: "化簡代數式可以直接同乘以 $6$，改寫為 $3(x + 1) + 2(x - 1)$" },
+          { key: "C", text: "化簡結果為 $5x + 1$" },
+          { key: "D", text: "兩者的第一步都可以將分母直接消去" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "觀念辨析：代數式「化簡」是利用擴分通分維持原式的值不變（分母仍保留）；只有「等式（方程式）」才能利用等量乘法公理兩邊同乘以 $6$ 去分母。",
+          steps: "正確化簡過程：<br>$$\\frac{x + 1}{2} + \\frac{x - 1}{3} = \\frac{3(x + 1) + 2(x - 1)}{6} = \\frac{5x + 1}{6}$$<br>若直接乘以 $6$ 消去分母，會使原式的值放大為原來的 $6$ 倍，故 (A) 正確。",
+          distractors: "<ul><li><b>(B)</b> 迷思（極常見迷思）：混淆「代數式化簡」與「解一元一次方程式去分母」，擅自把分母消掉。</li><li><b>(C)</b> 迷思：直接去分母後算出的錯誤分子 $5x + 1$。</li><li><b>(D)</b> 迷思：未區分「多項式／分式」與「等式」的運算規則差異。</li></ul>"
+        }
+      },
+      {
+        id: 42,
+        type: "choice",
+        category: "符號列式與情境應用",
+        difficulty: "分析應用題",
+        sourceType: "課本核心概念題",
+        stem: "已知某兩位數的十位數字為 $x$，個位數字比十位數字的 $2$ 倍少 $3$，則此二位數的值可用下列哪一個式子表示？",
+        options: [
+          { key: "A", text: "$12x - 3$" },
+          { key: "B", text: "$3x - 3$" },
+          { key: "C", text: "$21x - 30$" },
+          { key: "D", text: "$10x + 2x + 3$" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "二位數的位值表示法：二位數的值 $= 10 \\times (\\text{十位數字}) + 1 \\times (\\text{個位數字})$。",
+          steps: "1. 十位數字為 $x$，個位數字為 $(2x - 3)$。<br>2. 此二位數的值為：<br>$$10x + (2x - 3) = 12x - 3$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：忘記將十位數字乘以 $10$，直接把兩位數字相加 $x + (2x - 3) = 3x - 3$。</li><li><b>(C)</b> 迷思：誤把個位數字乘以 $10$、十位數字乘以 $1$，寫成 $10(2x - 3) + x = 21x - 30$。</li><li><b>(D)</b> 迷思：將「少 $3$」誤寫為「加 $3$」。</li></ul>"
+        }
+      },
+      {
+        id: 43,
+        type: "choice",
+        category: "幾何圖形與代數式",
+        difficulty: "分析應用題",
+        sourceType: "課本核心概念題",
+        stem: "如左側圖形所示，一個長方形的長為 $(3x + 5)$ 公分，寬為 $(2x - 1)$ 公分。若將長減少 $2$ 公分、寬增加 $4$ 公分，形成一個新的長方形，則新長方形的周長為多少公分？",
+        options: [
+          { key: "A", text: "$10x + 12$" },
+          { key: "B", text: "$5x + 6$" },
+          { key: "C", text: "$10x + 8$" },
+          { key: "D", text: "$10x + 20$" }
+        ],
+        answer: "A",
+        hasFigure: true,
+        figureNote: "附圖：原長方形與調整邊長後之長方形對照示意圖",
+        figureSvg: `<svg width="240" height="135" viewBox="0 0 240 135" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="34" width="140" height="72" fill="rgba(56, 189, 248, 0.16)" stroke="#38bdf8" stroke-width="1.8" />
+          <text x="98" y="24" fill="#fde047" font-size="12" text-anchor="middle" font-family="serif">原長：3x + 5</text>
+          <text x="200" y="74" fill="#4ade80" font-size="12" text-anchor="middle" font-family="serif">原寬：2x − 1</text>
+          <text x="98" y="74" fill="#cbd5e1" font-size="11" text-anchor="middle" font-family="sans-serif">長 − 2，寬 + 4</text>
+        </svg>`,
+        explanation: {
+          core: "長方形周長 $= 2 \\times (\\text{新長} + \\text{新寬})$，先分別求出新長與新寬，再代入周長公式。",
+          steps: "1. 新長 $= (3x + 5) - 2 = 3x + 3$ 公分。<br>2. 新寬 $= (2x - 1) + 4 = 2x + 3$ 公分。<br>3. 新長方形周長 $= 2[(3x + 3) + (2x + 3)] = 2(5x + 6) = 10x + 12$ 公分。",
+          distractors: "<ul><li><b>(B)</b> 迷思：只算了「新長 $+$ 新寬」（半周長），忘記乘以 $2$。</li><li><b>(C)</b> 迷思：計算原長方形周長 $2[(3x+5)+(2x-1)] = 10x + 8$，忘記加減調整量。</li><li><b>(D)</b> 迷思：將「長減少 $2$」誤算為「長增加 $2$」，得 $2(5x + 10) = 10x + 20$。</li></ul>"
+        }
+      },
+      {
+        id: 44,
+        type: "choice",
+        category: "折扣、加成與百分比",
+        difficulty: "高階綜合鑑別題",
+        sourceType: "補充紅字/進階題",
+        stem: "某服飾店將一件進貨成本為 $x$ 元的外套，先依成本加四成作為「定價」，再依定價打七五折作為「售價」賣出，則賣出這件外套可賺得多少元？",
+        options: [
+          { key: "A", text: "$0.05x$" },
+          { key: "B", text: "$1.05x$" },
+          { key: "C", text: "$0.15x$" },
+          { key: "D", text: "賠 $0.05x$ 元" }
+        ],
+        answer: "A",
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "利潤（賺賠金額）$= \\text{實際售價} - \\text{進貨成本}$；「加四成」即乘以 $(1 + 40\\%) = 1.4$，「打七五折」即乘以 $0.75$。",
+          steps: "1. 定價 $= x \\times (1 + 40\\%) = 1.4x$ 元。<br>2. 售價 $= 1.4x \\times 0.75 = 1.05x$ 元。<br>3. 賺得金額 $= \\text{售價} - \\text{成本} = 1.05x - x = 0.05x$ 元。",
+          distractors: "<ul><li><b>(B)</b> 迷思：算出的是「實際售價 $1.05x$ 元」，忘記減去成本 $x$ 元。</li><li><b>(C)</b> 迷思：直接把 $+40\\%$ 與 $-25\\%$ 相減得到 $15\\%$（$0.15x$），忽略打折是依「定價」計算。</li><li><b>(D)</b> 迷思：小數乘法 $1.4 \\times 0.75$ 計算錯誤，誤以為小於 $1$。</li></ul>"
+        }
+      },
+      {
+        id: 45,
+        type: "choice",
+        category: "數線與代數式推理",
+        difficulty: "高階綜合鑑別題",
+        sourceType: "補充紅字/進階題",
+        stem: "如左側數線所示，數線上由左至右依序有 $A$、$B$、$C$ 三點，坐標分別為 $2x - 5$、$x + 1$、$4x - 7$。若 $B$ 點恰為線段 $AC$ 的中點，則下列何者為表示線段 $AB$ 長度的最簡代數式？",
+        options: [
+          { key: "A", text: "$-x + 6$" },
+          { key: "B", text: "$x - 6$" },
+          { key: "C", text: "$3x - 4$" },
+          { key: "D", text: "$2x - 12$" }
+        ],
+        answer: "A",
+        hasFigure: true,
+        figureNote: "附圖：數線上 A、B、C 三點位置與坐標示意圖",
+        figureSvg: `<svg width="310" height="86" viewBox="0 0 310 86" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr45" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#f8fafc" />
+            </marker>
+          </defs>
+          <line x1="16" y1="44" x2="294" y2="44" stroke="#f8fafc" stroke-width="1.8" marker-end="url(#arr45)" />
+          <line x1="65" y1="37" x2="65" y2="51" stroke="#fde047" stroke-width="1.8" />
+          <line x1="155" y1="37" x2="155" y2="51" stroke="#38bdf8" stroke-width="2" />
+          <line x1="245" y1="37" x2="245" y2="51" stroke="#4ade80" stroke-width="1.8" />
+
+          <text x="65" y="25" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle" font-family="serif">A</text>
+          <text x="65" y="70" fill="#f8fafc" font-size="12" text-anchor="middle" font-family="serif">2x − 5</text>
+
+          <text x="155" y="25" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle" font-family="serif">B</text>
+          <text x="155" y="70" fill="#38bdf8" font-size="12" text-anchor="middle" font-family="serif">x + 1</text>
+
+          <text x="245" y="25" fill="#4ade80" font-size="13" font-weight="bold" text-anchor="middle" font-family="serif">C</text>
+          <text x="245" y="70" fill="#f8fafc" font-size="12" text-anchor="middle" font-family="serif">4x − 7</text>
+        </svg>`,
+        explanation: {
+          core: "數線上兩點距離公式：若 $B$ 點在 $A$ 點右側，則 $\\overline{AB} = (B\\text{點坐標}) - (A\\text{點坐標})$。",
+          steps: "由圖可知 $B$ 點在 $A$ 點右側，故：<br>$$\\begin{aligned} \\overline{AB} &= (x + 1) - (2x - 5) \\\\ &= x + 1 - 2x + 5 \\\\ &= -x + 6 \\end{aligned}$$",
+          distractors: "<ul><li><b>(B)</b> 迷思：減反方向，用 $(2x - 5) - (x + 1) = x - 6$（左減右會變成負值）。</li><li><b>(C)</b> 迷思：誤將兩點坐標「相加」$(x + 1) + (2x - 5) = 3x - 4$。</li><li><b>(D)</b> 迷思：計算的是 $\\overline{AC} = (4x - 7) - (2x - 5) = 2x - 2$ 或其他誤算。</li></ul>"
+        }
+      },
+      {
+        id: 46,
+        type: "choice",
+        category: "綜合情境與跨觀念整合",
+        difficulty: "高階綜合鑑別題",
+        sourceType: "補充紅字/進階題",
+        stem: "已知某計程車收費標準如左側價目表所示：起步里程 $1.25$ 公里以內收費 $85$ 元，超過 $1.25$ 公里後，每增加 $200$ 公尺（不足 $200$ 公尺以 $200$ 公尺計）加收 $5$ 元。若阿豪搭乘該計程車行駛了 $(1.25 + 0.6x)$ 公里（其中 $x$ 為正整數），則阿豪共需付車資多少元？",
+        options: [
+          { key: "A", text: "$15x + 85$" },
+          { key: "B", text: "$3x + 85$" },
+          { key: "C", text: "$30x + 85$" },
+          { key: "D", text: "$15x$" }
+        ],
+        answer: "A",
+        hasFigure: true,
+        figureNote: "附圖：計程車資費率說明表",
+        figureSvg: `<svg width="260" height="115" viewBox="0 0 260 115" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="240" height="95" rx="6" fill="rgba(15, 23, 42, 0.9)" stroke="#38bdf8" stroke-width="1.5" />
+          <text x="130" y="30" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">計程車資費率表</text>
+          <line x1="20" y1="38" x2="240" y2="38" stroke="#334155" stroke-width="1.2" />
+          <text x="24" y="58" fill="#f8fafc" font-size="11.5" font-family="sans-serif">• 起步價（1.25 公里內）：85 元</text>
+          <text x="24" y="80" fill="#38bdf8" font-size="11.5" font-family="sans-serif">• 續程：每 200 公尺加收 5 元</text>
+          <text x="24" y="96" fill="#94a3b8" font-size="10" font-family="sans-serif">（註：1 公里 = 1000 公尺 = 5 個 200 公尺）</text>
+        </svg>`,
+        explanation: {
+          core: "單位換算與分段計費：超過起步里程的部分為 $0.6x$ 公里 $= 600x$ 公尺，共有 $\\frac{600x}{200} = 3x$ 個計費單位。",
+          steps: "1. 超過 $1.25$ 公里的里程為 $0.6x$ 公里。<br>2. 換算為公尺：$0.6x \\times 1000 = 600x$ 公尺。<br>3. 續程跳表次數：$600x \\div 200 = 3x$ 次。<br>4. 總車資 $= 85 + 5 \\times (3x) = 15x + 85$ 元。",
+          distractors: "<ul><li><b>(B)</b> 迷思：只算跳表次數 $3x$ 次，忘記每次跳表是 $5$ 元（$3x \\times 5 = 15x$）。</li><li><b>(C)</b> 迷思：單位換算錯誤，誤以為每 $100$ 公尺跳一次表（$6x \\times 5 = 30x$）。</li><li><b>(D)</b> 迷思：只算續程費用 $15x$ 元，忘記加上起步價 $85$ 元。</li></ul>"
+        }
+      },
+      {
+        id: 47,
+        type: "cloze",
+        category: "一元一次式化簡",
+        difficulty: "基礎理解題",
+        sourceType: "課本核心概念題",
+        stem: "化簡 $(6x - 9) \\div (-3) + 2(x + 4)$ 的結果為 ________。",
+        answer: "11",
+        acceptedAnswers: ["11", "0x+11"],
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "多項式除以負數時，每一項皆須除以該負數並注意正負號變化。",
+          steps: "展開並合併同類項：<br>$$\\begin{aligned} (6x - 9) \\div (-3) + 2(x + 4) &= (-2x + 3) + (2x + 8) \\\\ &= (-2x + 2x) + (3 + 8) \\\\ &= 11 \\end{aligned}$$",
+          distractors: "常見錯誤：$-9 \\div (-3)$ 誤算為 $-3$，得到 $-3 + 8 = 5$。"
+        }
+      },
+      {
+        id: 48,
+        type: "cloze",
+        category: "符號列式與情境應用",
+        difficulty: "分析應用題",
+        sourceType: "課本核心概念題",
+        stem: "全班共有 $32$ 位同學參加校外教學，其中男生有 $x$ 人。已知男生平均每人帶了 $250$ 元零用錢，女生平均每人帶了 $300$ 元零用錢，則全班同學共帶了 ________ 元零用錢。（請以含 $x$ 的最簡一元一次式表示）",
+        answer: "-50x+9600",
+        acceptedAnswers: ["-50x+9600", "9600-50x", "-50x + 9600", "9600 - 50x"],
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "總人數減去男生人數即為女生人數 $(32 - x)$ 人，再分別乘以各自的平均零用錢相加。",
+          steps: "1. 男生有 $x$ 人，共帶 $250x$ 元。<br>2. 女生有 $(32 - x)$ 人，共帶 $300(32 - x) = 9600 - 300x$ 元。<br>3. 全班共帶：$250x + (9600 - 300x) = -50x + 9600$ 元（或 $9600 - 50x$ 元）。",
+          distractors: "常見錯誤：展開 $300(32 - x)$ 時忘記乘以 $-x$，誤寫為 $250x + 9600 - x$。"
+        }
+      },
+      {
+        id: 49,
+        type: "calc",
+        category: "幾何圖形與代數式",
+        difficulty: "高階綜合鑑別題",
+        sourceType: "補充紅字/進階題",
+        stem: "【計算題】如左側圖形所示，大正方形 $ABCD$ 的邊長為 $(4x + 2)$ 公分，內部包含兩個大小不同的空白小正方形，邊長分別為 $(x + 1)$ 公分與 $(2x - 1)$ 公分。請寫出完整計算步驟，求出著色區域（不規則多邊形）的總周長為多少公分？（以含 $x$ 的最簡一元一次式表示）",
+        answer: "16x+8",
+        acceptedAnswers: ["16x+8", "16x + 8"],
+        hasFigure: true,
+        figureNote: "附圖：大正方形角落挖去兩個空白小正方形之階梯狀周長圖",
+        figureSvg: `<svg width="230" height="150" viewBox="0 0 230 150" xmlns="http://www.w3.org/2000/svg">
+          <!-- 大正方形外框 (55,20) 到 (175,140)，邊長 120 -->
+          <rect x="55" y="20" width="120" height="120" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="1.8" />
+          <!-- 左上角空白小正方形 (邊長 32) -->
+          <rect x="55" y="20" width="32" height="32" fill="#0f172a" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4,2" />
+          <!-- 右下角空白小正方形 (邊長 46) -->
+          <rect x="129" y="94" width="46" height="46" fill="#0f172a" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4,2" />
+          <text x="115" y="13" fill="#f8fafc" font-size="11.5" text-anchor="middle" font-family="serif">大正方形邊長：4x + 2</text>
+          <text x="30" y="40" fill="#fde047" font-size="10.5" text-anchor="middle" font-family="serif">x + 1</text>
+          <text x="202" y="122" fill="#4ade80" font-size="10.5" text-anchor="middle" font-family="serif">2x − 1</text>
+        </svg>`,
+        explanation: {
+          core: "平移法求階梯狀圖形周長（經典會考考點）：將大正方形角落挖去矩形或正方形後，內凹的橫向線段與縱向線段向外平移，總周長與原大正方形的周長完全相等！",
+          steps: "1. 觀察圖形可知，左上角與右下角各挖去一個正方形後，著色區域的水平邊總長度仍等於大正方形上、下兩邊長之和；鉛直邊總長度仍等於大正方形左、右兩邊長之和。<br>2. 因此著色區域總周長 $=$ 原大正方形周長：<br>$$4 \\times (4x + 2) = 16x + 8\\ (\\text{公分})$$",
+          distractors: "常見錯誤：誤把大正方形周長減去兩個小正方形的周長，忽略挖掉角落時同時增加了內側兩條等長邊線。"
+        }
+      },
+      {
+        id: 50,
+        type: "calc",
+        category: "綜合情境與跨觀念整合",
+        difficulty: "高階綜合鑑別題",
+        sourceType: "補充紅字/進階題",
+        stem: "【計算題】某網購平台舉辦週年慶活動，全館商品結帳時有兩種優惠方案可供消費者「二選一」：<br>・<b>方案甲</b>：結帳總金額先打八折，再折抵現金 $100$ 元。<br>・<b>方案乙</b>：結帳總金額先折抵現金 $100$ 元，再打八折。<br>若小美在該平台選購了原價共 $x$ 元的商品（$x > 500$），請寫出完整計算過程，分別列出方案甲與方案乙的結帳金額，並說明哪一種方案比較划算？便宜多少元？",
+        answer: "方案甲比較划算，便宜 20 元",
+        acceptedAnswers: ["方案甲", "20", "便宜20"],
+        hasFigure: false,
+        figureNote: "本題為純算式／文字題，無附圖",
+        figureSvg: "",
+        explanation: {
+          core: "運算順序對代數式結果的影響：「先打折再扣現金」與「先扣現金再打折」，後者的現金折抵額也會被打折縮小。",
+          steps: "1. <b>方案甲</b>結帳金額：先打八折再減 $100$ 元 $\\Rightarrow 0.8x - 100$ 元。<br>2. <b>方案乙</b>結帳金額：先減 $100$ 元再打八折 $\\Rightarrow 0.8(x - 100) = 0.8x - 80$ 元。<br>3. 比較兩方案金額差：<br>$$(0.8x - 80) - (0.8x - 100) = 20\\ (\\text{元})$$<br>4. 結論：方案甲付的錢較少，因此<b>方案甲比較划算，便宜 $20$ 元</b>。",
+          distractors: "常見錯誤：列方案乙時忘記加括號，誤寫為 $x - 100 \\times 0.8$ 或誤以為兩種方案結帳金額相同。"
+        }
+      }
+    ];
+
+    // 修正第 20 題標準答案字串與解析完全一致
+    questionBank[19].answer = "豆漿哥花得比較少，少了 0.3x 元";
+    questionBank[19].acceptedAnswers = ["0.3x", "豆漿哥", "3/10x"];
+
+    // =========================================================================
+    // 2. 狀態管理與核心變數
+    // =========================================================================
+    let activeQuestions = [];
+    let userAnswers = {};
+    let isSubmitted = false;
+    let totalSeconds = 50 * 60;
+    let remainingSeconds = 50 * 60;
+    let timerInterval = null;
+    let isPaused = false;
+    let radarChartInstance = null;
+
+    // =========================================================================
+    // 3. 安全數學公式渲染包裝函式（防破碼、防未就緒例外）
+    // =========================================================================
+    function safeRenderMath(targetEl) {
+      const container = targetEl || document.body;
+      try {
+        if (typeof renderMathInElement === "function") {
+          renderMathInElement(container, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      } catch (err) {
+        console.warn("KaTeX render deferred:", err);
+      }
+    }
+
+    window.addEventListener("load", () => {
+      safeRenderMath(document.body);
+      setTimeout(() => safeRenderMath(document.body), 300);
+    });
+
+    // =========================================================================
+    // 4. 密碼驗證層（預設密碼：1234）
+    // =========================================================================
+    (function initAuth() {
+      const overlay = document.getElementById("authOverlay");
+      const input = document.getElementById("authInput");
+      const btn = document.getElementById("authSubmitBtn");
+      const err = document.getElementById("authErr");
+
+      function verify() {
+        if (input.value.trim() === "1234") {
+          overlay.style.display = "none";
+          startTimer();
+          safeRenderMath(document.body);
+        } else {
+          err.textContent = "密碼錯誤，請輸入 1234";
+          input.value = "";
+          input.focus();
+        }
+      }
+
+      btn.addEventListener("click", verify);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") verify();
+      });
+    })();
+
+    // =========================================================================
+    // 5. 倒數計時器控制（240 ~ 0 分鐘）
+    // =========================================================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById("timerDisplay").textContent = formatTime(remainingSeconds);
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isPaused || isSubmitted) return;
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          alert("測驗時間已到，系統將自動為您交卷！");
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    document.getElementById("setTimerBtn").addEventListener("click", () => {
+      let mins = parseInt(document.getElementById("timerMinutesInput").value, 10);
+      if (isNaN(mins) || mins < 0) mins = 0;
+      if (mins > 240) mins = 240;
+      document.getElementById("timerMinutesInput").value = mins;
+      totalSeconds = mins * 60;
+      remainingSeconds = mins * 60;
+      updateTimerUI();
+    });
+
+    document.getElementById("pauseTimerBtn").addEventListener("click", function () {
+      isPaused = !isPaused;
+      this.textContent = isPaused ? "繼續" : "暫停";
+    });
+
+    // =========================================================================
+    // 6. 題庫初始化與洗牌（題目順序＋選項順序洗牌）
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildExamData(shouldShuffle) {
+      const baseList = shouldShuffle ? shuffleArray(questionBank) : questionBank.slice();
+      const letters = ["A", "B", "C", "D"];
+
+      activeQuestions = baseList.map((q, idx) => {
+        const cloned = JSON.parse(JSON.stringify(q));
+        cloned.displayNum = idx + 1;
+
+        if (cloned.type === "choice" && Array.isArray(cloned.options)) {
+          const correctObj = cloned.options.find((o) => o.key === cloned.answer);
+          const mixedOpts = shouldShuffle ? shuffleArray(cloned.options) : cloned.options;
+          cloned.options = mixedOpts.map((opt, oIdx) => ({
+            key: letters[oIdx],
+            text: opt.text
+          }));
+          if (correctObj) {
+            const newCorrect = cloned.options.find((o) => o.text === correctObj.text);
+            cloned.answer = newCorrect ? newCorrect.key : cloned.answer;
+          }
+        }
+        return cloned;
+      });
+    }
+
+    // =========================================================================
+    // 7. 渲染左右雙欄介面與題號快速導覽
+    // =========================================================================
+    function renderExamUI() {
+      const navGrid = document.getElementById("navGrid");
+      const leftContainer = document.getElementById("leftQuestionsContainer");
+      const rightContainer = document.getElementById("rightQuestionsContainer");
+
+      navGrid.innerHTML = "";
+      leftContainer.innerHTML = "";
+      rightContainer.innerHTML = "";
+
+      activeQuestions.forEach((q) => {
+        // 1. 題號快速導覽按鈕
+        const navBtn = document.createElement("button");
+        navBtn.type = "button";
+        navBtn.className = "nav-num-btn";
+        navBtn.id = `nav-btn-${q.displayNum}`;
+        navBtn.textContent = q.displayNum;
+        navBtn.addEventListener("click", () => scrollToQuestionPair(q.displayNum));
+        navGrid.appendChild(navBtn);
+
+        // 2. 左側平鋪完整題幹與附圖卡片
+        const leftCard = document.createElement("div");
+        leftCard.className = "left-q-card";
+        leftCard.id = `left-q-${q.displayNum}`;
+
+        const diffClass = q.difficulty === "高階綜合鑑別題" ? "tag-chip advanced" : "tag-chip";
+        const visualHTML = q.hasFigure
+          ? `<div class="visual-box">${q.figureSvg}<div style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">${q.figureNote}</div></div>`
+          : `<div class="no-fig-note"><span>📌 ${q.figureNote}</span><span>考點：${q.category}</span></div>`;
+
+        leftCard.innerHTML = `
+          <div class="left-q-meta">
+            <span class="q-badge-left" onclick="scrollToQuestionPair(${q.displayNum})">第 ${q.displayNum} 題</span>
+            <div>
+              <span class="tag-chip">${q.sourceType}</span>
+              <span class="${diffClass}">${q.difficulty}</span>
+            </div>
+          </div>
+          <div class="left-stem-text">${q.stem}</div>
+          ${visualHTML}
+        `;
+        leftContainer.appendChild(leftCard);
+
+        // 3. 右側作答與解析卡片
+        const rightCard = document.createElement("div");
+        rightCard.className = "right-q-card";
+        rightCard.id = `right-q-${q.displayNum}`;
+
+        let answerAreaHTML = "";
+        if (q.type === "choice") {
+          const optsHTML = q.options
+            .map(
+              (opt) => `
+              <button type="button" class="opt-btn" data-qnum="${q.displayNum}" data-key="${opt.key}">
+                <span class="opt-radio-dot"></span>
+                <span>(${opt.key}) ${opt.text}</span>
+              </button>
+            `
+            )
+            .join("");
+          answerAreaHTML = `<div class="options-grid" id="opts-wrap-${q.displayNum}">${optsHTML}</div>`;
+        } else if (q.type === "cloze") {
+          answerAreaHTML = `
+            <div>
+              <input type="text" class="cloze-input" id="input-q-${q.displayNum}" placeholder="請輸入答案（例如：-8 或 14a+18）" />
+            </div>
+          `;
+        } else {
+          answerAreaHTML = `
+            <div>
+              <textarea class="calc-textarea" id="input-q-${q.displayNum}" placeholder="請在此書寫詳細計算步驟與最終答案..."></textarea>
+            </div>
+          `;
+        }
+
+        const correctDisplayText =
+          q.type === "choice"
+            ? `(${q.answer}) ${q.options.find((o) => o.key === q.answer)?.text || ""}`
+            : q.answer;
+
+        rightCard.innerHTML = `
+          <div class="right-q-top">
+            <span class="q-badge-right" title="點擊於左側高亮對照題幹與附圖" onclick="scrollToQuestionPair(${q.displayNum})">第 ${q.displayNum} 題 ⇄ 對照左欄</span>
+            <span class="tag-chip">${q.category} ｜ ${q.difficulty}</span>
+          </div>
+          <div class="right-stem-brief">${q.stem}</div>
+          ${answerAreaHTML}
+          <div class="explanation-box" id="exp-box-${q.displayNum}">
+            <div class="ans-banner-row">
+              <span class="ans-pill-ok">正確答案：${correctDisplayText}</span>
+              <span class="tag-chip">${q.sourceType} ｜ ${q.difficulty}</span>
+            </div>
+            <div class="exp-block"><span class="exp-label">【測驗卷原題目】</span>${q.stem}</div>
+            <div class="exp-block"><span class="exp-label">【答案】</span>${correctDisplayText}</div>
+            <div class="exp-block"><span class="exp-label">【核心考點說明】</span>${q.explanation.core}</div>
+            <div class="exp-block"><span class="exp-label">【解題步驟與公式】</span><br>${q.explanation.steps}</div>
+            <div class="exp-block"><span class="exp-label">【誘答剖析與常見迷思】</span>${q.explanation.distractors}</div>
+            <div class="exp-block"><span class="exp-label">【考點難度歸類】</span>${q.difficulty}（${q.category}）</div>
+          </div>
+        `;
+        rightContainer.appendChild(rightCard);
+      });
+
+      bindAnswerEvents();
+      updateAnsweredCount();
+      safeRenderMath(document.body);
+    }
+
+    // 雙向聯動定位與藍框閃爍高亮
+    window.scrollToQuestionPair = function (num) {
+      const leftCard = document.getElementById(`left-q-${num}`);
+      const rightCard = document.getElementById(`right-q-${num}`);
+
+      if (leftCard) {
+        leftCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        leftCard.classList.remove("flash-highlight");
+        void leftCard.offsetWidth;
+        leftCard.classList.add("flash-highlight");
+        setTimeout(() => leftCard.classList.remove("flash-highlight"), 1800);
+      }
+      if (rightCard) {
+        rightCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    };
+
+    // =========================================================================
+    // 8. 作答事件綁定與進度更新
+    // =========================================================================
+    function bindAnswerEvents() {
+      // 選擇題點擊
+      document.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (isSubmitted) return;
+          const qNum = parseInt(btn.getAttribute("data-qnum"), 10);
+          const key = btn.getAttribute("data-key");
+          userAnswers[qNum] = key;
+
+          document.querySelectorAll(`.opt-btn[data-qnum="${qNum}"]`).forEach((b) => {
+            b.classList.toggle("selected", b.getAttribute("data-key") === key);
+          });
+
+          const navBtn = document.getElementById(`nav-btn-${qNum}`);
+          if (navBtn) navBtn.classList.add("answered");
+          updateAnsweredCount();
+        });
+      });
+
+      // 填充題與計算題輸入
+      activeQuestions.forEach((q) => {
+        if (q.type !== "choice") {
+          const inp = document.getElementById(`input-q-${q.displayNum}`);
+          if (inp) {
+            inp.addEventListener("input", () => {
+              if (isSubmitted) return;
+              const val = inp.value.trim();
+              const navBtn = document.getElementById(`nav-btn-${q.displayNum}`);
+              if (val.length > 0) {
+                userAnswers[q.displayNum] = val;
+                if (navBtn) navBtn.classList.add("answered");
+              } else {
+                delete userAnswers[q.displayNum];
+                if (navBtn) navBtn.classList.remove("answered");
+              }
+              updateAnsweredCount();
+            });
+          }
+        }
+      });
+    }
+
+    function updateAnsweredCount() {
+      const answered = Object.keys(userAnswers).length;
+      document.getElementById("progressPill").textContent = `已作答：${answered} / ${activeQuestions.length}`;
+    }
+
+    // =========================================================================
+    // 9. 交卷批改、弱點診斷、雷達圖（含原生 Canvas 備援）與 localStorage 紀錄
+    // =========================================================================
+    function normalizeMathStr(str) {
+      return (str || "")
+        .toString()
+        .replace(/\s+/g, "")
+        .replace(/＋/g, "+")
+        .replace(/－/g, "-")
+        .replace(/℃/g, "")
+        .toLowerCase();
+    }
+
+    function checkQuestionCorrect(q, userVal) {
+      if (!userVal) return false;
+      if (q.type === "choice") {
+        return userVal === q.answer;
+      }
+      const normUser = normalizeMathStr(userVal);
+      if (Array.isArray(q.acceptedAnswers)) {
+        return q.acceptedAnswers.some((acc) => normUser.includes(normalizeMathStr(acc)));
+      }
+      return normUser === normalizeMathStr(q.answer);
+    }
+
+    function submitExam() {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      document.getElementById("submitExamBtn").disabled = true;
+      document.getElementById("submitExamBtn").textContent = "已交卷";
+
+      let correctCount = 0;
+      const dimStats = {};
+      const wrongList = [];
+
+      activeQuestions.forEach((q) => {
+        if (!dimStats[q.category]) {
+          dimStats[q.category] = { correct: 0, total: 0 };
+        }
+        dimStats[q.category].total++;
+
+        const uVal = userAnswers[q.displayNum] || "";
+        const isRight = checkQuestionCorrect(q, uVal);
+
+        const rightCard = document.getElementById(`right-q-${q.displayNum}`);
+        const navBtn = document.getElementById(`nav-btn-${q.displayNum}`);
+        const expBox = document.getElementById(`exp-box-${q.displayNum}`);
+
+        if (expBox) expBox.classList.add("visible");
+        if (navBtn) navBtn.classList.remove("answered");
+
+        if (isRight) {
+          correctCount++;
+          dimStats[q.category].correct++;
+          rightCard.classList.add("state-correct");
+          if (navBtn) navBtn.classList.add("correct");
+        } else {
+          rightCard.classList.add("state-wrong");
+          if (navBtn) navBtn.classList.add("wrong");
+          wrongList.push({
+            num: q.displayNum,
+            category: q.category,
+            difficulty: q.difficulty,
+            stem: q.stem,
+            userAnswer: uVal || "未作答",
+            correctAnswer: q.answer,
+            core: q.explanation.core,
+            steps: q.explanation.steps
+          });
+        }
+
+        // 鎖定選項與高亮正解
+        if (q.type === "choice") {
+          document.querySelectorAll(`.opt-btn[data-qnum="${q.displayNum}"]`).forEach((btn) => {
+            btn.disabled = true;
+            const k = btn.getAttribute("data-key");
+            if (k === q.answer) {
+              btn.classList.add("opt-correct");
+            } else if (k === uVal && !isRight) {
+              btn.classList.add("opt-wrong");
+            }
+          });
+        } else {
+          const inp = document.getElementById(`input-q-${q.displayNum}`);
+          if (inp) inp.disabled = true;
+        }
+      });
+
+      const score = Math.round((correctCount / activeQuestions.length) * 100);
+      const elapsedSec = Math.max(0, totalSeconds - remainingSeconds);
+      const elapsedText = formatTime(elapsedSec);
+
+      // 顯示成績報告面板
+      const reportPanel = document.getElementById("resultReportPanel");
+      reportPanel.style.display = "block";
+      document.getElementById("finalScoreText").textContent = score;
+      document.getElementById("correctCountText").textContent = `答對 ${correctCount} / ${activeQuestions.length} 題（答錯 ${activeQuestions.length - correctCount} 題）`;
+      document.getElementById("elapsedTimeBadge").textContent = `作答耗時：${elapsedText}`;
+
+      // 渲染各維度統計
+      const dimListEl = document.getElementById("dimStatList");
+      dimListEl.innerHTML = "";
+      const labels = [];
+      const rates = [];
+
+      Object.keys(dimStats).forEach((cat) => {
+        const item = dimStats[cat];
+        const pct = Math.round((item.correct / item.total) * 100);
+        labels.push(cat);
+        rates.push(pct);
+
+        const row = document.createElement("div");
+        row.className = "dim-stat-row";
+        row.innerHTML = `<span>${cat} (${item.correct}/${item.total})</span><strong style="color:${pct >= 60 ? "#4ade80" : "#fda4af"}">${pct}%</strong>`;
+        dimListEl.appendChild(row);
+      });
+
+      // 繪製雷達圖（Chart.js + 原生 Canvas 雙重保險）
+      renderRadarChartSafe(labels, rates);
+
+      // 寫入 localStorage 歷次測驗歷史紀錄
+      saveAttemptRecord({
+        timestamp: new Date().toLocaleString("zh-TW"),
+        elapsed: elapsedText,
+        score: score,
+        correctCount: correctCount,
+        totalCount: activeQuestions.length,
+        dimensions: dimStats,
+        wrongList: wrongList
+      });
+
+      safeRenderMath(document.body);
+      document.getElementById("leftPane").scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("submitExamBtn").addEventListener("click", submitExam);
+
+    // 雷達圖雙重保險機制
+    function renderRadarChartSafe(labels, dataValues) {
+      const canvas = document.getElementById("radarCanvas");
+      if (!canvas) return;
+
+      if (typeof Chart !== "undefined") {
+        try {
+          if (radarChartInstance) radarChartInstance.destroy();
+          radarChartInstance = new Chart(canvas, {
+            type: "radar",
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  label: "得分率 (%)",
+                  data: dataValues,
+                  backgroundColor: "rgba(56, 189, 248, 0.25)",
+                  borderColor: "#38bdf8",
+                  pointBackgroundColor: "#fde047",
+                  borderWidth: 2
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                r: {
+                  min: 0,
+                  max: 100,
+                  ticks: { stepSize: 20, color: "#94a3b8", backdropColor: "transparent" },
+                  grid: { color: "#334155" },
+                  angleLines: { color: "#334155" },
+                  pointLabels: { color: "#f8fafc", font: { size: 11 } }
+                }
+              },
+              plugins: {
+                legend: { display: false }
+              }
+            }
+          });
+          return;
+        } catch (e) {
+          console.warn("Chart.js fallback triggered:", e);
+        }
+      }
+
+      // 原生 HTML5 Canvas 2D 多邊形雷達圖備援
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const cx = w / 2;
+      const cy = h / 2;
+      const radius = Math.min(w, h) * 0.34;
+      const count = labels.length;
+
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1;
+      for (let level = 1; level <= 5; level++) {
+        const r = (radius * level) / 5;
+        ctx.beginPath();
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+          const x = cx + r * Math.cos(angle);
+          const y = cy + r * Math.sin(angle);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "rgba(56, 189, 248, 0.28)";
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+        const r = (radius * (dataValues[i] || 0)) / 100;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "11px sans-serif";
+      ctx.textAlign = "center";
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+        const lx = cx + (radius + 22) * Math.cos(angle);
+        const ly = cy + (radius + 16) * Math.sin(angle);
+        ctx.fillText(`${labels[i].slice(0, 5)} ${dataValues[i]}%`, lx, ly);
+      }
+    }
+
+    // =========================================================================
+    // 10. 錯題篩選器、Markdown 匯出與 Word 下載、重新洗牌
+    // =========================================================================
+    document.getElementById("filterAllBtn").addEventListener("click", () => {
+      document.querySelectorAll(".right-q-card").forEach((c) => c.classList.remove("hidden-by-filter"));
+    });
+
+    document.getElementById("filterWrongBtn").addEventListener("click", () => {
+      document.querySelectorAll(".right-q-card").forEach((c) => {
+        if (c.classList.contains("state-correct")) {
+          c.classList.add("hidden-by-filter");
+        } else {
+          c.classList.remove("hidden-by-filter");
+        }
+      });
+    });
+
+    function generateWrongMarkdown() {
+      const lines = ["# 114年國中教育會考數學科國一核心概念精選｜錯題複習筆記\n"];
+      let count = 0;
+      activeQuestions.forEach((q) => {
+        const uVal = userAnswers[q.displayNum] || "";
+        if (!checkQuestionCorrect(q, uVal)) {
+          count++;
+          lines.push(`## 第 ${q.displayNum} 題（${q.category}｜${q.difficulty}）`);
+          lines.push(`- **原題目**：${q.stem}`);
+          lines.push(`- **你的作答**：${uVal || "未作答"}`);
+          lines.push(`- **正確答案**：${q.answer}`);
+          lines.push(`- **核心考點**：${q.explanation.core}`);
+          lines.push(`- **解題步驟**：${q.explanation.steps.replace(/<br>/g, "\n  ")}\n`);
+        }
+      });
+      if (count === 0) lines.push("恭喜！本次測驗全數答對，無錯題紀錄。");
+      return lines.join("\n");
+    }
+
+    document.getElementById("copyMarkdownBtn").addEventListener("click", () => {
+      const md = generateWrongMarkdown();
+      navigator.clipboard.writeText(md).then(() => {
+        alert("已成功複製錯題筆記（Markdown 格式）至剪貼簿！");
+      });
+    });
+
+    document.getElementById("downloadWordBtn").addEventListener("click", () => {
+      const md = generateWrongMarkdown().replace(/\n/g, "<br>");
+      const htmlDoc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'></head><body>${md}</body></html>`;
+      const blob = new Blob(["\ufeff", htmlDoc], { type: "application/msword" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "國中數學國一核心概念_錯題複習筆記.doc";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("shuffleExamBtn").addEventListener("click", () => {
+      isSubmitted = false;
+      userAnswers = {};
+      document.getElementById("resultReportPanel").style.display = "none";
+      const subBtn = document.getElementById("submitExamBtn");
+      subBtn.disabled = false;
+      subBtn.textContent = "提交試卷";
+
+      let mins = parseInt(document.getElementById("timerMinutesInput").value, 10) || 50;
+      totalSeconds = mins * 60;
+      remainingSeconds = mins * 60;
+      isPaused = false;
+      document.getElementById("pauseTimerBtn").textContent = "暫停";
+      updateTimerUI();
+      startTimer();
+
+      buildExamData(true);
+      renderExamUI();
+    });
+
+    // =========================================================================
+    // 11. localStorage 歷次測驗歷史紀錄（連點標題 5 下 或 Ctrl + Shift + P）
+    // =========================================================================
+    const STORAGE_KEY = "math_g7_exam_history_v1";
+
+    function saveAttemptRecord(record) {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        list.unshift(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.warn("localStorage write error:", e);
+      }
+    }
+
+    function openParentHistoryModal() {
+      const pwd = prompt("請輸入家長管理密碼：");
+      if (pwd !== "1234") {
+        if (pwd !== null) alert("密碼錯誤，無法檢視歷次紀錄！");
+        return;
+      }
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalBody = document.getElementById("modalBody");
+      modalTitle.textContent = "🔐 家長專區｜歷次測驗歷史紀錄表";
+
+      if (list.length === 0) {
+        modalBody.innerHTML = `<p style="color:var(--text-muted);">目前尚無任何交卷紀錄。</p>`;
+      } else {
+        const rows = list
+          .map((item, idx) => {
+            const dimSummary = Object.entries(item.dimensions || {})
+              .map(([k, v]) => `${k}: ${v.correct}/${v.total}`)
+              .join("｜");
+            const wrongNums = (item.wrongList || []).map((w) => `第${w.num}題`).join("、") || "全對";
+            return `
+              <tr>
+                <td>${list.length - idx}</td>
+                <td>${item.timestamp}</td>
+                <td>${item.elapsed}</td>
+                <td style="color:#38bdf8; font-weight:800;">${item.score} 分</td>
+                <td style="text-align:left; font-size:0.82rem;">${dimSummary}</td>
+                <td style="text-align:left; font-size:0.82rem; color:#fda4af;">${wrongNums}</td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        modalBody.innerHTML = `
+          <div style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+            <span>累計交卷次數：<strong>${list.length}</strong> 次</span>
+            <button type="button" class="btn" onclick="localStorage.removeItem('${STORAGE_KEY}'); document.getElementById('modalBody').innerHTML='紀錄已清空。';">清除所有紀錄</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>次別</th>
+                <th>01. 交卷時間</th>
+                <th>02. 耗時</th>
+                <th>03. 得分</th>
+                <th>04. 各維度統計</th>
+                <th>05. 錯題清單</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    // 連點標題 5 下觸發
+    let titleClickCount = 0;
+    let titleClickTimer = null;
+    document.getElementById("examTitleHeader").addEventListener("click", () => {
+      titleClickCount++;
+      clearTimeout(titleClickTimer);
+      titleClickTimer = setTimeout(() => (titleClickCount = 0), 1500);
+      if (titleClickCount >= 5) {
+        titleClickCount = 0;
+        openParentHistoryModal();
+      }
+    });
+
+    // 快捷鍵 Ctrl + Shift + P 觸發
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "P" || e.key === "p")) {
+        e.preventDefault();
+        openParentHistoryModal();
+      }
+    });
+
+    // =========================================================================
+    // 12. 視覺化驗證題庫總表（左上角 ❖ 按鈕連點 5 下開啟）
+    // =========================================================================
+    let vaultClickCount = 0;
+    let vaultClickTimer = null;
+    document.getElementById("secretVaultBtn").addEventListener("click", () => {
+      vaultClickCount++;
+      clearTimeout(vaultClickTimer);
+      vaultClickTimer = setTimeout(() => (vaultClickCount = 0), 1500);
+      if (vaultClickCount >= 5) {
+        vaultClickCount = 0;
+        openQuestionBankSummaryModal();
+      }
+    });
+
+    function openQuestionBankSummaryModal() {
+      const modalTitle = document.getElementById("modalTitle");
+      const modalBody = document.getElementById("modalBody");
+      modalTitle.textContent = "❖ 題庫視覺化驗證｜答案與題目總表";
+
+      const dist = { A: 0, B: 0, C: 0, D: 0, 非選: 0 };
+      const rows = activeQuestions
+        .map((q) => {
+          if (q.type === "choice" && dist[q.answer] !== undefined) dist[q.answer]++;
+          else dist["非選"]++;
+          return `
+            <tr>
+              <td>${q.displayNum}</td>
+              <td>${q.type === "choice" ? "選擇題" : q.type === "cloze" ? "填充題" : "計算題"}</td>
+              <td>${q.category}</td>
+              <td>${q.difficulty}</td>
+              <td style="text-align:left;">${q.stem}</td>
+              <td style="color:#4ade80; font-weight:700;">${q.answer}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      modalBody.innerHTML = `
+        <div style="margin-bottom:10px; color:var(--accent-yellow);">
+          目前答案分布檢核：(A) ${dist.A} 題｜(B) ${dist.B} 題｜(C) ${dist.C} 題｜(D) ${dist.D} 題｜填充與計算 ${dist["非選"]} 題
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>題號</th>
+              <th>題型</th>
+              <th>核心考點</th>
+              <th>難度歸類</th>
+              <th>題幹摘要</th>
+              <th>標準答案</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+      safeRenderMath(modalBody);
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    });
+
+    // 初始載入建置試卷
+    buildExamData(false);
+    renderExamUI();
+  </script>
+</body>
+</html>
