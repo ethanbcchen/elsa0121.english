@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>數學學習數位筆記（第 3 章 3-2：第 137～138 頁）</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg-body: #0b0f17;
+      --bg-surface: #121826;
+      --bg-card: #161b22;
+      --bg-card-alt: #1c2333;
+      --border-color: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --accent-emerald: #34d399;
+      --sidebar-width: 280px;
+      --topbar-height: 56px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* 密碼保護遮罩層 */
+    #authOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(11, 15, 23, 0.97);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 32px 28px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .auth-box h2 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: var(--accent-blue);
+    }
+
+    .auth-box p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .auth-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-primary);
+      font-size: 1rem;
+      text-align: center;
+      letter-spacing: 0.2em;
+      margin-bottom: 12px;
+    }
+
+    .auth-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent-blue);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .auth-btn:hover {
+      opacity: 0.92;
+    }
+
+    .auth-error {
+      color: var(--accent-rose);
+      font-size: 0.85rem;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    /* 1. 頂部控制列（統一 ID） */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-height);
+      background: rgba(18, 24, 38, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 1000;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .topbar-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-control {
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-control:hover {
+      border-color: var(--accent-blue);
+      background: #243044;
+    }
+
+    /* 2. 左側固定目錄側邊欄 */
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-height);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-color);
+      padding: 16px 12px;
+      overflow-y: auto;
+      z-index: 900;
+      transition: transform 0.25s ease;
+    }
+
+    body.sidebar-collapsed .sidebar {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0 8px 10px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 10px;
+    }
+
+    .page-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .page-nav-link {
+      display: block;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .page-nav-link:hover {
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+    }
+
+    .page-nav-link.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    /* 主內容區 */
+    .main-content {
+      margin-top: var(--topbar-height);
+      margin-left: var(--sidebar-width);
+      padding: 24px 20px 48px;
+      transition: margin-left 0.25s ease;
+      max-width: 1120px;
+    }
+
+    body.sidebar-collapsed .main-content {
+      margin-left: 0;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        transform: translateX(-100%);
+        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.6);
+      }
+      body.sidebar-open-mobile .sidebar {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0;
+      }
+    }
+
+    /* 頁面區塊 */
+    .page-block {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 28px;
+      scroll-margin-top: calc(var(--topbar-height) + 16px);
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .page-badge {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .chapter-banner {
+      background: linear-gradient(90deg, #1e293b 0%, #0f172a 100%);
+      border-left: 5px solid var(--accent-amber);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chapter-banner h1 {
+      font-size: 1.35rem;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .section-tag-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-amber);
+      margin-bottom: 14px;
+    }
+
+    .focus-bar {
+      display: flex;
+      align-items: center;
+      background: #7c2d12;
+      border: 1px solid #ea580c;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .focus-bar-label {
+      background: #9a3412;
+      color: #ffedd5;
+      font-weight: 800;
+      padding: 6px 14px;
+      white-space: nowrap;
+    }
+
+    .focus-bar-title {
+      color: #ffffff;
+      font-weight: 700;
+      padding: 6px 14px;
+    }
+
+    /* 重點條目 */
+    .point-item {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .point-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .point-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .num-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .point-title {
+      font-weight: 700;
+      color: var(--accent-amber);
+    }
+
+    .point-body {
+      padding-left: 30px;
+      color: var(--text-primary);
+    }
+
+    .kw-highlight {
+      color: var(--accent-rose);
+      font-weight: 700;
+    }
+
+    /* 表格樣式 */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    table.geo-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      background: var(--bg-card);
+    }
+
+    table.geo-table th,
+    table.geo-table td {
+      border: 1px solid var(--border-color);
+      padding: 10px 12px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    table.geo-table th {
+      background: #1e293b;
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    table.geo-table td.row-label {
+      background: #192231;
+      font-weight: 700;
+      color: var(--text-secondary);
+      width: 160px;
+    }
+
+    .visual-box {
+      background: #161b22;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .note-box {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background: #334155;
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
+    /* 數學排版輔助（無外部依賴純 HTML/CSS 精準渲染） */
+    .math {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-style: italic;
+      padding: 0 1px;
+    }
+
+    .math-upright {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-style: normal;
+    }
+
+    .overline {
+      text-decoration: overline;
+      text-decoration-thickness: 1.3px;
+    }
+
+    .arc {
+      position: relative;
+      display: inline-block;
+      padding-top: 4px;
+    }
+
+    .arc::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      border-top: 1.5px solid currentColor;
+      border-radius: 50% 50% 0 0;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-size: 0.86em;
+      line-height: 1.1;
+      margin: 0 3px;
+    }
+
+    .frac-num {
+      border-bottom: 1px solid currentColor;
+      padding: 0 3px 1px;
+    }
+
+    .frac-den {
+      padding: 1px 3px 0;
+    }
+
+    .proof-lines {
+      text-align: left;
+      display: inline-block;
+      line-height: 1.85;
+    }
+
+    /* 講解題與演練題雙欄對照區 */
+    .example-block {
+      margin-top: 22px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+
+    .example-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e293b;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-color);
+      gap: 10px;
+    }
+
+    .tag-lecture {
+      background: #9a3412;
+      color: #ffedd5;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag-practice {
+      background: #7f1d1d;
+      color: #fee2e2;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .example-topic {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      text-align: center;
+    }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: 768px) {
+      .example-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .example-col {
+      padding: 16px;
+    }
+
+    .example-col:first-child {
+      border-right: 1px dashed var(--border-color);
+    }
+
+    @media (max-width: 768px) {
+      .example-col:first-child {
+        border-right: none;
+        border-bottom: 1px dashed var(--border-color);
+      }
+    }
+
+    .q-flex {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .blank-workspace {
+      min-height: 76px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border: 1px dashed #334155;
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .trio-diagrams {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .trio-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* 手寫筆記樣式與隱藏切換 */
+    .handwritten {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px dashed var(--accent-amber);
+      color: var(--accent-amber);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    body.hide-handwritten .handwritten {
+      display: none !important;
+    }
+
+    /* 頁尾 */
+    footer.batch-footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 密碼鎖定畫面（預設密碼：1234） -->
+  <div id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-box">
+      <h2 id="authTitle">數位筆記閱讀驗證</h2>
+      <p>請輸入個人閱讀密碼以解鎖本批次筆記內容</p>
+      <input type="password" id="authPasswordInput" class="auth-input" placeholder="請輸入密碼" autocomplete="off" />
+      <button type="button" id="authSubmitBtn" class="auth-btn">確認進入</button>
+      <div id="authErrorMsg" class="auth-error"></div>
+    </div>
+  </div>
+
+  <!-- 1. 頂部控制列（統一 ID） -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebarToggleBtn" class="btn-control" type="button" aria-label="切換目錄側邊欄">☰ 目錄</button>
+      <span class="topbar-title">數學學習數位筆記（第 3 章 3-2：第 137～138 頁）</span>
+    </div>
+    <button id="handwrittenToggleBtn" class="btn-control" type="button">顯示／隱藏【手寫】筆記</button>
+  </header>
+
+  <!-- 2. 左側固定目錄側邊欄 -->
+  <aside id="sidebar" class="sidebar" aria-label="頁碼快速切換導覽">
+    <div class="sidebar-label">3-2 頁碼導覽（137～138 頁）</div>
+    <ul id="pageNavList" class="page-nav-list">
+      <li class="page-nav-item"><a href="#page-137" class="page-nav-link active" data-page="137">第 137 頁｜第 3 章 3-2 重點 1：三角形的外心（1～4）</a></li>
+      <li class="page-nav-item"><a href="#page-138" class="page-nav-link" data-page="138">第 138 頁｜重點 1（5）＆ 講解題／演練題 ①～②</a></li>
+      <li class="page-nav-item"><a href="#page-139" class="page-nav-link" data-page="139">第 139 頁｜講解題／演練題 ③～④</a></li>
+      <li class="page-nav-item"><a href="#page-140" class="page-nav-link" data-page="140">第 140 頁｜講解題／演練題 ⑤ ＆ 學習即時通（1～5）</a></li>
+      <li class="page-nav-item"><a href="#page-141" class="page-nav-link" data-page="141">第 141 頁｜重點 2：三角形的內心（1～5）</a></li>
+    </ul>
+  </aside>
+
+  <!-- 3. 主內容區 -->
+  <main class="main-content">
+
+    <!-- ==================== 第 137 頁 ==================== -->
+    <section id="page-137" class="page-block" data-page="137">
+      <div class="page-header">
+        <span class="page-badge">第 137 頁</span>
+        <span style="color: var(--text-muted); font-size: 0.9rem;">第 3 章 3-2 三角形的外心、內心與重心</span>
+      </div>
+
+      <div class="chapter-banner">
+        <h1>第 3 章 3-2 三角形的外心、內心與重心</h1>
+      </div>
+
+      <div class="section-tag-title">重點分析</div>
+
+      <div class="focus-bar">
+        <span class="focus-bar-label">重點 1</span>
+        <span class="focus-bar-title">三角形的外心</span>
+      </div>
+
+      <!-- 1 定義 -->
+      <div class="point-item">
+        <div class="point-head">
+          <span class="num-circle">1</span>
+          <span class="point-title">定義：</span>
+          <span>任意三角形三邊的<span class="kw-highlight">中垂線</span>必交於一點，此點稱為三角形的<span class="kw-highlight">外心</span>，一般以大寫 <span class="math">O</span> 代表。</span>
+        </div>
+      </div>
+
+      <!-- 2 性質 -->
+      <div class="point-item">
+        <div class="point-head">
+          <span class="num-circle">2</span>
+          <span class="point-title">性質：</span>
+          <span>三角形外心到三頂點距離相等。</span>
+        </div>
+      </div>
+
+      <!-- 3 外心的位置 -->
+      <div class="point-item">
+        <div class="point-head">
+          <span class="num-circle">3</span>
+          <span class="point-title">外心的位置：</span>
+        </div>
+        <div class="point-body">
+          <p>外心可能在三角形的內部、斜邊中點或外部。</p>
+          <div class="table-wrap">
+            <table class="geo-table">
+              <thead>
+                <tr>
+                  <th>三角形類型</th>
+                  <th>銳角三角形</th>
+                  <th>直角三角形</th>
+                  <th>鈍角三角形</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="row-label">圖示</td>
+                  <!-- 銳角三角形外心位置圖示：A在上、B在左下、C在右下；O在內部；畫中垂線交於O，兩邊標直角記號 -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="165" height="148" viewBox="0 0 165 148" aria-label="銳角三角形外心位置圖示"> <!-- 外框 △ABC --> <polygon points="80,26 42,118 126,102" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.6" /> <!-- 1. AB 邊中垂線（虛線）：中點 M_ab(61, 72)，垂直向外延伸至 (33, 60.4) 與 (94, 82.7) --> <line x1="33" y1="60.4" x2="94" y2="82.7" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> <!-- AB 垂足直角記號 --> <polyline points="66.5,74.3 68.8,68.8 63.3,66.5" fill="none" stroke="#94a3b8" stroke-width="1.1" /> <!-- 2. BC 邊中垂線（虛線）：中點 M_bc(84, 110)，垂直向外延伸至 (81.5, 63) 與 (87.5, 130) --> <line x1="81.5" y1="63" x2="87.5" y2="130" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> <!-- BC 垂足直角記號 --> <polyline points="83.4,104 89.3,102.9 90.4,108.8" fill="none" stroke="#94a3b8" stroke-width="1.1" /> <!-- 3. AC 邊中垂線（虛線）：中點 M_ac(103, 64)，垂直向外延伸至 (72, 87.3) 與 (127, 46) --> <line x1="72" y1="87.3" x2="127" y2="46" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> <!-- AC 垂足直角記號 --> <polyline points="98.2,67.6 101.8,72.4 106.6,68.8" fill="none" stroke="#94a3b8" stroke-width="1.1" /> <!-- 外心 O(84.4, 78.7) --> <circle cx="84.4" cy="78.7" r="2.6" fill="#38bdf8" /> <!-- 頂點與外心標籤 --> <text x="80" y="18" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text> <text x="31" y="131" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text> <text x="138" y="108" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text> <text x="88" y="67" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text> </svg>
+                    </div>
+                  </td>
+                  <!-- 直角三角形外心位置圖示：∠A=90° 在左上，B在左下，C在右下水平；O為斜邊BC中點；畫兩股中垂線交於O -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="176" height="138" viewBox="0 0 176 138" aria-label="直角三角形外心位置圖示"> <!-- 外框 △ABC（嚴格 ∠A = 90°） --> <polygon points="58,44.3 34,92 142,92" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.6" /> <!-- ∠A 直角記號 --> <polyline points="55.3,49.7 60.7,52.4 63.4,47" fill="none" stroke="#f8fafc" stroke-width="1.2" /> <!-- 1. AB 邊中垂線（虛線）：中點 M_ab(46, 68.15)，嚴格垂直 AB 延伸 --> <line x1="25" y1="60.3" x2="98" y2="97.7" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> <!-- AB 垂足直角記號 --> <polyline points="51.4,70.9 54.1,65.5 48.7,62.8" fill="none" stroke="#94a3b8" stroke-width="1.1" /> <!-- 2. AC 邊中垂線（虛線）：中點 M_ac(100, 68.15)，嚴格垂直 AC 延伸 --> <line x1="113" y1="44" x2="82" y2="103" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> <!-- AC 垂足直角記號 --> <polyline points="94.6,65.4 91.9,70.8 97.3,73.5" fill="none" stroke="#94a3b8" stroke-width="1.1" /> <!-- 3. BC 邊中垂線（虛線）：垂直於斜邊 BC 並通過 O(88, 92) 向上下延伸 --> <line x1="88" y1="74" x2="88" y2="106" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> <!-- BC 垂足直角記號 --> <polyline points="88,86 94,86 94,92" fill="none" stroke="#94a3b8" stroke-width="1.1" /> <!-- 外心 O(88, 92) --> <circle cx="88" cy="92" r="2.6" fill="#38bdf8" /> <!-- 頂點與外心標籤 --> <text x="58" y="34" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text> <text x="21" y="96" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text> <text x="154" y="96" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text> <text x="88" y="119" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text> </svg>
+                    </div>
+                  </td>
+                  <!-- 鈍角三角形外心位置圖示：A在上，B在左，C在右（BC水平）；O在BC下方外部；畫三條中垂線交於O -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="176" height="138" viewBox="0 0 176 138" aria-label="鈍角三角形外心位置圖示"> <!-- 外框 △ABC --> <polygon points="88,42 36,78 140,78" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.6" /> <!-- 1. AB 邊中垂線（虛線）：中點 M_ab(62, 60)，嚴格垂直 AB 並穿過 O(88, 97.6) --> <line x1="47" y1="38.3" x2="98" y2="112" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> <!-- AB 垂足直角記號 --> <polyline points="66.9,56.6 70.3,61.5 65.4,64.9" fill="none" stroke="#94a3b8" stroke-width="1.1" /> <!-- 2. AC 邊中垂線（虛線）：中點 M_ac(114, 60)，嚴格垂直 AC 並穿過 O(88, 97.6) --> <line x1="129" y1="38.3" x2="78" y2="112" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> <!-- AC 垂足直角記號 --> <polyline points="109.1,56.6 105.7,61.5 110.6,64.9" fill="none" stroke="#94a3b8" stroke-width="1.1" /> <!-- 3. BC 邊中垂線（虛線）：中點 M_bc(88, 78)，垂直 BC 向上下延伸穿過 O --> <line x1="88" y1="56" x2="88" y2="108" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> <!-- BC 垂足直角記號 --> <polyline points="88,72 94,72 94,78" fill="none" stroke="#94a3b8" stroke-width="1.1" /> <!-- 外心 O(88, 97.6) --> <circle cx="88" cy="97.6" r="2.6" fill="#38bdf8" /> <!-- 頂點與外心標籤 --> <text x="88" y="32" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text> <text x="23" y="82" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text> <text x="153" y="82" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text> <text x="88" y="122" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text> </svg>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="row-label">外心位置</td>
+                  <td>三角形<span class="kw-highlight">內部</span></td>
+                  <td>三角形的<span class="kw-highlight">斜邊中點</span></td>
+                  <td>三角形<span class="kw-highlight">外部</span></td>
+                </tr>
+                <tr>
+                  <td class="row-label">外心到三頂點距離</td>
+                  <td><span class="math overline">OA</span> <span class="math-upright">＝</span> <span class="math overline">OB</span> <span class="math-upright">＝</span> <span class="math overline">OC</span></td>
+                  <td><span class="math overline">OA</span> <span class="math-upright">＝</span> <span class="math overline">OB</span> <span class="math-upright">＝</span> <span class="math overline">OC</span></td>
+                  <td><span class="math overline">OA</span> <span class="math-upright">＝</span> <span class="math overline">OB</span> <span class="math-upright">＝</span> <span class="math overline">OC</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 外心與三角形的外接圓 -->
+      <div class="point-item">
+        <div class="point-head">
+          <span class="num-circle">4</span>
+          <span class="point-title">外心與三角形的外接圓：</span>
+        </div>
+        <div class="point-body">
+          <p>以三角形的外心為圓心，外心到三頂點距離為半徑畫圓，恰可通過三角形的三個頂點，此圓稱為三角形的<span class="kw-highlight">外接圓</span>，三角形稱為<span class="kw-highlight">圓內接三角形</span>。</p>
+          <div class="table-wrap">
+            <table class="geo-table">
+              <thead>
+                <tr>
+                  <th>三角形類型</th>
+                  <th>銳角三角形</th>
+                  <th>直角三角形</th>
+                  <th>鈍角三角形</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="row-label">圖示</td>
+                  <!-- 銳角三角形外接圓：虛線圓、圓心O在內部、OA/OB/OC連線與等長雙撇號 -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="160" height="145" viewBox="0 0 160 145" aria-label="銳角三角形外接圓圖示">
+                        <!-- 圓心 O(82,76), 半徑 R=46 -->
+                        <circle cx="82" cy="76" r="46" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 3" />
+                        <!-- 頂點在圓周上: A(82,30), B(43,101), C(124,95) -->
+                        <polygon points="82,30 43,101 124,95" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+                        <!-- 半徑 OA, OB, OC -->
+                        <line x1="82" y1="76" x2="82" y2="30" stroke="#cbd5e1" stroke-width="1.2" />
+                        <line x1="82" y1="76" x2="43" y2="101" stroke="#cbd5e1" stroke-width="1.2" />
+                        <line x1="82" y1="76" x2="124" y2="95" stroke="#cbd5e1" stroke-width="1.2" />
+                        <!-- 半徑等長雙撇記號 -->
+                        <line x1="78" y1="51" x2="86" y2="51" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="78" y1="55" x2="86" y2="55" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="59" y1="86" x2="64" y2="92" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="63" y1="83" x2="68" y2="89" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="103" y1="81" x2="100" y2="88" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="107" y1="83" x2="104" y2="90" stroke="#fde047" stroke-width="1.2" />
+                        <circle cx="82" cy="76" r="2.5" fill="#38bdf8" />
+                        <text x="82" y="21" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+                        <text x="33" y="114" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+                        <text x="135" y="102" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+                        <text x="93" y="75" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+                      </svg>
+                    </div>
+                  </td>
+                  <!-- 直角三角形外接圓：虛線圓、圓心O在斜邊BC中點、OA連線與三條半徑等長雙撇號 -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="175" height="135" viewBox="0 0 175 135" aria-label="直角三角形外接圓圖示">
+                        <!-- 圓心 O(88,72), 半徑 R=44 -->
+                        <circle cx="88" cy="72" r="44" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 3" />
+                        <!-- B(44,72), C(132,72), A(63,36) -->
+                        <polygon points="63,36 44,72 132,72" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+                        <!-- 半徑 OA -->
+                        <line x1="88" y1="72" x2="63" y2="36" stroke="#cbd5e1" stroke-width="1.2" />
+                        <!-- 等長雙撇記號 -->
+                        <line x1="63" y1="68" x2="63" y2="76" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="67" y1="68" x2="67" y2="76" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="108" y1="68" x2="108" y2="76" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="112" y1="68" x2="112" y2="76" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="71" y1="56" x2="77" y2="51" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="74" y1="59" x2="80" y2="54" stroke="#fde047" stroke-width="1.2" />
+                        <circle cx="88" cy="72" r="2.5" fill="#38bdf8" />
+                        <text x="58" y="27" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+                        <text x="31" y="76" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+                        <text x="145" y="76" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+                        <text x="88" y="90" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+                      </svg>
+                    </div>
+                  </td>
+                  <!-- 鈍角三角形外接圓：虛線圓、圓心O在外部、OA/OB/OC連線與等長雙撇號 -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="175" height="135" viewBox="0 0 175 135" aria-label="鈍角三角形外接圓圖示">
+                        <!-- 圓心 O(88,75), 半徑 R=44 -->
+                        <circle cx="88" cy="75" r="44" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 3" />
+                        <!-- A(88,31), B(47,59), C(129,59) -->
+                        <polygon points="88,31 47,59 129,59" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+                        <!-- 半徑 OA, OB, OC -->
+                        <line x1="88" y1="75" x2="88" y2="31" stroke="#cbd5e1" stroke-width="1.2" />
+                        <line x1="88" y1="75" x2="47" y2="59" stroke="#cbd5e1" stroke-width="1.2" />
+                        <line x1="88" y1="75" x2="129" y2="59" stroke="#cbd5e1" stroke-width="1.2" />
+                        <!-- 等長雙撇記號 -->
+                        <line x1="84" y1="44" x2="92" y2="44" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="84" y1="48" x2="92" y2="48" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="65" y1="63" x2="62" y2="70" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="69" y1="65" x2="66" y2="72" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="108" y1="63" x2="111" y2="70" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="104" y1="65" x2="107" y2="72" stroke="#fde047" stroke-width="1.2" />
+                        <circle cx="88" cy="75" r="2.5" fill="#38bdf8" />
+                        <text x="88" y="22" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+                        <text x="34" y="62" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+                        <text x="142" y="62" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+                        <text x="88" y="93" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+                      </svg>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="row-label">外接圓半徑 <span class="math">R</span></td>
+                  <td><span class="math overline">OA</span> <span class="math-upright">＝</span> <span class="math overline">OB</span> <span class="math-upright">＝</span> <span class="math overline">OC</span> <span class="math-upright">＝</span> <span class="math">R</span></td>
+                  <td><span class="math overline">OA</span> <span class="math-upright">＝</span> <span class="math overline">OB</span> <span class="math-upright">＝</span> <span class="math overline">OC</span> <span class="math-upright">＝</span> <span class="math">R</span></td>
+                  <td><span class="math overline">OA</span> <span class="math-upright">＝</span> <span class="math overline">OB</span> <span class="math-upright">＝</span> <span class="math overline">OC</span> <span class="math-upright">＝</span> <span class="math">R</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note-box">
+            <span class="badge-pill">說明</span>
+            直角三角形外心性質：<span class="math">O</span> 點為斜邊 <span class="math overline">BC</span> 的中點，<span class="math">R</span> <span class="math-upright">＝</span>
+            <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>
+            <span class="math overline">BC</span>。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 138 頁 ==================== -->
+    <section id="page-138" class="page-block" data-page="138">
+      <div class="page-header">
+        <span class="page-badge">第 138 頁</span>
+        <span style="color: var(--text-muted); font-size: 0.9rem;">第 3 章 3-2 三角形的外心（外心與角度、講解題與演練題）</span>
+      </div>
+
+      <!-- 5 外心與角度 -->
+      <div class="point-item">
+        <div class="point-head">
+          <span class="num-circle">5</span>
+          <span class="point-title">外心與角度：</span>
+          <span>△<span class="math">ABC</span> 的外心為 <span class="math">O</span>，根據外心位置的不同，討論 ∠<span class="math">BOC</span> 與 ∠<span class="math">BAC</span> 的關係。</span>
+        </div>
+
+        <div class="point-body">
+          <div class="table-wrap">
+            <table class="geo-table">
+              <thead>
+                <tr>
+                  <th>三角形類型</th>
+                  <th>銳角三角形</th>
+                  <th>直角三角形</th>
+                  <th>鈍角三角形</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="row-label">圖示</td>
+                  <!-- 銳角三角形：外接圓虛線、A/B/C、內部O、連線OB與OC -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="160" height="145" viewBox="0 0 160 145" aria-label="銳角三角形外心角度圖示">
+                        <circle cx="82" cy="76" r="46" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 3" />
+                        <polygon points="82,30 43,101 124,95" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+                        <polyline points="43,101 82,76 124,95" fill="none" stroke="#38bdf8" stroke-width="1.4" />
+                        <circle cx="82" cy="76" r="2.5" fill="#38bdf8" />
+                        <text x="82" y="21" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+                        <text x="33" y="114" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+                        <text x="135" y="102" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+                        <text x="82" y="64" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+                      </svg>
+                    </div>
+                  </td>
+                  <!-- 直角三角形：外接圓虛線、A/B/C、斜邊BC上O、∠A直角記號 -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="175" height="135" viewBox="0 0 175 135" aria-label="直角三角形外心角度圖示">
+                        <circle cx="88" cy="72" r="44" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 3" />
+                        <polygon points="63,36 44,72 132,72" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+                        <polyline points="59.4,42.8 66.2,46.4 69.8,39.6" fill="none" stroke="#f8fafc" stroke-width="1.2" />
+                        <circle cx="88" cy="72" r="2.5" fill="#38bdf8" />
+                        <text x="58" y="27" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+                        <text x="31" y="76" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+                        <text x="145" y="76" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+                        <text x="88" y="90" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+                      </svg>
+                    </div>
+                  </td>
+                  <!-- 鈍角三角形：外接圓虛線、A/B/C、外部O、連線OB與OC、優弧BC上一點D -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="175" height="135" viewBox="0 0 175 135" aria-label="鈍角三角形外心角度圖示">
+                        <circle cx="88" cy="70" r="44" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 3" />
+                        <polygon points="88,26 47,54 129,54" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+                        <polyline points="47,54 88,70 129,54" fill="none" stroke="#38bdf8" stroke-width="1.4" />
+                        <circle cx="88" cy="70" r="2.5" fill="#38bdf8" />
+                        <!-- 圓周右下點 D -->
+                        <circle cx="119" cy="101" r="2.2" fill="#f8fafc" />
+                        <text x="88" y="18" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+                        <text x="34" y="57" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+                        <text x="142" y="57" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+                        <text x="88" y="88" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+                        <text x="131" y="109" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text>
+                      </svg>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="row-label">∠<span class="math">BOC</span> 與 ∠<span class="math">BAC</span><br />的關係</td>
+                  <td>∠<span class="math">BOC</span> <span class="math-upright">＝</span> 2∠<span class="math">BAC</span></td>
+                  <td>∠<span class="math">BOC</span> <span class="math-upright">＝</span> 2∠<span class="math">BAC</span></td>
+                  <td>∠<span class="math">BOC</span> <span class="math-upright">＝</span><br />360° <span class="math-upright">－</span> 2∠<span class="math">BAC</span></td>
+                </tr>
+                <tr>
+                  <td class="row-label">說明</td>
+                  <td>
+                    <div class="proof-lines">
+                      ∵ ∠<span class="math">BOC</span> <span class="math-upright">＝</span> <span class="math arc">BC</span><br />
+                      &nbsp;&nbsp;&nbsp;&nbsp;∠<span class="math">BAC</span> <span class="math-upright">＝</span>
+                      <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>
+                      <span class="math arc">BC</span><br />
+                      ∴ ∠<span class="math">BOC</span> <span class="math-upright">＝</span> 2∠<span class="math">BAC</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="proof-lines">
+                      ∵ ∠<span class="math">BOC</span> <span class="math-upright">＝</span> 180°<br />
+                      &nbsp;&nbsp;&nbsp;&nbsp;∠<span class="math">BAC</span> <span class="math-upright">＝</span> 90°<br />
+                      ∴ ∠<span class="math">BOC</span> <span class="math-upright">＝</span> 2∠<span class="math">BAC</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="proof-lines">
+                      ∵ ∠<span class="math">BOC</span> <span class="math-upright">＝</span> <span class="math arc">BAC</span><br />
+                      &nbsp;&nbsp;&nbsp;&nbsp;∠<span class="math">BAC</span> <span class="math-upright">＝</span>
+                      <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>
+                      <span class="math arc">BDC</span><br />
+                      ∴ ∠<span class="math">BOC</span><br />
+                      &nbsp;&nbsp;&nbsp;<span class="math-upright">＝</span> 360° <span class="math-upright">－</span> <span class="math arc">BDC</span><br />
+                      &nbsp;&nbsp;&nbsp;<span class="math-upright">＝</span> 360° <span class="math-upright">－</span> 2∠<span class="math">BAC</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ① 講解題 / 演練題 ①：三角形外心的作圖 -->
+      <div class="example-block">
+        <div class="example-header">
+          <span class="tag-lecture">① 講解題</span>
+          <span class="example-topic">三角形外心的作圖</span>
+          <span class="tag-practice">演練題 ①</span>
+        </div>
+
+        <div class="example-grid">
+          <!-- 左欄：講解題 ① -->
+          <div class="example-col">
+            <p>下圖中，虛線為該邊的中垂線，利用這些中垂線畫出三角形的外接圓。</p>
+            <div style="margin-top: 8px;">
+              <span class="badge-pill">作圖</span>
+            </div>
+
+            <div class="trio-diagrams">
+              <!-- 銳角三角形 -->
+              <div class="trio-item">
+                <div class="visual-box">
+                  <svg width="120" height="100" viewBox="0 0 120 100" aria-label="講解題1 銳角三角形"> <!-- 外框：左上頂點(28,16)、左下頂點(18,76)、右下頂點(98,76) --> <polygon points="28,16 18,76 98,76" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.4" /> <!-- 左側邊中點(23,46)，向量(10,-60)，嚴格法向量(-6,-1)之虛線段 --> <line x1="11" y1="44" x2="41" y2="49" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> <!-- 底邊中點(58,76)，嚴格垂直向下延伸虛線段 --> <line x1="58" y1="64" x2="58" y2="90" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> </svg>
+                </div>
+                <span>銳角三角形</span>
+              </div>
+
+              <!-- 直角三角形 -->
+              <div class="trio-item">
+                <div class="visual-box">
+                  <svg width="130" height="100" viewBox="0 0 130 100" aria-label="講解題1 直角三角形"> <!-- 外框：左尖角(16,66)、右下直角(104,66)、右上頂點(104,34) --> <polygon points="16,66 104,66 104,34" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.4" /> <!-- 右下角直角記號 --> <polyline points="98,66 98,60 104,60" fill="none" stroke="#f8fafc" stroke-width="1.1" /> <!-- 右股中點(104,50)，嚴格水平中垂線虛線 --> <line x1="88" y1="50" x2="118" y2="50" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> <!-- 底邊中點(60,66)，嚴格垂直中垂線虛線 --> <line x1="60" y1="55" x2="60" y2="82" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> </svg>
+                </div>
+                <span>直角三角形</span>
+              </div>
+
+              <!-- 鈍角三角形 -->
+              <div class="trio-item">
+                <div class="visual-box">
+                  <svg width="120" height="100" viewBox="0 0 120 100" aria-label="講解題1 鈍角三角形"> <!-- 外框：右上頂點(86,18)、左下尖角(22,76)、右下鈍角頂點(70,76) --> <polygon points="86,18 22,76 70,76" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.4" /> <!-- 右側邊中點(78,47)，向量(16,-58)，嚴格法向量(29,8)之虛線段 --> <line x1="65" y1="43.4" x2="98" y2="52.5" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> <!-- 底邊中點(46,76)，嚴格垂直向下延伸虛線段 --> <line x1="46" y1="64" x2="46" y2="90" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2.5" /> </svg>
+                </div>
+                <span>鈍角三角形</span>
+              </div>
+            </div>
+            <div class="blank-workspace">（原圖作圖區空白，未附解答）</div>
+          </div>
+
+          <!-- 右欄：演練題 ① -->
+          <div class="example-col">
+            <p>如下圖，<span class="math">A</span>、<span class="math">B</span>、<span class="math">C</span> 為公園中的三個涼亭，如果想要蓋一座與三個涼亭等距離的遊樂場，請用尺規作圖找出遊樂場的位置。<br />（不用寫作法）</p>
+            <div style="margin-top: 8px;">
+              <span class="badge-pill">作圖</span>
+            </div>
+
+            <div class="visual-box" style="margin-top: 10px; width: 100%;">
+              <svg width="240" height="125" viewBox="0 0 240 125" aria-label="演練題1 三個涼亭A B C位置圖">
+                <!-- 點 A (上方中央偏左) -->
+                <circle cx="118" cy="24" r="2.6" fill="#f8fafc" />
+                <text x="105" y="25" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+                <rect x="122" y="16" width="16" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="1" />
+                <text x="130" y="25" fill="#94a3b8" font-size="8" text-anchor="middle">涼亭</text>
+
+                <!-- 點 B (左下) -->
+                <circle cx="72" cy="84" r="2.6" fill="#f8fafc" />
+                <text x="60" y="85" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+                <rect x="64" y="90" width="16" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="1" />
+                <text x="72" y="99" fill="#94a3b8" font-size="8" text-anchor="middle">涼亭</text>
+
+                <!-- 點 C (右下) -->
+                <circle cx="176" cy="96" r="2.6" fill="#f8fafc" />
+                <text x="184" y="108" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+                <rect x="168" y="78" width="16" height="12" rx="2" fill="none" stroke="#94a3b8" stroke-width="1" />
+                <text x="176" y="87" fill="#94a3b8" font-size="8" text-anchor="middle">涼亭</text>
+              </svg>
+            </div>
+            <div class="blank-workspace">（原圖空白未作答）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② 講解題 / 演練題 ②：直角三角形的外接圓半徑 -->
+      <div class="example-block">
+        <div class="example-header">
+          <span class="tag-lecture">② 講解題</span>
+          <span class="example-topic">直角三角形的外接圓半徑</span>
+          <span class="tag-practice">演練題 ②</span>
+        </div>
+
+        <div class="example-grid">
+          <!-- 左欄：講解題 ② -->
+          <div class="example-col">
+            <div class="q-flex">
+              <div>
+                <p>如右圖，在直角三角形 <span class="math">ABC</span> 中，∠<span class="math">B</span> <span class="math-upright">＝</span> 90°，<span class="math overline">AB</span> <span class="math-upright">＝</span> 5，<span class="math overline">BC</span> <span class="math-upright">＝</span> 12，求 △<span class="math">ABC</span> 的外接圓半徑。</p>
+                <div style="margin-top: 8px;">
+                  <span class="badge-pill">解</span>
+                </div>
+              </div>
+
+              <!-- 附圖：C在上方、A在左下、B在右下（∠B=90°） -->
+              <div class="visual-box" style="flex-shrink: 0;">
+                <svg width="105" height="135" viewBox="0 0 105 135" aria-label="講解題2 直角三角形ABC">
+                  <!-- C(76,22), A(30,112), B(76,112) -->
+                  <polygon points="76,22 30,112 76,112" fill="rgba(216, 180, 254, 0.22)" stroke="#f8fafc" stroke-width="1.5" />
+                  <!-- ∠B 直角記號 -->
+                  <polyline points="69,112 69,105 76,105" fill="none" stroke="#f8fafc" stroke-width="1.2" />
+                  <text x="76" y="15" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+                  <text x="18" y="117" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+                  <text x="89" y="117" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+                </svg>
+              </div>
+            </div>
+            <div class="blank-workspace">（原圖解題區空白，未附解答）</div>
+          </div>
+
+          <!-- 右欄：演練題 ② -->
+          <div class="example-col">
+            <div class="q-flex">
+              <div>
+                <p>如右圖，直角三角形 <span class="math">ABC</span> 面積為 24，∠<span class="math">A</span> <span class="math-upright">＝</span> 90°，<span class="math overline">AB</span> <span class="math-upright">＝</span> 6，求 △<span class="math">ABC</span> 的外接圓直徑。</p>
+                <div style="margin-top: 8px;">
+                  <span class="badge-pill">解</span>
+                </div>
+              </div>
+
+              <!-- 附圖：C在左上、A在左下（∠A=90°）、B在右下微揚 -->
+              <div class="visual-box" style="flex-shrink: 0;">
+                <svg width="110" height="125" viewBox="0 0 110 125" aria-label="演練題2 直角三角形ABC">
+                  <!-- C(28,24), A(28,96), B(84,91) -->
+                  <polygon points="28,24 28,96 84,91" fill="rgba(134, 239, 172, 0.2)" stroke="#f8fafc" stroke-width="1.5" />
+                  <!-- ∠A 直角記號 -->
+                  <polyline points="28,89 35,88.4 35,95.4" fill="none" stroke="#f8fafc" stroke-width="1.2" />
+                  <text x="28" y="16" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+                  <text x="16" y="104" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+                  <text x="96" y="94" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+                </svg>
+              </div>
+            </div>
+            <div class="blank-workspace">（原圖空白未作答）</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="page-139" class="page-block" data-page="139"> <div class="page-header"> <span class="page-badge">第 139 頁</span> <span style="color: var(--text-muted); font-size: 0.9rem;">第 3 章 3-2 三角形的外心（等腰三角形外接圓、外心與角度）</span> </div> <!-- ③ 講解題 / 演練題 ③：等腰三角形的外接圓半徑與面積 --> <div class="example-block"> <div class="example-header"> <span class="tag-lecture">③ 講解題</span> <span class="example-topic">等腰三角形的外接圓半徑與面積</span> <span class="tag-practice">演練題 ③</span> </div> <div class="example-grid"> <!-- 左欄：講解題 ③ --> <div class="example-col"> <div class="q-flex"> <div> <p>如右圖，在 △<span class="math">ABC</span> 中，<span class="math overline">AB</span> <span class="math-upright">＝</span> <span class="math overline">AC</span> <span class="math-upright">＝</span> 5，<span class="math overline">BC</span> <span class="math-upright">＝</span> 6，<span class="math">O</span> 點為 △<span class="math">ABC</span> 的外心，求：</p> <p style="margin-top: 6px;">(1) △<span class="math">ABC</span> 的外接圓半徑。</p> <p>(2) △<span class="math">ABC</span> 的外接圓面積。</p> <div style="margin-top: 8px;"> <span class="badge-pill">解</span> </div> </div> <!-- 附圖：等腰三角形 ABC（A在上，B在左下，C在右下，內部點 O） --> <div class="visual-box" style="flex-shrink: 0;"> <svg width="118" height="108" viewBox="0 0 118 108" aria-label="講解題3 等腰三角形ABC與外心O"> <!-- A(60,18), B(24,84), C(96,84) --> <polygon points="60,18 24,84 96,84" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.5" /> <!-- 內部點 O --> <circle cx="60" cy="68" r="2.2" fill="#38bdf8" /> <text x="60" y="13" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text> <text x="13" y="90" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text> <text x="107" y="90" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text> <text x="70" y="70" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text> </svg> </div> </div> <div class="blank-workspace">（原圖解題區空白，未附解答）</div> </div> <!-- 右欄：演練題 ③ --> <div class="example-col"> <div class="q-flex"> <div> <p>如右圖，<span class="math">O</span> 點為等腰三角形 <span class="math">DEF</span> 的外心，<span class="math overline">DE</span> <span class="math-upright">＝</span> <span class="math overline">DF</span> <span class="math-upright">＝</span> <span class="frac"><span class="frac-num">5</span><span class="frac-den">2</span></span>，<span class="math overline">EM</span> <span class="math-upright">＝</span> 2，<span class="math overline">DM</span> 垂直平分 <span class="math overline">EF</span>，<span class="math">O</span> 點在 <span class="math overline">DM</span> 的延長線上，求：</p> <p style="margin-top: 6px;">(1) △<span class="math">DEF</span> 的外接圓半徑。</p> <p>(2) △<span class="math">DEF</span> 的外接圓面積。</p> <div style="margin-top: 8px;"> <span class="badge-pill">解</span> </div> </div> <!-- 附圖：等腰三角形 DEF（D在上，E在左下，F在右下，M在EF上且∠DMF直角，O在DM下方） --> <div class="visual-box" style="flex-shrink: 0;"> <svg width="124" height="106" viewBox="0 0 124 106" aria-label="演練題3 等腰三角形DEF與外心O"> <!-- D(72,18), E(30,62), F(114,62), M(72,62), O(72,88) --> <polygon points="72,18 30,62 114,62" fill="rgba(216, 180, 254, 0.22)" stroke="#f8fafc" stroke-width="1.5" /> <!-- 線段 DM 與向下延伸至 O --> <line x1="72" y1="18" x2="72" y2="62" stroke="#f8fafc" stroke-width="1.3" /> <line x1="72" y1="62" x2="72" y2="82" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2.5 2" /> <!-- M 處直角記號（右側 ∠DMF） --> <polyline points="72,56 78,56 78,62" fill="none" stroke="#f8fafc" stroke-width="1.1" /> <text x="72" y="13" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text> <text x="19" y="66" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">E</text> <text x="120" y="66" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">F</text> <text x="80" y="75" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">M</text> <text x="72" y="98" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text> </svg> </div> </div> <div class="blank-workspace">（原圖空白未作答）</div> </div> </div> </div> <!-- ④ 講解題 / 演練題 ④：外心與角度 --> <div class="example-block"> <div class="example-header"> <span class="tag-lecture">④ 講解題</span> <span class="example-topic">外心與角度</span> <span class="tag-practice">演練題 ④</span> </div> <div class="example-grid"> <!-- 左欄：講解題 ④ --> <div class="example-col"> <div class="q-flex"> <div> <p>如右圖，<span class="math">O</span> 點為 △<span class="math">ABC</span> 的外心，∠<span class="math">ABC</span> <span class="math-upright">＝</span> 45°，∠<span class="math">ACB</span> <span class="math-upright">＝</span> 70°，求 ∠<span class="math">BOC</span>。</p> <div style="margin-top: 8px;"> <span class="badge-pill">解</span> </div> </div> <!-- 附圖：銳角三角形 ABC（A在上，B在左下，C在右下，內部O，連線 OB、OC） --> <div class="visual-box" style="flex-shrink: 0;"> <svg width="118" height="106" viewBox="0 0 118 106" aria-label="講解題4 外心與角度圖示"> <!-- A(76,18), B(26,84), C(98,82), O(64,62) --> <polygon points="76,18 26,84 98,82" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.5" /> <polyline points="26,84 64,62 98,82" fill="none" stroke="#38bdf8" stroke-width="1.3" /> <text x="76" y="13" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text> <text x="15" y="90" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text> <text x="108" y="88" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text> <text x="64" y="54" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text> </svg> </div> </div> <div class="blank-workspace">（原圖解題區空白，未附解答）</div> </div> <!-- 右欄：演練題 ④ --> <div class="example-col"> <div class="q-flex"> <div> <p>如右圖，<span class="math">O</span> 點為 △<span class="math">ABC</span> 的外心，∠<span class="math">ABC</span> <span class="math-upright">＝</span> 48°，∠<span class="math">ACB</span> <span class="math-upright">＝</span> 28°，求 ∠<span class="math">BOC</span>。</p> <div style="margin-top: 8px;"> <span class="badge-pill">解</span> </div> </div> <!-- 附圖：鈍角三角形 ABC（A在上，B在左，C在右，外部O在BC下方，連線 OB、OC） --> <div class="visual-box" style="flex-shrink: 0;"> <svg width="124" height="102" viewBox="0 0 124 102" aria-label="演練題4 外心與角度圖示"> <!-- A(68,20), B(26,56), C(102,56), O(66,78) --> <polygon points="68,20 26,56 102,56" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.5" /> <polyline points="26,56 66,78 102,56" fill="none" stroke="#38bdf8" stroke-width="1.3" /> <text x="68" y="14" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text> <text x="15" y="60" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text> <text x="112" y="60" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text> <text x="66" y="93" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text> </svg> </div> </div> <div class="blank-workspace">（原圖空白未作答）</div> </div> </div> </div> </section> <!-- ▲▲▲ （第 139 頁）貼到這裡結束 ▲▲▲ -->
+
+    <section id="page-140" class="page-block" data-page="140"> <div class="page-header"> <span class="page-badge">第 140 頁</span> <span style="color: var(--text-muted); font-size: 0.9rem;">第 3 章 3-2 三角形的外心（外心的應用、學習即時通）</span> </div> <!-- ⑤ 講解題 / 演練題 ⑤：外心的應用 --> <div class="example-block"> <div class="example-header"> <span class="tag-lecture">⑤ 講解題</span> <span class="example-topic">外心的應用</span> <span class="tag-practice">演練題 ⑤</span> </div> <div class="example-grid"> <!-- 左欄：講解題 ⑤ --> <div class="example-col"> <div class="q-flex"> <div> <p>如右圖，<span class="math">O</span> 點在 <span class="math overline">AB</span> 上，且 <span class="math">O</span> 點為 △<span class="math">ABD</span> 與 △<span class="math">ACD</span> 的外心，若 ∠<span class="math">C</span> <span class="math-upright">＝</span> 120°，求 ∠<span class="math">DOB</span>。</p> <div style="margin-top: 8px;"> <span class="badge-pill">解</span> </div> </div> <!-- 附圖：C在左上、D在右上、A在左下、O在底邊AB上、B在右下；連線 AD 與 OD --> <div class="visual-box" style="flex-shrink: 0;"> <svg width="136" height="106" viewBox="0 0 136 106" aria-label="講解題5 外心的應用圖示"> <!-- 外框：C(26,44), D(98,22), B(112,72), O(68,72), A(26,72) --> <polygon points="26,44 98,22 112,72 68,72 26,72" fill="rgba(216, 180, 254, 0.22)" stroke="#f8fafc" stroke-width="1.5" /> <!-- 內部線段 AD 與 OD --> <line x1="26" y1="72" x2="98" y2="22" stroke="#cbd5e1" stroke-width="1.3" /> <line x1="68" y1="72" x2="98" y2="22" stroke="#38bdf8" stroke-width="1.3" /> <text x="20" y="38" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text> <text x="104" y="16" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text> <text x="15" y="84" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text> <text x="68" y="89" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text> <text x="122" y="77" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text> </svg> </div> </div> <div class="blank-workspace">（原圖解題區空白，未附解答）</div> </div> <!-- 右欄：演練題 ⑤ --> <div class="example-col"> <div class="q-flex"> <div> <p>如右圖，梯形 <span class="math">ABCD</span> 中，<span class="math overline">AB</span> // <span class="math overline">CD</span>，<span class="math">O</span> 點為 △<span class="math">ABC</span> 與 △<span class="math">ACD</span> 的外心，若 ∠<span class="math">AOB</span> <span class="math-upright">＝</span> 144°，∠<span class="math">D</span> <span class="math-upright">＝</span> 108°，求 ∠<span class="math">CAB</span>。</p> <div style="margin-top: 8px;"> <span class="badge-pill">解</span> </div> </div> <!-- 附圖：梯形 ABCD（D左上、C右上、A左下、B右下；內部點 O；連線 AC、AO、BO） --> <div class="visual-box" style="flex-shrink: 0;"> <svg width="132" height="106" viewBox="0 0 132 106" aria-label="演練題5 梯形ABCD與外心O"> <!-- D(36,24), C(102,24), A(22,82), B(112,82), O(66,64) --> <polygon points="36,24 102,24 112,82 22,82" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.5" /> <!-- 對角線 AC 與連線 AO、BO --> <line x1="22" y1="82" x2="102" y2="24" stroke="#cbd5e1" stroke-width="1.3" /> <polyline points="22,82 66,64 112,82" fill="none" stroke="#38bdf8" stroke-width="1.3" /> <circle cx="66" cy="64" r="2.2" fill="#38bdf8" /> <text x="27" y="18" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text> <text x="111" y="18" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text> <text x="13" y="92" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text> <text x="121" y="92" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text> <text x="66" y="57" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text> </svg> </div> </div> <div class="blank-workspace">（原圖空白未作答）</div> </div> </div> </div> <!-- 學習即時通 --> <div style="margin-top: 24px;"> <div class="focus-bar" style="background: #7f1d1d; border-color: #dc2626;"> <span class="focus-bar-label" style="background: #991b1b;">學習 即時通</span> <span class="focus-bar-title">隨堂自我檢測</span> </div> <!-- 第 1 題 --> <div class="point-item"> <div class="q-flex"> <div> <p><strong>1.</strong> 如右圖，有 <span class="math">A</span>、<span class="math">B</span>、<span class="math">C</span> 三棟建築，要蓋一所醫院到此三棟建築距離相等，請用尺規作圖找出醫院的位置。（不用寫作法）</p> <div class="blank-workspace">（原圖空白未作答）</div> </div> <div class="visual-box" style="flex-shrink: 0;"> <svg width="165" height="118" viewBox="0 0 165 118" aria-label="學習即時通第1題 三棟建築A B C"> <!-- A 上方建築 --> <rect x="66" y="14" width="32" height="18" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.1" /> <polygon points="62,14 82,5 102,14" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1.1" /> <circle cx="82" cy="48" r="2.3" fill="#38bdf8" /> <text x="82" y="42" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text> <!-- B 左下建築 --> <rect x="16" y="84" width="28" height="22" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.1" /> <polygon points="13,84 30,75 47,84" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1.1" /> <circle cx="52" cy="84" r="2.3" fill="#38bdf8" /> <text x="52" y="75" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text> <!-- C 右下建築 --> <rect x="122" y="74" width="28" height="32" fill="#94a3b8" stroke="#f8fafc" stroke-width="1.1" /> <polygon points="119,74 136,64 153,74" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1.1" /> <circle cx="114" cy="80" r="2.3" fill="#38bdf8" /> <text x="112" y="70" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text> <!-- 連線 AB 與 AC --> <line x1="82" y1="48" x2="52" y2="84" stroke="#cbd5e1" stroke-width="1.3" /> <line x1="82" y1="48" x2="114" y2="80" stroke="#cbd5e1" stroke-width="1.3" /> </svg> </div> </div> </div> <!-- 第 2 題與第 3 題（共用圖(一)、圖(二)） --> <div class="point-item"> <div class="q-flex"> <div style="flex: 1;"> <p><strong>2.</strong> 如圖(一)，△<span class="math">ABC</span> 中，<span class="math overline">AB</span> 為圓 <span class="math">O</span> 的直徑，若圓 <span class="math">O</span> 的面積為 25π，<span class="math overline">AC</span> <span class="math-upright">＝</span> 6，則 <span class="math overline">BC</span> <span class="math-upright">＝</span> <span style="display: inline-block; min-width: 56px; border-bottom: 1.2px solid #cbd5e1;"></span> 。</p> <div class="handwritten" style="margin-bottom: 8px;">（原圖空格空白未作答）</div> <p style="margin-top: 10px;"><strong>3.</strong> 如圖(二)，等腰三角形 <span class="math">ABC</span> 的一腰長為 20，底邊長為 24，<span class="math">O</span> 點為 △<span class="math">ABC</span> 的外心，則 △<span class="math">ABC</span> 的外接圓面積為 <span style="display: inline-block; min-width: 72px; border-bottom: 1.2px solid #cbd5e1;"></span> 。</p> <div class="handwritten">（原圖空格空白未作答）</div> </div> <div style="display: flex; gap: 10px; flex-shrink: 0; flex-wrap: wrap;"> <!-- 圖(一) --> <div class="trio-item"> <div class="visual-box"> <svg width="112" height="106" viewBox="0 0 112 106" aria-label="圖(一) 圓O與△ABC"> <circle cx="56" cy="52" r="34" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2.5 2" /> <!-- A(22,52), B(90,52), C(44,20), O(56,52) --> <polygon points="44,20 22,52 90,52" fill="rgba(216, 180, 254, 0.22)" stroke="#f8fafc" stroke-width="1.4" /> <circle cx="56" cy="52" r="2.2" fill="#38bdf8" /> <text x="12" y="57" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text> <text x="100" y="57" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text> <text x="44" y="13" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text> <text x="56" y="69" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text> </svg> </div> <span>圖(一)</span> </div> <!-- 圖(二) --> <div class="trio-item"> <div class="visual-box"> <svg width="118" height="106" viewBox="0 0 118 106" aria-label="圖(二) 等腰三角形ABC與外心O"> <!-- A(60,16), B(22,74), C(98,74), O(62,56) --> <polygon points="60,16 22,74 98,74" fill="rgba(134, 239, 172, 0.2)" stroke="#f8fafc" stroke-width="1.4" /> <!-- 外側弧線與邊長標示 20、20、24 --> <path d="M 22 42 A 42 42 0 0 1 54 15" fill="none" stroke="#cbd5e1" stroke-width="1.1" /> <path d="M 66 15 A 42 42 0 0 1 98 42" fill="none" stroke="#cbd5e1" stroke-width="1.1" /> <path d="M 28 80 A 56 56 0 0 0 92 80" fill="none" stroke="#cbd5e1" stroke-width="1.1" /> <circle cx="62" cy="56" r="2.2" fill="#38bdf8" /> <text x="60" y="11" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text> <text x="13" y="88" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text> <text x="107" y="82" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text> <text x="72" y="59" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text> <text x="27" y="42" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">20</text> <text x="93" y="42" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">20</text> <text x="60" y="93" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">24</text> </svg> </div> <span>圖(二)</span> </div> </div> </div> </div> <!-- 第 4 題 --> <div class="point-item"> <p><strong>4.</strong> 若 <span class="math">O</span> 點為 △<span class="math">ABC</span> 的外心，且 ∠<span class="math">AOB</span> <span class="math-upright">＝</span> 140°，則 ∠<span class="math">A</span>、∠<span class="math">B</span>、∠<span class="math">C</span> 的度數可能是下列哪一組？</p> <p style="margin-top: 6px;">答：<span style="display: inline-block; min-width: 56px; border-bottom: 1.2px solid #cbd5e1;"></span> 。<span class="handwritten">（原圖空白未作答）</span></p> <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; margin-top: 8px; padding-left: 12px;"> <div>(A) ∠<span class="math">A</span> <span class="math-upright">＝</span> 30°，∠<span class="math">B</span> <span class="math-upright">＝</span> 70°，∠<span class="math">C</span> <span class="math-upright">＝</span> 80°</div> <div>(B) ∠<span class="math">A</span> <span class="math-upright">＝</span> 70°，∠<span class="math">B</span> <span class="math-upright">＝</span> 50°，∠<span class="math">C</span> <span class="math-upright">＝</span> 60°</div> <div>(C) ∠<span class="math">A</span> <span class="math-upright">＝</span> 70°，∠<span class="math">B</span> <span class="math-upright">＝</span> 20°，∠<span class="math">C</span> <span class="math-upright">＝</span> 90°</div> <div>(D) ∠<span class="math">A</span> <span class="math-upright">＝</span> 30°，∠<span class="math">B</span> <span class="math-upright">＝</span> 40°，∠<span class="math">C</span> <span class="math-upright">＝</span> 110°</div> </div> </div> <!-- 第 5 題 --> <div class="point-item"> <div class="q-flex"> <div> <p><strong>5.</strong> 如右圖，在梯形 <span class="math">ABCD</span> 中，<span class="math overline">AD</span> // <span class="math overline">BC</span>，<span class="math">O</span> 點為 △<span class="math">ABD</span> 與 △<span class="math">BCD</span> 的外心，若 ∠<span class="math">COB</span> <span class="math-upright">＝</span> 144°，∠<span class="math">A</span> <span class="math-upright">＝</span> 122°，則 ∠<span class="math">DBC</span> <span class="math-upright">＝</span> <span style="display: inline-block; min-width: 56px; border-bottom: 1.2px solid #cbd5e1;"></span> 度。</p> <div class="handwritten" style="margin-top: 8px;">（原圖空格空白未作答）</div> </div> <div class="visual-box" style="flex-shrink: 0;"> <svg width="132" height="104" viewBox="0 0 132 104" aria-label="學習即時通第5題 梯形ABCD與外心O"> <!-- A(34,26), D(98,20), C(114,48), B(22,64), O(64,78) --> <polygon points="34,26 98,20 114,48 22,64" fill="rgba(186, 230, 253, 0.16)" stroke="#f8fafc" stroke-width="1.4" /> <!-- 對角線 BD 與 BC --> <line x1="22" y1="64" x2="98" y2="20" stroke="#cbd5e1" stroke-width="1.2" /> <line x1="22" y1="64" x2="114" y2="48" stroke="#cbd5e1" stroke-width="1.2" /> <!-- 連線 OB 與 OC --> <polyline points="22,64 64,78 114,48" fill="none" stroke="#38bdf8" stroke-width="1.3" /> <circle cx="64" cy="78" r="2.2" fill="#38bdf8" /> <text x="27" y="19" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text> <text x="103" y="14" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text> <text x="122" y="51" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text> <text x="12" y="69" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text> <text x="64" y="95" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text> </svg> </div> </div> </div> </div> </section> <!-- ▲▲▲ （第 140 頁）貼到這裡結束 ▲▲▲ -->
+
+    <!-- ▼▼▼ （第 141 頁）<ul id="pageNavList"> 底部） ▼▼▼ -->
+    
+    <section id="page-141" class="page-block" data-page="141">
+      <div class="page-header">
+        <span class="page-badge">第 141 頁</span>
+        <span style="color: var(--text-muted); font-size: 0.9rem;">第 3 章 3-2 三角形的外心、內心與重心（重點 2：三角形的內心）</span>
+      </div>
+    
+      <div class="focus-bar">
+        <span class="focus-bar-label">重點 2</span>
+        <span class="focus-bar-title">三角形的內心</span>
+      </div>
+    
+      <!-- 1 定義 -->
+      <div class="point-item">
+        <div class="point-head">
+          <span class="num-circle">1</span>
+          <span class="point-title">定義：</span>
+          <span>任意三角形三內角的<span class="kw-highlight">角平分線</span>必交於同ㄧ點，此點稱為三角形的<span class="kw-highlight">內心</span>，一般以大寫 <span class="math">I</span> 代表。</span>
+        </div>
+      </div>
+    
+      <!-- 2 性質 -->
+      <div class="point-item">
+        <div class="point-head">
+          <span class="num-circle">2</span>
+          <span class="point-title">性質：</span>
+          <span>三角形內心到三邊的距離相等。</span>
+        </div>
+      </div>
+    
+      <!-- 3 內心的位置 -->
+      <div class="point-item">
+        <div class="point-head">
+          <span class="num-circle">3</span>
+          <span class="point-title">內心的位置：</span>
+        </div>
+        <div class="point-body">
+          <p>內心必在三角形的內部。</p>
+          <div class="table-wrap">
+            <table class="geo-table">
+              <thead>
+                <tr>
+                  <th>三角形類型</th>
+                  <th>銳角三角形</th>
+                  <th>直角三角形</th>
+                  <th>鈍角三角形</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="row-label">圖示</td>
+                  <!-- 銳角三角形內心位置圖示：A在上、B在左下、C在右下；I在內部；三條角平分線虛線與三垂線段 ID, IE, IF 皆有直角記號 -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="168" height="146" viewBox="0 0 168 146" aria-label="銳角三角形內心位置圖示">
+                        <!-- 外框 △ABC: A(88,24), B(36,106), C(134,106) -->
+                        <polygon points="88,24 36,106 134,106" fill="rgba(186, 230, 253, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+                        <!-- 內部點 I(84,82) -->
+                        <circle cx="84" cy="82" r="2.4" fill="#38bdf8" />
+                        <!-- 三條角平分線（虛線） -->
+                        <line x1="88" y1="24" x2="84" y2="82" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2" />
+                        <line x1="36" y1="106" x2="84" y2="82" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2" />
+                        <line x1="134" y1="106" x2="84" y2="82" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2" />
+                        <!-- 內心到三邊垂線段：IE 垂直 BC 於 E(84,106)；ID 垂直 AB；IF 垂直 AC -->
+                        <line x1="84" y1="82" x2="84" y2="106" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="84" y1="82" x2="57" y2="73" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="84" y1="82" x2="112" y2="72" stroke="#fde047" stroke-width="1.2" />
+                        <!-- E 處直角記號 -->
+                        <polyline points="84,100 90,100 90,106" fill="none" stroke="#f8fafc" stroke-width="1.1" />
+                        <!-- D 處直角記號 -->
+                        <polyline points="62,74.7 63.7,69.7 58.7,68" fill="none" stroke="#f8fafc" stroke-width="1.1" />
+                        <!-- F 處直角記號 -->
+                        <polyline points="107,73.8 105.1,68.8 110.1,66.9" fill="none" stroke="#f8fafc" stroke-width="1.1" />
+                        <!-- 角記號 -->
+                        <text x="83" y="42" fill="#f8fafc" font-size="11" text-anchor="middle">×</text>
+                        <text x="93" y="42" fill="#f8fafc" font-size="11" text-anchor="middle">×</text>
+                        <circle cx="51" cy="101" r="2.2" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <circle cx="55" cy="94" r="2.2" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <polygon points="118,101 115,105 121,105" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <polygon points="115,96 112,100 118,100" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <!-- 頂點與垂足標籤 -->
+                        <text x="88" y="15" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+                        <text x="25" y="114" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+                        <text x="145" y="114" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+                        <text x="48" y="69" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text>
+                        <text x="84" y="122" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">E</text>
+                        <text x="120" y="68" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">F</text>
+                        <text x="92" y="88" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+                      </svg>
+                    </div>
+                  </td>
+                  <!-- 直角三角形內心位置圖示：A在上，B在左下，C在右下；I在內部；三垂線段 ID, IE, IF 皆有直角記號 -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="172" height="146" viewBox="0 0 172 146" aria-label="直角三角形內心位置圖示">
+                        <!-- 外框 △ABC: A(114,28), B(28,104), C(124,104) -->
+                        <polygon points="114,28 28,104 124,104" fill="rgba(186, 230, 253, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+                        <!-- ∠C 直角記號 -->
+                        <polyline points="118,104 118,98 124,98" fill="none" stroke="#f8fafc" stroke-width="1.1" />
+                        <!-- 內部點 I(96,84) -->
+                        <circle cx="96" cy="84" r="2.4" fill="#38bdf8" />
+                        <!-- 三條角平分線（虛線） -->
+                        <line x1="114" y1="28" x2="96" y2="84" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2" />
+                        <line x1="28" y1="104" x2="96" y2="84" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2" />
+                        <line x1="124" y1="104" x2="96" y2="84" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2" />
+                        <!-- 內心到三邊垂線段：IE 垂直 BC 於 E(96,104)；IF 垂直 AC 於 F(124,84)；ID 垂直 AB -->
+                        <line x1="96" y1="84" x2="96" y2="104" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="96" y1="84" x2="124" y2="84" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="96" y1="84" x2="72" y2="65" stroke="#fde047" stroke-width="1.2" />
+                        <!-- E 處直角記號 -->
+                        <polyline points="96,98 102,98 102,104" fill="none" stroke="#f8fafc" stroke-width="1.1" />
+                        <!-- F 處直角記號 -->
+                        <polyline points="118,84 118,90 124,90" fill="none" stroke="#f8fafc" stroke-width="1.1" />
+                        <!-- D 處直角記號 -->
+                        <polyline points="76.5,68.6 80.2,63.9 75.5,60.2" fill="none" stroke="#f8fafc" stroke-width="1.1" />
+                        <!-- 角記號 -->
+                        <text x="108" y="46" fill="#f8fafc" font-size="11" text-anchor="middle">×</text>
+                        <text x="116" y="49" fill="#f8fafc" font-size="11" text-anchor="middle">×</text>
+                        <circle cx="44" cy="99" r="2.2" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <circle cx="48" cy="92" r="2.2" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <polygon points="112,99 109,103 115,103" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <polygon points="111,93 108,97 114,97" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <!-- 頂點與垂足標籤 -->
+                        <text x="118" y="19" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+                        <text x="20" y="114" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+                        <text x="132" y="114" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+                        <text x="64" y="61" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text>
+                        <text x="96" y="119" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">E</text>
+                        <text x="134" y="88" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">F</text>
+                        <text x="87" y="88" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+                      </svg>
+                    </div>
+                  </td>
+                  <!-- 鈍角三角形內心位置圖示：A在上偏右，B在左下，C在右下；I在內部；三垂線段 ID, IE, IF 皆有直角記號 -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="174" height="146" viewBox="0 0 174 146" aria-label="鈍角三角形內心位置圖示">
+                        <!-- 外框 △ABC: A(114,34), B(24,104), C(142,104) -->
+                        <polygon points="114,34 24,104 142,104" fill="rgba(186, 230, 253, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+                        <!-- 內部點 I(100,78) -->
+                        <circle cx="100" cy="78" r="2.4" fill="#38bdf8" />
+                        <!-- 三條角平分線（虛線） -->
+                        <line x1="114" y1="34" x2="100" y2="78" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2" />
+                        <line x1="24" y1="104" x2="100" y2="78" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2" />
+                        <line x1="142" y1="104" x2="100" y2="78" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2" />
+                        <!-- 內心到三邊垂線段：IE 垂直 BC 於 E(100,104)；ID 垂直 AB；IF 垂直 AC -->
+                        <line x1="100" y1="78" x2="100" y2="104" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="100" y1="78" x2="80" y2="60.5" stroke="#fde047" stroke-width="1.2" />
+                        <line x1="100" y1="78" x2="123" y2="63" stroke="#fde047" stroke-width="1.2" />
+                        <!-- E 處直角記號 -->
+                        <polyline points="100,98 106,98 106,104" fill="none" stroke="#f8fafc" stroke-width="1.1" />
+                        <!-- D 處直角記號 -->
+                        <polyline points="84.5,64.4 88.4,59.9 84.5,56" fill="none" stroke="#f8fafc" stroke-width="1.1" />
+                        <!-- F 處直角記號 -->
+                        <polyline points="118,66.2 114.7,61.2 119.7,57.9" fill="none" stroke="#f8fafc" stroke-width="1.1" />
+                        <!-- 角記號 -->
+                        <text x="109" y="51" fill="#f8fafc" font-size="11" text-anchor="middle">×</text>
+                        <text x="116" y="52" fill="#f8fafc" font-size="11" text-anchor="middle">×</text>
+                        <circle cx="43" cy="99" r="2.2" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <circle cx="48" cy="92" r="2.2" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <polygon points="124,99 121,103 127,103" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <polygon points="121,92 118,96 124,96" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <!-- 頂點與垂足標籤 -->
+                        <text x="118" y="25" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+                        <text x="16" y="114" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+                        <text x="150" y="114" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+                        <text x="72" y="55" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text>
+                        <text x="100" y="119" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">E</text>
+                        <text x="131" y="58" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">F</text>
+                        <text x="92" y="82" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+                      </svg>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="row-label">內心位置</td>
+                  <td>三角形<span class="kw-highlight">內部</span></td>
+                  <td>三角形<span class="kw-highlight">內部</span></td>
+                  <td>三角形<span class="kw-highlight">內部</span></td>
+                </tr>
+                <tr>
+                  <td class="row-label">內心到三邊距離</td>
+                  <td><span class="math overline">ID</span> <span class="math-upright">＝</span> <span class="math overline">IE</span> <span class="math-upright">＝</span> <span class="math overline">IF</span></td>
+                  <td><span class="math overline">ID</span> <span class="math-upright">＝</span> <span class="math overline">IE</span> <span class="math-upright">＝</span> <span class="math overline">IF</span></td>
+                  <td><span class="math overline">ID</span> <span class="math-upright">＝</span> <span class="math overline">IE</span> <span class="math-upright">＝</span> <span class="math overline">IF</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    
+      <!-- 4 內心與三角形的內切圓 -->
+      <div class="point-item">
+        <div class="point-head">
+          <span class="num-circle">4</span>
+          <span class="point-title">內心與三角形的內切圓：</span>
+        </div>
+        <div class="point-body">
+          <p>以三角形的內心 <span class="math">I</span> 為圓心，內心到三邊的距離為半徑畫圓，可畫出三角形的<span class="kw-highlight">內切圓</span>，三角形稱為<span class="kw-highlight">圓外切三角形</span>。</p>
+          <div class="table-wrap">
+            <table class="geo-table">
+              <thead>
+                <tr>
+                  <th>三角形類型</th>
+                  <th>銳角三角形</th>
+                  <th>直角三角形</th>
+                  <th>鈍角三角形</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="row-label">圖示</td>
+                  <!-- 銳角三角形內切圓 -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="166" height="122" viewBox="0 0 166 122" aria-label="銳角三角形內切圓圖示">
+                        <polygon points="94,16 26,102 138,102" fill="rgba(186, 230, 253, 0.12)" stroke="#f8fafc" stroke-width="1.5" />
+                        <circle cx="88" cy="76" r="26" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" stroke-width="1.4" />
+                        <circle cx="88" cy="76" r="2.2" fill="#fb7185" />
+                        <line x1="88" y1="76" x2="88" y2="102" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                        <line x1="88" y1="76" x2="67.5" y2="60" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                        <line x1="88" y1="76" x2="113.5" y2="67" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                        <polyline points="88,96 94,96 94,102" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <polyline points="71,62.7 73.7,59.1 70,56.5" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <polyline points="107.7,69.1 106,64.2 111,62.5" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <text x="80" y="88" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+                      </svg>
+                    </div>
+                  </td>
+                  <!-- 直角三角形內切圓 -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="172" height="122" viewBox="0 0 172 122" aria-label="直角三角形內切圓圖示">
+                        <polygon points="122,18 24,102 132,102" fill="rgba(186, 230, 253, 0.12)" stroke="#f8fafc" stroke-width="1.5" />
+                        <polyline points="126,102 126,96 132,96" fill="none" stroke="#f8fafc" stroke-width="1.1" />
+                        <circle cx="106" cy="81" r="21" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" stroke-width="1.4" />
+                        <circle cx="106" cy="81" r="2.2" fill="#fb7185" />
+                        <line x1="106" y1="81" x2="106" y2="102" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                        <line x1="106" y1="81" x2="127" y2="81" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                        <line x1="106" y1="81" x2="90" y2="67.5" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                        <polyline points="106,96 112,96 112,102" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <polyline points="121,81 121,87 127,87" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <polyline points="93.8,70.7 96.4,67.6 93.3,65" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <text x="98" y="88" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+                      </svg>
+                    </div>
+                  </td>
+                  <!-- 鈍角三角形內切圓 -->
+                  <td>
+                    <div class="visual-box">
+                      <svg width="174" height="122" viewBox="0 0 174 122" aria-label="鈍角三角形內切圓圖示">
+                        <polygon points="118,22 20,98 146,98" fill="rgba(186, 230, 253, 0.12)" stroke="#f8fafc" stroke-width="1.5" />
+                        <circle cx="106" cy="78" r="20" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" stroke-width="1.4" />
+                        <circle cx="106" cy="78" r="2.2" fill="#fb7185" />
+                        <line x1="106" y1="78" x2="106" y2="98" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                        <line x1="106" y1="78" x2="90" y2="66" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                        <line x1="106" y1="78" x2="122.5" y2="66.5" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                        <polyline points="106,92 112,92 112,98" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <polyline points="94,69 96.4,65.8 93.2,63.4" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <polyline points="118.4,69.4 116.1,66.1 119.4,63.8" fill="none" stroke="#f8fafc" stroke-width="1" />
+                        <text x="98" y="84" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+                      </svg>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    
+      <!-- 5 內心與角度 -->
+      <div class="point-item">
+        <div class="point-head">
+          <span class="num-circle">5</span>
+          <span class="point-title">內心與角度：</span>
+        </div>
+        <div class="point-body">
+          <p>△<span class="math">ABC</span> 的內心為 <span class="math">I</span>，因為內心 <span class="math">I</span> 必在三角形內部，則 ∠<span class="math">BIC</span> <span class="math-upright">＝</span> 90° <span class="math-upright">＋</span>
+            <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>
+            ∠<span class="math">A</span>。</p>
+    
+          <div class="q-flex" style="margin-top: 12px;">
+            <div>
+              <span class="badge-pill">說明</span>
+              <span>如右圖</span>
+              <div class="proof-lines" style="margin-top: 8px; display: block;">
+                ∵ <span class="math">I</span> 為 △<span class="math">ABC</span> 的內心<br />
+                ∴ ∠1 <span class="math-upright">＝</span> ∠2 <span class="math-upright">＝</span>
+                <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>
+                ∠<span class="math">ABC</span>，∠3 <span class="math-upright">＝</span> ∠4 <span class="math-upright">＝</span>
+                <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>
+                ∠<span class="math">ACB</span><br />
+                &nbsp;&nbsp;&nbsp;&nbsp;∠<span class="math">BIC</span> <span class="math-upright">＝</span> 180° <span class="math-upright">－</span>（∠2 <span class="math-upright">＋</span> ∠4）<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-upright">＝</span> 180° <span class="math-upright">－</span>
+                <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>
+                （∠<span class="math">ABC</span> <span class="math-upright">＋</span> ∠<span class="math">ACB</span>）<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-upright">＝</span> 180° <span class="math-upright">－</span>
+                <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>
+                （180° <span class="math-upright">－</span> ∠<span class="math">A</span>）<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="math-upright">＝</span> 180° <span class="math-upright">－</span> 90° <span class="math-upright">＋</span>
+                <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>
+                ∠<span class="math">A</span> <span class="math-upright">＝</span> 90° <span class="math-upright">＋</span>
+                <span class="frac"><span class="frac-num">1</span><span class="frac-den">2</span></span>
+                ∠<span class="math">A</span>
+              </div>
+            </div>
+    
+            <!-- 說明附圖：△ABC 內部點 I，連線 BI、CI，標示 ∠1、∠2、∠3、∠4 -->
+            <div class="visual-box" style="flex-shrink: 0;">
+              <svg width="166" height="120" viewBox="0 0 166 120" aria-label="內心與角度說明圖示">
+                <!-- A(84,18), B(24,96), C(144,96), I(82,66) -->
+                <polygon points="84,18 24,96 144,96" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+                <polyline points="24,96 82,66 144,96" fill="none" stroke="#38bdf8" stroke-width="1.4" />
+                <circle cx="82" cy="66" r="2.3" fill="#38bdf8" />
+                <text x="84" y="12" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+                <text x="15" y="109" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+                <text x="152" y="109" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+                <text x="82" y="56" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+                <text x="45" y="77" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">1</text>
+                <text x="53" y="89" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">2</text>
+                <text x="120" y="76" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">3</text>
+                <text x="114" y="89" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">4</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+    </section>
+    <!-- ▲▲▲ （第 141 頁）貼到這裡結束 ▲▲▲ -->
+
+
+
+
+    <footer class="batch-footer">
+      依各批次實際頁數（本批第 137～138 頁，共 2 頁）粹取完畢
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      /* 1. 個人閱讀密碼驗證（密碼：1234） */
+      const CORRECT_PWD = "1234";
+      const authOverlay = document.getElementById("authOverlay");
+      const authInput = document.getElementById("authPasswordInput");
+      const authBtn = document.getElementById("authSubmitBtn");
+      const authError = document.getElementById("authErrorMsg");
+
+      function checkPassword() {
+        if (authInput.value === CORRECT_PWD) {
+          authOverlay.style.display = "none";
+          sessionStorage.setItem("note_unlocked_137_138", "true");
+        } else {
+          authError.textContent = "密碼錯誤，請重新輸入。";
+          authInput.value = "";
+          authInput.focus();
+        }
+      }
+
+      if (sessionStorage.getItem("note_unlocked_137_138") === "true") {
+        authOverlay.style.display = "none";
+      } else {
+        authBtn.addEventListener("click", checkPassword);
+        authInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") checkPassword();
+        });
+      }
+
+      /* 2. 側邊欄收合與窄螢幕抽屜切換 */
+      const sidebarToggleBtn = document.getElementById("sidebarToggleBtn");
+      const navLinks = document.querySelectorAll(".page-nav-link");
+
+      sidebarToggleBtn.addEventListener("click", function () {
+        if (window.innerWidth <= 900) {
+          document.body.classList.toggle("sidebar-open-mobile");
+        } else {
+          document.body.classList.toggle("sidebar-collapsed");
+        }
+      });
+
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          if (window.innerWidth <= 900) {
+            document.body.classList.remove("sidebar-open-mobile");
+          }
+        });
+      });
+
+      /* 3. 顯示／隱藏【手寫】筆記切換按鈕 */
+      const handwrittenToggleBtn = document.getElementById("handwrittenToggleBtn");
+      handwrittenToggleBtn.addEventListener("click", function () {
+        document.body.classList.toggle("hide-handwritten");
+      });
+
+      /* 4. 閱讀進度即時高亮（Scroll Spy） */
+      const sections = document.querySelectorAll(".page-block");
+
+      function updateScrollSpy() {
+        let currentPageId = "";
+        const scrollPos = window.scrollY + 140;
+
+        sections.forEach(function (sec) {
+          const top = sec.offsetTop;
+          const height = sec.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            currentPageId = sec.getAttribute("data-page");
+          }
+        });
+
+        if (!currentPageId && sections.length > 0) {
+          currentPageId = sections[0].getAttribute("data-page");
+        }
+
+        navLinks.forEach(function (link) {
+          const isMatch = link.getAttribute("data-page") === currentPageId;
+          link.classList.toggle("active", isMatch);
+          if (isMatch) {
+            link.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          }
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollSpy, { passive: true });
+      updateScrollSpy();
+    })();
+  </script>
+</body>
+</html>
+
