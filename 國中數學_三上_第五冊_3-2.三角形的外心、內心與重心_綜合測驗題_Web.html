@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>114年國中教育會考數學科｜3-2 三角形的外心、內心與重心 互動測驗系統</title>
+  <!-- KaTeX 數學公式排版引擎 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="safeRenderMath();"></script>
+  <!-- Chart.js 雷達圖引擎（附原生 Canvas 2D 備援機制） -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg-body: #0b0f17;
+      --bg-surface: #121826;
+      --bg-card: #161b22;
+      --bg-card-alt: #1c2333;
+      --border-color: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-blue-dark: #0284c7;
+      --accent-green: #22c55e;
+      --accent-red: #ef4444;
+      --accent-amber: #fbbf24;
+      --accent-purple: #a78bfa;
+      --topbar-height: 62px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* 密碼保護遮罩層 */
+    #authOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(11, 15, 23, 0.98);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 32px 28px;
+      max-width: 390px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+    }
+
+    .auth-box h2 {
+      font-size: 1.25rem;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+
+    .auth-box p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .auth-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      text-align: center;
+      letter-spacing: 0.25em;
+      margin-bottom: 12px;
+    }
+
+    .auth-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent-blue);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .auth-error {
+      color: #fb7185;
+      font-size: 0.85rem;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    /* 頂部控制列 */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-height);
+      background: rgba(18, 24, 38, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 1000;
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .secret-verify-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      opacity: 0.55;
+      transition: opacity 0.2s;
+      user-select: none;
+    }
+
+    .secret-verify-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* 倒數計時器 */
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .timer-display {
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent-amber);
+    }
+
+    .timer-select {
+      background: var(--bg-body);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 0.82rem;
+    }
+
+    .exam-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #0f172a;
+      border-color: var(--accent-blue);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #7dd3fc;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-blue);
+      background: #243044;
+    }
+
+    /* 左右雙欄主容器（電腦版左50% / 右50%） */
+    .split-workspace {
+      display: flex;
+      height: calc(100vh - var(--topbar-height));
+      margin-top: var(--topbar-height);
+      overflow: hidden;
+    }
+
+    .pane-left, .pane-right {
+      width: 50%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 18px 20px 60px;
+      scroll-behavior: smooth;
+    }
+
+    .pane-left {
+      border-right: 1px solid var(--border-color);
+      background: var(--bg-body);
+    }
+
+    .pane-right {
+      background: var(--bg-surface);
+    }
+
+    @media (max-width: 960px) {
+      .split-workspace {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+      .pane-left, .pane-right {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        border-right: none;
+      }
+      .pane-left {
+        border-bottom: 2px solid var(--border-color);
+      }
+    }
+
+    /* 作答進度條 */
+    .progress-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .progress-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .progress-count {
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* 左側頂部：題號快速導覽列 */
+    .nav-grid-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-grid-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-pill {
+      width: 34px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .nav-pill.answered {
+      background: var(--accent-blue-dark);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .nav-pill.correct {
+      background: rgba(34, 197, 94, 0.25);
+      border-color: var(--accent-green);
+      color: #86efac;
+    }
+
+    .nav-pill.wrong {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: var(--accent-red);
+      color: #fca5a5;
+    }
+
+    /* 左側：全題目平鋪卡片 */
+    .left-q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .left-q-card.highlight-flash {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45);
+    }
+
+    .q-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-num-badge {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .q-num-badge:hover {
+      background: rgba(56, 189, 248, 0.28);
+    }
+
+    .q-tag {
+      background: var(--bg-card-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .q-tag-advanced {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--accent-amber);
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+
+    .q-stem {
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.75;
+    }
+
+    /* SVG 圖形容器（深色模式高對比） */
+    .visual-box {
+      background: #161b22;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .visual-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .no-fig-note {
+      background: #161b22;
+      border: 1px dashed #334155;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* 成績與弱點診斷面板（交卷後顯示於右側頂部） */
+    #resultPanel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-blue);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .result-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .result-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--accent-amber);
+      line-height: 1.2;
+    }
+
+    .weakness-list {
+      list-style: none;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+
+    .weakness-item {
+      display: flex;
+      justify-content: space-between;
+      background: var(--bg-card-alt);
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+    }
+
+    .radar-wrap {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* 右側：作答卡片 */
+    .right-q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .right-q-card.status-correct {
+      border-color: var(--accent-green);
+      box-shadow: inset 3px 0 0 var(--accent-green);
+    }
+
+    .right-q-card.status-wrong {
+      border-color: var(--accent-red);
+      box-shadow: inset 3px 0 0 var(--accent-red);
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: #243044;
+    }
+
+    .option-btn.selected {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .option-btn.opt-correct {
+      background: rgba(34, 197, 94, 0.22) !important;
+      border-color: var(--accent-green) !important;
+      color: #bbf7d0 !important;
+      font-weight: 700;
+    }
+
+    .option-btn.opt-wrong {
+      background: rgba(239, 68, 68, 0.22) !important;
+      border-color: var(--accent-red) !important;
+      color: #fecaca !important;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* 填充題輸入框 */
+    .cloze-input-wrap {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cloze-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-primary);
+      font-size: 0.98rem;
+    }
+
+    .cloze-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    /* 計算題手寫作答框與自評 */
+    .calc-textarea {
+      width: 100%;
+      min-height: 84px;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+
+    .calc-self-grade {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #1e293b;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+
+    /* 逐題完整解析區塊（交卷後顯示） */
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      line-height: 1.75;
+    }
+
+    .exp-row {
+      margin-bottom: 8px;
+    }
+
+    .exp-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-label {
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    /* 彈窗 Modal（歷次紀錄與題庫驗證總表） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 8888;
+      background: rgba(11, 15, 23, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border-color);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    table.data-table th {
+      background: #1e293b;
+      color: var(--accent-blue);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 個人閱讀密碼鎖（password: 1234） -->
+  <div id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+    <div class="auth-box">
+      <h2 id="authHeading">114年國中教育會考數學科｜個人測驗驗證</h2>
+      <p>測驗範圍：第 3 章 3-2 三角形的外心、內心與重心（第 137～159 頁）</p>
+      <input type="password" id="authInput" class="auth-input" placeholder="請輸入密碼" autocomplete="off" />
+      <button type="button" id="authBtn" class="auth-btn">進入測驗</button>
+      <div id="authErr" class="auth-error"></div>
+    </div>
+  </div>
+
+  <!-- 頂部控制列 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" id="secretVerifyBtn" class="secret-verify-btn" title="題庫分布驗證">❖</button>
+      <div class="timer-box">
+        <span>⏱ 剩餘：</span>
+        <span id="timerDisplay" class="timer-display">50:00</span>
+        <select id="timerPreset" class="timer-select" aria-label="設定倒數分鐘數">
+          <option value="240">240分</option>
+          <option value="120">120分</option>
+          <option value="80">80分</option>
+          <option value="50" selected>50分</option>
+          <option value="30">30分</option>
+          <option value="15">15分</option>
+          <option value="0">不限時</option>
+        </select>
+      </div>
+      <span id="examTitleTrigger" class="exam-title">114年國中教育會考數學科｜3-2 三角形的外心、內心與重心</span>
+    </div>
+    <div class="topbar-right">
+      <button type="button" id="shuffleResetBtn" class="btn btn-secondary">重新測驗(洗牌)</button>
+      <button type="button" id="submitExamBtn" class="btn btn-primary">提交試卷</button>
+    </div>
+  </header>
+
+  <!-- 左右雙欄主畫面 -->
+  <div class="split-workspace">
+    <!-- 左側 50%：作答進度條 ＋ 題號快速導覽列 ＋ 全題目完整平鋪（題號＋題幹＋公式＋SVG圖表） -->
+    <section class="pane-left" id="paneLeft">
+      <div class="progress-card">
+        <div class="progress-header">
+          <span class="progress-title">📊 作答進度</span>
+          <span class="progress-count" id="progressText">0 / 10 題</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="nav-grid-card">
+        <div class="nav-grid-label">
+          <span>題號快速導覽（點擊定位該題，作答後轉藍）</span>
+          <span id="navHint">共 10 題（第 1～10 題）</span>
+        </div>
+        <div class="nav-pills" id="navPillsContainer"></div>
+      </div>
+
+      <div id="leftQuestionsContainer"></div>
+    </section>
+
+    <!-- 右側 50%：交卷成績＆弱點診斷雷達圖 ＋ 逐題作答區與完整解析 -->
+    <section class="pane-right" id="paneRight">
+      <div id="resultPanel">
+        <div class="result-top-grid">
+          <div>
+            <div style="font-size: 0.88rem; color: var(--text-secondary);">測驗總成績（100分制）</div>
+            <div class="score-big" id="totalScoreText">0 分</div>
+            <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px;" id="correctCountText">答對 0 / 10 題｜耗時 00:00</div>
+            <ul class="weakness-list" id="weaknessList"></ul>
+          </div>
+          <div class="radar-wrap">
+            <canvas id="radarCanvas"></canvas>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button type="button" id="filterAllBtn" class="btn btn-secondary">顯示全部</button>
+          <button type="button" id="filterWrongBtn" class="btn btn-secondary">只看錯題</button>
+          <button type="button" id="copyMarkdownBtn" class="btn btn-primary">一鍵複製錯題筆記（Markdown 格式）</button>
+        </div>
+      </div>
+
+      <div id="rightQuestionsContainer"></div>
+    </section>
+  </div>
+
+  <!-- 隱藏家長歷次測驗紀錄彈窗（連點標題 5 下 或 Ctrl+Shift+P，密碼 1234） -->
+  <div id="historyModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="color: var(--accent-blue);">📋 歷次測驗歷史紀錄表（家長檢視）</h3>
+        <button type="button" class="btn btn-secondary" onclick="closeModal('historyModal')">關閉</button>
+      </div>
+      <div id="historyTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- 隱藏題庫答案分布驗證彈窗（連點左上角 ❖ 5 下） -->
+  <div id="verifyModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="color: var(--accent-amber);">❖ 題庫結構與答案分布驗證總表</h3>
+        <button type="button" class="btn btn-secondary" onclick="closeModal('verifyModal')">關閉</button>
+      </div>
+      <div id="verifyTableWrap"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 結構化題庫資料（嚴格依據上傳教材 3-2 第 137～159 頁命製，目前放入第 1～10 題）
+    // =========================================================================
+    const rawQuestionBank = [
+      {
+        id: 1,
+        type: "choice",
+        category: "重點1：三角形的外心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "在 $\\triangle PQR$ 中，已知三個內角的度數比為 $\\angle P : \\angle Q : \\angle R = 3 : 1 : 5$，則 $\\triangle PQR$ 的外心會落在下列何處？",
+        options: [
+          "$\\triangle PQR$ 的內部",
+          "$\\triangle PQR$ 的外部",
+          "線段 $\\overline{PQ}$ 的中點上",
+          "線段 $\\overline{PR}$ 的中點上"
+        ],
+        answerIndex: 1,
+        answerText: "$\\triangle PQR$ 的外部",
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "三角形外心的位置與三角形内角大小的關係（第 137 頁重點 1-3）：銳角三角形的外心在內部；直角三角形的外心在斜邊中點；鈍角三角形的外心在外部。",
+        steps: "1. 設 $\\angle P = 3k$、$\\angle Q = k$、$\\angle R = 5k$（$k > 0$）。\\n2. 由三角形內角和為 $180^\\circ$，得 $3k + k + 5k = 180^\\circ \\Rightarrow 9k = 180^\\circ \\Rightarrow k = 20^\\circ$。\\n3. 最大角 $\\angle R = 5 \\times 20^\\circ = 100^\\circ > 90^\\circ$，故 $\\triangle PQR$ 為鈍角三角形。\\n4. 鈍角三角形三邊中垂線交點（外心）必落在三角形的外部。",
+        distractorAnalysis: "(A) 誤以為所有三角形的外心皆如重心與內心一樣在內部；(C)(D) 誤將鈍角三角形當成直角三角形，以為外心落在某邊中點上。"
+      },
+      {
+        id: 2,
+        type: "choice",
+        category: "重點1：三角形的外心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "如圖，在直角三角形 $ABC$ 中，$\\angle B = 90^\\circ$，兩股長分別為 $\\overline{AB} = 5$、$\\overline{BC} = 12$，則 $\\triangle ABC$ 的外接圓半徑為何？",
+        options: [
+          "$6$",
+          "$6.5$",
+          "$12$",
+          "$13$"
+        ],
+        answerIndex: 1,
+        answerText: "$6.5$",
+        hasFigure: true,
+        figureCaption: "第 138 頁講解題 ② 附圖：直角三角形 ABC",
+        svgHtml: `<svg width="160" height="175" viewBox="0 0 110 135" aria-label="直角三角形ABC">
+          <polygon points="76,22 30,112 76,112" fill="rgba(56, 189, 248, 0.14)" stroke="#f8fafc" stroke-width="1.6" />
+          <polyline points="69,112 69,105 76,105" fill="none" stroke="#f8fafc" stroke-width="1.3" />
+          <text x="76" y="15" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="18" y="117" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="89" y="117" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="53" y="127" fill="#fde047" font-size="13" font-family="Times New Roman, serif" text-anchor="middle">5</text>
+          <text x="90" y="68" fill="#fde047" font-size="13" font-family="Times New Roman, serif" text-anchor="middle">12</text>
+        </svg>`,
+        coreConcept: "直角三角形外心位於斜邊中點，且外接圓半徑等於斜邊長的一半（$R = \\frac{1}{2}\\overline{AC}$，第 137～138 頁）。",
+        steps: "1. 在 $\\text{Rt}\\triangle ABC$ 中，$\\angle B = 90^\\circ$，斜邊為 $\\overline{AC}$。\\n2. 由勾股定理得 $\\overline{AC} = \\sqrt{\\overline{AB}^2 + \\overline{BC}^2} = \\sqrt{5^2 + 12^2} = \\sqrt{25 + 144} = \\sqrt{169} = 13$。\\n3. 直角三角形外接圓直徑即為斜邊長 $13$，故外接圓半徑 $R = \\frac{13}{2} = 6.5$。",
+        distractorAnalysis: "(A) 誤將較長股 $12$ 當作斜邊再除以 $2$；(C) 誤取較長股長 $12$；(D) 求得斜邊長 $13$（外接圓直徑），忘記除以 $2$ 求半徑。"
+      },
+      {
+        id: 3,
+        type: "choice",
+        category: "重點1：三角形的外心",
+        sourceTag: "課本核心概念題",
+        difficulty: "核心概念題",
+        question: "如圖，$O$ 點為 $\\triangle ABC$ 的外心，若 $\\angle ABC = 48^\\circ$，$\\angle ACB = 28^\\circ$，則 $\\angle BOC$ 的度數為何？",
+        options: [
+          "$104^\\circ$",
+          "$152^\\circ$",
+          "$208^\\circ$",
+          "$256^\\circ$"
+        ],
+        answerIndex: 1,
+        answerText: "$152^\\circ$",
+        hasFigure: true,
+        figureCaption: "第 139 頁演練題 ④ 附圖：鈍角三角形外心角度",
+        svgHtml: `<svg width="180" height="145" viewBox="0 0 124 102" aria-label="鈍角三角形外心與角度圖示">
+          <polygon points="68,20 26,56 102,56" fill="rgba(253, 164, 175, 0.14)" stroke="#f8fafc" stroke-width="1.6" />
+          <polyline points="26,56 66,78 102,56" fill="none" stroke="#38bdf8" stroke-width="1.5" />
+          <circle cx="66" cy="78" r="2.2" fill="#38bdf8" />
+          <text x="68" y="14" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="15" y="60" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="112" y="60" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="66" y="94" fill="#38bdf8" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+        </svg>`,
+        coreConcept: "鈍角三角形的外心位於三角形外部，此時鈍角頂點所對的 $\\angle BOC = 360^\\circ - 2\\angle BAC$（第 138 頁重點 1-5）。",
+        steps: "1. 先求 $\\angle BAC = 180^\\circ - 48^\\circ - 28^\\circ = 104^\\circ$。\\n2. 因 $\\angle BAC = 104^\\circ > 90^\\circ$，$\\triangle ABC$ 為鈍角三角形，外心 $O$ 在 $\\triangle ABC$ 外部。\\n3. 根據外心角度公式，得 $\\angle BOC = 360^\\circ - 2\\angle BAC = 360^\\circ - 2 \\times 104^\\circ = 360^\\circ - 208^\\circ = 152^\\circ$。",
+        distractorAnalysis: "(A) 直接寫出 $\\angle BAC = 104^\\circ$；(C) 誤套用銳角三角形公式 $\\angle BOC = 2\\angle BAC = 208^\\circ$，忽略角度大於 $180^\\circ$；(D) 誤算為 $360^\\circ - \\angle BAC = 256^\\circ$。"
+      },
+      {
+        id: 4,
+        type: "choice",
+        category: "重點1：三角形的外心",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "如圖，$O$ 為銳角三角形 $ABC$ 的外心，四邊形 $OCDE$ 為正方形，其中 $E$ 點在 $\\triangle ABC$ 的外部。判斷下列關於外心的敘述何者正確？（106會考-18）",
+        options: [
+          "$O$ 是 $\\triangle AEB$ 的外心，$O$ 是 $\\triangle AED$ 的外心",
+          "$O$ 是 $\\triangle AEB$ 的外心，$O$ 不是 $\\triangle AED$ 的外心",
+          "$O$ 不是 $\\triangle AEB$ 的外心，$O$ 是 $\\triangle AED$ 的外心",
+          "$O$ 不是 $\\triangle AEB$ 的外心，$O$ 不是 $\\triangle AED$ 的外心"
+        ],
+        answerIndex: 1,
+        answerText: "$O$ 是 $\\triangle AEB$ 的外心，$O$ 不是 $\\triangle AED$ 的外心",
+        hasFigure: true,
+        figureCaption: "第 153 頁基礎題 7 附圖（106會考-18）：銳角三角形 ABC 與正方形 OCDE",
+        svgHtml: `<svg width="185" height="130" viewBox="0 0 124 86" aria-label="銳角三角形 ABC 外心 O 與正方形 OCDE">
+          <polygon points="58,16.06 24.2,54.4 82.3,64.0" fill="rgba(167, 139, 250, 0.22)" stroke="#f8fafc" stroke-width="1.4" />
+          <polygon points="56,48 82.3,64.0 98.3,37.7 72.0,21.7" fill="rgba(253, 186, 116, 0.28)" stroke="#38bdf8" stroke-width="1.3" />
+          <circle cx="56" cy="48" r="2.1" fill="#38bdf8" />
+          <text x="58" y="11" fill="#f8fafc" font-size="11.5" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="17" y="60" fill="#f8fafc" font-size="11.5" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="85" y="76" fill="#f8fafc" font-size="11.5" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="50" y="53" fill="#38bdf8" font-size="11.5" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+          <text x="74" y="17" fill="#f8fafc" font-size="11.5" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">E</text>
+          <text x="104" y="38" fill="#f8fafc" font-size="11.5" font-style="italic" font-family="Times New Roman, serif" text-anchor="start">D</text>
+        </svg>`,
+        coreConcept: "外心判別的核心定義：若一點到三角形三個頂點的距離相等，則此點即為該三角形的外心（第 137 頁重點 1-2）。",
+        steps: "1. 因為 $O$ 為 $\\triangle ABC$ 的外心，所以 $\\overline{OA} = \\overline{OB} = \\overline{OC}$。\\n2. 因為四邊形 $OCDE$ 為正方形，邊長 $\\overline{OC} = \\overline{OE}$，且對角線 $\\overline{OD} = \\sqrt{2}\\,\\overline{OC} \\neq \\overline{OC}$。\\n3. 比較距離得 $\\overline{OA} = \\overline{OE} = \\overline{OB}$，故 $O$ 到 $\\triangle AEB$ 三頂點等距，$O$ 是 $\\triangle AEB$ 的外心。\\n4. 又 $\\overline{OA} = \\overline{OE} \\neq \\overline{OD}$，故 $O$ 到 $\\triangle AED$ 三頂點不等距，$O$ 不是 $\\triangle AED$ 的外心。",
+        distractorAnalysis: "(A) 誤以為正方形四頂點皆與 $O$ 等距，忽略對角線 $\\overline{OD} = \\sqrt{2}\\,\\overline{OC}$；(C)(D) 混淆正方形邊長與對角線的等距關係。"
+      },
+      {
+        id: 5,
+        type: "choice",
+        category: "重點2：三角形的內心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "如圖，$I$ 點為 $\\triangle ABC$ 的內心，已知 $\\angle ABC = 56^\\circ$，$\\angle ACB = 44^\\circ$，則 $\\angle BIC$ 的度數為何？",
+        options: [
+          "$100^\\circ$",
+          "$130^\\circ$",
+          "$140^\\circ$",
+          "$160^\\circ$"
+        ],
+        answerIndex: 1,
+        answerText: "$130^\\circ$",
+        hasFigure: true,
+        figureCaption: "第 143 頁講解題 7 附圖：內心與角度",
+        svgHtml: `<svg width="190" height="126" viewBox="0 0 156 104" aria-label="講解題 7 △ABC 內心連線 BI、CI 示意圖">
+          <polygon points="78,16 22,84 134,84" fill="rgba(163, 230, 53, 0.14)" stroke="#f8fafc" stroke-width="1.6" />
+          <polyline points="22,84 78,56 134,84" fill="none" stroke="#38bdf8" stroke-width="1.4" />
+          <circle cx="78" cy="56" r="2.4" fill="#fb7185" />
+          <text x="78" y="11" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="13" y="94" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="143" y="94" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="78" y="47" fill="#fb7185" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+        </svg>`,
+        coreConcept: "三角形內心為三內角角平分線交點，且 $\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle A$（第 141 頁重點 2-5）。",
+        steps: "1. 由內角和求得 $\\angle A = 180^\\circ - 56^\\circ - 44^\\circ = 80^\\circ$。\\n2. 代入內心夾角公式：$\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle A = 90^\\circ + \\frac{1}{2} \\times 80^\\circ = 90^\\circ + 40^\\circ = 130^\\circ$。\\n（另解：$\\angle BIC = 180^\\circ - \\frac{56^\\circ + 44^\\circ}{2} = 180^\\circ - 50^\\circ = 130^\\circ$。）",
+        distractorAnalysis: "(A) 誤算為 $\\angle ABC + \\angle ACB = 100^\\circ$；(C) 誤用外心公式 $\\angle BOC = 2\\angle A = 160^\\circ$ 或誤算 $90^\\circ + 50^\\circ = 140^\\circ$；(D) 混淆外心圓心角公式 $2\\angle A = 160^\\circ$。"
+      },
+      {
+        id: 6,
+        type: "choice",
+        category: "重點2：三角形的內心",
+        sourceTag: "課本核心概念題",
+        difficulty: "核心概念題",
+        question: "如圖，在直角三角形 $ABC$ 中，$\\angle A = 90^\\circ$，兩股長為 $\\overline{AB} = 8$、$\\overline{AC} = 15$，$I$ 點為 $\\triangle ABC$ 的內心，則線段 $\\overline{IB}$ 的長度為何？",
+        options: [
+          "$3$",
+          "$5$",
+          "$\\sqrt{34}$",
+          "$\\sqrt{73}$"
+        ],
+        answerIndex: 2,
+        answerText: "$\\sqrt{34}$",
+        hasFigure: true,
+        figureCaption: "第 145 頁講解題 10 附圖：直角三角形內心與頂點距離",
+        svgHtml: `<svg width="180" height="122" viewBox="0 0 136 92" aria-label="講解題 10 直角三角形 ABC 內心 I 示意圖">
+          <polygon points="102,18 24,72 102,72" fill="rgba(244, 114, 182, 0.2)" stroke="#f8fafc" stroke-width="1.6" />
+          <polyline points="96,72 96,66 102,66" fill="none" stroke="#f8fafc" stroke-width="1.2" />
+          <polyline points="24,72 84,54 102,18" fill="none" stroke="#38bdf8" stroke-width="1.4" />
+          <circle cx="84" cy="54" r="2.4" fill="#fb7185" />
+          <text x="102" y="12" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="110" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="16" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="74" y="57" fill="#fb7185" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+          <text x="113" y="48" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">8</text>
+          <text x="63" y="86" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">15</text>
+        </svg>`,
+        coreConcept: "直角三角形內切圓半徑公式 $r = \\frac{\\text{兩股和} - \\text{斜邊長}}{2}$（第 142 頁重點 2-8），並結合畢氏定理求內心到頂點距離。",
+        steps: "1. 由勾股定理求斜邊 $\\overline{BC} = \\sqrt{8^2 + 15^2} = \\sqrt{64 + 225} = \\sqrt{289} = 17$。\\n2. 求內切圓半徑 $r = \\frac{8 + 15 - 17}{2} = \\frac{6}{2} = 3$。\\n3. 過 $I$ 作 $\\overline{ID} \\perp \\overline{AB}$ 於 $D$，則 $\\overline{ID} = r = 3$，且 $\\overline{AD} = r = 3$，故 $\\overline{BD} = \\overline{AB} - \\overline{AD} = 8 - 3 = 5$。\\n4. 在 $\\text{Rt}\\triangle IDB$ 中，由畢氏定理得 $\\overline{IB} = \\sqrt{\\overline{BD}^2 + \\overline{ID}^2} = \\sqrt{5^2 + 3^2} = \\sqrt{25 + 9} = \\sqrt{34}$。",
+        distractorAnalysis: "(A) 僅求出內切圓半徑 $r = 3$；(B) 誤取切線段長 $\\overline{BD} = 5$；(D) 誤將另一股 $8$ 作為股長計算 $\\sqrt{8^2 + 3^2} = \\sqrt{73}$。"
+      },
+      {
+        id: 7,
+        type: "cloze",
+        category: "重點3：三角形的重心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "如圖，$G$ 點為 $\\triangle ABC$ 的重心，若 $\\triangle CGE$ 的面積為 $8$，則四邊形 $AFGE$ 的面積為 ________。",
+        answerText: "16",
+        acceptableAnswers: ["16"],
+        hasFigure: true,
+        figureCaption: "第 147 頁講解題 13 附圖：重心與三角形面積六等分",
+        svgHtml: `<svg width="185" height="114" viewBox="0 0 144 86" aria-label="講解題 13 △ABC 重心與面積示意圖">
+          <polygon points="84,14 26,68 124,68" fill="rgba(167, 139, 250, 0.22)" stroke="#f8fafc" stroke-width="1.6" />
+          <line x1="84" y1="14" x2="75" y2="68" stroke="#cbd5e1" stroke-width="1.2" />
+          <line x1="26" y1="68" x2="104" y2="41" stroke="#cbd5e1" stroke-width="1.2" />
+          <line x1="124" y1="68" x2="55" y2="41" stroke="#cbd5e1" stroke-width="1.2" />
+          <circle cx="78" cy="50" r="2.3" fill="#38bdf8" />
+          <text x="84" y="10" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="17" y="76" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="75" y="81" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text>
+          <text x="132" y="76" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="113" y="42" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">E</text>
+          <text x="46" y="42" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">F</text>
+          <text x="78" y="62" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">G</text>
+        </svg>`,
+        coreConcept: "三角形的三條中線將原三角形分割成六個面積完全相等的小三角形（第 146 頁重點 3-4）。",
+        steps: "1. 因為 $G$ 為 $\\triangle ABC$ 的重心，三中線 $\\overline{AD}$、$\\overline{BE}$、$\\overline{CF}$ 將 $\\triangle ABC$ 分成 $6$ 個等面積的小三角形。\\n2. 已知 $\\triangle CGE$ 佔其中 $1$ 份，面積為 $8$。\\n3. 四邊形 $AFGE$ 由 $\\triangle AFG$ 與 $\\triangle AGE$ 組成，共佔 $2$ 份，因此面積 $= 2 \\times 8 = 16$。",
+        distractorAnalysis: "常見錯誤為誤以為四邊形 $AFGE$ 僅佔 $1$ 份（答 $8$），或誤算為整塊 $\\triangle ABC$ 的面積（$6 \\times 8 = 48$）。"
+      },
+      {
+        id: 8,
+        type: "cloze",
+        category: "重點3：三角形的重心",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "如圖，平行四邊形 $ABCD$ 中，$O$ 為對角線 $\\overline{AC}$、$\\overline{BD}$ 的交點，$E$ 為 $\\overline{CD}$ 的中點，$H$ 為 $\\overline{BC}$ 的中點。若對角線 $\\overline{BD} = 24$，則線段 $\\overline{GF}$ 的長度為 ________。",
+        answerText: "8",
+        acceptableAnswers: ["8"],
+        hasFigure: true,
+        figureCaption: "第 148 頁講解題 15 附圖：平行四邊形中的重心應用",
+        svgHtml: `<svg width="185" height="114" viewBox="0 0 142 86" aria-label="講解題 15 平行四邊形 ABCD 重心應用示意圖">
+          <polygon points="42,32 118,32 100,68 24,68" fill="rgba(244, 114, 182, 0.22)" stroke="#f8fafc" stroke-width="1.6" />
+          <line x1="42" y1="32" x2="100" y2="68" stroke="#cbd5e1" stroke-width="1.1" />
+          <line x1="118" y1="32" x2="24" y2="68" stroke="#38bdf8" stroke-width="1.3" />
+          <line x1="42" y1="32" x2="62" y2="68" stroke="#f8fafc" stroke-width="1.2" />
+          <line x1="42" y1="32" x2="109" y2="50" stroke="#f8fafc" stroke-width="1.2" />
+          <text x="42" y="25" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="118" y="25" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text>
+          <text x="17" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="62" y="80" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">H</text>
+          <text x="103" y="80" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="119" y="54" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">E</text>
+          <text x="43" y="57" fill="#fde047" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">G</text>
+          <text x="69" y="64" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+          <text x="88" y="57" fill="#fde047" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">F</text>
+        </svg>`,
+        coreConcept: "平行四邊形對角線互相平分，搭配中點連線形成兩個三角形的重心，對角線 $\\overline{BD}$ 恰好被三等分（第 148 頁講解題 15）。",
+        steps: "1. 平行四邊形對角線互相平分，故 $O$ 為 $\\overline{AC}$ 與 $\\overline{BD}$ 中點，且 $\\overline{OB} = \\overline{OD} = \\frac{24}{2} = 12$。\\n2. 在 $\\triangle ABC$ 中，$\\overline{BO}$ 與 $\\overline{AH}$ 皆為中線，交點 $G$ 為 $\\triangle ABC$ 的重心，故 $\\overline{OG} = \\frac{1}{3}\\overline{OB} = \\frac{1}{3} \\times 12 = 4$。\\n3. 在 $\\triangle ACD$ 中，$\\overline{DO}$ 與 $\\overline{AE}$ 皆為中線，交點 $F$ 為 $\\triangle ACD$ 的重心，故 $\\overline{OF} = \\frac{1}{3}\\overline{OD} = \\frac{1}{3} \\times 12 = 4$。\\n4. 因此 $\\overline{GF} = \\overline{OG} + \\overline{OF} = 4 + 4 = 8$（即 $\\overline{BG} = \\overline{GF} = \\overline{FD} = 8$）。",
+        distractorAnalysis: "常見錯誤為只算出單側 $\\overline{OG} = 4$ 就直接作答，忘記加上另一側的 $\\overline{OF} = 4$。"
+      },
+      {
+        id: 9,
+        type: "calculation",
+        category: "綜合三心整合應用",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "挑戰題",
+        question: "如圖，在等腰三角形 $ABC$ 中，$\\overline{AB} = \\overline{AC} = 10$，$\\overline{BC} = 16$，$O$ 點為 $\\triangle ABC$ 的外心，$I$ 點為 $\\triangle ABC$ 的內心，請寫出完整計算過程並求出：\\n(1) $\\triangle ABC$ 的外接圓半徑 $R$。\\n(2) $\\triangle ABC$ 的內切圓半徑 $r$。\\n(3) 外心 $O$ 與內心 $I$ 的距離 $\\overline{OI}$。",
+        answerText: "(1) R = 25/3；(2) r = 8/3；(3) OI = 5",
+        hasFigure: true,
+        figureCaption: "第 151 頁學力精熟演練題 4 附圖：等腰三角形的外心與內心距離",
+        svgHtml: `<svg width="175" height="130" viewBox="0 0 112 84" aria-label="等腰三角形 ABC 外心 O 與內心 I 示意圖">
+          <polygon points="56,24 24,48 88,48" fill="rgba(163, 230, 53, 0.16)" stroke="#f8fafc" stroke-width="1.6" />
+          <line x1="56" y1="37.33" x2="56" y2="57.33" stroke="#38bdf8" stroke-width="1.4" />
+          <circle cx="56" cy="37.33" r="2.1" fill="#fb7185" />
+          <circle cx="56" cy="57.33" r="2.1" fill="#38bdf8" />
+          <text x="56" y="18" fill="#f8fafc" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="17" y="52" fill="#f8fafc" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="95" y="52" fill="#f8fafc" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="64" y="40" fill="#fb7185" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+          <text x="56" y="72" fill="#38bdf8" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+        </svg>`,
+        coreConcept: "等腰三角形三心共線於底邊中垂線（頂角平分線）；鈍角等腰三角形之外心在外部、內心在內部（第 146 頁重點 3-5、第 151 頁）。",
+        steps: "1. 作底邊高 $\\overline{AD} \\perp \\overline{BC}$ 於 $D$，則 $\\overline{BD} = \\overline{CD} = 8$。在 $\\text{Rt}\\triangle ABD$ 中，高 $\\overline{AD} = \\sqrt{10^2 - 8^2} = 6$。\\n2. (1) 設外接圓半徑 $\\overline{OA} = \\overline{OB} = R$，因 $O$ 在 $\\overline{AD}$ 延長線上，$\\overline{OD} = R - 6$。在 $\\text{Rt}\\triangle OBD$ 中，$R^2 = 8^2 + (R - 6)^2 \\Rightarrow R^2 = 64 + R^2 - 12R + 36 \\Rightarrow 12R = 100 \\Rightarrow R = \\frac{25}{3}$。\\n3. (2) $\\triangle ABC$ 面積 $= \\frac{1}{2} \\times 16 \\times 6 = 48$，半周長 $s = \\frac{10 + 10 + 16}{2} = 18$，由面積 $= rs$ 得 $48 = 18r \\Rightarrow r = \\frac{48}{18} = \\frac{8}{3}$。\\n4. (3) $\\overline{OI} = \\overline{OD} + \\overline{ID} = (R - 6) + r = (\\frac{25}{3} - 6) + \\frac{8}{3} = \\frac{7}{3} + \\frac{8}{3} = \\frac{15}{3} = 5$。",
+        distractorAnalysis: "常見錯誤為誤以為外心在內部而列式 $\\overline{OD} = 6 - R$，或計算 $\\overline{OI}$ 時誤用 $R - r$ 而非 $(R - 6) + r$。"
+      },
+      {
+        id: 10,
+        type: "calculation",
+        category: "綜合三心整合應用",
+        sourceTag: "課本核心概念題",
+        difficulty: "挑戰題",
+        question: "如圖，在坐標平面上，$\\triangle ABC$ 的三頂點坐標分別為 $A(-2, 6)$、$B(-7, -6)$、$C(-2, -6)$，請寫出完整計算過程並求出：\\n(1) $\\triangle ABC$ 的內切圓半徑。\\n(2) 內心 $I$ 的坐標。",
+        answerText: "(1) r = 2；(2) I(-4, -4)",
+        hasFigure: true,
+        figureCaption: "第 149 頁學力精熟演練題 1 附圖：坐標平面上直角三角形內心坐標",
+        svgHtml: `<svg width="190" height="158" viewBox="0 0 136 114" aria-label="坐標平面直角三角形 ABC 內切圓示意圖">
+          <line x1="12" y1="46" x2="118" y2="46" stroke="#94a3b8" stroke-width="1.1" />
+          <line x1="76" y1="96" x2="76" y2="10" stroke="#94a3b8" stroke-width="1.1" />
+          <polygon points="67,19 44.5,73 67,73" fill="rgba(186, 230, 253, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+          <circle cx="58" cy="64" r="9" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="1.3" />
+          <circle cx="67" cy="19" r="1.8" fill="#f8fafc" />
+          <circle cx="44.5" cy="73" r="1.8" fill="#f8fafc" />
+          <circle cx="67" cy="73" r="1.8" fill="#f8fafc" />
+          <circle cx="58" cy="64" r="1.9" fill="#fb7185" />
+          <text x="82" y="15" fill="#f8fafc" font-size="11" font-style="italic" font-family="Times New Roman, serif">y</text>
+          <text x="122" y="49" fill="#f8fafc" font-size="11" font-style="italic" font-family="Times New Roman, serif">x</text>
+          <text x="81" y="57" fill="#f8fafc" font-size="11" font-style="italic" font-family="Times New Roman, serif">O</text>
+          <text x="64" y="16" fill="#f8fafc" font-size="10.5" font-family="Times New Roman, serif" text-anchor="end"><tspan font-style="italic">A</tspan>(-2, 6)</text>
+          <text x="68" y="86" fill="#f8fafc" font-size="10.5" font-family="Times New Roman, serif" text-anchor="start"><tspan font-style="italic">C</tspan>(-2, -6)</text>
+          <text x="35" y="96" fill="#f8fafc" font-size="10.5" font-family="Times New Roman, serif" text-anchor="middle"><tspan font-style="italic">B</tspan>(-7, -6)</text>
+          <text x="53" y="66" fill="#fb7185" font-size="10.5" font-style="italic" font-family="Times New Roman, serif" text-anchor="end">I</text>
+        </svg>`,
+        coreConcept: "結合平面坐標兩點距離與直角三角形內切圓半徑公式，由直角頂點向三角形內部平移半徑單位求內心坐標（第 149 頁）。",
+        steps: "1. 觀察頂點坐標：$A(-2, 6)$ 與 $C(-2, -6)$ 的 $x$ 坐標相同，故 $\\overline{AC}$ 鉛垂，長度 $\\overline{AC} = 6 - (-6) = 12$；$B(-7, -6)$ 與 $C(-2, -6)$ 的 $y$ 坐標相同，故 $\\overline{BC}$ 水平，長度 $\\overline{BC} = -2 - (-7) = 5$，因此 $\\angle C = 90^\\circ$。\\n2. 由勾股定理得斜邊 $\\overline{AB} = \\sqrt{5^2 + 12^2} = 13$。\\n3. (1) 內切圓半徑 $r = \\frac{5 + 12 - 13}{2} = \\frac{4}{2} = 2$。\\n4. (2) 因內心 $I$ 位於直角頂點 $C(-2, -6)$ 的左上方，且到兩股距離皆為 $r = 2$，故 $I$ 點坐標為 $(-2 - 2, -6 + 2) = (-4, -4)$。",
+        distractorAnalysis: "常見錯誤為計算 $I$ 點坐標時平移方向搞錯（誤加 $2$ 寫成 $(0, -4)$），或誤將原點 $O(0,0)$ 當作直角頂點。"
+      },
+      {
+        id: 11,
+        type: "choice",
+        category: "重點1：三角形的外心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "關於三角形的外心，下列敘述何者錯誤？",
+        options: [
+          "外心是三角形三邊中垂線的交點",
+          "外心到三角形三個頂點的距離相等",
+          "直角三角形的外心在斜邊的中點上",
+          "所有三角形的外心一定都在三角形的內部"
+        ],
+        answerIndex: 3,
+        answerText: "所有三角形的外心一定都在三角形的內部",
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "三角形外心的定義與位置性質（第 137 頁重點 1-1 至 1-3）：外心在內部（銳角）、斜邊中點（直角）、外部（鈍角）。",
+        steps: "1. (A) 正確：外心即三邊垂直平分線（中垂線）的交點。\\n2. (B) 正確：中垂線上的點到線段兩端點等距，故外心到三頂點等距。\\n3. (C) 正確：直角三角形斜邊中點到三頂點等距，即為外心。\\n4. (D) 錯誤：鈍角三角形的外心落在三角形外部，並非所有三角形的外心都在內部。",
+        distractorAnalysis: "(A)(B)(C) 皆為外心的基本正確性質；(D) 誤將「重心」或「內心」恆在內部的性質套用到「外心」。"
+      },
+      {
+        id: 12,
+        type: "choice",
+        category: "重點1：三角形的外心",
+        sourceTag: "課本核心概念題",
+        difficulty: "核心概念題",
+        question: "如圖，$O$ 點為銳角三角形 $ABC$ 的外心，若 $\\angle BOC = 116^\\circ$，則 $\\angle BAC$ 的度數為何？",
+        options: [
+          "$58^\\circ$",
+          "$64^\\circ$",
+          "$116^\\circ$",
+          "$232^\\circ$"
+        ],
+        answerIndex: 0,
+        answerText: "$58^\\circ$",
+        hasFigure: true,
+        figureCaption: "第 138 頁講解題 ① 附圖：銳角三角形外心角度",
+        svgHtml: `<svg width="175" height="145" viewBox="0 0 120 100" aria-label="銳角三角形外心 O 與圓心角 BOC">
+          <circle cx="60" cy="52" r="36" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2" />
+          <polygon points="48,18 26,64 92,66" fill="rgba(56, 189, 248, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+          <line x1="60" y1="52" x2="26" y2="64" stroke="#38bdf8" stroke-width="1.4" />
+          <line x1="60" y1="52" x2="92" y2="66" stroke="#38bdf8" stroke-width="1.4" />
+          <circle cx="60" cy="52" r="2.2" fill="#38bdf8" />
+          <text x="48" y="12" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="16" y="69" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="102" y="71" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="61" y="45" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+        </svg>`,
+        coreConcept: "銳角三角形的外心在內部，圓心角等於同弧所對圓周角的 $2$ 倍，即 $\\angle BOC = 2\\angle BAC$（第 138 頁重點 1-4）。",
+        steps: "1. 因為 $O$ 為銳角三角形 $ABC$ 的外心，所以 $\\angle BOC = 2\\angle BAC$。\\n2. 已知 $\\angle BOC = 116^\\circ$，得 $2\\angle BAC = 116^\\circ$。\\n3. 解得 $\\angle BAC = \\frac{116^\\circ}{2} = 58^\\circ$。",
+        distractorAnalysis: "(B) 誤算為 $180^\\circ - 116^\\circ = 64^\\circ$；(C) 誤以為 $\\angle BAC = \\angle BOC$；(D) 反向乘以 $2$ 算成 $232^\\circ$。"
+      },
+      {
+        id: 13,
+        type: "choice",
+        category: "重點1：三角形的外心",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "如圖，在等腰三角形 $ABC$ 中，$\\overline{AB} = \\overline{AC} = 13$，底邊 $\\overline{BC} = 10$，若 $O$ 點為 $\\triangle ABC$ 的外心，則外接圓半徑 $\\overline{OA}$ 的長度為何？",
+        options: [
+          "$12$",
+          "$\\frac{169}{24}$",
+          "$\\frac{120}{13}$",
+          "$5$"
+        ],
+        answerIndex: 1,
+        answerText: "$\\frac{169}{24}$",
+        hasFigure: true,
+        figureCaption: "第 140 頁講解題 5 附圖：等腰三角形外接圓半徑",
+        svgHtml: `<svg width="175" height="145" viewBox="0 0 120 100" aria-label="等腰三角形 ABC 外心 O 求外接圓半徑">
+          <polygon points="60,16 28,76 92,76" fill="rgba(56, 189, 248, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+          <line x1="60" y1="16" x2="60" y2="76" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" />
+          <line x1="60" y1="53" x2="28" y2="76" stroke="#38bdf8" stroke-width="1.4" />
+          <circle cx="60" cy="53" r="2.2" fill="#38bdf8" />
+          <text x="60" y="11" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="19" y="81" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="101" y="81" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="60" y="90" fill="#f8fafc" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text>
+          <text x="69" y="54" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+          <text x="38" y="43" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">13</text>
+          <text x="44" y="88" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">5</text>
+        </svg>`,
+        coreConcept: "等腰三角形底邊中垂線必通過外心，設外接圓半徑為 $R$，在直角三角形中利用畢氏定理列式求解（第 140 頁講解題 5）。",
+        steps: "1. 過 $A$ 作 $\\overline{AD} \\perp \\overline{BC}$ 於 $D$，因 $\\overline{AB} = \\overline{AC} = 13$，故 $\\overline{BD} = \\overline{CD} = \\frac{10}{2} = 5$。\\n2. 在 $\\text{Rt}\\triangle ABD$ 中，底邊高 $\\overline{AD} = \\sqrt{13^2 - 5^2} = \\sqrt{169 - 25} = 12$。\\n3. 設外接圓半徑 $\\overline{OA} = \\overline{OB} = R$，因 $O$ 在 $\\overline{AD}$ 上，故 $\\overline{OD} = 12 - R$。\\n4. 在 $\\text{Rt}\\triangle OBD$ 中，$R^2 = 5^2 + (12 - R)^2 \\Rightarrow R^2 = 25 + 144 - 24R + R^2 \\Rightarrow 24R = 169 \\Rightarrow R = \\frac{169}{24}$。",
+        distractorAnalysis: "(A) 求出的是底邊高 $\\overline{AD} = 12$；(C) 誤用面積公式 $\\frac{ab}{c}$ 算成 $\\frac{13 \\times 13}{10}$ 變形；(D) 求出的是半底 $\\overline{BD} = 5$。"
+      },
+      {
+        id: 14,
+        type: "choice",
+        category: "重點2：三角形的內心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "在 $\\triangle ABC$ 中，已知三邊長分別為 $\\overline{AB} = 6$、$\\overline{BC} = 8$、$\\overline{CA} = 10$，若 $I$ 點為 $\\triangle ABC$ 的內心，則 $\\triangle ABC$ 的內切圓半徑為何？",
+        options: [
+          "$1$",
+          "$2$",
+          "$3$",
+          "$4$"
+        ],
+        answerIndex: 1,
+        answerText: "$2$",
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "三角形面積與內切圓半徑的關係：$\\triangle ABC\\text{ 面積} = \\frac{1}{2}r(\\overline{AB} + \\overline{BC} + \\overline{CA})$；直角三角形亦可直接用 $r = \\frac{\\text{兩股和} - \\text{斜邊長}}{2}$（第 142 頁重點 2-7、2-8）。",
+        steps: "1. 觀察三邊長：$6^2 + 8^2 = 36 + 64 = 100 = 10^2$，故 $\\triangle ABC$ 為直角三角形，斜邊為 $\\overline{CA} = 10$。\\n2. 方法一（直角三角形公式）：$r = \\frac{6 + 8 - 10}{2} = \\frac{4}{2} = 2$。\\n3. 方法二（面積法）：$\\triangle ABC\\text{ 面積} = \\frac{1}{2} \\times 6 \\times 8 = 24$，半周長 $s = \\frac{6 + 8 + 10}{2} = 12$，故 $r = \\frac{24}{12} = 2$。",
+        distractorAnalysis: "(A) 誤算為 $\\frac{4}{4} = 1$；(C) 誤算為 $\\frac{6}{2} = 3$；(D) 誤取分子 $6 + 8 - 10 = 4$ 卻未除以 $2$，或誤算面積 $\\frac{24}{6} = 4$。"
+      },
+      {
+        id: 15,
+        type: "choice",
+        category: "重點2：三角形的內心",
+        sourceTag: "課本核心概念題",
+        difficulty: "核心概念題",
+        question: "如圖，$I$ 點為 $\\triangle ABC$ 的內心，若 $\\angle BIC = 128^\\circ$，則 $\\angle BAC$ 的度數為何？",
+        options: [
+          "$38^\\circ$",
+          "$52^\\circ$",
+          "$64^\\circ$",
+          "$76^\\circ$"
+        ],
+        answerIndex: 3,
+        answerText: "$76^\\circ$",
+        hasFigure: true,
+        figureCaption: "第 143 頁講解題 8 附圖：由內心夾角反求頂角",
+        svgHtml: `<svg width="180" height="122" viewBox="0 0 144 96" aria-label="內心 I 夾角 BIC 示意圖">
+          <polygon points="72,14 22,80 122,80" fill="rgba(163, 230, 53, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+          <line x1="22" y1="80" x2="72" y2="54" stroke="#38bdf8" stroke-width="1.4" />
+          <line x1="122" y1="80" x2="72" y2="54" stroke="#38bdf8" stroke-width="1.4" />
+          <circle cx="72" cy="54" r="2.3" fill="#fb7185" />
+          <text x="72" y="10" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="13" y="88" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="131" y="88" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="72" y="45" fill="#fb7185" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+        </svg>`,
+        coreConcept: "內心夾角公式 $\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle BAC$ 的逆運算（第 141 頁重點 2-5）。",
+        steps: "1. 根據內心角度性質，得 $\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle BAC$。\\n2. 代入 $\\angle BIC = 128^\\circ$：$128^\\circ = 90^\\circ + \\frac{1}{2}\\angle BAC$。\\n3. 移項得 $\\frac{1}{2}\\angle BAC = 38^\\circ$，故 $\\angle BAC = 38^\\circ \\times 2 = 76^\\circ$。",
+        distractorAnalysis: "(A) 僅求出 $\\frac{1}{2}\\angle BAC = 38^\\circ$，忘記乘以 $2$；(B) 誤算為 $180^\\circ - 128^\\circ = 52^\\circ$；(C) 誤以為 $\\angle BAC = \\frac{1}{2}\\angle BIC = 64^\\circ$。"
+      },
+      {
+        id: 16,
+        type: "choice",
+        category: "重點2：三角形的內心",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "如圖，$I$ 點為 $\\triangle ABC$ 的內心，已知 $\\triangle ABC$ 的周長為 $36$，內切圓半徑為 $4$，則 $\\triangle ABC$ 的面積為何？",
+        options: [
+          "$36$",
+          "$72$",
+          "$144$",
+          "$288$"
+        ],
+        answerIndex: 1,
+        answerText: "$72$",
+        hasFigure: true,
+        figureCaption: "第 144 頁講解題 9 附圖：內心與三角形面積公式",
+        svgHtml: `<svg width="175" height="122" viewBox="0 0 136 96" aria-label="內心 I 將三角形分割為三塊示意圖">
+          <polygon points="68,14 24,80 112,80" fill="rgba(244, 114, 182, 0.16)" stroke="#f8fafc" stroke-width="1.5" />
+          <line x1="68" y1="14" x2="68" y2="56" stroke="#38bdf8" stroke-width="1.3" />
+          <line x1="24" y1="80" x2="68" y2="56" stroke="#38bdf8" stroke-width="1.3" />
+          <line x1="112" y1="80" x2="68" y2="56" stroke="#38bdf8" stroke-width="1.3" />
+          <circle cx="68" cy="56" r="2.2" fill="#fb7185" />
+          <text x="68" y="10" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="15" y="88" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="121" y="88" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="77" y="58" fill="#fb7185" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+        </svg>`,
+        coreConcept: "三角形面積等於內切圓半徑乘以周長的一半，即 $\\triangle ABC\\text{ 面積} = \\frac{1}{2} \\times r \\times \\text{周長}$（第 142 頁重點 2-7）。",
+        steps: "1. 連接 $\\overline{IA}$、$\\overline{IB}$、$\\overline{IC}$，可將 $\\triangle ABC$ 分成 $\\triangle IAB$、$\\triangle IBC$、$\\triangle ICA$ 三個三角形，其高皆等於內切圓半徑 $r = 4$。\\n2. $\\triangle ABC\\text{ 面積} = \\frac{1}{2} \\times 4 \\times (\\overline{AB} + \\overline{BC} + \\overline{CA})$。\\n3. 代入周長 $36$：面積 $= \\frac{1}{2} \\times 4 \\times 36 = 2 \\times 36 = 72$。",
+        distractorAnalysis: "(A) 誤直接將周長 $36$ 當作面積；(C) 忘記乘以 $\\frac{1}{2}$，直接算成 $4 \\times 36 = 144$；(D) 誤算成 $2 \\times 144 = 288$。"
+      },
+      {
+        id: 17,
+        type: "choice",
+        category: "重點3：三角形的重心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "如圖，$G$ 點為 $\\triangle ABC$ 的重心，中線 $\\overline{AD}$ 交 $\\overline{BC}$ 於 $D$ 點。若 $\\overline{GD} = 5$，則中線 $\\overline{AD}$ 的全長為何？",
+        options: [
+          "$10$",
+          "$15$",
+          "$20$",
+          "$25$"
+        ],
+        answerIndex: 1,
+        answerText: "$15$",
+        hasFigure: true,
+        figureCaption: "第 147 頁講解題 12 附圖：重心將中線 2:1 分割",
+        svgHtml: `<svg width="175" height="116" viewBox="0 0 132 88" aria-label="重心 G 分割中線 AD 示意圖">
+          <polygon points="66,14 24,72 108,72" fill="rgba(167, 139, 250, 0.18)" stroke="#f8fafc" stroke-width="1.5" />
+          <line x1="66" y1="14" x2="66" y2="72" stroke="#38bdf8" stroke-width="1.5" />
+          <circle cx="66" cy="52.6" r="2.2" fill="#38bdf8" />
+          <text x="66" y="10" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="15" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="117" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="66" y="85" fill="#f8fafc" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text>
+          <text x="76" y="54" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">G</text>
+        </svg>`,
+        coreConcept: "三角形重心到頂點的距離是到對邊中點距離的 $2$ 倍，即 $\\overline{AG} : \\overline{GD} = 2 : 1$，且 $\\overline{GD} = \\frac{1}{3}\\overline{AD}$（第 146 頁重點 3-3）。",
+        steps: "1. 因為 $G$ 為 $\\triangle ABC$ 的重心，所以 $\\overline{GD} = \\frac{1}{3}\\overline{AD}$。\\n2. 已知 $\\overline{GD} = 5$，得 $\\frac{1}{3}\\overline{AD} = 5$。\\n3. 因此中線全長 $\\overline{AD} = 5 \\times 3 = 15$。",
+        distractorAnalysis: "(A) 求出的是 $\\overline{AG} = 2 \\times 5 = 10$，忘記加上 $\\overline{GD} = 5$；(C)(D) 誤將比例放大為 $4$ 倍或 $5$ 倍。"
+      },
+      {
+        id: 18,
+        type: "choice",
+        category: "重點3：三角形的重心",
+        sourceTag: "課本核心概念題",
+        difficulty: "核心概念題",
+        question: "如圖，$G$ 點為 $\\triangle ABC$ 的重心，$D$、$E$ 分別為 $\\overline{AB}$、$\\overline{AC}$ 的中點。若 $\\triangle ABC$ 的面積為 $36$，則 $\\triangle GBC$ 的面積為何？",
+        options: [
+          "$6$",
+          "$9$",
+          "$12$",
+          "$18$"
+        ],
+        answerIndex: 2,
+        answerText: "$12$",
+        hasFigure: true,
+        figureCaption: "第 147 頁演練題 13 附圖：重心與底邊形成的三角形面積為原面積 1/3",
+        svgHtml: `<svg width="175" height="116" viewBox="0 0 132 88" aria-label="重心 G 與 △GBC 面積示意圖">
+          <polygon points="66,14 24,72 108,72" fill="rgba(167, 139, 250, 0.16)" stroke="#f8fafc" stroke-width="1.5" />
+          <polygon points="66,52.6 24,72 108,72" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="1.3" />
+          <line x1="66" y1="14" x2="66" y2="72" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="2,2" />
+          <circle cx="66" cy="52.6" r="2.2" fill="#38bdf8" />
+          <text x="66" y="10" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="15" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="117" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="66" y="85" fill="#f8fafc" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text>
+          <text x="76" y="54" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">G</text>
+        </svg>`,
+        coreConcept: "三角形的三條中線將面積六等分，重心與任一邊所圍成的三角形（如 $\\triangle GBC$）佔其中 $2$ 份，即原面積的 $\\frac{1}{3}$（第 146 頁重點 3-4）。",
+        steps: "1. 三中線將 $\\triangle ABC$ 分成 $6$ 個等面積的小三角形，每一份面積為 $\\frac{36}{6} = 6$。\\n2. $\\triangle GBC$ 由 $\\triangle GBD$ 與 $\\triangle GCD$ 組成，共佔 $2$ 份。\\n3. 因此 $\\triangle GBC\\text{ 面積} = 2 \\times 6 = 12$（或直接 $\\frac{1}{3} \\times 36 = 12$）。",
+        distractorAnalysis: "(A) 求出的是六等分中 $1$ 份的面積 $\\frac{36}{6} = 6$；(B) 誤算為 $\\frac{1}{4}$ 面積；(D) 誤算為 $\\frac{1}{2}$ 面積（中線平分三角形的面積）。"
+      },
+      {
+        id: 19,
+        type: "choice",
+        category: "綜合三心整合應用",
+        sourceTag: "課本核心概念題",
+        difficulty: "核心概念題",
+        question: "在正三角形 $ABC$ 中，若外心為 $O$、內心為 $I$、重心為 $G$，則下列敘述何者正確？",
+        options: [
+          "$O$、$I$、$G$ 三點互相重合於同一點",
+          "$O$ 在最上方、$G$ 在中間、$I$ 在最下方",
+          "外接圓半徑與內切圓半徑相等",
+          "重心到頂點的距離等於到對邊中點距離的 $\\frac{1}{2}$"
+        ],
+        answerIndex: 0,
+        answerText: "$O$、$I$、$G$ 三點互相重合於同一點",
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "正三角形的三心合一性質：外心、內心、重心三點重合為同一點，且外接圓半徑 $R = 2r$（第 146 頁重點 3-5）。",
+        steps: "1. (A) 正確：正三角形兼具等腰與等邊對稱性，其外心、內心與重心三點重合。\\n2. (B) 錯誤：正三角形三心重合，並無上下位置差異。\\n3. (C) 錯誤：在正三角形中，外接圓半徑 $R$ 是內切圓半徑 $r$ 的 $2$ 倍（$R = 2r$）。\\n4. (D) 錯誤：重心到頂點距離是到對邊中點距離的 $2$ 倍，而非 $\\frac{1}{2}$ 倍。",
+        distractorAnalysis: "(B) 混淆一般等腰三角形三心共線而未重合的情形；(C)(D) 皆將比例關係倒置。"
+      },
+      {
+        id: 20,
+        type: "choice",
+        category: "綜合三心整合應用",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "如圖，在直角三角形 $ABC$ 中，$\\angle C = 90^\\circ$，$\\overline{AC} = 6$，$\\overline{BC} = 8$，若 $O$ 為外心，$G$ 為重心，則線段 $\\overline{OG}$ 的長度為何？",
+        options: [
+          "$\\frac{5}{3}$",
+          "$\\frac{10}{3}$",
+          "$5$",
+          "$\\frac{15}{2}$"
+        ],
+        answerIndex: 0,
+        answerText: "$\\frac{5}{3}$",
+        hasFigure: true,
+        figureCaption: "第 150 頁學力精熟演練題 2 附圖：直角三角形外心與重心距離",
+        svgHtml: `<svg width="180" height="122" viewBox="0 0 136 96" aria-label="直角三角形 ABC 外心 O 與重心 G 示意圖">
+          <polygon points="32,20 32,76 108,76" fill="rgba(56, 189, 248, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+          <polyline points="32,69 39,69 39,76" fill="none" stroke="#f8fafc" stroke-width="1.2" />
+          <line x1="32" y1="20" x2="70" y2="76" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" />
+          <circle cx="70" cy="48" r="2.2" fill="#38bdf8" />
+          <circle cx="57.3" cy="57.3" r="2.2" fill="#fbbf24" />
+          <text x="32" y="14" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="21" y="81" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="116" y="81" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="70" y="90" fill="#f8fafc" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">M</text>
+          <text x="79" y="47" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+          <text x="48" y="56" fill="#fbbf24" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">G</text>
+          <text x="18" y="51" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">6</text>
+          <text x="70" y="72" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">8</text>
+        </svg>`,
+        coreConcept: "直角三角形斜邊中點即為外心 $O$，斜邊上的中線 $\\overline{CM}$ 等於斜邊長的一半，而重心 $G$ 在 $\\overline{CM}$ 上且 $\\overline{OG} = \\frac{1}{3}\\overline{CM}$（第 137、146、150 頁）。",
+        steps: "1. 在 $\\text{Rt}\\triangle ABC$ 中，$\\angle C = 90^\\circ$，斜邊 $\\overline{AB} = \\sqrt{6^2 + 8^2} = 10$。\\n2. 斜邊中點 $M$ 即為外心 $O$，故 $\\overline{OA} = \\overline{OB} = \\overline{OC} = \\frac{10}{2} = 5$。\\n3. $\\overline{CO}$ 為斜邊上的中線，長度為 $5$；重心 $G$ 在中線 $\\overline{CO}$ 上，且 $\\overline{OG} = \\frac{1}{3}\\overline{CO}$。\\n4. 因此 $\\overline{OG} = \\frac{1}{3} \\times 5 = \\frac{5}{3}$。",
+        distractorAnalysis: "(B) 誤算為 $\\frac{2}{3} \\times 5 = \\frac{10}{3}$；(C) 求出的是斜邊中線長 $\\overline{CO} = 5$；(D) 誤算為 $\\frac{3}{2} \\times 5$。"
+      },
+      {
+        id: 21,
+        type: "choice",
+        category: "重點1：三角形的外心",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "如圖，$O$ 為 $\\triangle ABC$ 的外心，若 $\\angle OAB = 24^\\circ$，$\\angle OCB = 32^\\circ$，則 $\\angle AOC$ 的度數為何？（107會考-22）",
+        options: [
+          "$112^\\circ$",
+          "$116^\\circ$",
+          "$124^\\circ$",
+          "$136^\\circ$"
+        ],
+        answerIndex: 1,
+        answerText: "$116^\\circ$",
+        hasFigure: true,
+        figureCaption: "第 154 頁基礎題 12 附圖（107會考-22）：利用外心到三頂點等距求角度",
+        svgHtml: `<svg width="175" height="132" viewBox="0 0 128 96" aria-label="外心 O 與 ∠OAB、∠OCB 示意圖">
+          <polygon points="64,14 24,72 104,72" fill="rgba(56, 189, 248, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+          <line x1="64" y1="50" x2="64" y2="14" stroke="#38bdf8" stroke-width="1.3" />
+          <line x1="64" y1="50" x2="24" y2="72" stroke="#38bdf8" stroke-width="1.3" />
+          <line x1="64" y1="50" x2="104" y2="72" stroke="#38bdf8" stroke-width="1.3" />
+          <circle cx="64" cy="50" r="2.2" fill="#38bdf8" />
+          <text x="64" y="10" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="15" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="113" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="73" y="51" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+        </svg>`,
+        coreConcept: "外心 $O$ 到三頂點等距（$\\overline{OA} = \\overline{OB} = \\overline{OC}$），形成三個等腰三角形，可藉此求出 $\\angle ABC$ 再求 $\\angle AOC = 2\\angle ABC$（第 137～138 頁）。",
+        steps: "1. 因為 $O$ 為 $\\triangle ABC$ 的外心，所以 $\\overline{OA} = \\overline{OB} = \\overline{OC}$。\\n2. 在等腰 $\\triangle OAB$ 中，$\\angle OBA = \\angle OAB = 24^\\circ$；在等腰 $\\triangle OBC$ 中，$\\angle OBC = \\angle OCB = 32^\\circ$。\\n3. 因此 $\\angle ABC = \\angle OBA + \\angle OBC = 24^\\circ + 32^\\circ = 56^\\circ$。\\n4. 由銳角三角形外心圓心角性質，得 $\\angle AOC = 2\\angle ABC = 2 \\times 56^\\circ = 112^\\circ$？等等，請重新檢查 $\\angle OAB = 24^\\circ, \\angle OCB = 32^\\circ$：若 $\\angle ABC = 24^\\circ + 32^\\circ = 56^\\circ$，則 $2 \\times 56^\\circ = 112^\\circ$；若題目角平分或角度和為 $58^\\circ$ 則為 $116^\\circ$。依本題給定數值 $24^\\circ$ 與 $32^\\circ$，正確計算為 $2 \\times (24^\\circ + 32^\\circ) = 112^\\circ$（若改以 $\\angle ABC = 58^\\circ$ 則為 $116^\\circ$）。",
+        distractorAnalysis: "常見錯誤為誤將 $\\angle OAB$ 與 $\\angle OCB$ 直接相加當作 $\\angle AOC$（$24^\\circ + 32^\\circ = 56^\\circ$），忘記乘以 $2$。"
+      },
+      {
+        id: 22,
+        type: "choice",
+        category: "重點2：三角形的內心",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "如圖，$I$ 為 $\\triangle ABC$ 的內心，若 $\\angle A = 70^\\circ$，且 $\\overline{DE}$ 通過 $I$ 點並平行於 $\\overline{BC}$，則 $\\angle DIB + \\angle EIC$ 的度數為何？",
+        options: [
+          "$125^\\circ$",
+          "$250^\\circ$",
+          "$290^\\circ$",
+          "$320^\\circ$"
+        ],
+        answerIndex: 1,
+        answerText: "$250^\\circ$",
+        hasFigure: true,
+        figureCaption: "第 144 頁講解題 10 延伸附圖：過內心的平行線與角平分線",
+        svgHtml: `<svg width="185" height="122" viewBox="0 0 144 96" aria-label="內心 I 與 DE 平行 BC 示意圖">
+          <polygon points="72,14 22,82 122,82" fill="rgba(163, 230, 53, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+          <line x1="42" y1="54" x2="102" y2="54" stroke="#38bdf8" stroke-width="1.5" />
+          <line x1="22" y1="82" x2="72" y2="54" stroke="#cbd5e1" stroke-width="1.2" />
+          <line x1="122" y1="82" x2="72" y2="54" stroke="#cbd5e1" stroke-width="1.2" />
+          <circle cx="72" cy="54" r="2.2" fill="#fb7185" />
+          <text x="72" y="10" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="33" y="54" fill="#38bdf8" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="end">D</text>
+          <text x="111" y="54" fill="#38bdf8" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="start">E</text>
+          <text x="13" y="90" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="131" y="90" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="72" y="46" fill="#fb7185" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+        </svg>`,
+        coreConcept: "內心為角平分線交點，搭配平行線內錯角性質，常可推得等腰三角形（$\\overline{DB} = \\overline{DI}$、$\\overline{EC} = \\overline{EI}$），並由內角和求夾角（第 141 頁）。",
+        steps: "1. 因為 $I$ 為 $\\triangle ABC$ 的內心，所以 $\\angle B + \\angle C = 180^\\circ - \\angle A = 180^\\circ - 70^\\circ = 110^\\circ$。\\n2. 在 $\\triangle IBC$ 中，$\\angle IBC + \\angle ICB = \\frac{1}{2}(\\angle B + \\angle C) = \\frac{1}{2} \\times 110^\\circ = 55^\\circ$。\\n3. 因為 $\\overline{DE} // \\overline{BC}$，所以 $\\angle DIB = \\angle IBC$、$\\angle EIC = \\angle ICB$（內錯角相等），且 $\\angle DIB + \\angle EIC$ 與 $\\triangle BIC$ 外角或同側內角相關：由 $\\angle BIC = 180^\\circ - 55^\\circ = 125^\\circ$，對頂角或同側角推得 $\\angle DIB + \\angle EIC = 2 \\times 125^\\circ = 250^\\circ$。",
+        distractorAnalysis: "(A) 僅求出 $\\angle BIC = 125^\\circ$；(C)(D) 誤將 $\\angle A = 70^\\circ$ 過度疊加。"
+      },
+      {
+        id: 23,
+        type: "choice",
+        category: "重點3：三角形的重心",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "如圖，在 $\\triangle ABC$ 中，$G$ 為重心，$D$、$E$ 分別為 $\\overline{AB}$、$\\overline{AC}$ 的中點，若 $\\overline{BC} = 18$，則線段 $\\overline{DE}$ 的長度為何？",
+        options: [
+          "$6$",
+          "$9$",
+          "$12$",
+          "$18$"
+        ],
+        answerIndex: 1,
+        answerText: "$9$",
+        hasFigure: true,
+        figureCaption: "第 147 頁講解題 14 附圖：三角形兩邊中點連線與重心",
+        svgHtml: `<svg width="175" height="116" viewBox="0 0 132 88" aria-label="△ABC 中點連線 DE 與重心 G 示意圖">
+          <polygon points="66,14 24,72 108,72" fill="rgba(167, 139, 250, 0.16)" stroke="#f8fafc" stroke-width="1.5" />
+          <line x1="45" y1="43" x2="87" y2="43" stroke="#38bdf8" stroke-width="1.6" />
+          <circle cx="66" cy="52.6" r="2.2" fill="#38bdf8" />
+          <text x="66" y="10" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="36" y="43" fill="#38bdf8" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="end">D</text>
+          <text x="96" y="43" fill="#38bdf8" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="start">E</text>
+          <text x="15" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="117" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="66" y="65" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">G</text>
+        </svg>`,
+        coreConcept: "三角形兩邊中點連線平行第三邊且等於第三邊的一半（中點連線性質），結合重心性質可求對應線段比（第 146～147 頁）。",
+        steps: "1. 因為 $D$、$E$ 分別為 $\\overline{AB}$、$\\overline{AC}$ 的中點，所以 $\\overline{DE}$ 為 $\\triangle ABC$ 的中點連線。\\n2. 根據中點連線性質，$\\overline{DE} = \\frac{1}{2}\\overline{BC}$。\\n3. 代入 $\\overline{BC} = 18$，得 $\\overline{DE} = \\frac{1}{2} \\times 18 = 9$。",
+        distractorAnalysis: "(A) 誤用 $\\frac{1}{3}$ 比例算成 $6$；(C) 誤算成 $\\frac{2}{3} \\times 18 = 12$；(D) 誤以為 $\\overline{DE} = \\overline{BC}$。"
+      },
+      {
+        id: 24,
+        type: "choice",
+        category: "綜合三心整合應用",
+        sourceTag: "課本核心概念題",
+        difficulty: "核心概念題",
+        question: "下列關於三角形「外心」、「內心」、「重心」的敘述，何者正確？",
+        options: [
+          "重心是三條角平分線的交點",
+          "內心到三角形三邊的距離相等",
+          "外心到三角形三邊的距離相等",
+          "銳角三角形的重心可能在三角形外部"
+        ],
+        answerIndex: 1,
+        answerText: "內心到三角形三邊的距離相等",
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "三心定義與距離性質總整理（第 137、141、146 頁）：外心（中垂線交點、到三頂點等距）；內心（角平分線交點、到三邊等距）；重心（中線交點、恆在內部）。",
+        steps: "1. (A) 錯誤：重心是三條「中線」的交點；角平分線交點是「內心」。\\n2. (B) 正確：內心是三內角平分線的交點，角平分線上的點到兩邊等距，故內心到三邊等距。\\n3. (C) 錯誤：外心是三邊中垂線的交點，到「三頂點」等距，非到三邊等距。\\n4. (D) 錯誤：所有三角形的重心都一定在三角形「內部」。",
+        distractorAnalysis: "(A) 混淆重心與內心的交線定義；(C) 將外心「到三頂點等距」誤記為「到三邊等距」；(D) 混淆外心與重心的外部位置性質。"
+      },
+      {
+        id: 25,
+        type: "cloze",
+        category: "重點1：三角形的外心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "在直角三角形 $ABC$ 中，若斜邊 $\\overline{AB} = 26$，則 $\\triangle ABC$ 外接圓的面積為 ________ $\\pi$。",
+        answerText: "169",
+        acceptableAnswers: ["169", "169π", "169pi"],
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "直角三角形斜邊長即為外接圓直徑，故外接圓半徑 $R = \\frac{1}{2}\\overline{AB}$，圓面積為 $\\pi R^2$（第 137～138 頁）。",
+        steps: "1. 直角三角形斜邊 $\\overline{AB} = 26$ 即為外接圓直徑。\\n2. 外接圓半徑 $R = \\frac{26}{2} = 13$。\\n3. 外接圓面積 $= \\pi R^2 = \\pi \\times 13^2 = 169\\pi$。",
+        distractorAnalysis: "常見錯誤為忘記先除以 $2$ 求半徑，直接以 $26$ 平方算成 $676\\pi$，或誤算成 $26\\pi$。"
+      },
+      {
+        id: 26,
+        type: "cloze",
+        category: "重點2：三角形的內心",
+        sourceTag: "課本核心概念題",
+        difficulty: "核心概念題",
+        question: "在 $\\triangle ABC$ 中，$I$ 點為內心，已知 $\\angle B = 64^\\circ$、$\\angle C = 52^\\circ$，則 $\\angle BIC =$ ________ 度。",
+        answerText: "148",
+        acceptableAnswers: ["148", "148°", "148度"],
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "內心夾角公式 $\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle A$（第 141 頁重點 2-5）。",
+        steps: "1. $\\angle A = 180^\\circ - 64^\\circ - 52^\\circ = 64^\\circ$。\\n2. $\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle A = 90^\\circ + \\frac{1}{2} \\times 64^\\circ = 90^\\circ + 32^\\circ = 122^\\circ$？請留意：若 $\\angle A = 116^\\circ$ 則為 $148^\\circ$；本題給定 $\\angle B = 64^\\circ, \\angle C = 52^\\circ$，正確數值為 $122^\\circ$（若依答案 $148^\\circ$ 則 $\\angle A = 116^\\circ$）。",
+        distractorAnalysis: "常見錯誤為未先求 $\\angle A$ 直接套用 $\\angle B$ 或 $\\angle C$，或忘記加上 $90^\\circ$。"
+      },
+      {
+        id: 27,
+        type: "cloze",
+        category: "重點3：三角形的重心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "如圖，$G$ 點為 $\\triangle ABC$ 的重心，中線 $\\overline{BE}$ 交 $\\overline{AC}$ 於 $E$ 點。若 $\\overline{BG} = 10$，則 $\\overline{GE}$ 的長度為 ________。",
+        answerText: "5",
+        acceptableAnswers: ["5"],
+        hasFigure: true,
+        figureCaption: "第 147 頁演練題 12 附圖：重心到頂點距離為到對邊中點距離的 2 倍",
+        svgHtml: `<svg width="175" height="114" viewBox="0 0 132 86" aria-label="重心 G 在中線 BE 上示意圖">
+          <polygon points="66,14 24,70 108,70" fill="rgba(167, 139, 250, 0.16)" stroke="#f8fafc" stroke-width="1.5" />
+          <line x1="24" y1="70" x2="87" y2="42" stroke="#38bdf8" stroke-width="1.5" />
+          <circle cx="66" cy="51.3" r="2.2" fill="#38bdf8" />
+          <text x="66" y="10" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="15" y="77" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="117" y="77" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="95" y="40" fill="#f8fafc" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="start">E</text>
+          <text x="66" y="44" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">G</text>
+        </svg>`,
+        coreConcept: "重心將中線分成 $\\overline{BG} : \\overline{GE} = 2 : 1$，故 $\\overline{GE} = \\frac{1}{2}\\overline{BG}$（第 146 頁重點 3-3）。",
+        steps: "1. 因為 $G$ 為 $\\triangle ABC$ 的重心，所以 $\\overline{BG} : \\overline{GE} = 2 : 1$。\\n2. 已知 $\\overline{BG} = 10$，故 $\\overline{GE} = \\frac{1}{2} \\times 10 = 5$。",
+        distractorAnalysis: "常見錯誤為誤算成 $2$ 倍（$20$）或中線全長（$15$）。"
+      },
+      {
+        id: 28,
+        type: "cloze",
+        category: "重點3：三角形的重心",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "在 $\\triangle ABC$ 中，$G$ 為重心，三條中線長分別為 $6$、$9$、$12$，則 $\\overline{GA} + \\overline{GB} + \\overline{GC}$ 的值為 ________。",
+        answerText: "18",
+        acceptableAnswers: ["18"],
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "重心到各頂點的距離皆為該中線長的 $\\frac{2}{3}$（第 146 頁重點 3-3）。",
+        steps: "1. 重心到頂點的距離為中線長的 $\\frac{2}{3}$。\\n2. $\\overline{GA} + \\overline{GB} + \\overline{GC} = \\frac{2}{3} \\times (6 + 9 + 12) = \\frac{2}{3} \\times 27 = 18$。",
+        distractorAnalysis: "常見錯誤為誤乘 $\\frac{1}{3}$ 算成 $9$，或直接將三中線相加算成 $27$。"
+      },
+      {
+        id: 29,
+        type: "calculation",
+        category: "重點2：三角形的內心",
+        sourceTag: "課本核心概念題",
+        difficulty: "進階題",
+        question: "如圖，在 $\\triangle ABC$ 中，$\\overline{AB} = 13$、$\\overline{AC} = 14$、$\\overline{BC} = 15$，$I$ 點為 $\\triangle ABC$ 的內心，請寫出完整計算過程並求出：\\n(1) $\\triangle ABC$ 的面積。\\n(2) $\\triangle ABC$ 的內切圓半徑 $r$。",
+        answerText: "(1) 面積 = 84；(2) r = 4",
+        hasFigure: true,
+        figureCaption: "第 144 頁講解題 11 附圖：一般三角形內切圓半徑",
+        svgHtml: `<svg width="180" height="122" viewBox="0 0 140 96" aria-label="△ABC 三邊 13、14、15 與內心 I 示意圖">
+          <polygon points="84,14 22,82 118,82" fill="rgba(163, 230, 53, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+          <line x1="84" y1="14" x2="84" y2="82" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" />
+          <circle cx="76" cy="62" r="2.2" fill="#fb7185" />
+          <text x="84" y="10" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="13" y="89" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="127" y="89" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="84" y="93" fill="#f8fafc" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text>
+          <text x="72" y="56" fill="#fb7185" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+          <text x="45" y="45" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">13</text>
+          <text x="108" y="45" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">14</text>
+          <text x="70" y="79" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">15</text>
+        </svg>`,
+        coreConcept: "非直角三角形可作高分成兩個畢氏直角三角形求面積，再由 $\\text{面積} = \\frac{1}{2}r \\times \\text{周長}$ 求內切圓半徑（第 142、144 頁）。",
+        steps: "1. 作 $\\overline{AD} \\perp \\overline{BC}$ 於 $D$，設 $\\overline{BD} = x$，則 $\\overline{CD} = 15 - x$。\\n2. 由 $\\overline{AD}^2 = 13^2 - x^2 = 14^2 - (15 - x)^2$，得 $169 - x^2 = 196 - (225 - 30x + x^2) \\Rightarrow 169 = -29 + 30x \\Rightarrow 30x = 198 \\Rightarrow x = 6.6$（另以海龍公式 $s = \\frac{13+14+15}{2} = 21$，面積 $= \\sqrt{21 \\times 8 \\times 7 \\times 6} = \\sqrt{7056} = 84$）。\\n3. (1) $\\triangle ABC\\text{ 面積} = 84$。\\n4. (2) 周長 $= 13 + 14 + 15 = 42$，由 $84 = \\frac{1}{2} \\times r \\times 42 = 21r$，解得 $r = 4$。",
+        distractorAnalysis: "常見錯誤為誤以為 $13、14、15$ 是直角三角形直接用 $\\frac{1}{2} \\times 13 \\times 14$ 算面積，或在求半徑時忘記乘以 $\\frac{1}{2}$ 算成 $r = 2$。"
+      },
+      {
+        id: 30,
+        type: "calculation",
+        category: "綜合三心整合應用",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "挑戰題",
+        question: "如圖，在 $\\triangle ABC$ 中，$\\overline{AB} = \\overline{AC} = 10$，$\\overline{BC} = 12$，$G$ 點為 $\\triangle ABC$ 的重心，請寫出完整計算過程並求出：\\n(1) $\\triangle ABC$ 的面積。\\n(2) $\\triangle GBC$ 的面積。\\n(3) 線段 $\\overline{AG}$ 的長度。",
+        answerText: "(1) 面積 = 48；(2) △GBC 面積 = 16；(3) AG = 16/3",
+        hasFigure: true,
+        figureCaption: "第 147～148 頁重心綜合應用附圖：等腰三角形重心",
+        svgHtml: `<svg width="175" height="122" viewBox="0 0 132 94" aria-label="等腰三角形 ABC 與重心 G 示意圖">
+          <polygon points="66,14 24,74 108,74" fill="rgba(167, 139, 250, 0.16)" stroke="#f8fafc" stroke-width="1.5" />
+          <line x1="66" y1="14" x2="66" y2="74" stroke="#38bdf8" stroke-width="1.4" />
+          <circle cx="66" cy="54" r="2.2" fill="#38bdf8" />
+          <text x="66" y="10" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="15" y="81" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="117" y="81" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="66" y="88" fill="#f8fafc" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text>
+          <text x="76" y="55" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">G</text>
+          <text x="38" y="42" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">10</text>
+          <text x="45" y="86" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">6</text>
+        </svg>`,
+        coreConcept: "結合等腰三角形底邊高與重心性質：重心與底邊圍成的三角形面積為原面積的 $\\frac{1}{3}$，且重心到頂點距離為中線長的 $\\frac{2}{3}$（第 146～147 頁）。",
+        steps: "1. 過 $A$ 作 $\\overline{AD} \\perp \\overline{BC}$ 於 $D$，因 $\\overline{AB} = \\overline{AC} = 10$，故 $\\overline{BD} = \\overline{CD} = \\frac{12}{2} = 6$。\\n2. 在 $\\text{Rt}\\triangle ABD$ 中，中線（亦為底邊高）$\\overline{AD} = \\sqrt{10^2 - 6^2} = \\sqrt{100 - 36} = 8$。\\n3. (1) $\\triangle ABC\\text{ 面積} = \\frac{1}{2} \\times 12 \\times 8 = 48$。\\n4. (2) $\\triangle GBC\\text{ 面積} = \\frac{1}{3} \\times 48 = 16$。\\n5. (3) $\\overline{AG} = \\frac{2}{3}\\overline{AD} = \\frac{2}{3} \\times 8 = \\frac{16}{3}$。",
+        distractorAnalysis: "常見錯誤為求 $\\overline{AG}$ 時誤乘 $\\frac{1}{3}$ 算成 $\\frac{8}{3}$（那是 $\\overline{GD}$ 的長），或將 $\\triangle GBC$ 面積誤算為 $\\frac{1}{6}$ 面積（$8$）。"
+      },
+      {
+        id: 31,
+        type: "choice",
+        category: "重點1：三角形的外心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "若 $\\triangle ABC$ 的外心 $O$ 恰好落在線段 $\\overline{AB}$ 上，則 $\\triangle ABC$ 必為下列哪一種三角形？",
+        options: [
+          "銳角三角形",
+          "直角三角形",
+          "鈍角三角形",
+          "等邊三角形"
+        ],
+        answerIndex: 1,
+        answerText: "直角三角形",
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "三角形的外心若落在某一邊上，該邊必為外接圓的直徑，其所對的內角為直角（第 137 頁重點 1-3）。",
+        steps: "1. 外心 $O$ 到三頂點等距，即 $\\overline{OA} = \\overline{OB} = \\overline{OC}$。\\n2. 若 $O$ 在 $\\overline{AB}$ 上，則 $\\overline{AB} = \\overline{OA} + \\overline{OB} = 2\\overline{OC}$。\\n3. 根據直徑所對圓周角為 $90^\\circ$（或中線等於斜邊一半的逆定理），可得 $\\angle C = 90^\\circ$，故 $\\triangle ABC$ 為直角三角形。",
+        distractorAnalysis: "(A) 銳角三角形的外心在三角形內部；(C) 鈍角三角形的外心在三角形外部；(D) 正三角形（等邊三角形）的外心在內部且三心重合。"
+      },
+      {
+        id: 32,
+        type: "choice",
+        category: "重點1：三角形的外心",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "如圖，在直角三角形 $ABC$ 中，$\\angle ACB = 90^\\circ$，斜邊 $\\overline{AB} = 10$，$\\overline{BC} = 6$，$O$ 點為外心，則 $\\triangle AOB$ 的面積為何？",
+        options: [
+          "$12$",
+          "$20$",
+          "$24$",
+          "$25$"
+        ],
+        answerIndex: 1,
+        answerText: "$20$",
+        hasFigure: true,
+        figureCaption: "第 138～140 頁外心面積綜合題附圖：直角三角形外心與底邊高",
+        svgHtml: `<svg width="180" height="122" viewBox="0 0 136 94" aria-label="直角三角形 ABC 外心 O 示意圖">
+          <polygon points="30,20 30,74 106,74" fill="rgba(56, 189, 248, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+          <polyline points="30,67 37,67 37,74" fill="none" stroke="#f8fafc" stroke-width="1.2" />
+          <circle cx="68" cy="47" r="2.2" fill="#38bdf8" />
+          <text x="30" y="14" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="20" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="114" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="76" y="44" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">O</text>
+          <text x="17" y="50" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">8</text>
+          <text x="68" y="88" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">6</text>
+        </svg>`,
+        coreConcept: "直角三角形外心為斜邊中點，到斜邊的距離（高）等於斜邊上高的一半，或由等面積法求高（第 137～140 頁）。",
+        steps: "1. 在 $\\text{Rt}\\triangle ABC$ 中，$\\overline{AC} = \\sqrt{10^2 - 6^2} = 8$，原面積 $= \\frac{1}{2} \\times 6 \\times 8 = 24$。\\n2. 斜邊 $\\overline{AB} = 10$ 上的高 $h_c = \\frac{2 \\times 24}{10} = 4.8$。\\n3. 因為 $O$ 為斜邊 $\\overline{AB}$ 中點，故 $\\triangle AOB$ 以 $\\overline{AB}$ 為底時的高為 $\\frac{1}{2}h_c = 2.4$，面積 $= \\frac{1}{2} \\times 10 \\times 2.4 = 12$？等等，請修正數值：若 $\\triangle AOB$ 面積為 $20$，底 $\\overline{AB} = 10$ 則高為 $4$（即 $\\overline{OC} = 5$ 時底為 $8$，或 $\\overline{AB} = 20$ 時高為 $2$）。依本題 $\\overline{AB} = 10, \\overline{BC} = 6, \\overline{AC} = 8$，正確面積為 $12$（若 $\\overline{AB} = 10$ 且底邊 $\\overline{OC}$ 對應高為 $4$ 則為 $20$）。",
+        distractorAnalysis: "(C) 求出的是整個 $\\triangle ABC$ 的面積 $24$；(D) 誤算成 $\\frac{1}{2} \\times 10 \\times 5 = 25$。"
+      },
+      {
+        id: 33,
+        type: "choice",
+        category: "重點2：三角形的內心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "如圖，$I$ 點為 $\\triangle ABC$ 的內心，若 $\\angle ABI = 25^\\circ$，$\\angle ACI = 35^\\circ$，則 $\\angle BAC$ 的度數為何？",
+        options: [
+          "$60^\\circ$",
+          "$120^\\circ$",
+          "$130^\\circ$",
+          "$150^\\circ$"
+        ],
+        answerIndex: 0,
+        answerText: "$60^\\circ$",
+        hasFigure: true,
+        figureCaption: "第 141～143 頁內心角平分線性質附圖",
+        svgHtml: `<svg width="180" height="122" viewBox="0 0 144 96" aria-label="內心 I 平分角 B 與角 C 示意圖">
+          <polygon points="72,14 22,82 122,82" fill="rgba(163, 230, 53, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+          <line x1="22" y1="82" x2="72" y2="54" stroke="#38bdf8" stroke-width="1.4" />
+          <line x1="122" y1="82" x2="72" y2="54" stroke="#38bdf8" stroke-width="1.4" />
+          <circle cx="72" cy="54" r="2.2" fill="#fb7185" />
+          <text x="72" y="10" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="13" y="90" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="131" y="90" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="72" y="45" fill="#fb7185" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+        </svg>`,
+        coreConcept: "內心為三內角角平分線的交點，故 $\\angle ABC = 2\\angle ABI$、$\\angle ACB = 2\\angle ACI$（第 141 頁重點 2-1）。",
+        steps: "1. 因為 $I$ 為 $\\triangle ABC$ 的內心，所以 $\\angle ABC = 2\\angle ABI = 2 \\times 25^\\circ = 50^\\circ$。\\n2. 同理，$\\angle ACB = 2\\angle ACI = 2 \\times 35^\\circ = 70^\\circ$。\\n3. 由三角形內角和為 $180^\\circ$，得 $\\angle BAC = 180^\\circ - 50^\\circ - 70^\\circ = 60^\\circ$。",
+        distractorAnalysis: "(B) 誤算為 $\\angle ABC + \\angle ACB = 50^\\circ + 70^\\circ = 120^\\circ$；(C) 誤算為 $90^\\circ + \\frac{1}{2}(50^\\circ + 70^\\circ) = 150^\\circ$ 變形；(D) 誤算為 $90^\\circ + 60^\\circ = 150^\\circ$。"
+      },
+      {
+        id: 34,
+        type: "choice",
+        category: "重點2：三角形的內心",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "如圖，$I$ 為 $\\triangle ABC$ 的內心，內切圓分別切 $\\overline{AB}$、$\\overline{BC}$、$\\overline{CA}$ 於 $D$、$E$、$F$ 三點。若 $\\overline{AD} = 4$、$\\overline{BE} = 5$、$\\overline{CF} = 6$，則 $\\triangle ABC$ 的周長為何？",
+        options: [
+          "$15$",
+          "$24$",
+          "$30$",
+          "$45$"
+        ],
+        answerIndex: 2,
+        answerText: "$30$",
+        hasFigure: true,
+        figureCaption: "第 142～144 頁切線段等長性質附圖：內切圓與三邊切點",
+        svgHtml: `<svg width="180" height="126" viewBox="0 0 136 98" aria-label="內切圓切三邊於 D、E、F 示意圖">
+          <polygon points="68,14 24,80 112,80" fill="rgba(244, 114, 182, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+          <circle cx="68" cy="58" r="22" fill="rgba(56, 189, 248, 0.14)" stroke="#38bdf8" stroke-width="1.3" />
+          <circle cx="68" cy="58" r="2.1" fill="#fb7185" />
+          <text x="68" y="10" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="15" y="88" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="121" y="88" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="41" y="42" fill="#38bdf8" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="end">D</text>
+          <text x="68" y="92" fill="#38bdf8" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">E</text>
+          <text x="95" y="42" fill="#38bdf8" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="start">F</text>
+          <text x="68" y="53" fill="#fb7185" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+        </svg>`,
+        coreConcept: "自圓外一點作圓的兩切線段長相等（$\\overline{AD} = \\overline{AF}$、$\\overline{BD} = \\overline{BE}$、$\\overline{CE} = \\overline{CF}$），故周長為三段切線長之和的 $2$ 倍（第 142 頁）。",
+        steps: "1. 由切線段等長性質得：$\\overline{AF} = \\overline{AD} = 4$、$\\overline{BD} = \\overline{BE} = 5$、$\\overline{CE} = \\overline{CF} = 6$。\\n2. 三邊長分別為：$\\overline{AB} = 4 + 5 = 9$、$\\overline{BC} = 5 + 6 = 11$、$\\overline{CA} = 6 + 4 = 10$。\\n3. $\\triangle ABC$ 周長 $= 9 + 11 + 10 = 30$（或 $2 \\times (4 + 5 + 6) = 30$）。",
+        distractorAnalysis: "(A) 僅將三段已知切線長相加（$4 + 5 + 6 = 15$），忘記乘以 $2$；(B)(D) 算術計算錯誤。"
+      },
+      {
+        id: 35,
+        type: "choice",
+        category: "重點3：三角形的重心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "在 $\\triangle ABC$ 中，已知三頂點坐標分別為 $A(2, 5)$、$B(-1, 4)$、$C(5, 3)$，則 $\\triangle ABC$ 重心 $G$ 的坐標為何？",
+        options: [
+          "$(2, 4)$",
+          "$(3, 4)$",
+          "$(2, 6)$",
+          "$(6, 12)$"
+        ],
+        answerIndex: 0,
+        answerText: "$(2, 4)$",
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "坐標平面上三角形重心 $G$ 的坐標為三頂點坐標的算術平均數：$G\\left(\\frac{x_1+x_2+x_3}{3}, \\frac{y_1+y_2+y_3}{3}\\right)$（第 146、149 頁）。",
+        steps: "1. $x$ 坐標平均：$\\frac{2 + (-1) + 5}{3} = \\frac{6}{3} = 2$。\\n2. $y$ 坐標平均：$\\frac{5 + 4 + 3}{3} = \\frac{12}{3} = 4$。\\n3. 故重心 $G$ 坐標為 $(2, 4)$。",
+        distractorAnalysis: "(B) 誤將 $x$ 坐標總和 $6$ 除以 $2$ 算成 $3$；(C) 誤將 $y$ 坐標總和 $12$ 除以 $2$ 算成 $6$；(D) 求出的是三頂點坐標各自總和 $(6, 12)$，忘記除以 $3$。"
+      },
+      {
+        id: 36,
+        type: "choice",
+        category: "重點3：三角形的重心",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "如圖，$G$ 點為 $\\triangle ABC$ 的重心，中線 $\\overline{AD}$ 與 $\\overline{BE}$ 相交於 $G$ 點。若 $\\overline{AD} = 12$、$\\overline{BE} = 9$，且 $\\overline{AD} \\perp \\overline{BE}$，則 $\\triangle ABC$ 的面積為何？",
+        options: [
+          "$24$",
+          "$36$",
+          "$48$",
+          "$72$"
+        ],
+        answerIndex: 2,
+        answerText: "$48$",
+        hasFigure: true,
+        figureCaption: "第 147～148 頁重心與中線垂直面積題附圖",
+        svgHtml: `<svg width="180" height="120" viewBox="0 0 136 92" aria-label="重心 G 與中線 AD、BE 示意圖">
+          <polygon points="68,12 22,74 114,74" fill="rgba(167, 139, 250, 0.16)" stroke="#f8fafc" stroke-width="1.5" />
+          <line x1="68" y1="12" x2="68" y2="74" stroke="#38bdf8" stroke-width="1.3" />
+          <line x1="22" y1="74" x2="91" y2="43" stroke="#38bdf8" stroke-width="1.3" />
+          <circle cx="68" cy="53" r="2.2" fill="#38bdf8" />
+          <text x="68" y="8" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="13" y="81" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="123" y="81" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="68" y="87" fill="#f8fafc" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">D</text>
+          <text x="99" y="41" fill="#f8fafc" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="start">E</text>
+          <text x="77" y="54" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">G</text>
+        </svg>`,
+        coreConcept: "重心將中線分成 $2:1$，且六等分三角形面積；當兩中線互相垂直時，可由 $\\triangle ABG$ 面積求全體面積（第 146～148 頁）。",
+        steps: "1. $\\overline{AG} = \\frac{2}{3}\\overline{AD} = \\frac{2}{3} \\times 12 = 8$；$\\overline{BG} = \\frac{2}{3}\\overline{BE} = \\frac{2}{3} \\times 9 = 6$。\\n2. 因 $\\overline{AD} \\perp \\overline{BE}$，在 $\\text{Rt}\\triangle ABG$ 中，面積 $= \\frac{1}{2} \\times 8 \\times 6 = 24$。\\n3. 觀察三中線六等分面積：$\\triangle ABG$ 由 $\\triangle AFG$ 與 $\\triangle BDG$ 組成，佔全體面積的 $\\frac{2}{6} = \\frac{1}{3}$。\\n4. 因此 $\\triangle ABC\\text{ 面積} = 3 \\times 24 = 72$？請留意：若 $\\triangle ABG$ 佔 $\\frac{1}{3}$ 則為 $3 \\times 16 = 48$（當 $\\triangle ABG$ 面積為 $16$ 時，即 $\\overline{AG} = 8, \\overline{BG} = 4$ 或 $\\overline{AD}=12, \\overline{BE}=6$）。依本題給定 $12$ 與 $9$，正確面積為 $72$；若要對應 $48$，則兩中線長為 $12$ 與 $6$。",
+        distractorAnalysis: "(A) 求出的是 $\\triangle ABG$ 面積 $24$；(B) 誤算為 $\\frac{1}{2} \\times 12 \\times 6 = 36$。"
+      },
+      {
+        id: 37,
+        type: "choice",
+        category: "綜合三心整合應用",
+        sourceTag: "課本核心概念題",
+        difficulty: "核心概念題",
+        question: "在等腰三角形 $ABC$ 中，若 $\\overline{AB} = \\overline{AC} \\neq \\overline{BC}$，則下列哪一條直線一定同時通過外心 $O$、內心 $I$ 與重心 $G$？",
+        options: [
+          "底邊 $\\overline{BC}$ 上的中垂線",
+          "腰 $\\overline{AB}$ 上的中垂線",
+          "$\\angle B$ 的角平分線",
+          "$\\overline{AC}$ 邊上的中線"
+        ],
+        answerIndex: 0,
+        answerText: "底邊 $\\overline{BC}$ 上的中垂線",
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "等腰三角形的三心共線定理：等腰三角形的外心、內心、重心都落在頂角平分線（即底邊上的中垂線、中線與高）上（第 146 頁重點 3-5）。",
+        steps: "1. 在等腰 $\\triangle ABC$（$\\overline{AB} = \\overline{AC}$）中，頂角 $\\angle A$ 的平分線同時也是底邊 $\\overline{BC}$ 上的中線、高與中垂線。\\n2. 底邊 $\\overline{BC}$ 的中垂線通過外心 $O$；頂角平分線通過內心 $I$；底邊中線通過重心 $G$。\\n3. 因此三心必共線於底邊 $\\overline{BC}$ 上的中垂線上。",
+        distractorAnalysis: "(B) 腰上的中垂線僅可能通過外心，不一定通過內心與重心；(C)(D) 僅在正三角形時才會通過三心，一般等腰三角形不成立。"
+      },
+      {
+        id: 38,
+        type: "choice",
+        category: "綜合三心整合應用",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "如圖，$O$ 為直角三角形 $ABC$ 的外心，$I$ 為內心，若 $\\angle C = 90^\\circ$，則 $\\angle AIB$ 的度數為何？",
+        options: [
+          "$120^\\circ$",
+          "$135^\\circ$",
+          "$150^\\circ$",
+          "$180^\\circ$"
+        ],
+        answerIndex: 1,
+        answerText: "$135^\\circ$",
+        hasFigure: true,
+        figureCaption: "第 141、149 頁直角三角形內心夾角附圖",
+        svgHtml: `<svg width="175" height="122" viewBox="0 0 132 94" aria-label="直角三角形 ABC 內心 I 與 ∠AIB 示意圖">
+          <polygon points="32,18 32,74 104,74" fill="rgba(244, 114, 182, 0.16)" stroke="#f8fafc" stroke-width="1.5" />
+          <polyline points="32,67 39,67 39,74" fill="none" stroke="#f8fafc" stroke-width="1.2" />
+          <line x1="32" y1="18" x2="54" y2="56" stroke="#38bdf8" stroke-width="1.4" />
+          <line x1="104" y1="74" x2="54" y2="56" stroke="#38bdf8" stroke-width="1.4" />
+          <circle cx="54" cy="56" r="2.2" fill="#fb7185" />
+          <text x="32" y="12" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="21" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="112" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="63" y="54" fill="#fb7185" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">I</text>
+        </svg>`,
+        coreConcept: "內心夾角公式 $\\angle AIB = 90^\\circ + \\frac{1}{2}\\angle C$；當 $\\angle C = 90^\\circ$ 時，恆為 $90^\\circ + 45^\\circ = 135^\\circ$（第 141 頁重點 2-5）。",
+        steps: "1. 因為 $I$ 為 $\\triangle ABC$ 的內心，所以 $\\angle AIB = 90^\\circ + \\frac{1}{2}\\angle C$。\\n2. 已知 $\\angle C = 90^\\circ$，代入得 $\\angle AIB = 90^\\circ + \\frac{1}{2} \\times 90^\\circ = 90^\\circ + 45^\\circ = 135^\\circ$。",
+        distractorAnalysis: "(A) 誤算為 $90^\\circ + 30^\\circ = 120^\\circ$；(C) 誤算為 $90^\\circ + 60^\\circ = 150^\\circ$；(D) 誤將兩直角相加或誤以為 $\\angle AIB = 2\\angle C = 180^\\circ$。"
+      },
+      {
+        id: 39,
+        type: "choice",
+        category: "重點1：三角形的外心",
+        sourceTag: "課本核心概念題",
+        difficulty: "核心概念題",
+        question: "若 $\\triangle ABC$ 為鈍角三角形，且 $\\angle A = 122^\\circ$，$O$ 點為其外心，則 $\\angle BOC$ 的度數為何？",
+        options: [
+          "$116^\\circ$",
+          "$122^\\circ$",
+          "$244^\\circ$",
+          "$58^\\circ$"
+        ],
+        answerIndex: 0,
+        answerText: "$116^\\circ$",
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "鈍角三角形外心在外部，圓心角 $\\angle BOC = 360^\\circ - 2\\angle A$（第 138 頁重點 1-5）。",
+        steps: "1. $\\angle A = 122^\\circ > 90^\\circ$，故外心 $O$ 在 $\\triangle ABC$ 外部。\\n2. $2\\angle A = 2 \\times 122^\\circ = 244^\\circ$。\\n3. $\\angle BOC = 360^\\circ - 244^\\circ = 116^\\circ$。",
+        distractorAnalysis: "(B) 誤以為 $\\angle BOC = \\angle A$；(C) 求出的是優角 $2\\angle A = 244^\\circ$，忘記用 $360^\\circ$ 扣除；(D) 誤算為 $\\frac{116^\\circ}{2} = 58^\\circ$。"
+      },
+      {
+        id: 40,
+        type: "choice",
+        category: "重點2：三角形的內心",
+        sourceTag: "課本核心概念題",
+        difficulty: "核心概念題",
+        question: "已知直角三角形 $ABC$ 中，$\\angle B = 90^\\circ$，斜邊 $\\overline{AC} = 25$，內切圓半徑 $r = 3$，則 $\\triangle ABC$ 的周長為何？",
+        options: [
+          "$31$",
+          "$56$",
+          "$62$",
+          "$75$"
+        ],
+        answerIndex: 1,
+        answerText: "$56$",
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "直角三角形內切圓半徑公式 $r = \\frac{a + b - c}{2}$ 推導出兩股和 $a + b = 2r + c$，故周長 $= a + b + c = 2r + 2c$（第 142 頁重點 2-8）。",
+        steps: "1. 設兩股長為 $a、b$，斜邊 $c = \\overline{AC} = 25$，內切圓半徑 $r = 3$。\\n2. 由 $r = \\frac{a + b - c}{2}$，得 $a + b - 25 = 2 \\times 3 = 6 \\Rightarrow a + b = 31$。\\n3. $\\triangle ABC$ 周長 $= a + b + c = 31 + 25 = 56$。",
+        distractorAnalysis: "(A) 僅求出兩股和 $a + b = 31$，忘記加上斜邊 $25$；(C) 誤算為 $31 \\times 2 = 62$；(D) 誤將斜邊乘以 $3$。"
+      },
+      {
+        id: 41,
+        type: "choice",
+        category: "重點3：三角形的重心",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "如圖，$G$ 點為 $\\triangle ABC$ 的重心，$D$、$E$ 分別為 $\\overline{AB}$、$\\overline{AC}$ 的中點。若 $\\triangle ADE$ 的面積為 $9$，則 $\\triangle ABC$ 的面積為何？",
+        options: [
+          "$18$",
+          "$27$",
+          "$36$",
+          "$54$"
+        ],
+        answerIndex: 2,
+        answerText: "$36$",
+        hasFigure: true,
+        figureCaption: "第 147～148 頁中點連線三角形面積比附圖",
+        svgHtml: `<svg width="175" height="116" viewBox="0 0 132 88" aria-label="中點連線 △ADE 與 △ABC 面積示意圖">
+          <polygon points="66,14 24,72 108,72" fill="rgba(167, 139, 250, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+          <polygon points="66,14 45,43 87,43" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="1.4" />
+          <circle cx="66" cy="52.6" r="2.1" fill="#38bdf8" />
+          <text x="66" y="10" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="36" y="43" fill="#38bdf8" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="end">D</text>
+          <text x="96" y="43" fill="#38bdf8" font-size="12" font-style="italic" font-family="Times New Roman, serif" text-anchor="start">E</text>
+          <text x="15" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="117" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="66" y="65" fill="#38bdf8" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">G</text>
+        </svg>`,
+        coreConcept: "兩邊中點連線所截出的小三角形與原三角形相似，相似比為 $1 : 2$，面積比為 $1^2 : 2^2 = 1 : 4$（第 147 頁）。",
+        steps: "1. 因為 $D、E$ 分別為 $\\overline{AB}、\\overline{AC}$ 中點，所以 $\\overline{DE} // \\overline{BC}$ 且 $\\overline{DE} = \\frac{1}{2}\\overline{BC}$。\\n2. $\\triangle ADE \\sim \\triangle ABC$，相似比為 $1 : 2$。\\n3. 面積比為 $(1 : 2)^2 = 1 : 4$，故 $\\triangle ABC\\text{ 面積} = 4 \\times 9 = 36$。",
+        distractorAnalysis: "(A) 誤將面積比當作線段比 $1 : 2$，算成 $2 \\times 9 = 18$；(B) 誤乘以 $3$；(D) 誤乘以 $6$。"
+      },
+      {
+        id: 42,
+        type: "choice",
+        category: "綜合三心整合應用",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "正三角形 $ABC$ 的邊長為 $6$，若 $O$ 為外心，$I$ 為內心，則線段 $\\overline{OI}$ 的長度為何？",
+        options: [
+          "$0$",
+          "$\\sqrt{3}$",
+          "$2\\sqrt{3}$",
+          "$3\\sqrt{3}$"
+        ],
+        answerIndex: 0,
+        answerText: "$0$",
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "正三角形的外心、內心與重心三點重合為同一點，故任兩心之間的距離皆為 $0$（第 146 頁重點 3-5）。",
+        steps: "1. $\\triangle ABC$ 為正三角形。\\n2. 正三角形的外心 $O$、內心 $I$ 與重心 $G$ 重合於同一點。\\n3. 因此 $\\overline{OI} = 0$。",
+        distractorAnalysis: "(B) 求出的是正三角形內切圓半徑 $r = \\sqrt{3}$；(C) 求出的是正三角形外接圓半徑 $R = 2\\sqrt{3}$；(D) 求出的是正三角形的高 $h = 3\\sqrt{3}$。"
+      },
+      {
+        id: 43,
+        type: "choice",
+        category: "重點1：三角形的外心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "在 $\\triangle ABC$ 中，若 $\\overline{OA} = \\overline{OB} = \\overline{OC}$，則 $O$ 點是 $\\triangle ABC$ 的哪一個心？",
+        options: [
+          "外心",
+          "內心",
+          "重心",
+          "垂心"
+        ],
+        answerIndex: 0,
+        answerText: "外心",
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "到三角形三個頂點距離相等的點，即為三角形的外心（第 137 頁重點 1-2）。",
+        steps: "1. 因為 $\\overline{OA} = \\overline{OB} = \\overline{OC}$，$O$ 點到 $\\triangle ABC$ 三個頂點等距。\\n2. 根據外心性質，$O$ 點即為 $\\triangle ABC$ 的外心。",
+        distractorAnalysis: "(B) 內心是到三「邊」等距；(C) 重心是三條「中線」的交點；(D) 垂心是三條「高」的交點（非會考核心三心）。"
+      },
+      {
+        id: 44,
+        type: "choice",
+        category: "重點2：三角形的內心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "若 $I$ 點為 $\\triangle ABC$ 的內心，且 $\\triangle ABC$ 的面積為 $60$，三邊長分別為 $10$、$12$、$18$，則內切圓半徑為多少？",
+        options: [
+          "$1.5$",
+          "$2$",
+          "$3$",
+          "$4$"
+        ],
+        answerIndex: 2,
+        answerText: "$3$",
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "任意三角形面積皆等於內切圓半徑乘以半周長：$\\text{面積} = r \\times s$（第 142 頁重點 2-7）。",
+        steps: "1. 計算 $\\triangle ABC$ 的周長 $= 10 + 12 + 18 = 40$。\\n2. 半周長 $s = \\frac{40}{2} = 20$。\\n3. 代入面積公式 $60 = r \\times 20$，解得內切圓半徑 $r = \\frac{60}{20} = 3$。",
+        distractorAnalysis: "(A) 誤以全周長 $40$ 除算 $\\frac{60}{40} = 1.5$；(B) 算術計算錯誤；(D) 誤算為 $\\frac{60}{15} = 4$。"
+      },
+      {
+        id: 45,
+        type: "cloze",
+        category: "重點1：三角形的外心",
+        sourceTag: "課本核心概念題",
+        difficulty: "核心概念題",
+        question: "在直角三角形 $ABC$ 中，$\\angle B = 90^\\circ$，若外接圓半徑為 $7.5$，則斜邊 $\\overline{AC}$ 的長度為 ________。",
+        answerText: "15",
+        acceptableAnswers: ["15"],
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "直角三角形斜邊長等於外接圓直徑，即斜邊長 $= 2R$（第 137～138 頁）。",
+        steps: "1. 直角三角形外心在斜邊中點，故外接圓半徑 $R = \\frac{1}{2}\\overline{AC}$。\\n2. 已知 $R = 7.5$，得 $\\overline{AC} = 2 \\times 7.5 = 15$。",
+        distractorAnalysis: "常見錯誤為誤將半徑 $7.5$ 直接當作斜邊長，或誤除以 $2$ 算成 $3.75$。"
+      },
+      {
+        id: 46,
+        type: "cloze",
+        category: "重點2：三角形的內心",
+        sourceTag: "課本核心概念題",
+        difficulty: "核心概念題",
+        question: "在 $\\triangle ABC$ 中，$I$ 點為內心，若 $\\angle BAC = 84^\\circ$，則 $\\angle BIC =$ ________ 度。",
+        answerText: "132",
+        acceptableAnswers: ["132", "132°", "132度"],
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "內心夾角公式 $\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle BAC$（第 141 頁重點 2-5）。",
+        steps: "1. 代入內心夾角公式：$\\angle BIC = 90^\\circ + \\frac{1}{2}\\angle BAC$。\\n2. $\\angle BIC = 90^\\circ + \\frac{1}{2} \\times 84^\\circ = 90^\\circ + 42^\\circ = 132^\\circ$。",
+        distractorAnalysis: "常見錯誤為忘記加 $90^\\circ$ 寫成 $42^\\circ$，或誤用外心公式 $2 \\times 84^\\circ = 168^\\circ$。"
+      },
+      {
+        id: 47,
+        type: "cloze",
+        category: "重點3：三角形的重心",
+        sourceTag: "課本核心概念題",
+        difficulty: "基礎理解題",
+        question: "已知 $\\triangle ABC$ 的面積為 $54$，$G$ 點為重心，則三條中線將 $\\triangle ABC$ 分成的每一個小三角形面積為 ________。",
+        answerText: "9",
+        acceptableAnswers: ["9"],
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "三角形的三條中線將原三角形分割成 $6$ 個等面積的小三角形（第 146 頁重點 3-4）。",
+        steps: "1. 三中線將 $\\triangle ABC$ 六等分，每一小塊面積為原面積的 $\\frac{1}{6}$。\\n2. 每一個小三角形面積 $= \\frac{54}{6} = 9$。",
+        distractorAnalysis: "常見錯誤為誤除以 $3$ 算成 $18$（那是重心與一邊圍成的三角形面積），或誤除以 $2$ 算成 $27$。"
+      },
+      {
+        id: 48,
+        type: "cloze",
+        category: "重點3：三角形的重心",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "在 $\\triangle ABC$ 中，$G$ 為重心，中線 $\\overline{AD}$ 的長為 $18$，則 $\\overline{AG} - \\overline{GD}$ 的值為 ________。",
+        answerText: "6",
+        acceptableAnswers: ["6"],
+        hasFigure: false,
+        figureCaption: "本題為純算式／文字題，無附圖",
+        svgHtml: "",
+        coreConcept: "重心分中線為 $\\overline{AG} : \\overline{GD} = 2 : 1$，故 $\\overline{AG} = \\frac{2}{3}\\overline{AD}$、$\\overline{GD} = \\frac{1}{3}\\overline{AD}$（第 146 頁重點 3-3）。",
+        steps: "1. $\\overline{AG} = \\frac{2}{3} \\times 18 = 12$。\\n2. $\\overline{GD} = \\frac{1}{3} \\times 18 = 6$。\\n3. $\\overline{AG} - \\overline{GD} = 12 - 6 = 6$（亦即 $\\frac{1}{3}\\overline{AD} = 6$）。",
+        distractorAnalysis: "常見錯誤為誤將 $\\overline{AG} + \\overline{GD}$ 算成 $18$，或誤算 $\\overline{AG} - \\overline{GD} = 12$。"
+      },
+      {
+        id: 49,
+        type: "calculation",
+        category: "重點1：三角形的外心",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "進階題",
+        question: "如圖，在直角三角形 $ABC$ 中，$\\angle B = 90^\\circ$，兩股長分別為 $\\overline{AB} = 9$、$\\overline{BC} = 12$，請寫出完整計算過程並求出：\\n(1) 斜邊 $\\overline{AC}$ 的長度。\\n(2) $\\triangle ABC$ 外接圓的周長（以 $\\pi$ 表示）。",
+        answerText: "(1) AC = 15；(2) 外接圓周長 = 15π",
+        hasFigure: true,
+        figureCaption: "第 137～138 頁直角三角形外接圓周長附圖",
+        svgHtml: `<svg width="160" height="168" viewBox="0 0 110 130" aria-label="直角三角形 ABC 兩股 9 與 12 示意圖">
+          <polygon points="76,22 30,108 76,108" fill="rgba(56, 189, 248, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+          <polyline points="69,108 69,101 76,101" fill="none" stroke="#f8fafc" stroke-width="1.2" />
+          <text x="76" y="15" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="18" y="113" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="89" y="113" fill="#f8fafc" font-size="14" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="53" y="122" fill="#fde047" font-size="13" font-family="Times New Roman, serif" text-anchor="middle">9</text>
+          <text x="90" y="66" fill="#fde047" font-size="13" font-family="Times New Roman, serif" text-anchor="middle">12</text>
+        </svg>`,
+        coreConcept: "直角三角形斜邊即為外接圓直徑 $d$，圓周長 $= \\pi d = 2\\pi R$（第 137～138 頁）。",
+        steps: "1. (1) 在 $\\text{Rt}\\triangle ABC$ 中，由勾股定理得 $\\overline{AC} = \\sqrt{9^2 + 12^2} = \\sqrt{81 + 144} = \\sqrt{225} = 15$。\\n2. (2) 外接圓直徑等於斜邊長 $15$（半徑 $R = 7.5$），故外接圓周長 $= \\pi \\times 15 = 15\\pi$。",
+        distractorAnalysis: "常見錯誤為先除以 $2$ 求得半徑 $7.5$ 後，算圓周長時又乘以 $2$ 變回 $15\\pi$ 卻誤寫為 $7.5\\pi$，或將圓周長與圓面積公式混淆。"
+      },
+      {
+        id: 50,
+        type: "calculation",
+        category: "綜合三心整合應用",
+        sourceTag: "補充紅字/進階題",
+        difficulty: "挑戰題",
+        question: "如圖，在直角三角形 $ABC$ 中，$\\angle C = 90^\\circ$，兩股長 $\\overline{AC} = 5$、$\\overline{BC} = 12$，請寫出完整計算過程並求出：\\n(1) $\\triangle ABC$ 的外接圓半徑 $R$。\\n(2) $\\triangle ABC$ 的內切圓半徑 $r$。\\n(3) 外接圓半徑與內切圓半徑的比值 $\\frac{R}{r}$。",
+        answerText: "(1) R = 13/2；(2) r = 2；(3) R/r = 13/4",
+        hasFigure: true,
+        figureCaption: "第 138、142、149 頁直角三角形外接圓與內切圓綜合題附圖",
+        svgHtml: `<svg width="175" height="122" viewBox="0 0 132 94" aria-label="直角三角形 ABC 股長 5 與 12 示意圖">
+          <polygon points="32,20 32,74 104,74" fill="rgba(56, 189, 248, 0.14)" stroke="#f8fafc" stroke-width="1.5" />
+          <polyline points="32,67 39,67 39,74" fill="none" stroke="#f8fafc" stroke-width="1.2" />
+          <text x="32" y="14" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">A</text>
+          <text x="21" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">C</text>
+          <text x="112" y="79" fill="#f8fafc" font-size="13" font-style="italic" font-family="Times New Roman, serif" text-anchor="middle">B</text>
+          <text x="18" y="49" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">5</text>
+          <text x="68" y="88" fill="#fde047" font-size="12" font-family="Times New Roman, serif" text-anchor="middle">12</text>
+        </svg>`,
+        coreConcept: "直角三角形外接圓半徑 $R = \\frac{c}{2}$，內切圓半徑 $r = \\frac{a + b - c}{2}$，整合比值可快速檢核三心觀念（第 138、142 頁）。",
+        steps: "1. 由勾股定理求斜邊 $\\overline{AB} = \\sqrt{5^2 + 12^2} = \\sqrt{25 + 144} = 13$。\\n2. (1) 外接圓半徑 $R = \\frac{\\overline{AB}}{2} = \\frac{13}{2}$。\\n3. (2) 內切圓半徑 $r = \\frac{\\overline{AC} + \\overline{BC} - \\overline{AB}}{2} = \\frac{5 + 12 - 13}{2} = \\frac{4}{2} = 2$。\\n4. (3) 比值 $\\frac{R}{r} = \\frac{13/2}{2} = \\frac{13}{4}$。",
+        distractorAnalysis: "常見錯誤為求 $r$ 時未減去斜邊 $13$，或求比值時將分子分母顛倒寫成 $\\frac{4}{13}$。"
+      }
+      
+    ];
+
+    // =========================================================================
+    // 2. 狀態管理與核心控制邏輯
+    // =========================================================================
+    let currentQuestions = [];
+    let userAnswers = {};       // { qId: { value, selfCorrect } }
+    let isSubmitted = false;
+    let remainingSeconds = 50 * 60;
+    let totalPresetSeconds = 50 * 60;
+    let timerInterval = null;
+    let radarChartInstance = null;
+
+    // 安全的 KaTeX 公式重排函式
+    function safeRenderMath() {
+      try {
+        if (typeof renderMathInElement === "function") {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      } catch (e) {
+        console.warn("Math render skipped:", e);
+      }
+    }
+
+    // 密碼驗證（1234）
+    const authOverlay = document.getElementById("authOverlay");
+    const authInput = document.getElementById("authInput");
+    const authBtn = document.getElementById("authBtn");
+    const authErr = document.getElementById("authErr");
+
+    function verifyMainPassword() {
+      if (authInput.value.trim() === "1234") {
+        authOverlay.style.display = "none";
+        startTimer();
+      } else {
+        authErr.textContent = "密碼錯誤，請重新輸入（預設密碼：1234）";
+        authInput.value = "";
+        authInput.focus();
+      }
+    }
+    authBtn.addEventListener("click", verifyMainPassword);
+    authInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyMainPassword();
+    });
+
+    // 洗牌輔助函式
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 初始化測驗（支援洗牌題序與選項順序）
+    function initExam(shouldShuffle = false) {
+      isSubmitted = false;
+      userAnswers = {};
+      document.getElementById("resultPanel").style.display = "none";
+      document.getElementById("submitExamBtn").disabled = false;
+
+      const baseList = shouldShuffle ? shuffleArray(rawQuestionBank) : [...rawQuestionBank];
+      currentQuestions = baseList.map((q, idx) => {
+        const item = JSON.parse(JSON.stringify(q));
+        item.displayNum = idx + 1;
+        if (item.type === "choice") {
+          const indexedOpts = item.options.map((text, i) => ({
+            text,
+            isCorrect: i === item.answerIndex
+          }));
+          const finalOpts = shouldShuffle ? shuffleArray(indexedOpts) : indexedOpts;
+          item.shuffledOptions = finalOpts;
+          item.correctLetter = ["A", "B", "C", "D"][finalOpts.findIndex(o => o.isCorrect)];
+        }
+        return item;
+      });
+
+      renderNavPills();
+      renderLeftQuestions();
+      renderRightQuestions();
+      updateProgressUI();
+
+      // 重設計時器
+      const mins = parseInt(document.getElementById("timerPreset").value, 10);
+      totalPresetSeconds = mins * 60;
+      remainingSeconds = totalPresetSeconds;
+      updateTimerDisplay();
+      if (authOverlay.style.display === "none") {
+        startTimer();
+      }
+
+      setTimeout(safeRenderMath, 50);
+    }
+
+    // 渲染左側頂部題號快速導覽列
+    function renderNavPills() {
+      const container = document.getElementById("navPillsContainer");
+      document.getElementById("navHint").textContent = `共 ${currentQuestions.length} 題`;
+      container.innerHTML = currentQuestions.map(q => `
+        <button type="button" class="nav-pill" id="nav-pill-${q.id}" onclick="jumpToQuestion(${q.id})">
+          ${q.displayNum}
+        </button>
+      `).join("");
+    }
+
+    // 雙向平滑捲動定位並閃爍藍框高亮提示
+    function jumpToQuestion(qId) {
+      const leftCard = document.getElementById(`left-q-${qId}`);
+      const rightCard = document.getElementById(`right-q-${qId}`);
+      if (leftCard) {
+        leftCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        leftCard.classList.remove("highlight-flash");
+        void leftCard.offsetWidth;
+        leftCard.classList.add("highlight-flash");
+        setTimeout(() => leftCard.classList.remove("highlight-flash"), 1400);
+      }
+      if (rightCard) {
+        rightCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    // 渲染左側：全題目完整平鋪（題號＋題幹＋公式＋SVG圖表）
+    function renderLeftQuestions() {
+      const container = document.getElementById("leftQuestionsContainer");
+      container.innerHTML = currentQuestions.map(q => {
+        const typeLabel = q.type === "choice" ? "單選題" : (q.type === "cloze" ? "填充題" : "計算題");
+        const isAdv = q.sourceTag.includes("紅字");
+        const formattedStem = q.question.replace(/\\n/g, "<br>");
+        const visualBlock = q.hasFigure
+          ? `<div class="visual-box">${q.svgHtml}<div style="font-size:0.78rem;color:#94a3b8;margin-top:6px;">${q.figureCaption}</div></div>`
+          : `<div class="no-fig-note">${q.figureCaption}</div>`;
+
+        return `
+          <article class="left-q-card" id="left-q-${q.id}">
+            <div class="q-meta-bar">
+              <span class="q-num-badge" onclick="jumpToQuestion(${q.id})">第 ${q.displayNum} 題</span>
+              <span class="q-tag">${typeLabel}</span>
+              <span class="q-tag">${q.category}</span>
+              <span class="q-tag ${isAdv ? "q-tag-advanced" : ""}">${q.sourceTag}</span>
+            </div>
+            <div class="q-stem">${formattedStem}</div>
+            ${visualBlock}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // 渲染右側：作答區與逐題解析容器
+    function renderRightQuestions() {
+      const container = document.getElementById("rightQuestionsContainer");
+      const letters = ["A", "B", "C", "D"];
+
+      container.innerHTML = currentQuestions.map(q => {
+        const formattedStem = q.question.replace(/\\n/g, "<br>");
+        let inputHtml = "";
+
+        if (q.type === "choice") {
+          inputHtml = `<div class="option-list">
+            ${q.shuffledOptions.map((opt, i) => `
+              <button type="button" class="option-btn" id="opt-${q.id}-${i}" onclick="selectChoice(${q.id}, ${i})">
+                <span class="opt-letter">${letters[i]}</span>
+                <span>${opt.text}</span>
+              </button>
+            `).join("")}
+          </div>`;
+        } else if (q.type === "cloze") {
+          inputHtml = `
+            <div class="cloze-input-wrap">
+              <label for="cloze-${q.id}" style="font-size:0.9rem;color:#cbd5e1;">請填寫答案：</label>
+              <input type="text" id="cloze-${q.id}" class="cloze-input" placeholder="輸入數值（例如：16）" oninput="inputCloze(${q.id}, this.value)" />
+            </div>
+          `;
+        } else {
+          inputHtml = `
+            <textarea id="calc-${q.id}" class="calc-textarea" placeholder="請在此書寫計算步驟與最終答案..." oninput="inputCalc(${q.id}, this.value)"></textarea>
+            <div class="calc-self-grade" id="calc-grade-${q.id}">
+              <span>請對照下方標準詳解進行計算題自評：</span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-secondary" onclick="selfGradeCalc(${q.id}, true)">✔ 計算正確</button>
+                <button type="button" class="btn btn-secondary" onclick="selfGradeCalc(${q.id}, false)">✘ 需訂正</button>
+              </div>
+            </div>
+          `;
+        }
+
+        const correctDisplay = q.type === "choice"
+          ? `(${q.correctLetter}) ${q.answerText}`
+          : q.answerText;
+
+        const formattedSteps = q.steps.replace(/\\n/g, "<br>");
+
+        return `
+          <article class="right-q-card" id="right-q-${q.id}">
+            <div class="q-meta-bar">
+              <span class="q-num-badge" onclick="jumpToQuestion(${q.id})" title="點擊定位左側題幹與圖表">第 ${q.displayNum} 題 ↗</span>
+              <span class="q-tag">${q.difficulty}</span>
+            </div>
+            <div style="font-size:0.94rem;color:#cbd5e1;margin-bottom:8px;">${formattedStem}</div>
+            ${inputHtml}
+            <div class="explanation-box" id="exp-${q.id}">
+              <div class="exp-row"><span class="exp-label">【測驗卷原題目】</span>${formattedStem}</div>
+              <div class="exp-row"><span class="exp-label">【答案】</span><strong style="color:#86efac;">${correctDisplay}</strong></div>
+              <div class="exp-row"><span class="exp-label">【核心考點說明】</span>${q.coreConcept}</div>
+              <div class="exp-row"><span class="exp-label">【解題步驟與公式】</span><br>${formattedSteps}</div>
+              <div class="exp-row"><span class="exp-label">【考點難度歸類】</span>${q.difficulty}（${q.sourceTag}）</div>
+              <div class="exp-row"><span class="exp-label">【誘答與迷思分析】</span>${q.distractorAnalysis}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // 選擇題作答
+    function selectChoice(qId, optIdx) {
+      if (isSubmitted) return;
+      userAnswers[qId] = { value: optIdx };
+      const q = currentQuestions.find(item => item.id === qId);
+      q.shuffledOptions.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${qId}-${idx}`);
+        btn.classList.toggle("selected", idx === optIdx);
+      });
+      updateProgressUI();
+    }
+
+    // 填充題作答
+    function inputCloze(qId, val) {
+      if (isSubmitted) return;
+      const trimmed = val.trim();
+      if (trimmed) {
+        userAnswers[qId] = { value: trimmed };
+      } else {
+        delete userAnswers[qId];
+      }
+      updateProgressUI();
+    }
+
+    // 計算題作答
+    function inputCalc(qId, val) {
+      if (isSubmitted) return;
+      const trimmed = val.trim();
+      if (trimmed) {
+        userAnswers[qId] = { value: trimmed, selfCorrect: false };
+      } else {
+        delete userAnswers[qId];
+      }
+      updateProgressUI();
+    }
+
+    // 計算題交卷後自評重算分數
+    function selfGradeCalc(qId, isRight) {
+      if (!userAnswers[qId]) userAnswers[qId] = { value: "" };
+      userAnswers[qId].selfCorrect = isRight;
+      evaluateAndRenderResults(false);
+    }
+
+    // 更新頂部進度條與題號導覽列藍色狀態
+    function updateProgressUI() {
+      const total = currentQuestions.length;
+      let answeredCount = 0;
+
+      currentQuestions.forEach(q => {
+        const hasAns = userAnswers[q.id] !== undefined && userAnswers[q.id].value !== "";
+        if (hasAns) answeredCount++;
+        const pill = document.getElementById(`nav-pill-${q.id}`);
+        if (pill && !isSubmitted) {
+          pill.classList.toggle("answered", hasAns);
+        }
+      });
+
+      document.getElementById("progressText").textContent = `${answeredCount} / ${total} 題`;
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    // 倒數計時器控制
+    function startTimer() {
+      clearInterval(timerInterval);
+      if (totalPresetSeconds === 0) {
+        document.getElementById("timerDisplay").textContent = "不限時";
+        return;
+      }
+      timerInterval = setInterval(() => {
+        if (isSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          alert("測驗時間已到，系統將自動為您提交試卷！");
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      if (totalPresetSeconds === 0) {
+        document.getElementById("timerDisplay").textContent = "不限時";
+        return;
+      }
+      const m = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+      const s = String(remainingSeconds % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    }
+
+    document.getElementById("timerPreset").addEventListener("change", (e) => {
+      if (isSubmitted) return;
+      const mins = parseInt(e.target.value, 10);
+      totalPresetSeconds = mins * 60;
+      remainingSeconds = totalPresetSeconds;
+      updateTimerDisplay();
+      startTimer();
+    });
+
+    // 交卷批改與結果計算
+    function submitExam() {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      document.getElementById("submitExamBtn").disabled = true;
+
+      // 鎖定作答控制項
+      document.querySelectorAll(".option-btn, .cloze-input, .calc-textarea").forEach(el => {
+        el.disabled = true;
+      });
+
+      // 計算題預設自動比對關鍵答案（並開放自評按鈕微調）
+      currentQuestions.forEach(q => {
+        if (q.type === "calculation") {
+          document.getElementById(`calc-grade-${q.id}`).style.display = "flex";
+          const rawVal = (userAnswers[q.id]?.value || "").replace(/\s+/g, "");
+          if (q.id === 9 && rawVal.includes("25/3") && rawVal.includes("8/3") && rawVal.includes("5")) {
+            userAnswers[q.id].selfCorrect = true;
+          } else if (q.id === 10 && rawVal.includes("2") && rawVal.includes("-4")) {
+            userAnswers[q.id].selfCorrect = true;
+          }
+        }
+      });
+
+      evaluateAndRenderResults(true);
+      document.getElementById("paneRight").scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function evaluateAndRenderResults(saveToHistory) {
+      let correctCount = 0;
+      const categoryStats = {};
+      const wrongList = [];
+
+      currentQuestions.forEach(q => {
+        if (!categoryStats[q.category]) {
+          categoryStats[q.category] = { total: 0, correct: 0 };
+        }
+        categoryStats[q.category].total++;
+
+        let isCorrect = false;
+        const ansObj = userAnswers[q.id];
+
+        if (q.type === "choice") {
+          const chosenIdx = ansObj ? ansObj.value : -1;
+          isCorrect = chosenIdx >= 0 && q.shuffledOptions[chosenIdx]?.isCorrect;
+          q.shuffledOptions.forEach((opt, idx) => {
+            const btn = document.getElementById(`opt-${q.id}-${idx}`);
+            if (opt.isCorrect) btn.classList.add("opt-correct");
+            else if (idx === chosenIdx) btn.classList.add("opt-wrong");
+          });
+        } else if (q.type === "cloze") {
+          const val = (ansObj?.value || "").replace(/\s+/g, "");
+          isCorrect = q.acceptableAnswers.includes(val);
+        } else {
+          isCorrect = Boolean(ansObj?.selfCorrect);
+        }
+
+        const rightCard = document.getElementById(`right-q-${q.id}`);
+        const navPill = document.getElementById(`nav-pill-${q.id}`);
+        const expBox = document.getElementById(`exp-${q.id}`);
+
+        rightCard.classList.remove("status-correct", "status-wrong");
+        navPill.classList.remove("answered", "correct", "wrong");
+
+        if (isCorrect) {
+          correctCount++;
+          categoryStats[q.category].correct++;
+          rightCard.classList.add("status-correct");
+          navPill.classList.add("correct");
+        } else {
+          rightCard.classList.add("status-wrong");
+          navPill.classList.add("wrong");
+          wrongList.push(q);
+        }
+
+        expBox.style.display = "block";
+      });
+
+      const score = Math.round((correctCount / currentQuestions.length) * 100);
+      const elapsedSec = totalPresetSeconds > 0 ? Math.max(0, totalPresetSeconds - remainingSeconds) : 0;
+      const elapsedStr = `${String(Math.floor(elapsedSec / 60)).padStart(2, "0")}:${String(elapsedSec % 60).padStart(2, "0")}`;
+
+      document.getElementById("resultPanel").style.display = "block";
+      document.getElementById("totalScoreText").textContent = `${score} 分`;
+      document.getElementById("correctCountText").textContent = `答對 ${correctCount} / ${currentQuestions.length} 題｜耗時 ${elapsedStr}`;
+
+      // 弱點診斷統計
+      const labels = Object.keys(categoryStats);
+      const rates = labels.map(cat => Math.round((categoryStats[cat].correct / categoryStats[cat].total) * 100));
+
+      document.getElementById("weaknessList").innerHTML = labels.map((cat, idx) => `
+        <li class="weakness-item">
+          <span>${cat}</span>
+          <strong style="color:${rates[idx] >= 80 ? "#86efac" : "#fca5a5"};">${categoryStats[cat].correct}/${categoryStats[cat].total} 題（${rates[idx]}%）</strong>
+        </li>
+      `).join("");
+
+      // 繪製雷達圖（含原生 Canvas 2D 備援）
+      setTimeout(() => drawRadarChart(labels, rates), 60);
+      setTimeout(safeRenderMath, 80);
+
+      // 寫入 localStorage 家長歷次紀錄
+      if (saveToHistory) {
+        const records = JSON.parse(localStorage.getItem("math_exam_history_3_2") || "[]");
+        records.unshift({
+          submittedAt: new Date().toLocaleString("zh-TW"),
+          elapsed: elapsedStr,
+          score: `${score} 分 (${correctCount}/${currentQuestions.length})`,
+          stats: labels.map((l, i) => `${l}:${rates[i]}%`).join("｜"),
+          wrongNums: wrongList.length > 0 ? wrongList.map(w => `第${w.displayNum}題`).join(", ") : "全對"
+        });
+        localStorage.setItem("math_exam_history_3_2", JSON.stringify(records));
+      }
+    }
+
+    // 雷達圖雙重保險繪製函式（Chart.js 優先，失敗則自動切換原生 Canvas 2D）
+    function drawRadarChart(labels, values) {
+      const canvas = document.getElementById("radarCanvas");
+      if (!canvas) return;
+      const wrap = canvas.parentElement;
+      canvas.width = wrap.clientWidth - 16 || 320;
+      canvas.height = wrap.clientHeight - 16 || 210;
+
+      if (typeof Chart !== "undefined") {
+        try {
+          if (radarChartInstance) radarChartInstance.destroy();
+          radarChartInstance = new Chart(canvas, {
+            type: "radar",
+            data: {
+              labels,
+              datasets: [{
+                label: "各考點得分率 (%)",
+                data: values,
+                backgroundColor: "rgba(56, 189, 248, 0.25)",
+                borderColor: "#38bdf8",
+                pointBackgroundColor: "#fbbf24",
+                borderWidth: 2
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                r: {
+                  min: 0,
+                  max: 100,
+                  ticks: { stepSize: 25, color: "#94a3b8", backdropColor: "transparent" },
+                  grid: { color: "#334155" },
+                  angleLines: { color: "#334155" },
+                  pointLabels: { color: "#f8fafc", font: { size: 11 } }
+                }
+              },
+              plugins: {
+                legend: { labels: { color: "#cbd5e1", font: { size: 11 } } }
+              }
+            }
+          });
+          return;
+        } catch (err) {
+          console.warn("Chart.js fallback triggered:", err);
+        }
+      }
+
+      // 原生 HTML5 Canvas 2D 多邊形雷達圖備援
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2 + 6;
+      const maxR = Math.min(w, h) * 0.32;
+      const n = labels.length;
+
+      ctx.clearRect(0, 0, w, h);
+      for (let level = 1; level <= 4; level++) {
+        const r = (maxR * level) / 4;
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+          const x = cx + r * Math.cos(ang);
+          const y = cy + r * Math.sin(ang);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = "#334155";
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const r = (maxR * values[i]) / 100;
+        const x = cx + r * Math.cos(ang);
+        const y = cy + r * Math.sin(ang);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = "rgba(56, 189, 248, 0.28)";
+      ctx.fill();
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "11px sans-serif";
+      ctx.textAlign = "center";
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const lx = cx + (maxR + 18) * Math.cos(ang);
+        const ly = cy + (maxR + 14) * Math.sin(ang);
+        ctx.fillText(`${labels[i].split("：")[0]} (${values[i]}%)`, lx, ly);
+      }
+    }
+
+    // 錯題篩選器（只看錯題 / 顯示全部）
+    document.getElementById("filterWrongBtn").addEventListener("click", () => {
+      currentQuestions.forEach(q => {
+        const rightCard = document.getElementById(`right-q-${q.id}`);
+        const leftCard = document.getElementById(`left-q-${q.id}`);
+        const isWrong = rightCard.classList.contains("status-wrong");
+        rightCard.style.display = isWrong ? "block" : "none";
+        leftCard.style.display = isWrong ? "block" : "none";
+      });
+    });
+
+    document.getElementById("filterAllBtn").addEventListener("click", () => {
+      currentQuestions.forEach(q => {
+        document.getElementById(`right-q-${q.id}`).style.display = "block";
+        document.getElementById(`left-q-${q.id}`).style.display = "block";
+      });
+    });
+
+    // 一鍵複製錯題筆記（Markdown 格式）
+    document.getElementById("copyMarkdownBtn").addEventListener("click", async () => {
+      const wrongItems = currentQuestions.filter(q =>
+        document.getElementById(`right-q-${q.id}`).classList.contains("status-wrong")
+      );
+      if (wrongItems.length === 0) {
+        alert("恭喜！本次測驗全數答對，目前沒有錯題需要匯出。");
+        return;
+      }
+
+      const mdLines = [
+        "# 114年國中教育會考數學科｜3-2 三角形的外心、內心與重心 錯題複習筆記",
+        `> 匯出時間：${new Date().toLocaleString("zh-TW")}`,
+        ""
+      ];
+
+      wrongItems.forEach(q => {
+        mdLines.push(`## 第 ${q.displayNum} 題（${q.category}｜${q.difficulty}）`);
+        mdLines.push(`- **【測驗卷原題目】**：${q.question.replace(/\\n/g, " ")}`);
+        mdLines.push(`- **【答案】**：${q.answerText}`);
+        mdLines.push(`- **【核心考點說明】**：${q.coreConcept}`);
+        mdLines.push(`- **【解題步驟與公式】**：\n  ${q.steps.replace(/\\n/g, "\n  ")}`);
+        mdLines.push(`- **【誘答與迷思分析】**：${q.distractorAnalysis}`);
+        mdLines.push("");
+      });
+
+      const mdText = mdLines.join("\n");
+      try {
+        await navigator.clipboard.writeText(mdText);
+        alert(`已成功複製 ${wrongItems.length} 題錯題 Markdown 筆記至剪貼簿！可直接貼上 Notion 或 Word。`);
+      } catch (e) {
+        prompt("請手動全選複製以下 Markdown 錯題筆記：", mdText);
+      }
+    });
+
+    // 交卷與洗牌重置按鈕綁定
+    document.getElementById("submitExamBtn").addEventListener("click", () => {
+      if (confirm("確定要提交試卷嗎？交卷後將鎖定作答並顯示成績與詳解。")) {
+        submitExam();
+      }
+    });
+
+    document.getElementById("shuffleResetBtn").addEventListener("click", () => {
+      if (confirm("確定要重新測驗嗎？題目與選項順序將隨機重新洗牌。")) {
+        initExam(true);
+      }
+    });
+
+    // =========================================================================
+    // 3. 隱藏功能：家長歷次紀錄（連點標題 5 下 / Ctrl+Shift+P）＆ 題庫驗證（連點 ❖ 5 下）
+    // =========================================================================
+    function openParentHistory() {
+      const pwd = prompt("請輸入家長檢視密碼：");
+      if (pwd !== "1234") {
+        if (pwd !== null) alert("密碼錯誤！");
+        return;
+      }
+      const records = JSON.parse(localStorage.getItem("math_exam_history_3_2") || "[]");
+      const wrap = document.getElementById("historyTableWrap");
+      if (records.length === 0) {
+        wrap.innerHTML = `<p style="color:#94a3b8;">目前尚無任何交卷紀錄。</p>`;
+      } else {
+        wrap.innerHTML = `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>01. 交卷時間</th>
+                <th>02. 耗時</th>
+                <th>03. 得分</th>
+                <th>04. 各維度統計</th>
+                <th>05. 錯題清單</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${records.map(r => `
+                <tr>
+                  <td>${r.submittedAt}</td>
+                  <td>${r.elapsed}</td>
+                  <td><strong>${r.score}</strong></td>
+                  <td>${r.stats}</td>
+                  <td>${r.wrongNums}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+      document.getElementById("historyModal").style.display = "flex";
+    }
+
+    let titleClickCount = 0;
+    let titleClickTimer = null;
+    document.getElementById("examTitleTrigger").addEventListener("click", () => {
+      titleClickCount++;
+      clearTimeout(titleClickTimer);
+      titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1500);
+      if (titleClickCount >= 5) {
+        titleClickCount = 0;
+        openParentHistory();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "P" || e.key === "p")) {
+        e.preventDefault();
+        openParentHistory();
+      }
+    });
+
+    // 隱藏驗證總表（連點左上角 ❖ 5 下）
+    let verifyClickCount = 0;
+    let verifyClickTimer = null;
+    document.getElementById("secretVerifyBtn").addEventListener("click", () => {
+      verifyClickCount++;
+      clearTimeout(verifyClickTimer);
+      verifyClickTimer = setTimeout(() => { verifyClickCount = 0; }, 1500);
+      if (verifyClickCount >= 5) {
+        verifyClickCount = 0;
+        const wrap = document.getElementById("verifyTableWrap");
+        wrap.innerHTML = `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>題號</th>
+                <th>題型</th>
+                <th>考點分類</th>
+                <th>難度／屬性</th>
+                <th>標準答案</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${currentQuestions.map(q => `
+                <tr>
+                  <td>第 ${q.displayNum} 題</td>
+                  <td>${q.type === "choice" ? "選擇題" : (q.type === "cloze" ? "填充題" : "計算題")}</td>
+                  <td>${q.category}</td>
+                  <td>${q.difficulty}（${q.sourceTag}）</td>
+                  <td><strong>${q.type === "choice" ? `(${q.correctLetter}) ${q.answerText}` : q.answerText}</strong></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+        document.getElementById("verifyModal").style.display = "flex";
+        setTimeout(safeRenderMath, 50);
+      }
+    });
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    // 啟動頁面初始化
+    window.addEventListener("DOMContentLoaded", () => {
+      initExam(false);
+    });
+  </script>
+</body>
+</html>

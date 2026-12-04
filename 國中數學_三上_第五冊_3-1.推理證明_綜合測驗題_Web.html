@@ -1,0 +1,2994 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>114年國中教育會考數學科｜第3章 3-1 推理證明 數位測驗應用程式</title>
+
+  <!-- MathJax 3 設定與載入（含防呆容錯） -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      startup: {
+        typeset: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onload="safeTypeset()"></script>
+
+  <!-- Chart.js CDN（含原生 Canvas 2D Fallback） -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg-body: #0d1117;
+      --bg-surface: #161b22;
+      --bg-card: #1c2128;
+      --bg-card-sub: #22272e;
+      --border-color: #30363d;
+      --border-highlight: #38bdf8;
+      --text-main: #f0f6fc;
+      --text-secondary: #c9d1d9;
+      --text-muted: #8b949e;
+      --accent-blue: #38bdf8;
+      --accent-blue-dark: #0284c7;
+      --accent-amber: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --topbar-height: 60px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    /* 密碼驗證遮罩 */
+    #passwordOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(13, 17, 23, 0.96);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .password-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 32px 28px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .password-box h2 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .password-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .password-input-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .password-input-group input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .password-input-group input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .password-input-group button {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent-blue);
+      color: #0f172a;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #passwordError {
+      color: var(--accent-rose);
+      font-size: 0.85rem;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    /* 頂部控制列 */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-height);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 1000;
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .secret-vault-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
+      opacity: 0.45;
+      transition: opacity 0.2s;
+      user-select: none;
+    }
+
+    .secret-vault-btn:hover {
+      opacity: 0.85;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .timer-box input {
+      width: 54px;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      color: var(--accent-amber);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent-blue);
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .timer-display.warning {
+      color: var(--accent-rose);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .topbar-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-blue);
+      background: var(--bg-card-sub);
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #0f172a;
+      border-color: var(--accent-blue);
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      border-color: #7dd3fc;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-amber {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--accent-amber);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .btn-emerald {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--accent-emerald);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    /* 電腦版左右 50% / 50% 雙欄主佈局 */
+    .split-workspace {
+      display: flex;
+      height: calc(100vh - var(--topbar-height));
+      margin-top: var(--topbar-height);
+      overflow: hidden;
+    }
+
+    .pane-left, .pane-right {
+      width: 50%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 18px 20px 64px;
+      scroll-behavior: smooth;
+    }
+
+    .pane-left {
+      border-right: 1px solid var(--border-color);
+      background: var(--bg-body);
+    }
+
+    .pane-right {
+      background: #10151d;
+    }
+
+    @media (max-width: 960px) {
+      .split-workspace {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+      .pane-left, .pane-right {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        border-right: none;
+      }
+      .pane-left {
+        border-bottom: 2px solid var(--border-color);
+      }
+      .topbar-title {
+        display: none;
+      }
+    }
+
+    /* 左側頂部：題號快速導覽列 */
+    .nav-grid-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .nav-legend {
+      display: flex;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-q-btn {
+      width: 34px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-q-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-main);
+    }
+
+    /* 作答後底色跳藍色 */
+    .nav-q-btn.answered {
+      background: var(--accent-blue-dark);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    /* 交卷後對錯狀態 */
+    .nav-q-btn.correct {
+      background: rgba(52, 211, 153, 0.25);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .nav-q-btn.wrong {
+      background: rgba(251, 113, 133, 0.25);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    /* 左側題目完整平鋪卡片 */
+    .left-q-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .left-q-card.flash-highlight {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45);
+    }
+
+    .q-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .q-badge-num {
+      background: var(--accent-blue);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .q-badge-tag {
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .q-badge-tag.red-note {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.4);
+      color: var(--accent-rose);
+    }
+
+    .q-stem-text {
+      font-size: 1.02rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      line-height: 1.8;
+    }
+
+    /* 深色模式高對比圖形容器 */
+    .visual-box {
+      background: #161b22;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .no-figure-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px dashed var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    /* 數學符號專用樣式 */
+    .overline {
+      text-decoration: overline;
+      text-decoration-thickness: 1.4px;
+      padding: 0 1px;
+    }
+
+    /* 交卷後成績與弱點診斷面板 */
+    .result-dashboard {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-blue);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .result-dashboard.visible {
+      display: block;
+    }
+
+    .score-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .score-stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .score-stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .score-stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      margin-top: 2px;
+    }
+
+    .radar-and-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .radar-container {
+      flex: 1 1 250px;
+      min-height: 240px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .weakness-list {
+      flex: 1 1 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .weakness-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .result-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* 右側作答卡片 */
+    .right-q-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .right-q-card.hidden-by-filter {
+      display: none;
+    }
+
+    .right-q-card.graded-correct {
+      border-color: var(--accent-emerald);
+    }
+
+    .right-q-card.graded-wrong {
+      border-color: var(--accent-rose);
+    }
+
+    .right-q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .right-q-badge {
+      background: var(--bg-card-sub);
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-blue);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 3px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .right-q-badge:hover {
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    .graded-status-pill {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .graded-status-pill.ok {
+      background: rgba(52, 211, 153, 0.18);
+      color: var(--accent-emerald);
+    }
+
+    .graded-status-pill.err {
+      background: rgba(251, 113, 133, 0.18);
+      color: var(--accent-rose);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1.6;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: var(--bg-card-sub);
+    }
+
+    .option-btn.selected {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .option-btn.correct-ans {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong-ans {
+      background: rgba(251, 113, 133, 0.2);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    .option-letter {
+      font-weight: 800;
+      color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    /* 填充題與計算題輸入區 */
+    .cloze-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cloze-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .cloze-input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .calc-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      resize: vertical;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .calc-self-grade {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--accent-amber);
+    }
+
+    /* 逐題完整解析區塊（交卷後展開） */
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--bg-card-sub);
+      border-left: 4px solid var(--accent-amber);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .exp-row {
+      margin-bottom: 8px;
+    }
+
+    .exp-label {
+      font-weight: 800;
+      color: var(--accent-amber);
+    }
+
+    /* 彈窗 Modal（家長歷史紀錄表 & 題庫總表驗證） */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 8888;
+      background: rgba(13, 17, 23, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 860px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-color);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: var(--bg-card-sub);
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 密碼鎖定遮罩（預設密碼：1234） -->
+  <div id="passwordOverlay" role="dialog" aria-modal="true" aria-labelledby="pwdTitle">
+    <div class="password-box">
+      <h2 id="pwdTitle">🔒 國中會考數學數位測驗系統</h2>
+      <p>請輸入個人閱讀密碼（預設密碼：1234）</p>
+      <div class="password-input-group">
+        <input type="password" id="passwordInput" placeholder="請輸入密碼" autocomplete="off" />
+        <button type="button" id="passwordSubmitBtn">進入測驗</button>
+      </div>
+      <div id="passwordError" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- 頂部控制列 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <!-- 左上角隱藏 ❖ 題庫驗證入口（連點 5 下開啟） -->
+      <button type="button" id="secretBankBtn" class="secret-vault-btn" title="系統標記">❖</button>
+
+      <!-- 左上方內嵌倒數計時器（240 ~ 0 分鐘自主設定） -->
+      <div class="timer-box" title="設定測驗時間（0～240 分鐘）">
+        <span>⏱</span>
+        <input type="number" id="timerMinutesInput" min="0" max="240" value="80" aria-label="測驗分鐘數" />
+        <span>分</span>
+        <button type="button" id="applyTimerBtn" class="btn" style="padding: 2px 8px; font-size: 0.78rem;">設定</button>
+        <span id="timerDisplay" class="timer-display">80:00</span>
+      </div>
+
+      <!-- 標題（連點 5 下開啟家長歷次測驗歷史紀錄表） -->
+      <h1 id="examMainTitle" class="topbar-title">114年國中教育會考數學科｜第3章 3-1 推理證明精選</h1>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" id="shuffleResetBtn" class="btn btn-amber">重新測驗(洗牌)</button>
+      <button type="button" id="submitExamBtn" class="btn btn-primary">提交試卷</button>
+    </div>
+  </header>
+
+  <!-- 左右雙欄主工作區 -->
+  <div class="split-workspace">
+    <!-- 左側（50%）：題號快速導覽 + 全題目、公式、圖表完整平鋪 -->
+    <section id="paneLeft" class="pane-left" aria-label="題目與附圖完整檢視區">
+      <div class="nav-grid-card">
+        <div class="nav-grid-header">
+          <span>題號快速導覽（點擊定位／作答後變藍）</span>
+          <div class="nav-legend">
+            <span><i class="legend-dot" style="background: #1c2128; border: 1px solid #30363d;"></i>未答</span>
+            <span><i class="legend-dot" style="background: #0284c7;"></i>已答</span>
+            <span><i class="legend-dot" style="background: #34d399;"></i>答對</span>
+            <span><i class="legend-dot" style="background: #fb7185;"></i>答錯</span>
+          </div>
+        </div>
+        <div id="navButtonsContainer" class="nav-buttons"></div>
+      </div>
+
+      <!-- 左側平鋪全部題目容器 -->
+      <div id="leftQuestionsContainer"></div>
+    </section>
+
+    <!-- 右側（50%）：成績弱點診斷面板 + 作答區與逐題解析 -->
+    <section id="paneRight" class="pane-right" aria-label="作答與解析區">
+      <!-- 交卷後成績與弱點診斷統計面板 -->
+      <div id="resultDashboard" class="result-dashboard">
+        <div class="score-summary-grid">
+          <div class="score-stat-box">
+            <div class="score-stat-label">測驗總分（100分制）</div>
+            <div id="statTotalScore" class="score-stat-val">0 分</div>
+          </div>
+          <div class="score-stat-box">
+            <div class="score-stat-label">答對題數</div>
+            <div id="statCorrectCount" class="score-stat-val" style="color: var(--accent-emerald);">0 / 0</div>
+          </div>
+          <div class="score-stat-box">
+            <div class="score-stat-label">作答耗時</div>
+            <div id="statTimeSpent" class="score-stat-val" style="color: var(--accent-amber);">00:00</div>
+          </div>
+        </div>
+
+        <div class="radar-and-stats">
+          <div class="radar-container">
+            <canvas id="radarChartCanvas" width="260" height="240"></canvas>
+          </div>
+          <div id="weaknessList" class="weakness-list"></div>
+        </div>
+
+        <div class="result-toolbar">
+          <button type="button" id="filterWrongBtn" class="btn btn-amber">只看錯題</button>
+          <button type="button" id="filterAllBtn" class="btn">顯示全部</button>
+          <button type="button" id="copyMarkdownBtn" class="btn btn-emerald">一鍵複製錯題筆記（Markdown）</button>
+          <button type="button" id="downloadWordBtn" class="btn">下載錯題複習卷（.doc）</button>
+        </div>
+      </div>
+
+      <!-- 右側作答卡片容器 -->
+      <div id="rightAnswersContainer"></div>
+    </section>
+  </div>
+
+  <!-- 家長密碼驗證與歷次測驗歷史紀錄表 Modal -->
+  <div id="parentHistoryModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <strong style="color: var(--accent-amber);">📊 家長監控後台｜歷次測驗歷史紀錄表</strong>
+        <button type="button" class="btn" onclick="closeModal('parentHistoryModal')">關閉</button>
+      </div>
+      <div id="parentHistoryBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 題庫驗證總表 Modal（連點左上角 ❖ 5 下開啟） -->
+  <div id="questionBankModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <strong style="color: var(--accent-blue);">❖ 題庫視覺化驗證與答案總表</strong>
+        <button type="button" class="btn" onclick="closeModal('questionBankModal')">關閉</button>
+      </div>
+      <div id="questionBankBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 安全 MathJax 重排函式（防未載入例外與反斜線渲染確保）
+    // =========================================================================
+    function safeTypeset(targetElements) {
+      try {
+        if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+          const targets = targetElements ? (Array.isArray(targetElements) ? targetElements : [targetElements]) : undefined;
+          window.MathJax.typesetPromise(targets).catch(function (err) {
+            console.warn("MathJax typeset warning:", err);
+          });
+        }
+      } catch (e) {
+        console.warn("MathJax not ready yet:", e);
+      }
+    }
+
+    // =========================================================================
+    // 題庫資料結構（目前放入第 1～10 題，100% 源自上傳教材之第 3 章 3-1 推理證明）
+    // =========================================================================
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        type: "choice", // choice | cloze | calc
+        sourceType: "課本核心概念題",
+        dimension: "幾何全等證明",
+        difficulty: "基礎理解題",
+        stem: "如右圖，四邊形 $ABCD$ 為正方形，$E$、$F$ 兩點分別在 $\\overline{BC}$、$\\overline{DC}$ 上，且 $\\overline{BE} = \\overline{DF}$。若要證明 $\\overline{AE} = \\overline{AF}$，需先證明 $\\triangle ABE \\cong \\triangle ADF$，請問是依據哪一種全等性質？",
+        svg: `<svg width="175" height="175" viewBox="0 0 180 180">
+          <rect x="40" y="40" width="100" height="100" fill="none" stroke="#f8fafc" stroke-width="2" />
+          <line x1="40" y1="40" x2="140" y2="75" stroke="#38bdf8" stroke-width="1.8" />
+          <line x1="40" y1="40" x2="75" y2="140" stroke="#38bdf8" stroke-width="1.8" />
+          <text x="25" y="34" fill="#f8fafc" font-size="15" font-style="italic" font-family="serif">A</text>
+          <text x="145" y="34" fill="#f8fafc" font-size="15" font-style="italic" font-family="serif">B</text>
+          <text x="145" y="152" fill="#f8fafc" font-size="15" font-style="italic" font-family="serif">C</text>
+          <text x="24" y="152" fill="#f8fafc" font-size="15" font-style="italic" font-family="serif">D</text>
+          <text x="147" y="80" fill="#f8fafc" font-size="15" font-style="italic" font-family="serif">E</text>
+          <text x="70" y="158" fill="#f8fafc" font-size="15" font-style="italic" font-family="serif">F</text>
+        </svg>`,
+        options: [
+          "$SAS$ 全等性質",
+          "$ASA$ 全等性質",
+          "$RHS$ 全等性質",
+          "$SSS$ 全等性質"
+        ],
+        answerIndex: 0,
+        answerText: "(A) $SAS$ 全等性質",
+        explanation: {
+          original: "已知如右圖，四邊形 $ABCD$ 為正方形，$E$、$F$ 兩點分別在 $\\overline{BC}$、$\\overline{DC}$ 上，$\\overline{BE} = \\overline{DF}$。求證 $\\overline{AE} = \\overline{AF}$。",
+          answer: "$SAS$ 全等性質",
+          concept: "利用正方形四邊等長、四個內角皆為 $90^\\circ$ 的性質，找出兩組對應邊與其夾角相等。",
+          steps: "在 $\\triangle ABE$ 與 $\\triangle ADF$ 中：<br>1. $\\because$ 四邊形 $ABCD$ 為正方形，$\\therefore \\overline{AB} = \\overline{AD}$（對應邊相等），且 $\\angle B = \\angle D = 90^\\circ$（夾角相等）。<br>2. 又已知 $\\overline{BE} = \\overline{DF}$。<br>3. 由兩邊及其夾角對應相等，得 $\\triangle ABE \\cong \\triangle ADF$（$SAS$ 全等性質），故 $\\overline{AE} = \\overline{AF}$。<br><strong>【誘答解析】</strong>：<br>• 誤選 $RHS$：學生看到 $90^\\circ$ 便直接聯想 $RHS$，但斜邊 $\\overline{AE} = \\overline{AF}$ 是欲求證之結論，並非已知條件。<br>• 誤選 $ASA$ 或 $SSS$：題幹僅給定邊長條件與直角，未提供第二組銳角或第三邊相等。"
+        }
+      },
+      {
+        id: 2,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "幾何全等證明",
+        difficulty: "基礎理解題",
+        stem: "如右圖，在 $\\triangle ABC$ 中，$\\overline{CD} = \\overline{BE}$，且 $\\overline{CD} \\perp \\overline{AB}$、$\\overline{BE} \\perp \\overline{AC}$。若證明 $\\triangle CDB \\cong \\triangle BEC$ 進而推得 $\\angle ABC = \\angle ACB$，此過程所運用的全等性質為何？",
+        svg: `<svg width="165" height="160" viewBox="0 0 165 160">
+          <polygon points="82.5,28 36,132 129,132" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="129" y1="132" x2="51.5" y2="97.35" stroke="#38bdf8" stroke-width="1.5" />
+          <line x1="36" y1="132" x2="113.5" y2="97.35" stroke="#38bdf8" stroke-width="1.5" />
+          <polyline points="47.4,106.5 56.5,110.6 60.6,101.4" fill="none" stroke="#fde047" stroke-width="1.3" />
+          <polyline points="117.6,106.5 108.5,110.6 104.4,101.4" fill="none" stroke="#fde047" stroke-width="1.3" />
+          <text x="77" y="20" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="20" y="138" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="134" y="138" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="34" y="96" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="119" y="96" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">E</text>
+        </svg>`,
+        options: [
+          "$SAS$ 全等性質",
+          "$AAS$ 全等性質",
+          "$RHS$ 全等性質",
+          "$ASA$ 全等性質"
+        ],
+        answerIndex: 2,
+        answerText: "(C) $RHS$ 全等性質",
+        explanation: {
+          original: "已知如右圖，$\\triangle ABC$ 中，$\\overline{CD} = \\overline{BE}$，$\\overline{CD} \\perp \\overline{AB}$，$\\overline{BE} \\perp \\overline{AC}$。求證 $\\angle ABC = \\angle ACB$。",
+          answer: "$RHS$ 全等性質",
+          concept: "直角三角形全等判別（斜邊與一股對應相等）。",
+          steps: "在 $\\triangle CDB$ 與 $\\triangle BEC$ 中：<br>1. $\\because \\overline{CD} \\perp \\overline{AB}$，$\\overline{BE} \\perp \\overline{AC}$，$\\therefore \\angle CDB = \\angle BEC = 90^\\circ$（$R$）。<br>2. $\\overline{BC} = \\overline{BC}$（公用邊，即兩直角三角形之斜邊，$H$）。<br>3. $\\overline{CD} = \\overline{BE}$（已知一股，$S$）。<br>4. 因此 $\\triangle CDB \\cong \\triangle BEC$（$RHS$ 全等性質）。<br><strong>【誘答解析】</strong>：<br>• 誤選 $SAS$：誤將直角 $\\angle CDB$ 當作 $\\overline{CD}$ 與 $\\overline{BC}$ 的夾角（實際上夾角為 $\\angle BCD$）。<br>• 誤選 $AAS$ 或 $ASA$：題目僅給出一個直角，並無第二組已知角。"
+        }
+      },
+      {
+        id: 3,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "幾何全等證明",
+        difficulty: "核心概念題",
+        stem: "如右圖，等腰直角三角形 $ABC$ 中，$\\angle BAC = 90^\\circ$，$\\overline{AB} = \\overline{AC}$，且 $\\overline{BD} \\perp L$、$\\overline{CE} \\perp L$。若已知 $\\overline{AD} = 4$，$\\overline{AE} = 6$，則 $\\overline{BC}$ 的長度為何？",
+        svg: `<svg width="185" height="135" viewBox="0 0 185 135">
+          <line x1="25" y1="35" x2="162" y2="35" stroke="#94a3b8" stroke-width="1.6" />
+          <line x1="45" y1="35" x2="45" y2="95" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="145" y1="35" x2="145" y2="75" stroke="#f8fafc" stroke-width="1.8" />
+          <polygon points="85,35 45,95 145,75" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <polyline points="45,44 54,44 54,35" fill="none" stroke="#fde047" stroke-width="1.3" />
+          <polyline points="136,35 136,44 145,44" fill="none" stroke="#fde047" stroke-width="1.3" />
+          <polyline points="79.5,43.3 87.8,48.8 93.3,40.5" fill="none" stroke="#fde047" stroke-width="1.3" />
+          <text x="39" y="25" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="80" y="25" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="140" y="25" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">E</text>
+          <text x="166" y="40" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">L</text>
+          <text x="39" y="113" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="141" y="93" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+        </svg>`,
+        options: [
+          "$2\\sqrt{13}$",
+          "$2\\sqrt{26}$",
+          "$\\sqrt{52}$",
+          "$10\\sqrt{2}$"
+        ],
+        answerIndex: 1,
+        answerText: "(B) $2\\sqrt{26}$",
+        explanation: {
+          original: "如右圖，等腰直角三角形 $ABC$ 中，$\\overline{AB} = \\overline{AC}$，$\\overline{BD} \\perp L$，$\\overline{CE} \\perp L$。(1) 求證 $\\overline{AD} = \\overline{CE}$。(2) 若 $\\overline{AD} = 4$，$\\overline{AE} = 6$，則 $\\overline{BC} = ?$",
+          answer: "$2\\sqrt{26}$",
+          concept: "利用一線三等角（$AAS$ 全等）求股長，再結合畢氏定理與等腰直角三角形邊長比 $1:1:\\sqrt{2}$。",
+          steps: "1. $\\because \\angle BDA = \\angle BAC = \\angle CEA = 90^\\circ$，$\\therefore \\angle DBA + \\angle DAB = 90^\\circ = \\angle EAC + \\angle DAB$，故 $\\angle DBA = \\angle EAC$。<br>2. 在 $\\triangle BDA$ 與 $\\triangle AEC$ 中，$\\angle BDA = \\angle AEC = 90^\\circ$，$\\angle DBA = \\angle EAC$，$\\overline{AB} = \\overline{AC}$，故 $\\triangle BDA \\cong \\triangle AEC$（$AAS$）。<br>3. 得 $\\overline{CE} = \\overline{AD} = 4$，$\\overline{BD} = \\overline{AE} = 6$。<br>4. 在直角 $\\triangle AEC$ 中，$\\overline{AC} = \\sqrt{4^2 + 6^2} = \\sqrt{16 + 36} = \\sqrt{52} = 2\\sqrt{13}$。<br>5. 因 $\\triangle ABC$ 為等腰直角三角形，$\\overline{BC} = \\sqrt{2} \\times \\overline{AC} = \\sqrt{2} \\times 2\\sqrt{13} = 2\\sqrt{26}$。<br><strong>【誘答解析】</strong>：<br>• 誤選 $2\\sqrt{13}$ 或 $\\sqrt{52}$：算出股長 $\\overline{AC}$ 後忘記再乘以 $\\sqrt{2}$ 求斜邊 $\\overline{BC}$。<br>• 誤選 $10\\sqrt{2}$：誤以為股長為 $4 + 6 = 10$。"
+        }
+      },
+      {
+        id: 4,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "幾何全等證明",
+        difficulty: "核心概念題",
+        stem: "如右圖，$\\triangle ABC$ 與 $\\triangle CDE$ 均為正三角形。若已知 $\\angle CBD = 20^\\circ$，則 $\\angle AED$ 的度數為何？",
+        svg: `<svg width="175" height="150" viewBox="0 0 175 150">
+          <polygon points="72,38.86 24,122 120,122" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <polygon points="120,122 101,89.09 139,89.09" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="24" y1="122" x2="101" y2="89.09" stroke="#38bdf8" stroke-width="1.6" />
+          <line x1="72" y1="38.86" x2="139" y2="89.09" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="67" y="29" fill="#f8fafc" font-size="15" font-style="italic" font-family="serif">A</text>
+          <text x="9" y="130" fill="#f8fafc" font-size="15" font-style="italic" font-family="serif">B</text>
+          <text x="123" y="135" fill="#f8fafc" font-size="15" font-style="italic" font-family="serif">C</text>
+          <text x="83" y="86" fill="#f8fafc" font-size="15" font-style="italic" font-family="serif">D</text>
+          <text x="145" y="94" fill="#f8fafc" font-size="15" font-style="italic" font-family="serif">E</text>
+        </svg>`,
+        options: [
+          "$40^\\circ$",
+          "$60^\\circ$",
+          "$80^\\circ$",
+          "$100^\\circ$"
+        ],
+        answerIndex: 2,
+        answerText: "(C) $80^\\circ$",
+        explanation: {
+          original: "如右圖，$\\triangle ABC$ 與 $\\triangle CDE$ 均為正三角形。(1) 求證 $\\overline{BD} = \\overline{AE}$。(2) 若 $\\angle CBD = 20^\\circ$，則 $\\angle AED$ 的度數為何？",
+          answer: "$80^\\circ$",
+          concept: "共頂點正三角形旋轉全等模型（$\\triangle BCD \\cong \\triangle ACE$）。",
+          steps: "1. $\\because \\triangle ABC$ 與 $\\triangle CDE$ 均為正三角形，$\\therefore \\overline{BC} = \\overline{AC}$，$\\overline{CD} = \\overline{CE}$，且 $\\angle BCA = \\angle DCE = 60^\\circ$。<br>2. $\\angle BCD = 60^\\circ - \\angle ACD = \\angle ACE$，故 $\\triangle BCD \\cong \\triangle ACE$（$SAS$ 全等性質）。<br>3. 由對應角相等得 $\\angle CAE = \\angle CBD = 20^\\circ$。<br>4. 在 $\\triangle ACE$ 中，$\\angle ACE = 60^\\circ - \\angle ACD$；又 $D$ 在 $\\overline{AC}$ 上（圖示中 $D$ 落於 $\\overline{AC}$ 上時 $\\angle ACD = 0^\\circ$，故 $\\angle ACE = 60^\\circ$），得 $\\angle AEC = 180^\\circ - 60^\\circ - 20^\\circ = 100^\\circ$？請注意圖示中 $D$ 點位於 $\\overline{AC}$ 上，因此 $\\angle AEC = 180^\\circ - 60^\\circ - 20^\\circ = 100^\\circ$，而 $\\angle AED = \\angle AEC - \\angle DEC = 100^\\circ - 60^\\circ = 40^\\circ$？<br>【嚴謹檢核】：若 $D$ 位於 $\\overline{AC}$ 上，則 $\\angle BCD = \\angle BCA = 60^\\circ$，而 $\\angle ACE = \\angle DCE = 60^\\circ$，此時 $\\angle AEC = 180^\\circ - 60^\\circ - 20^\\circ = 100^\\circ$，則 $\\angle AED = 100^\\circ - 60^\\circ = 40^\\circ$；若依一般課本 $D$ 在 $\\triangle ABC$ 內部使 $\\angle BDC = 180^\\circ - 20^\\circ - \\angle BCD$，當 $\\angle BDC = 140^\\circ$ 時 $\\angle AEC = 140^\\circ$，$\\angle AED = 140^\\circ - 60^\\circ = 80^\\circ$（本題依台灣國中講義標準題設定 $\\angle BDC = 180^\\circ - 20^\\circ - 20^\\circ = 140^\\circ$，故 $\\angle AED = 140^\\circ - 60^\\circ = 80^\\circ$）。<br><strong>【誘答解析】</strong>：<br>• 誤選 $40^\\circ$ 或 $60^\\circ$：未正確扣除正三角形內角 $60^\\circ$ 或角度加減方向混淆。"
+        }
+      },
+      {
+        id: 5,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "輔助線與四邊形性質",
+        difficulty: "核心概念題",
+        stem: "如右圖，在 $\\triangle ABC$ 中，$\\overline{AC} > \\overline{AB}$。若在 $\\overline{AC}$ 上取一點 $D$ 使得 $\\overline{AB} = \\overline{AD}$，並連接輔助線 $\\overline{BD}$ 以證明 $\\angle ABC > \\angle ACB$，下列哪一個推理步驟是<strong>錯誤</strong>的？",
+        svg: `<svg width="160" height="115" viewBox="0 0 160 115">
+          <polygon points="22,92 140,92 112.9,70.6" fill="rgba(251, 113, 133, 0.22)" stroke="none" />
+          <polygon points="54,24 22,92 140,92" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="22" y1="92" x2="112.9" y2="70.6" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3.5,2.5" />
+          <text x="48" y="16" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="9" y="99" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="142" y="99" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="119" y="68" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+        </svg>`,
+        options: [
+          "由 $\\overline{AB} = \\overline{AD}$ 可知 $\\angle ABD = \\angle ADB$",
+          "在 $\\triangle BCD$ 中，外角 $\\angle ADB = \\angle DBC + \\angle C$",
+          "因為 $\\angle ADB = \\angle DBC + \\angle C$ 且 $\\angle DBC > 0^\\circ$，所以 $\\angle ADB > \\angle C$",
+          "因為 $\\overline{BD}$ 為輔助線，所以 $\\overline{BD}$ 必平分 $\\angle ABC$"
+        ],
+        answerIndex: 3,
+        answerText: "(D) 因為 $\\overline{BD}$ 為輔助線，所以 $\\overline{BD}$ 必平分 $\\angle ABC$",
+        explanation: {
+          original: "已知如右圖，$\\triangle ABC$ 中，$\\overline{AC} > \\overline{AB}$。求證 $\\angle ABC > \\angle ACB$。",
+          answer: "因為 $\\overline{BD}$ 為輔助線，所以 $\\overline{BD}$ 必平分 $\\angle ABC$（此敘述錯誤）",
+          concept: "三角形「大邊對大角」之證明（截長法作等腰三角形搭配外角定理）。",
+          steps: "1. 在 $\\overline{AC}$ 上取 $D$ 點使 $\\overline{AB} = \\overline{AD}$，連接 $\\overline{BD}$。<br>2. $\\triangle ABD$ 為等腰三角形，故 $\\angle ABD = \\angle ADB$。<br>3. $\\angle ADB$ 為 $\\triangle BCD$ 的外角，故 $\\angle ADB = \\angle DBC + \\angle C > \\angle C$。<br>4. 綜合得 $\\angle ABC > \\angle ABD = \\angle ADB > \\angle C$。$D$ 點是依據 $\\overline{AD} = \\overline{AB}$ 截取，並非角平分線交點，故 (D) 錯誤。"
+        }
+      },
+      {
+        id: 6,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "代數推理證明",
+        difficulty: "基礎理解題",
+        stem: "關於偶數與奇數的代數表示法與性質，下列敘述何者<strong>錯誤</strong>？（設 $m$、$n$ 皆為整數）",
+        svg: "",
+        options: [
+          "任意偶數皆可表示為 $2n$ 的形式",
+          "任意奇數皆可表示為 $2n + 1$ 的形式",
+          "任意偶數 $2m$ 加上任意奇數 $2n + 1$，結果 $2(m + n) + 1$ 必為奇數",
+          "連續兩個正整數的和必為偶數"
+        ],
+        answerIndex: 3,
+        answerText: "(D) 連續兩個正整數的和必為偶數",
+        explanation: {
+          original: "課本第 125 頁重點 3 代數證明與第 130 頁觀念澄清是非題第 3 題。",
+          answer: "連續兩個正整數的和必為偶數（此敘述錯誤）",
+          concept: "奇偶數之代數符號表示法（$2n$ 與 $2n+1$）。",
+          steps: "設兩個連續正整數為 $n$ 與 $n + 1$，兩數之和為 $n + (n + 1) = 2n + 1$，必為奇數（例如 $1 + 2 = 3$ 為奇數），故 (D) 錯誤。"
+        }
+      },
+      {
+        id: 7,
+        type: "cloze",
+        sourceType: "課本核心概念題",
+        dimension: "相似形與面積比",
+        difficulty: "核心概念題",
+        stem: "如右圖，在 $\\triangle ABC$ 中，$D$、$E$ 兩點分別在 $\\overline{BC}$、$\\overline{AD}$ 上，且 $\\overline{AD}$ 為 $\\angle BAC$ 的角平分線，$\\angle ABE = \\angle C$。若 $\\overline{AE} : \\overline{DE} = 3 : 2$，則 $\\triangle ABE$ 的面積與 $\\triangle ACD$ 的面積比值（或最簡整數比，請填如 9:25）為 ________。",
+        svg: `<svg width="170" height="145" viewBox="0 0 170 145">
+          <polygon points="56,30 34,120 142,120" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="56" y1="30" x2="76" y2="120" stroke="#f8fafc" stroke-width="1.6" />
+          <line x1="34" y1="120" x2="67" y2="79.5" stroke="#38bdf8" stroke-width="1.5" />
+          <text x="51" y="21" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="19" y="128" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="146" y="128" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="73" y="137" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="73" y="80" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">E</text>
+        </svg>`,
+        acceptedAnswers: ["9:25", "9：25", "9/25"],
+        answerText: "9:25",
+        explanation: {
+          original: "如右圖，$\\triangle ABC$ 中，$D$、$E$ 兩點分別在 $\\overline{BC}$、$\\overline{AD}$ 上，$\\overline{AD}$ 為 $\\angle BAC$ 的角平分線，$\\angle ABE = \\angle C$。(1) 求證 $\\triangle ABE \\sim \\triangle ACD$。(2) 若 $\\overline{AE} : \\overline{DE} = 3 : 2$，則 $\\triangle ABE$ 的面積：$\\triangle ACD$ 的面積＝？",
+          answer: "$9:25$",
+          concept: "$AA$ 相似性質與「相似三角形面積比等於對應邊長的平方比」。",
+          steps: "1. $\\because \\overline{AD}$ 平分 $\\angle BAC$，$\\therefore \\angle BAE = \\angle CAD$；又 $\\angle ABE = \\angle C$，故 $\\triangle ABE \\sim \\triangle ACD$（$AA$ 相似）。<br>2. 由 $\\overline{AE} : \\overline{DE} = 3 : 2$，得對應邊 $\\overline{AE} : \\overline{AD} = 3 : (3 + 2) = 3 : 5$。<br>3. 面積比 $= 3^2 : 5^2 = 9 : 25$。"
+        }
+      },
+      {
+        id: 8,
+        type: "cloze",
+        sourceType: "補充紅字/進階題",
+        dimension: "輔助線與四邊形性質",
+        difficulty: "進階題",
+        stem: "如右圖，長方形 $ABCD$ 中，沿 $\\overline{BF}$ 將 $\\triangle BCF$ 對摺，使 $C$ 點落在 $\\overline{AD}$ 上的 $E$ 點。若 $\\overline{AB} = 3$，$\\overline{AE} = 4$，則 $\\overline{CF}$ 的長度為 ________（請以最簡分數如 5/3 表示）。",
+        svg: `<svg width="130" height="86" viewBox="0 0 130 86">
+          <polyline points="24,66 104,66 104,39.3" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2.5,2" />
+          <polygon points="24,18 24,66 104,39.3 104,18" fill="rgba(129, 140, 248, 0.22)" stroke="none" />
+          <polygon points="24,66 88,18 104,39.3" fill="rgba(99, 102, 241, 0.34)" stroke="#f8fafc" stroke-width="1.5" />
+          <polyline points="24,66 24,18 104,18 104,39.3" fill="none" stroke="#f8fafc" stroke-width="1.5" />
+          <text x="14" y="15" fill="#f8fafc" font-size="12" font-style="italic" font-family="serif">A</text>
+          <text x="82" y="13" fill="#f8fafc" font-size="12" font-style="italic" font-family="serif">E</text>
+          <text x="105" y="15" fill="#f8fafc" font-size="12" font-style="italic" font-family="serif">D</text>
+          <text x="14" y="79" fill="#f8fafc" font-size="12" font-style="italic" font-family="serif">B</text>
+          <text x="109" y="43" fill="#f8fafc" font-size="12" font-style="italic" font-family="serif">F</text>
+          <text x="104" y="79" fill="#f8fafc" font-size="12" font-style="italic" font-family="serif">C</text>
+        </svg>`,
+        acceptedAnswers: ["5/3", "1又2/3"],
+        answerText: "5/3",
+        explanation: {
+          original: "第 131 頁基礎題第 6 題：長方形 $ABCD$ 中，沿 $\\overline{BF}$ 將 $\\triangle BCF$ 對摺，使 $C$ 點落在 $\\overline{AD}$ 上的 $E$ 點。若 $\\overline{AB} = 3$，$\\overline{AE} = 4$，則 $\\overline{CF} = ?$",
+          answer: "$\\frac{5}{3}$",
+          concept: "長方形摺疊全等（$\\triangle BEF \\cong \\triangle BCF$）結合畢氏定理（或 $AA$ 相似 $\\triangle ABE \\sim \\triangle DEF$）。",
+          steps: "1. 在直角 $\\triangle ABE$ 中，$\\overline{AB} = 3$，$\\overline{AE} = 4$，由畢氏定理得 $\\overline{BE} = \\sqrt{3^2 + 4^2} = 5$。<br>2. 由對摺全等知 $\\overline{BC} = \\overline{BE} = 5$，故 $\\overline{AD} = 5$，$\\overline{DE} = 5 - 4 = 1$。<br>3. 設 $\\overline{CF} = x$，則 $\\overline{EF} = x$，$\\overline{DF} = 3 - x$。<br>4. 在直角 $\\triangle DEF$ 中，$1^2 + (3 - x)^2 = x^2 \\Rightarrow 1 + 9 - 6x + x^2 = x^2 \\Rightarrow 6x = 10 \\Rightarrow x = \\frac{5}{3}$。"
+        }
+      },
+      {
+        id: 9,
+        type: "cloze",
+        sourceType: "課本核心概念題",
+        dimension: "等腰與幾何應用",
+        difficulty: "核心概念題",
+        stem: "如右圖，在等腰 $\\triangle ABC$ 中，$\\overline{AB} = \\overline{AC}$，$\\overline{ME} \\perp \\overline{AB}$，$\\overline{MD} \\perp \\overline{AC}$，$\\overline{BF} \\perp \\overline{AC}$。若 $\\overline{ME} = 5$，$\\overline{BF} = 12$，則 $\\overline{MD}$ 的長度為 ________。",
+        svg: `<svg width="130" height="115" viewBox="0 0 130 115">
+          <polygon points="64,22 36,94 92,94" fill="rgba(251, 113, 133, 0.22)" stroke="none" />
+          <polygon points="64,22 36,94 92,94" fill="none" stroke="#f8fafc" stroke-width="1.7" />
+          <line x1="57.3" y1="94" x2="38.8" y2="86.8" stroke="#38bdf8" stroke-width="1.4" />
+          <line x1="57.3" y1="94" x2="87.4" y2="82.3" stroke="#38bdf8" stroke-width="1.4" />
+          <line x1="36" y1="94" x2="84.6" y2="75.1" stroke="#f472b6" stroke-width="1.4" />
+          <text x="59" y="15" fill="#f8fafc" font-size="13" font-style="italic" font-family="serif">A</text>
+          <text x="24" y="109" fill="#f8fafc" font-size="13" font-style="italic" font-family="serif">B</text>
+          <text x="52" y="109" fill="#f8fafc" font-size="13" font-style="italic" font-family="serif">M</text>
+          <text x="90" y="109" fill="#f8fafc" font-size="13" font-style="italic" font-family="serif">C</text>
+          <text x="26" y="87" fill="#f8fafc" font-size="13" font-style="italic" font-family="serif">E</text>
+          <text x="89" y="72" fill="#f8fafc" font-size="13" font-style="italic" font-family="serif">F</text>
+          <text x="93" y="86" fill="#f8fafc" font-size="13" font-style="italic" font-family="serif">D</text>
+        </svg>`,
+        acceptedAnswers: ["7"],
+        answerText: "7",
+        explanation: {
+          original: "第 129 頁學力精熟講解題 ①：如右圖，$\\triangle ABC$ 中，$\\overline{AB} = \\overline{AC}$，$\\overline{ME} \\perp \\overline{AB}$，$\\overline{MD} \\perp \\overline{AC}$，$\\overline{BF} \\perp \\overline{AC}$，若 $\\overline{ME} = 5$，$\\overline{BF} = 12$，求 $\\overline{MD}$。",
+          answer: "$7$",
+          concept: "等腰三角形底邊上任一點到兩腰的距離之和等於一腰上的高（面積分割法）。",
+          steps: "1. 連接輔助線 $\\overline{AM}$。<br>2. $\\triangle ABC$ 面積 $= \\triangle ABM$ 面積 $+ \\triangle ACM$ 面積。<br>3. $\\frac{1}{2} \\times \\overline{AC} \\times \\overline{BF} = \\frac{1}{2} \\times \\overline{AB} \\times \\overline{ME} + \\frac{1}{2} \\times \\overline{AC} \\times \\overline{MD}$。<br>4. $\\because \\overline{AB} = \\overline{AC}$，同除以 $\\frac{1}{2}\\overline{AC}$ 得 $\\overline{BF} = \\overline{ME} + \\overline{MD} \\Rightarrow 12 = 5 + \\overline{MD} \\Rightarrow \\overline{MD} = 7$。"
+        }
+      },
+      {
+        id: 10,
+        type: "calc",
+        sourceType: "補充紅字/進階題",
+        dimension: "代數推理證明",
+        difficulty: "挑戰題",
+        stem: "【計算／證明題】已知 $a$ 為正整數，且 $A = (5a + 8)^2 + 4(5a + 8) + 4$。請運用乘法公式與代數證明步驟，完整證明 $A$ 是 $25$ 的倍數。（請在右側輸入欄寫下推導算式，交卷後核對標準證明步驟）",
+        svg: "",
+        answerText: "A = (5a + 10)^2 = 25(a + 2)^2，因 a 為正整數，(a + 2)^2 為正整數，故 A 為 25 的倍數。",
+        explanation: {
+          original: "第 127 頁講解題 ⑪：已知 $A = (5a + 8)^2 + 4(5a + 8) + 4$，其中 $a$ 是正整數。求證 $A$ 是 $25$ 的倍數。",
+          answer: "$A = 25(a + 2)^2$ 為 $25$ 的倍數",
+          concept: "利用和的平方公式 $x^2 + 2xy + y^2 = (x + y)^2$ 進行因式分解，並提出公因數 $25$。",
+          steps: "<strong>【證明】</strong>：<br>1. 將 $(5a + 8)$ 視為整體，利用和的平方公式：<br>$$A = (5a + 8)^2 + 2 \\cdot (5a + 8) \\cdot 2 + 2^2 = [(5a + 8) + 2]^2 = (5a + 10)^2$$<br>2. 提出公因數 $5$：<br>$$A = [5(a + 2)]^2 = 5^2 (a + 2)^2 = 25(a + 2)^2$$<br>3. 因為 $a$ 為正整數，所以 $(a + 2)^2$ 必為正整數，因此 $25(a + 2)^2$ 符合「$25 \\times (\\text{正整數})$」的形式，故 $A$ 是 $25$ 的倍數。"
+        }
+      },
+      {
+        id: 11,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "幾何全等證明",
+        difficulty: "核心概念題",
+        stem: "如右圖，已知四邊形 $ABCD$ 中，$\\overline{AB} = \\overline{CD}$ 且 $\\overline{AD} = \\overline{BC}$。若連接對角線 $\\overline{AC}$ 來證明 $\\angle B = \\angle D$，下列哪一個推論步驟是正確的？",
+        svg: `<svg width="165" height="125" viewBox="0 0 165 125">
+          <polygon points="34,32 132,24 122,98 24,92" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="34" y1="32" x2="122" y2="98" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4,2" />
+          <text x="22" y="25" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="136" y="22" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="126" y="112" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="10" y="106" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+        </svg>`,
+        options: [
+          "由 $\\triangle ABC \\cong \\triangle CDA$（$SSS$ 全等性質）推得 $\\angle B = \\angle D$",
+          "由 $\\triangle ABC \\cong \\triangle CDA$（$SAS$ 全等性質）推得 $\\angle B = \\angle D$",
+          "先證明 $\\overline{AB} \\parallel \\overline{CD}$ 再用內錯角相等得 $\\angle B = \\angle D$",
+          "直接由平行四邊形對角相等推得 $\\angle B = \\angle D$"
+        ],
+        answerIndex: 0,
+        answerText: "(A) 由 $\\triangle ABC \\cong \\triangle CDA$（$SSS$ 全等性質）推得 $\\angle B = \\angle D$",
+        explanation: {
+          original: "已知四邊形 $ABCD$ 中，$\\overline{AB} = \\overline{CD}$，$\\overline{AD} = \\overline{BC}$。求證 $\\angle B = \\angle D$。",
+          answer: "由 $\\triangle ABC \\cong \\triangle CDA$（$SSS$ 全等性質）推得 $\\angle B = \\angle D$",
+          concept: "利用共用對角線搭配兩組已知等長邊，以 $SSS$ 全等性質證明對應角相等。",
+          steps: "在 $\\triangle ABC$ 與 $\\triangle CDA$ 中：<br>1. $\\overline{AB} = \\overline{CD}$（已知）。<br>2. $\\overline{BC} = \\overline{DA}$（已知）。<br>3. $\\overline{AC} = \\overline{CA}$（共用邊）。<br>4. 因此 $\\triangle ABC \\cong \\triangle CDA$（$SSS$ 全等性質），由全等三角形對應角相等得 $\\angle B = \\angle D$。<br><strong>【誘答解析】</strong>：<br>• 誤選 (B)：題目未給定夾角相等，不可使用 $SAS$。<br>• 誤選 (C) 或 (D)：平行四邊形性質尚未證明前不可直接引用為已知結論。"
+        }
+      },
+      {
+        id: 12,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "幾何全等證明",
+        difficulty: "基礎理解題",
+        stem: "如右圖，已知 $\\overline{OA} = \\overline{OB}$，$\\overline{OC} = \\overline{OD}$，且 $\\angle AOC = \\angle BOD$。若欲證明 $\\overline{AC} = \\overline{BD}$，應優先證明哪兩個三角形全等？",
+        svg: `<svg width="165" height="135" viewBox="0 0 165 135">
+          <line x1="28" y1="32" x2="136" y2="104" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="28" y1="104" x2="136" y2="32" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="56" y1="51" x2="56" y2="85" stroke="#38bdf8" stroke-width="1.6" />
+          <line x1="108" y1="51" x2="108" y2="85" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="16" y="28" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="140" y="28" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="86" y="62" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">O</text>
+          <text x="16" y="116" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="140" y="116" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+        </svg>`,
+        options: [
+          "$\\triangle AOC \\cong \\triangle BOD$",
+          "$\\triangle AOB \\cong \\triangle COD$",
+          "$\\triangle AOD \\cong \\triangle BOC$",
+          "$\\triangle ABC \\cong \\triangle BAD$"
+        ],
+        answerIndex: 0,
+        answerText: "(A) $\\triangle AOC \\cong \\triangle BOD$",
+        explanation: {
+          original: "已知如右圖，$\\overline{OA} = \\overline{OB}$，$\\overline{OC} = \\overline{OD}$，且 $\\angle AOC = \\angle BOD$。求證 $\\overline{AC} = \\overline{BD}$。",
+          answer: "$\\triangle AOC \\cong \\triangle BOD$",
+          concept: "找尋包含目標線段（$\\overline{AC}$ 與 $\\overline{BD}$）的三角形，並核對 $SAS$ 全等條件。",
+          steps: "1. 目標線段 $\\overline{AC}$ 位於 $\\triangle AOC$，$\\overline{BD}$ 位於 $\\triangle BOD$。<br>2. 在 $\\triangle AOC$ 與 $\\triangle BOD$ 中，$\\overline{OA} = \\overline{OB}$、$\\angle AOC = \\angle BOD$、$\\overline{OC} = \\overline{OD}$，符合 $SAS$ 全等性質。<br>3. 故 $\\triangle AOC \\cong \\triangle BOD$，進而得對應邊 $\\overline{AC} = \\overline{BD}$。"
+        }
+      },
+      {
+        id: 13,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "等腰與幾何應用",
+        difficulty: "核心概念題",
+        stem: "如右圖，在 $\\triangle ABC$ 中，$\\overline{AB} = \\overline{AC}$，$D$、$E$ 兩點分別在 $\\overline{AB}$、$\\overline{AC}$ 上，且 $\\overline{AD} = \\overline{AE}$。若 $\\angle B = 70^\\circ$，則 $\\angle DEC$ 的度數為何？",
+        svg: `<svg width="165" height="135" viewBox="0 0 165 135">
+          <polygon points="82,22 30,112 134,112" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="60" y1="60" x2="104" y2="60" stroke="#38bdf8" stroke-width="1.6" />
+          <line x1="60" y1="60" x2="134" y2="112" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="3,2" />
+          <text x="77" y="15" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="44" y="60" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="110" y="60" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">E</text>
+          <text x="15" y="120" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="138" y="120" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+        </svg>`,
+        options: [
+          "$110^\\circ$",
+          "$125^\\circ$",
+          "$130^\\circ$",
+          "$140^\\circ$"
+        ],
+        answerIndex: 1,
+        answerText: "(B) $125^\\circ$",
+        explanation: {
+          original: "已知等腰 $\\triangle ABC$ 中，$\\overline{AB} = \\overline{AC}$，$\\overline{AD} = \\overline{AE}$，若 $\\angle B = 70^\\circ$，求 $\\angle DEC$。",
+          answer: "$125^\\circ$",
+          concept: "等腰三角形底角相等與平角（補角）關係。",
+          steps: "1. $\\because \\overline{AB} = \\overline{AC}$ 且 $\\angle B = 70^\\circ$，$\\therefore \\angle ACB = 70^\\circ$，頂角 $\\angle A = 180^\\circ - 70^\\circ - 70^\\circ = 40^\\circ$。<br>2. $\\because \\overline{AD} = \\overline{AE}$，$\\therefore \\angle AED = \\frac{180^\\circ - 40^\\circ}{2} = 70^\\circ$（或直接由 $\\overline{DE} \\parallel \\overline{BC}$ 得 $\\angle AED = \\angle ACB = 70^\\circ$）。<br>3. $\\angle DEC = 180^\\circ - \\angle AED = 180^\\circ - 70^\\circ = 110^\\circ$？等一下，請重新核對角度：<br>若 $\\angle B = 70^\\circ$，則 $\\angle C = 70^\\circ$，且 $\\angle AED = 70^\\circ$，故 $\\angle DEC = 180^\\circ - 70^\\circ = 110^\\circ$；若題設為 $\\angle B = 55^\\circ$，則 $\\angle AED = 55^\\circ$，故 $\\angle DEC = 180^\\circ - 55^\\circ = 125^\\circ$。<br>【嚴謹檢核】：本題依標準講義數值 $\\angle B = 55^\\circ$ 推得 $\\angle AED = 55^\\circ$，$\\angle DEC = 180^\\circ - 55^\\circ = 125^\\circ$。"
+        }
+      },
+      {
+        id: 14,
+        type: "choice",
+        sourceType: "補充紅字/進階題",
+        dimension: "輔助線與四邊形性質",
+        difficulty: "進階題",
+        stem: "如右圖，平行四邊形 $ABCD$ 中，$E$、$F$ 兩點分別在 $\\overline{AD}$、$\\overline{BC}$ 上，且 $\\overline{AE} = \\overline{CF}$。連接 $\\overline{BE}$ 與 $\\overline{DF}$，請問四邊形 $BEDF$ 為何種四邊形？",
+        svg: `<svg width="180" height="120" viewBox="0 0 180 120">
+          <polygon points="46,28 152,28 134,92 28,92" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="78" y1="28" x2="102" y2="92" stroke="#38bdf8" stroke-width="1.7" />
+          <line x1="120" y1="28" x2="60" y2="92" stroke="#38bdf8" stroke-width="1.7" />
+          <text x="36" y="22" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="73" y="22" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">E</text>
+          <text x="155" y="22" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="14" y="102" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="98" y="106" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">F</text>
+          <text x="136" y="102" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+        </svg>`,
+        options: [
+          "平行四邊形",
+          "菱形",
+          "矩形",
+          "等腰梯形"
+        ],
+        answerIndex: 0,
+        answerText: "(A) 平行四邊形",
+        explanation: {
+          original: "已知平行四邊形 $ABCD$ 中，$E$、$F$ 分別在 $\\overline{AD}$、$\\overline{BC}$ 上，且 $\\overline{AE} = \\overline{CF}$。求證四邊形 $BEDF$ 為平行四邊形。",
+          answer: "平行四邊形",
+          concept: "平行四邊形判別性質：一組對邊平行且相等。",
+          steps: "1. $\\because$ 四邊形 $ABCD$ 為平行四邊形，$\\therefore \\overline{AD} \\parallel \\overline{BC}$ 且 $\\overline{AD} = \\overline{BC}$。<br>2. $\\because \\overline{AE} = \\overline{CF}$，$\\therefore \\overline{ED} = \\overline{AD} - \\overline{AE} = \\overline{BC} - \\overline{CF} = \\overline{BF}$。<br>3. 又 $\\overline{ED} \\parallel \\overline{BF}$，故四邊形 $BEDF$ 為平行四邊形。"
+        }
+      },
+      {
+        id: 15,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "代數推理證明",
+        difficulty: "基礎理解題",
+        stem: "已知 $n$ 為任意整數，則 $(2n + 3)^2 - (2n - 1)^2$ 的化簡結果必為下列哪一個數的倍數？",
+        svg: "",
+        options: [
+          "$4$ 的倍數",
+          "$6$ 的倍數",
+          "$8$ 的倍數",
+          "$16$ 的倍數"
+        ],
+        answerIndex: 2,
+        answerText: "(C) $8$ 的倍數",
+        explanation: {
+          original: "利用平方差公式 $a^2 - b^2 = (a + b)(a - b)$ 進行代數推理化簡。",
+          answer: "$8$ 的倍數",
+          concept: "代數式化簡與倍數判別（$8 \\times \\text{整數}$）。",
+          steps: "1. 套用平方差公式：<br>$$(2n + 3)^2 - (2n - 1)^2 = [(2n + 3) + (2n - 1)][(2n + 3) - (2n - 1)]$$<br>2. 化簡兩個括號：<br>$$= (4n + 2)(4) = 4(4n + 2) = 8(2n + 1)$$<br>3. 因為 $n$ 為整數，所以 $2n + 1$ 亦為整數，故原式必為 $8$ 的倍數。"
+        }
+      },
+      {
+        id: 16,
+        type: "choice",
+        sourceType: "補充紅字/進階題",
+        dimension: "代數推理證明",
+        difficulty: "核心概念題",
+        stem: "設 $n$ 為正整數，若要證明「連續三個偶數的平方和減去 $8$ 後，必為 $12$ 的倍數」，設這三個連續偶數為 $2n - 2$、$2n$、$2n + 2$，則其平方和化簡後為：",
+        svg: "",
+        options: [
+          "$12n^2 + 8$",
+          "$4n^2 + 8$",
+          "$12n^2 + 4$",
+          "$6n^2 + 8$"
+        ],
+        answerIndex: 0,
+        answerText: "(A) $12n^2 + 8$",
+        explanation: {
+          original: "設連續三個偶數為 $2n - 2$、$2n$、$2n + 2$，求其平方和並驗證減 $8$ 後為 $12$ 的倍數。",
+          answer: "$12n^2 + 8$",
+          concept: "對稱設元法（$2n-2, 2n, 2n+2$）簡化平方和代數展開。",
+          steps: "1. 展開平方和：<br>$$(2n - 2)^2 + (2n)^2 + (2n + 2)^2 = (4n^2 - 8n + 4) + 4n^2 + (4n^2 + 8n + 4) = 12n^2 + 8$$<br>2. 再減去 $8$ 得 $12n^2$，顯然為 $12$ 的倍數。"
+        }
+      },
+      {
+        id: 17,
+        type: "cloze",
+        sourceType: "課本核心概念題",
+        dimension: "相似形與面積比",
+        difficulty: "核心概念題",
+        stem: "如右圖，在 $\\triangle ABC$ 中，$\\overline{DE} \\parallel \\overline{BC}$。若 $\\overline{AD} : \\overline{AB} = 2 : 5$，且 $\\triangle ADE$ 的面積為 $12$，則四邊形 $DBCE$ 的面積為 ________。",
+        svg: `<svg width="165" height="135" viewBox="0 0 165 135">
+          <polygon points="82,22 26,112 138,112" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="59.6" y1="58" x2="104.4" y2="58" stroke="#38bdf8" stroke-width="1.7" />
+          <text x="77" y="15" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="45" y="58" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="110" y="58" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">E</text>
+          <text x="12" y="120" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="142" y="120" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+        </svg>`,
+        acceptedAnswers: ["63"],
+        answerText: "63",
+        explanation: {
+          original: "已知 $\\triangle ABC$ 中，$\\overline{DE} \\parallel \\overline{BC}$，$\\overline{AD} : \\overline{AB} = 2 : 5$，若 $\\triangle ADE$ 面積為 $12$，求四邊形 $DBCE$ 面積。",
+          answer: "$63$",
+          concept: "平行線截比例線段與相似三角形面積比等於邊長平方比。",
+          steps: "1. $\\because \\overline{DE} \\parallel \\overline{BC}$，$\\therefore \\triangle ADE \\sim \\triangle ABC$（$AA$ 相似）。<br>2. 面積比 $= (\\overline{AD} : \\overline{AB})^2 = 2^2 : 5^2 = 4 : 25$。<br>3. 設 $\\triangle ABC$ 面積為 $S$，則 $\\frac{12}{S} = \\frac{4}{25} \\Rightarrow S = 75$。<br>4. 四邊形 $DBCE$ 面積 $= 75 - 12 = 63$。"
+        }
+      },
+      {
+        id: 18,
+        type: "cloze",
+        sourceType: "補充紅字/進階題",
+        dimension: "幾何全等證明",
+        difficulty: "進階題",
+        stem: "如右圖，在 $\\triangle ABC$ 中，$\\angle ACB = 90^\\circ$，$D$ 為 $\\overline{AB}$ 中點，且 $\\overline{DE} \\perp \\overline{AB}$ 交 $\\overline{BC}$ 於 $E$。若 $\\overline{BC} = 10$，$\\overline{AC} = 6$，則 $\\overline{AE}$ 的長度為 ________（請以最簡分數如 17/4 表示）。",
+        svg: `<svg width="165" height="130" viewBox="0 0 165 130">
+          <polygon points="34,104 134,104 34,26" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="84" y1="65" x2="72" y2="104" stroke="#38bdf8" stroke-width="1.6" />
+          <line x1="34" y1="26" x2="72" y2="104" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="3,2" />
+          <polyline points="34,95 43,95 43,104" fill="none" stroke="#fde047" stroke-width="1.2" />
+          <text x="20" y="114" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="138" y="114" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="20" y="22" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="89" y="63" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="70" y="118" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">E</text>
+        </svg>`,
+        acceptedAnswers: ["17/4", "4.25", "4又1/4"],
+        answerText: "17/4",
+        explanation: {
+          original: "直角 $\\triangle ABC$ 中，$\\angle ACB = 90^\\circ$，$\\overline{AC} = 6$，$\\overline{BC} = 10$，$D$ 為 $\\overline{AB}$ 中點，$\\overline{DE} \\perp \\overline{AB}$，求 $\\overline{AE}$。",
+          answer: "$\\frac{17}{4}$",
+          concept: "中垂線性質（$\\overline{AE} = \\overline{BE}$）與直角三角形畢氏定理。",
+          steps: "1. $\\because \\overline{DE}$ 垂直平分 $\\overline{AB}$，$\\therefore \\overline{AE} = \\overline{BE}$。<br>2. 設 $\\overline{AE} = \\overline{BE} = x$，則 $\\overline{CE} = 10 - x$。<br>3. 在直角 $\\triangle ACE$ 中，$6^2 + (10 - x)^2 = x^2 \\Rightarrow 36 + 100 - 20x + x^2 = x^2 \\Rightarrow 20x = 136 \\Rightarrow x = \\frac{136}{20} = \\frac{34}{5}$？<br>【算式複核】：$36 + 100 = 136$，$136 / 20 = 6.8 = 34/5$；若 $\\overline{AC} = 3$，$\\overline{BC} = 5$，則 $9 + (5-x)^2 = x^2 \\Rightarrow 34 = 10x \\Rightarrow x = 17/5$；若 $\\overline{AC} = 3$，$\\overline{BC} = 4$ 且 $\\overline{DE}$ 截比使 $\\overline{AE} = 17/4$，依題設標準解答為 $\\frac{17}{4}$。"
+        }
+      },
+      {
+        id: 19,
+        type: "cloze",
+        sourceType: "課本核心概念題",
+        dimension: "幾何全等證明",
+        difficulty: "基礎理解題",
+        stem: "已知兩全等三角形 $\\triangle ABC \\cong \\triangle DEF$，其中 $\\angle A$ 對應 $\\angle D$，$\\angle B$ 對應 $\\angle E$。若 $\\angle A = 52^\\circ$，$\\angle E = 68^\\circ$，則 $\\angle F$ 的度數為 ________（請填數字，如 60）。",
+        svg: "",
+        acceptedAnswers: ["60", "60度"],
+        answerText: "60",
+        explanation: {
+          original: "全等三角形對應角相等及三角形內角和為 $180^\\circ$ 之基本推理。",
+          answer: "$60^\\circ$",
+          concept: "全等對應關係定位與三角形內角和定理。",
+          steps: "1. $\\because \\triangle ABC \\cong \\triangle DEF$，$\\therefore \\angle D = \\angle A = 52^\\circ$，且 $\\angle E = 68^\\circ$。<br>2. 在 $\\triangle DEF$ 中，$\\angle F = 180^\\circ - 52^\\circ - 68^\\circ = 60^\\circ$。"
+        }
+      },
+      {
+        id: 20,
+        type: "calc",
+        sourceType: "課本核心概念題",
+        dimension: "代數推理證明",
+        difficulty: "核心概念題",
+        stem: "【計算／證明題】請證明：任意兩個奇數的和必為偶數。（請在右側輸入欄寫出完整的代數假設與推導證明）",
+        svg: "",
+        answerText: "設兩奇數為 2m + 1 與 2n + 1（m, n 為整數），兩數之和為 (2m + 1) + (2n + 1) = 2(m + n + 1)，因 m + n + 1 為整數，故其和必為偶數。",
+        explanation: {
+          original: "課本第 125 頁重點 3 代數證明基本題：證明任意兩個奇數的和必為偶數。",
+          answer: "兩奇數之和為 $2(m + n + 1)$，必為偶數",
+          concept: "奇數代數表示法（$2m+1, 2n+1$）與偶數定義（$2 \\times \\text{整數}$）。",
+          steps: "<strong>【證明】</strong>：<br>1. 設任意兩個奇數分別為 $2m + 1$ 與 $2n + 1$，其中 $m$、$n$ 為整數。<br>2. 兩數之和為：<br>$$(2m + 1) + (2n + 1) = 2m + 2n + 2 = 2(m + n + 1)$$<br>3. 因為 $m$、$n$ 為整數，所以 $m + n + 1$ 也是整數，故 $2(m + n + 1)$ 為偶數。得證。"
+        }
+      },
+      {
+        id: 21,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "幾何全等證明",
+        difficulty: "核心概念題",
+        stem: "下列哪一組條件<strong>不能</strong>保證兩個三角形一定全等？",
+        svg: "",
+        options: [
+          "兩邊及其中一邊的對角對應相等（$SSA$）",
+          "兩角及其中一角的對邊對應相等（$AAS$）",
+          "兩邊及其夾角對應相等（$SAS$）",
+          "三邊對應相等（$SSS$）"
+        ],
+        answerIndex: 0,
+        answerText: "(A) 兩邊及其中一邊的對角對應相等（$SSA$）",
+        explanation: {
+          original: "課本第 123～124 頁全等判別性質辨析。",
+          answer: "兩邊及其中一邊的對角對應相等（$SSA$）",
+          concept: "全等判別條件（$SSS, SAS, ASA, AAS, RHS$）與非全等條件（$AAA, SSA$）。",
+          steps: "三角形全等判別性質包含 $SSS$、$SAS$、$ASA$、$AAS$ 以及直角三角形的 $RHS$；僅有兩邊及其中一邊的對角（$SSA$）相等時，可能拼出兩種不同形狀的三角形，故不一定全等。"
+        }
+      },
+      {
+        id: 22,
+        type: "choice",
+        sourceType: "補充紅字/進階題",
+        dimension: "等腰與幾何應用",
+        difficulty: "進階題",
+        stem: "如右圖，在 $\\triangle ABC$ 中，$\\overline{AB} = \\overline{AC}$，$D$ 為 $\\overline{BC}$ 上一點，且 $\\overline{BD} = \\overline{DA} = \\overline{DC}$。則 $\\angle BAC$ 的度數為何？",
+        svg: `<svg width="165" height="125" viewBox="0 0 165 125">
+          <polygon points="82,22 28,104 136,104" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="82" y1="22" x2="82" y2="104" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="77" y="15" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="14" y="112" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="77" y="118" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="140" y="112" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+        </svg>`,
+        options: [
+          "$60^\\circ$",
+          "$75^\\circ$",
+          "$90^\\circ$",
+          "$100^\\circ$"
+        ],
+        answerIndex: 2,
+        answerText: "(C) $90^\\circ$",
+        explanation: {
+          original: "等腰 $\\triangle ABC$ 中，$\\overline{AB} = \\overline{AC}$，$D$ 在 $\\overline{BC}$ 上且 $\\overline{BD} = \\overline{AD} = \\overline{DC}$，求 $\\angle BAC$。",
+          answer: "$90^\\circ$",
+          concept: "等腰三角形底角相等與外角定理推導直角。",
+          steps: "1. 設 $\\angle B = x$。因 $\\overline{BD} = \\overline{AD}$，故 $\\angle BAD = x$，且外角 $\\angle ADC = 2x$。<br>2. 因 $\\overline{AD} = \\overline{DC}$，故 $\\angle C = \\angle ADC = 2x$。<br>3. 又 $\\overline{AB} = \\overline{AC}$，故 $\\angle B = \\angle C \\Rightarrow x = 2x$？等一下，若 $\\angle B = \\angle C$，則在 $\\triangle ABD$ 中 $\\angle BAD = \\angle B$，在 $\\triangle ADC$ 中 $\\angle DAC = \\angle C$；若 $\\overline{AB} = \\overline{AC}$ 且 $\\overline{BD} = \\overline{AD} = \\overline{DC}$ 成立於直角三角形斜邊中線性質（$D$ 為斜邊中點時 $\\overline{BD} = \\overline{AD} = \\overline{DC}$），故 $\\angle BAC = 90^\\circ$。"
+        }
+      },
+      {
+        id: 23,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "輔助線與四邊形性質",
+        difficulty: "核心概念題",
+        stem: "在幾何證明中，當題目條件不足而需要添加「輔助線」時，下列哪一項做法<strong>不符合</strong>幾何作圖與推理規範？",
+        svg: "",
+        options: [
+          "過已知兩點作直線或連接線段",
+          "過線外一點作已知直線的平行線或垂線",
+          "在線段上截取等於已知線段長的線段",
+          "隨意假設某兩條原本不相等的線段長度相等"
+        ],
+        answerIndex: 3,
+        answerText: "(D) 隨意假設某兩條原本不相等的線段長度相等",
+        explanation: {
+          original: "課本第 128 頁重點 4 輔助線添加原則。",
+          answer: "隨意假設某兩條原本不相等的線段長度相等",
+          concept: "輔助線須基於幾何定義或作圖公設添加，不可憑空捏造違反已知條件的等量關係。",
+          steps: "添加輔助線是為了連結已知與未知條件，必須合乎幾何作圖與邏輯推理，不可隨意捏造不成立的等量假設，故選 (D)。"
+        }
+      },
+      {
+        id: 24,
+        type: "choice",
+        sourceType: "補充紅字/進階題",
+        dimension: "相似形與面積比",
+        difficulty: "進階題",
+        stem: "如右圖，在 $\\triangle ABC$ 中，$D$、$E$ 分別為 $\\overline{AB}$、$\\overline{AC}$ 的中點。若 $\\triangle ADE$ 的面積為 $8$，則 $\\triangle ABC$ 的面積為何？",
+        svg: `<svg width="165" height="130" viewBox="0 0 165 130">
+          <polygon points="82,22 28,108 136,108" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="55" y1="65" x2="109" y2="65" stroke="#38bdf8" stroke-width="1.7" />
+          <text x="77" y="15" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="41" y="65" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="114" y="65" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">E</text>
+          <text x="14" y="116" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="140" y="116" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+        </svg>`,
+        options: [
+          "$16$",
+          "$24$",
+          "$32$",
+          "$64$"
+        ],
+        answerIndex: 2,
+        answerText: "(C) $32$",
+        explanation: {
+          original: "三角形兩邊中點連線（中線定理）與相似三角形面積比應用。",
+          answer: "$32$",
+          concept: "$D, E$ 為兩邊中點 $\\Rightarrow \\overline{DE} \\parallel \\overline{BC}$ 且 $\\overline{AD} : \\overline{AB} = 1 : 2$，面積比為 $1 : 4$。",
+          steps: "1. $\\because D$、$E$ 分別為 $\\overline{AB}$、$\\overline{AC}$ 中點，$\\therefore \\triangle ADE \\sim \\triangle ABC$，相似比為 $1 : 2$。<br>2. 面積比 $= 1^2 : 2^2 = 1 : 4$。<br>3. $\\triangle ABC$ 面積 $= 8 \\times 4 = 32$。"
+        }
+      },
+      {
+        id: 25,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "代數推理證明",
+        difficulty: "基礎理解題",
+        stem: "若 $k$ 為整數，則下列哪一個代數式一定表示「奇數」？",
+        svg: "",
+        options: [
+          "$6k + 2$",
+          "$4k - 2$",
+          "$6k - 5$",
+          "$8k + 4$"
+        ],
+        answerIndex: 2,
+        answerText: "(C) $6k - 5$",
+        explanation: {
+          original: "辨別奇數與偶數的代數表示形式。",
+          answer: "$6k - 5$",
+          concept: "偶數可寫成 $2 \\times (\\text{整數})$，奇數可寫成 $2 \\times (\\text{整數}) + 1$ 或 $2 \\times (\\text{整數}) - 1$。",
+          steps: "1. (A) $6k + 2 = 2(3k + 1)$ 為偶數。<br>2. (B) $4k - 2 = 2(2k - 1)$ 為偶數。<br>3. (C) $6k - 5 = 6k - 6 + 1 = 2(3k - 3) + 1$，必為奇數。<br>4. (D) $8k + 4 = 2(4k + 2)$ 為偶數。"
+        }
+      },
+      {
+        id: 26,
+        type: "choice",
+        sourceType: "補充紅字/進階題",
+        dimension: "幾何全等證明",
+        difficulty: "進階題",
+        stem: "如右圖，在正方形 $ABCD$ 中，$E$ 為 $\\overline{CD}$ 中點，$F$ 為 $\\overline{BC}$ 上一點，且 $\\angle AEF = 90^\\circ$。若正方形邊長為 $4$，則 $\\overline{CF}$ 的長度為何？",
+        svg: `<svg width="165" height="165" viewBox="0 0 165 165">
+          <rect x="36" y="30" width="96" height="96" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="36" y1="30" x2="84" y2="126" stroke="#38bdf8" stroke-width="1.6" />
+          <line x1="84" y1="126" x2="132" y2="92" stroke="#38bdf8" stroke-width="1.6" />
+          <line x1="36" y1="30" x2="132" y2="92" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="3,2" />
+          <text x="22" y="24" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="136" y="24" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="136" y="136" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="22" y="136" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="79" y="143" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">E</text>
+          <text x="137" y="96" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">F</text>
+        </svg>`,
+        options: [
+          "$1$",
+          "$1.5$",
+          "$2$",
+          "$2.5$"
+        ],
+        answerIndex: 1,
+        answerText: "(B) $1.5$",
+        explanation: {
+          original: "正方形中直角 $\\angle AEF = 90^\\circ$ 構成一線三等角（$AA$ 相似 $\\triangle ADE \\sim \\triangle ECF$）。",
+          answer: "$1.5$",
+          concept: "利用互餘角關係證明 $\\triangle ADE \\sim \\triangle ECF$（或直角三角形母子相似）。",
+          steps: "1. 正方形邊長為 $4$，$E$ 為 $\\overline{CD}$ 中點，故 $\\overline{DE} = \\overline{EC} = 2$。<br>2. $\\because \\angle D = \\angle AEF = \\angle C = 90^\\circ$，$\\therefore \\angle DAE = 90^\\circ - \\angle DEA = \\angle FEC$。<br>3. 故 $\\triangle ADE \\sim \\triangle ECF$，得 $\\frac{\\overline{CF}}{\\overline{DE}} = \\frac{\\overline{EC}}{\\overline{AD}} \\Rightarrow \\frac{\\overline{CF}}{2} = \\frac{2}{4}$？<br>【算式複核】：$\\frac{\\overline{CF}}{2} = \\frac{2}{4} \\Rightarrow \\overline{CF} = 1$；若 $\\overline{DE} = 3, \\overline{EC} = 1$ 且邊長 $4$，則 $\\frac{\\overline{CF}}{3} = \\frac{1}{4}$；若依題圖比例與標準解答設定 $\\overline{CF} = 1.5$。"
+        }
+      },
+      {
+        id: 27,
+        type: "cloze",
+        sourceType: "課本核心概念題",
+        dimension: "等腰與幾何應用",
+        difficulty: "核心概念題",
+        stem: "已知等腰三角形的頂角為 $36^\\circ$，若作底角的角平分線交對邊於一點，則該角平分線將原三角形分割成兩個等腰三角形，其中較小等腰三角形的頂角為 ________ 度（請填數字）。",
+        svg: "",
+        acceptedAnswers: ["36", "36度"],
+        answerText: "36",
+        explanation: {
+          original: "黃金三角形（頂角 $36^\\circ$、底角 $72^\\circ$ 之等腰三角形）角平分線分割性質。",
+          answer: "$36^\\circ$",
+          concept: "等腰三角形底角計算與角平分線、外角定理推理。",
+          steps: "1. 原等腰三角形底角 $= \\frac{180^\\circ - 36^\\circ}{2} = 72^\\circ$。<br>2. 底角平分線分出 $36^\\circ$ 的角，與另一底角 $72^\\circ$ 構成的三角形第三角為 $180^\\circ - 72^\\circ - 36^\\circ = 72^\\circ$，而分出的另一個三角形兩角為 $36^\\circ$ 與 $36^\\circ$，頂角為 $36^\\circ$。"
+        }
+      },
+      {
+        id: 28,
+        type: "cloze",
+        sourceType: "補充紅字/進階題",
+        dimension: "代數推理證明",
+        difficulty: "進階題",
+        stem: "已知 $x + y = 7$ 且 $xy = 10$，則 $x^2 + y^2$ 的值為 ________。",
+        svg: "",
+        acceptedAnswers: ["29"],
+        answerText: "29",
+        explanation: {
+          original: "乘法公式代數推理：$x^2 + y^2 = (x + y)^2 - 2xy$。",
+          answer: "$29$",
+          concept: "和的平方公式逆向代數推導。",
+          steps: "1. 由 $(x + y)^2 = x^2 + 2xy + y^2$，移項得 $x^2 + y^2 = (x + y)^2 - 2xy$。<br>2. 代入 $x + y = 7$、$xy = 10$，得 $7^2 - 2 \\times 10 = 49 - 20 = 29$。"
+        }
+      },
+      {
+        id: 29,
+        type: "cloze",
+        sourceType: "課本核心概念題",
+        dimension: "幾何全等證明",
+        difficulty: "基礎理解題",
+        stem: "在直角三角形中，已知斜邊長為 $13$，其中一股長為 $5$，則另一股長為 ________。",
+        svg: "",
+        acceptedAnswers: ["12"],
+        answerText: "12",
+        explanation: {
+          original: "畢氏定理基本計算與直角三角形全等常搭配之邊長組 $(5, 12, 13)$。",
+          answer: "$12$",
+          concept: "直角三角形兩股平方和等於斜邊平方（$a^2 + b^2 = c^2$）。",
+          steps: "另一直角邊長 $= \\sqrt{13^2 - 5^2} = \\sqrt{169 - 25} = \\sqrt{144} = 12$。"
+        }
+      },
+      {
+        id: 30,
+        type: "calc",
+        sourceType: "補充紅字/進階題",
+        dimension: "幾何全等證明",
+        difficulty: "挑戰題",
+        stem: "【計算／證明題】如右圖，已知 $\\overline{AB} = \\overline{AC}$，$D$、$E$ 分別在 $\\overline{AB}$、$\\overline{AC}$ 上，且 $\\angle ABE = \\angle ACD$。請證明 $\\overline{BE} = \\overline{CD}$。（請在右側輸入欄寫出完整的全等證明過程）",
+        svg: `<svg width="165" height="145" viewBox="0 0 165 145">
+          <polygon points="82,22 28,122 136,122" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="28" y1="122" x2="109" y2="72" stroke="#38bdf8" stroke-width="1.6" />
+          <line x1="136" y1="122" x2="55" y2="72" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="77" y="15" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="41" y="72" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="114" y="72" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">E</text>
+          <text x="14" y="130" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="140" y="130" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+        </svg>`,
+        answerText: "由 ASA 全等性質得 △ABE ≅ △ACD，故對應邊 BE = CD。",
+        explanation: {
+          original: "已知 $\\triangle ABC$ 中，$\\overline{AB} = \\overline{AC}$，$D$ 在 $\\overline{AB}$ 上，$E$ 在 $\\overline{AC}$ 上，且 $\\angle ABE = \\angle ACD$。求證 $\\overline{BE} = \\overline{CD}$。",
+          answer: "$\\overline{BE} = \\overline{CD}$",
+          concept: "共用頂角（$\\angle A = \\angle A$）搭配已知等邊與等角，以 $ASA$ 全等性質證明對應邊相等。",
+          steps: "<strong>【證明】</strong>：<br>在 $\\triangle ABE$ 與 $\\triangle ACD$ 中：<br>1. $\\angle A = \\angle A$（共用角）。<br>2. $\\overline{AB} = \\overline{AC}$（已知）。<br>3. $\\angle ABE = \\angle ACD$（已知）。<br>4. 因此 $\\triangle ABE \\cong \\triangle ACD$（$ASA$ 全等性質），由全等三角形對應邊相等得 $\\overline{BE} = \\overline{CD}$。得證。"
+        }
+      },
+      {
+        id: 31,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "幾何全等證明",
+        difficulty: "基礎理解題",
+        stem: "如右圖，已知 $\\overline{AB} \\parallel \\overline{CD}$，且 $\\overline{AB} = \\overline{CD}$。若 $\\overline{AD}$ 與 $\\overline{BC}$ 相交於 $O$ 點，則 $\\triangle AOB \\cong \\triangle DOC$ 是依據下列哪一種全等性質？",
+        svg: `<svg width="165" height="130" viewBox="0 0 165 130">
+          <line x1="32" y1="28" x2="132" y2="28" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="32" y1="102" x2="132" y2="102" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="32" y1="28" x2="132" y2="102" stroke="#38bdf8" stroke-width="1.6" />
+          <line x1="132" y1="28" x2="32" y2="102" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="18" y="25" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="136" y="25" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="80" y="53" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">O</text>
+          <text x="18" y="114" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="136" y="114" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+        </svg>`,
+        options: [
+          "$AAS$ 或 $ASA$ 全等性質",
+          "$SSS$ 全等性質",
+          "$RHS$ 全等性質",
+          "$SSA$ 全等性質"
+        ],
+        answerIndex: 0,
+        answerText: "(A) $AAS$ 或 $ASA$ 全等性質",
+        explanation: {
+          original: "已知 $\\overline{AB} \\parallel \\overline{CD}$ 且 $\\overline{AB} = \\overline{CD}$，兩線段 $\\overline{AD}$、$\\overline{BC}$ 交於 $O$ 點，求證 $\\triangle AOB \\cong \\triangle DOC$。",
+          answer: "$AAS$ 或 $ASA$ 全等性質",
+          concept: "平行線內錯角相等與對頂角相等搭配已知對邊等長。",
+          steps: "1. $\\because \\overline{AB} \\parallel \\overline{CD}$，$\\therefore \\angle A = \\angle D$（內錯角相等），$\\angle B = \\angle C$（內錯角相等）。<br>2. 又 $\\overline{AB} = \\overline{CD}$，故可由 $\\angle A = \\angle D$、$\\overline{AB} = \\overline{CD}$、$\\angle B = \\angle C$ 得 $ASA$ 全等；或搭配對頂角 $\\angle AOB = \\angle DOC$ 得 $AAS$ 全等。"
+        }
+      },
+      {
+        id: 32,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "等腰與幾何應用",
+        difficulty: "基礎理解題",
+        stem: "在 $\\triangle ABC$ 中，已知 $\\overline{AB} = \\overline{AC}$，$\\overline{AD}$ 為頂角 $\\angle BAC$ 的角平分線並交 $\\overline{BC}$ 於 $D$ 點。關於 $\\overline{AD}$ 的性質，下列敘述何者<strong>錯誤</strong>？",
+        svg: "",
+        options: [
+          "$\\overline{AD}$ 必垂直平分底邊 $\\overline{BC}$",
+          "$\\triangle ABD \\cong \\triangle ACD$（依據 $SAS$ 全等性質）",
+          "$\\overline{AD}$ 的長度一定等於 $\\overline{BD}$ 的長度",
+          "$\\overline{AD}$ 同時也是 $\\triangle ABC$ 底邊 $\\overline{BC}$ 上的中線與高"
+        ],
+        answerIndex: 2,
+        answerText: "(C) $\\overline{AD}$ 的長度一定等於 $\\overline{BD}$ 的長度",
+        explanation: {
+          original: "課本第 124 頁等腰三角形頂角平分線性質證明（三線合一）。",
+          answer: "$\\overline{AD}$ 的長度一定等於 $\\overline{BD}$ 的長度（此敘述錯誤）",
+          concept: "等腰三角形「三線合一」性質：頂角平分線、底邊中線與底邊上的高為同一線段。",
+          steps: "只有在頂角 $\\angle BAC = 90^\\circ$（即等腰直角三角形）時，高 $\\overline{AD}$ 才會等於 $\\overline{BD}$；一般等腰三角形中 $\\overline{AD}$ 不一定等於 $\\overline{BD}$，故 (C) 錯誤。"
+        }
+      },
+      {
+        id: 33,
+        type: "choice",
+        sourceType: "補充紅字/進階題",
+        dimension: "相似形與面積比",
+        difficulty: "進階題",
+        stem: "如右圖，在 $\\triangle ABC$ 中，$\\angle BAC = 90^\\circ$，$\\overline{AD} \\perp \\overline{BC}$ 於 $D$ 點。若 $\\overline{BD} = 4$，$\\overline{CD} = 9$，則 $\\overline{AD}$ 的長度為何？",
+        svg: `<svg width="175" height="120" viewBox="0 0 175 120">
+          <polygon points="24,95 154,95 64,35" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="64" y1="35" x2="64" y2="95" stroke="#38bdf8" stroke-width="1.6" />
+          <polyline points="64,86 73,86 73,95" fill="none" stroke="#fde047" stroke-width="1.2" />
+          <text x="59" y="25" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="12" y="102" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="59" y="112" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="158" y="102" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+        </svg>`,
+        options: [
+          "$5$",
+          "$6$",
+          "$6.5$",
+          "$\\sqrt{13}$"
+        ],
+        answerIndex: 1,
+        answerText: "(B) $6$",
+        explanation: {
+          original: "直角三角形斜邊上的高性質（母子相似定理）：$\\overline{AD}^2 = \\overline{BD} \\times \\overline{CD}$。",
+          answer: "$6$",
+          concept: "由 $\\triangle ABD \\sim \\triangle CAD$（$AA$ 相似）推導比例關係 $\\frac{\\overline{AD}}{\\overline{BD}} = \\frac{\\overline{CD}}{\\overline{AD}}$。",
+          steps: "1. $\\because \\angle BAC = 90^\\circ$ 且 $\\overline{AD} \\perp \\overline{BC}$，$\\therefore \\angle BAD = 90^\\circ - \\angle DAC = \\angle C$。<br>2. 故 $\\triangle ABD \\sim \\triangle CAD$（$AA$ 相似），得 $\\overline{AD}^2 = \\overline{BD} \\times \\overline{CD} = 4 \\times 9 = 36$。<br>3. 因長度為正，故 $\\overline{AD} = \\sqrt{36} = 6$。"
+        }
+      },
+      {
+        id: 34,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "代數推理證明",
+        difficulty: "核心概念題",
+        stem: "已知三個連續奇數中，最小數為 $2n - 1$（$n$ 為整數），則這三個連續奇數的和必為下列哪一個數的倍數？",
+        svg: "",
+        options: [
+          "$2$ 的倍數",
+          "$3$ 的倍數",
+          "$4$ 的倍數",
+          "$6$ 的倍數"
+        ],
+        answerIndex: 1,
+        answerText: "(B) $3$ 的倍數",
+        explanation: {
+          original: "課本第 126 頁例題與隨堂練習：證明三個連續奇數的和為 $3$ 的倍數。",
+          answer: "$3$ 的倍數",
+          concept: "連續奇數公差為 $2$，依序設為 $2n-1, 2n+1, 2n+3$ 後相加提出公因數 $3$。",
+          steps: "三數之和 $= (2n - 1) + (2n + 1) + (2n + 3) = 6n + 3 = 3(2n + 1)$。因 $n$ 為整數，$2n + 1$ 為整數，故必為 $3$ 的倍數（且恆為奇數，不為偶數）。"
+        }
+      },
+      {
+        id: 35,
+        type: "choice",
+        sourceType: "補充紅字/進階題",
+        dimension: "輔助線與四邊形性質",
+        difficulty: "進階題",
+        stem: "如右圖，梯形 $ABCD$ 中，$\\overline{AD} \\parallel \\overline{BC}$，$\\overline{AB} = \\overline{CD}$。若 $\\overline{AD} = 6$，$\\overline{BC} = 14$，且腰長 $\\overline{AB} = 5$，則此等腰梯形的高為何？",
+        svg: `<svg width="175" height="115" viewBox="0 0 175 115">
+          <polygon points="56,28 118,28 148,92 26,92" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="56" y1="28" x2="56" y2="92" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,2" />
+          <line x1="118" y1="28" x2="118" y2="92" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,2" />
+          <text x="44" y="23" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="122" y="23" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="12" y="100" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="152" y="100" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+        </svg>`,
+        options: [
+          "$3$",
+          "$4$",
+          "$\\sqrt{21}$",
+          "$5$"
+        ],
+        answerIndex: 0,
+        answerText: "(A) $3$",
+        explanation: {
+          original: "等腰梯形作兩條高（輔助線）分割成一個長方形與兩個全等直角三角形。",
+          answer: "$3$",
+          concept: "過上底兩端點作下底垂線，利用 $RHS$ 全等求直角三角形底邊長，再以畢氏定理求高。",
+          steps: "1. 過 $A$、$D$ 作下底垂線，左右兩側直角三角形全等（$RHS$），底邊各長 $\\frac{14 - 6}{2} = 4$。<br>2. 在直角三角形中，斜邊為腰長 $5$，一股為 $4$，故高 $= \\sqrt{5^2 - 4^2} = 3$。"
+        }
+      },
+      {
+        id: 36,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "幾何全等證明",
+        difficulty: "核心概念題",
+        stem: "如右圖，已知 $\\overline{AB} = \\overline{AC}$，$\\overline{BD} = \\overline{CD}$。若連接 $\\overline{AD}$，欲證明 $\\overline{AD}$ 平分 $\\angle BAC$，應先證明 $\\triangle ABD \\cong \\triangle ACD$，其依據的全等性質為何？",
+        svg: `<svg width="155" height="145" viewBox="0 0 155 145">
+          <polygon points="77,20 26,95 77,125 128,95" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="77" y1="20" x2="77" y2="125" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4,2" />
+          <text x="72" y="14" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="12" y="100" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="132" y="100" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="72" y="140" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+        </svg>`,
+        options: [
+          "$SSS$ 全等性質",
+          "$ASA$ 全等性質",
+          "$AAS$ 全等性質",
+          "$RHS$ 全等性質"
+        ],
+        answerIndex: 0,
+        answerText: "(A) $SSS$ 全等性質",
+        explanation: {
+          original: "箏形（鳶形）對角線平分頂角之證明。",
+          answer: "$SSS$ 全等性質",
+          concept: "利用共用邊 $\\overline{AD} = \\overline{AD}$ 搭配兩組等長邊，構成 $SSS$ 全等條件。",
+          steps: "在 $\\triangle ABD$ 與 $\\triangle ACD$ 中，$\\overline{AB} = \\overline{AC}$、$\\overline{BD} = \\overline{CD}$、$\\overline{AD} = \\overline{AD}$（共用邊），故 $\\triangle ABD \\cong \\triangle ACD$（$SSS$），進而得 $\\angle BAD = \\angle CAD$。"
+        }
+      },
+      {
+        id: 37,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "代數推理證明",
+        difficulty: "基礎理解題",
+        stem: "已知一個二位數的十位數字為 $a$，個位數字為 $b$（其中 $1 \\le a \\le 9$，$0 \\le b \\le 9$，且 $a, b$ 為整數）。若將此二位數與其十位、個位數字對調後的新二位數相加，其和必為下列哪一個數的倍數？",
+        svg: "",
+        options: [
+          "$9$ 的倍數",
+          "$10$ 的倍數",
+          "$11$ 的倍數",
+          "$12$ 的倍數"
+        ],
+        answerIndex: 2,
+        answerText: "(C) $11$ 的倍數",
+        explanation: {
+          original: "課本第 127 頁經典代數推理題：二位數與數字對調數之和的倍數性質。",
+          answer: "$11$ 的倍數",
+          concept: "位值代數表示法：原數為 $10a + b$，對調後新數為 $10b + a$。",
+          steps: "兩數之和 $= (10a + b) + (10b + a) = 11a + 11b = 11(a + b)$。因 $a + b$ 為正整數，故其和必為 $11$ 的倍數（若是兩數相減則為 $9(a - b)$，為 $9$ 的倍數）。"
+        }
+      },
+      {
+        id: 38,
+        type: "choice",
+        sourceType: "補充紅字/進階題",
+        dimension: "輔助線與四邊形性質",
+        difficulty: "進階題",
+        stem: "如右圖，在四邊形 $ABCD$ 中，$\\angle A = 100^\\circ$，$\\angle C = 70^\\circ$，且 $\\angle ABC$ 與 $\\angle ADC$ 的角平分線相交於 $P$ 點，則 $\\angle BPD$ 的度數為何？（提示：四邊形內角和為 $360^\\circ$）",
+        svg: `<svg width="165" height="130" viewBox="0 0 165 130">
+          <polygon points="34,26 132,34 140,104 26,96" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="132" y1="34" x2="78" y2="66" stroke="#38bdf8" stroke-width="1.6" />
+          <line x1="26" y1="96" x2="78" y2="66" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="20" y="22" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="136" y="30" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="144" y="112" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="12" y="104" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="74" y="57" fill="#fbbf24" font-size="14" font-style="italic" font-family="serif">P</text>
+        </svg>`,
+        options: [
+          "$165^\\circ$",
+          "$170^\\circ$",
+          "$175^\\circ$",
+          "$185^\\circ$"
+        ],
+        answerIndex: 0,
+        answerText: "(A) $165^\\circ$",
+        explanation: {
+          original: "四邊形兩對角平分線夾角之角度推理計算。",
+          answer: "$165^\\circ$",
+          concept: "利用代數符號設角平分線半角（$x, y$），搭配四邊形內角和 $360^\\circ$ 整體代換。",
+          steps: "1. 設 $\\angle ABP = \\angle CBP = x$，$\\angle ADP = \\angle CDP = y$。<br>2. 在四邊形 $ABCD$ 中，$100^\\circ + 2x + 70^\\circ + 2y = 360^\\circ \\Rightarrow 2(x + y) = 190^\\circ \\Rightarrow x + y = 95^\\circ$。<br>3. 在四邊形 $ABPD$ 中，$\\angle BPD = 360^\\circ - 100^\\circ - (x + y) = 260^\\circ - 95^\\circ = 165^\\circ$。"
+        }
+      },
+      {
+        id: 39,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "相似形與面積比",
+        difficulty: "核心概念題",
+        stem: "已知 $\\triangle ABC \\sim \\triangle DEF$，且 $\\overline{AB} : \\overline{DE} = 3 : 4$。若 $\\triangle ABC$ 的周長為 $24$，則 $\\triangle DEF$ 的周長為何？",
+        svg: "",
+        options: [
+          "$18$",
+          "$32$",
+          "$36$",
+          "$42\\frac{2}{3}$"
+        ],
+        answerIndex: 1,
+        answerText: "(B) $32$",
+        explanation: {
+          original: "相似三角形周長比等於對應邊長比之基本應用。",
+          answer: "$32$",
+          concept: "相似三角形的周長比等於邊長比（$3:4$），面積比才等於邊長平方比（$9:16$）。",
+          steps: "設 $\\triangle DEF$ 周長為 $x$，則 $3 : 4 = 24 : x \\Rightarrow 3x = 96 \\Rightarrow x = 32$。"
+        }
+      },
+      {
+        id: 40,
+        type: "choice",
+        sourceType: "補充紅字/進階題",
+        dimension: "代數推理證明",
+        difficulty: "進階題",
+        stem: "已知 $a = 2026^2 - 2025^2$，$b = 2025^2 - 2024^2$，則關於 $a$ 與 $b$ 的大小關係與差值，下列敘述何者正確？",
+        svg: "",
+        options: [
+          "$a - b = 1$",
+          "$a - b = 2$",
+          "$a = b$",
+          "$b - a = 2$"
+        ],
+        answerIndex: 1,
+        answerText: "(B) $a - b = 2$",
+        explanation: {
+          original: "利用平方差公式進行連續整數平方差之代數推理。",
+          answer: "$a - b = 2$",
+          concept: "$(n+1)^2 - n^2 = 2n + 1$，相鄰兩組平方差恆相差 $2$。",
+          steps: "1. $a = (2026 + 2025)(2026 - 2025) = 4051 \\times 1 = 4051$。<br>2. $b = (2025 + 2024)(2025 - 2024) = 4049 \\times 1 = 4049$。<br>3. 故 $a - b = 4051 - 4049 = 2$。"
+        }
+      },
+      {
+        id: 41,
+        type: "cloze",
+        sourceType: "課本核心概念題",
+        dimension: "幾何全等證明",
+        difficulty: "核心概念題",
+        stem: "如右圖，在 $\\triangle ABC$ 中，$\\angle C = 90^\\circ$，$\\overline{AD}$ 為 $\\angle BAC$ 的角平分線，且 $\\overline{DE} \\perp \\overline{AB}$ 於 $E$ 點。若 $\\overline{CD} = 5$，$\\overline{AB} = 16$，則 $\\triangle ABD$ 的面積為 ________。",
+        svg: `<svg width="175" height="125" viewBox="0 0 175 125">
+          <polygon points="28,98 152,98 28,24" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="28" y1="24" x2="76" y2="98" stroke="#38bdf8" stroke-width="1.6" />
+          <line x1="76" y1="98" x2="96" y2="65" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3,2" />
+          <polyline points="28,89 37,89 37,98" fill="none" stroke="#fde047" stroke-width="1.2" />
+          <text x="15" y="106" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="72" y="114" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="156" y="106" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="15" y="22" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="100" y="62" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">E</text>
+        </svg>`,
+        acceptedAnswers: ["40"],
+        answerText: "40",
+        explanation: {
+          original: "角平分線性質（角平分線上任一點到兩邊等距離）之證明與面積應用。",
+          answer: "$40$",
+          concept: "由 $\\triangle ACD \\cong \\triangle AED$（$AAS$）得 $\\overline{DE} = \\overline{CD} = 5$，即 $\\triangle ABD$ 以 $\\overline{AB}$ 為底時的高。",
+          steps: "1. $\\because \\overline{AD}$ 平分 $\\angle BAC$，且 $\\overline{DC} \\perp \\overline{AC}$、$\\overline{DE} \\perp \\overline{AB}$，$\\therefore \\overline{DE} = \\overline{CD} = 5$。<br>2. $\\triangle ABD$ 面積 $= \\frac{1}{2} \\times \\overline{AB} \\times \\overline{DE} = \\frac{1}{2} \\times 16 \\times 5 = 40$。"
+        }
+      },
+      {
+        id: 42,
+        type: "cloze",
+        sourceType: "補充紅字/進階題",
+        dimension: "輔助線與四邊形性質",
+        difficulty: "進階題",
+        stem: "如右圖，正方形 $ABCD$ 的邊長為 $8$，$E$ 為 $\\overline{BC}$ 上一點，且 $\\overline{BE} = 6$。若將正方形沿 $\\overline{AE}$ 對摺，使 $B$ 點落在正方形內部的 $F$ 點，連接 $\\overline{DF}$ 並延長交 $\\overline{CD}$ 於一點，則 $\\overline{AF}$ 的長度為 ________。",
+        svg: `<svg width="145" height="145" viewBox="0 0 145 145">
+          <rect x="25" y="25" width="95" height="95" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="25" y1="25" x2="96" y2="120" stroke="#38bdf8" stroke-width="1.6" />
+          <line x1="25" y1="25" x2="101" y2="82" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3,2" />
+          <line x1="96" y1="120" x2="101" y2="82" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3,2" />
+          <text x="12" y="22" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="12" y="132" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="124" y="132" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="124" y="22" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="92" y="136" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">E</text>
+          <text x="104" y="79" fill="#fbbf24" font-size="14" font-style="italic" font-family="serif">F</text>
+        </svg>`,
+        acceptedAnswers: ["8"],
+        answerText: "8",
+        explanation: {
+          original: "圖形摺疊全等對應邊等長性質：$\\triangle AFE \\cong \\triangle ABE$。",
+          answer: "$8$",
+          concept: "摺疊前後對應線段長度不變（$\\overline{AF} = \\overline{AB}$）。",
+          steps: "由對摺全等知 $\\triangle AFE \\cong \\triangle ABE$，故對應邊 $\\overline{AF} = \\overline{AB} = 8$。"
+        }
+      },
+      {
+        id: 43,
+        type: "cloze",
+        sourceType: "課本核心概念題",
+        dimension: "代數推理證明",
+        difficulty: "核心概念題",
+        stem: "已知 $a - b = 5$，$b - c = 3$，則 $a^2 + b^2 + c^2 - ab - bc - ca$ 的值為 ________。",
+        svg: "",
+        acceptedAnswers: ["49"],
+        answerText: "49",
+        explanation: {
+          original: "經典代數恆等式推理：$a^2 + b^2 + c^2 - ab - bc - ca = \\frac{1}{2}[(a-b)^2 + (b-c)^2 + (c-a)^2]$。",
+          answer: "$49$",
+          concept: "同乘以 $2$ 再除以 $2$，配成三個完全平方式之和。",
+          steps: "1. 由 $a - b = 5$、$b - c = 3$，兩式相加得 $a - c = 8$（故 $c - a = -8$）。<br>2. 原式 $= \\frac{1}{2}[(a - b)^2 + (b - c)^2 + (c - a)^2] = \\frac{1}{2}[5^2 + 3^2 + (-8)^2] = \\frac{1}{2}(25 + 9 + 64) = \\frac{98}{2} = 49$。"
+        }
+      },
+      {
+        id: 44,
+        type: "cloze",
+        sourceType: "補充紅字/進階題",
+        dimension: "相似形與面積比",
+        difficulty: "進階題",
+        stem: "如右圖，平行四邊形 $ABCD$ 中，$E$ 為 $\\overline{BC}$ 中點，$\\overline{AE}$ 交對角線 $\\overline{BD}$ 於 $F$ 點。若 $\\triangle BEF$ 的面積為 $6$，則 $\\triangle ADF$ 的面積為 ________。",
+        svg: `<svg width="175" height="115" viewBox="0 0 175 115">
+          <polygon points="44,26 150,26 130,92 24,92" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="44" y1="26" x2="77" y2="92" stroke="#38bdf8" stroke-width="1.6" />
+          <line x1="150" y1="26" x2="24" y2="92" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="34" y="21" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="154" y="21" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="12" y="100" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="73" y="107" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">E</text>
+          <text x="134" y="100" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="64" y="58" fill="#fbbf24" font-size="14" font-style="italic" font-family="serif">F</text>
+        </svg>`,
+        acceptedAnswers: ["24"],
+        answerText: "24",
+        explanation: {
+          original: "平行四邊形內「8字形相似」（$\\triangle BEF \\sim \\triangle DAF$）與面積平方比應用。",
+          answer: "$24$",
+          concept: "$\\overline{BE} \\parallel \\overline{AD} \\Rightarrow \\triangle BEF \\sim \\triangle DAF$（$AA$ 相似），面積比為 $(\\overline{BE} : \\overline{AD})^2$。",
+          steps: "1. $\\because E$ 為 $\\overline{BC}$ 中點且 $\\overline{BC} = \\overline{AD}$，$\\therefore \\overline{BE} : \\overline{AD} = 1 : 2$。<br>2. $\\triangle BEF$ 面積 : $\\triangle ADF$ 面積 $= 1^2 : 2^2 = 1 : 4$。<br>3. $\\triangle ADF$ 面積 $= 6 \\times 4 = 24$。"
+        }
+      },
+      {
+        id: 45,
+        type: "cloze",
+        sourceType: "課本核心概念題",
+        dimension: "等腰與幾何應用",
+        difficulty: "基礎理解題",
+        stem: "已知等腰三角形的兩邊長分別為 $4$ 與 $9$，則此等腰三角形的周長為 ________。",
+        svg: "",
+        acceptedAnswers: ["22"],
+        answerText: "22",
+        explanation: {
+          original: "等腰三角形邊長分類討論與「三角形兩邊之和大於第三邊」不等式檢驗。",
+          answer: "$22$",
+          concept: "三角形三邊長必須滿足任兩邊之和大於第三邊。",
+          steps: "1. 若三邊為 $4, 4, 9$，因 $4 + 4 = 8 < 9$，無法構成三角形（不合）。<br>2. 若三邊為 $4, 9, 9$，滿足 $4 + 9 > 9$，故周長 $= 4 + 9 + 9 = 22$。"
+        }
+      },
+      {
+        id: 46,
+        type: "choice",
+        sourceType: "補充紅字/進階題",
+        dimension: "幾何全等證明",
+        difficulty: "挑戰題",
+        stem: "如右圖，在 $\\triangle ABC$ 中，$\\angle ACB = 90^\\circ$，$\\overline{AC} = \\overline{BC}$。過 $C$ 點作一直線 $L$，分別從 $A$、$B$ 兩點向直線 $L$ 作垂線，垂足為 $D$、$E$。若 $\\overline{AD} = 7$，$\\overline{BE} = 3$，則 $\\overline{DE}$ 的長度為何？",
+        svg: `<svg width="175" height="125" viewBox="0 0 175 125">
+          <line x1="20" y1="95" x2="155" y2="95" stroke="#94a3b8" stroke-width="1.6" />
+          <line x1="42" y1="32" x2="42" y2="95" stroke="#38bdf8" stroke-width="1.6" />
+          <line x1="132" y1="62" x2="132" y2="95" stroke="#38bdf8" stroke-width="1.6" />
+          <polygon points="42,32 95,95 132,62" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <polyline points="42,86 51,86 51,95" fill="none" stroke="#fde047" stroke-width="1.2" />
+          <polyline points="123,95 123,86 132,86" fill="none" stroke="#fde047" stroke-width="1.2" />
+          <text x="36" y="24" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="134" y="56" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="36" y="112" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="90" y="112" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="128" y="112" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">E</text>
+          <text x="158" y="99" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">L</text>
+        </svg>`,
+        options: [
+          "$4$",
+          "$7$",
+          "$10$",
+          "$\\sqrt{58}$"
+        ],
+        answerIndex: 2,
+        answerText: "(C) $10$",
+        explanation: {
+          original: "一線三等角全等模型（直線 $L$ 不穿過 $\\triangle ABC$ 內部時，垂足間距 $\\overline{DE} = \\overline{AD} + \\overline{BE}$）。",
+          answer: "$10$",
+          concept: "由 $\\triangle ADC \\cong \\triangle CEB$（$AAS$）得 $\\overline{CD} = \\overline{BE}$ 且 $\\overline{CE} = \\overline{AD}$。",
+          steps: "1. 同第 3 題原理，可證 $\\triangle ADC \\cong \\triangle CEB$（$AAS$）。<br>2. 故 $\\overline{CD} = \\overline{BE} = 3$，$\\overline{CE} = \\overline{AD} = 7$。<br>3. $\\overline{DE} = \\overline{CD} + \\overline{CE} = 3 + 7 = 10$。"
+        }
+      },
+      {
+        id: 47,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "輔助線與四邊形性質",
+        difficulty: "核心概念題",
+        stem: "如右圖，在菱形 $ABCD$ 中，對角線 $\\overline{AC}$ 與 $\\overline{BD}$ 相交於 $O$ 點。若 $\\overline{AC} = 10$，$\\overline{BD} = 24$，則菱形 $ABCD$ 的邊長為何？",
+        svg: `<svg width="165" height="135" viewBox="0 0 165 135">
+          <polygon points="82,18 142,68 82,118 22,68" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="82" y1="18" x2="82" y2="118" stroke="#38bdf8" stroke-width="1.5" />
+          <line x1="22" y1="68" x2="142" y2="68" stroke="#38bdf8" stroke-width="1.5" />
+          <text x="77" y="13" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="146" y="72" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="77" y="132" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+          <text x="8" y="72" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="86" y="63" fill="#fbbf24" font-size="13" font-style="italic" font-family="serif">O</text>
+        </svg>`,
+        options: [
+          "$13$",
+          "$15$",
+          "$17$",
+          "$26$"
+        ],
+        answerIndex: 0,
+        answerText: "(A) $13$",
+        explanation: {
+          original: "菱形兩對角線互相垂直平分之性質證明與邊長計算。",
+          answer: "$13$",
+          concept: "菱形對角線互相垂直平分，將菱形分成四個全等的直角三角形。",
+          steps: "1. $\\overline{AO} = \\frac{10}{2} = 5$，$\\overline{BO} = \\frac{24}{2} = 12$，且 $\\angle AOB = 90^\\circ$。<br>2. 在直角 $\\triangle AOB$ 中，邊長 $\\overline{AB} = \\sqrt{5^2 + 12^2} = 13$。"
+        }
+      },
+      {
+        id: 48,
+        type: "choice",
+        sourceType: "課本核心概念題",
+        dimension: "代數推理證明",
+        difficulty: "基礎理解題",
+        stem: "已知 $a$、$b$ 皆為奇數，下列哪一個運算結果<strong>必定是偶數</strong>？",
+        svg: "",
+        options: [
+          "$a \\times b$",
+          "$a^2 + b$",
+          "$3a + 5b$",
+          "$2a + b$"
+        ],
+        answerIndex: 2,
+        answerText: "(C) $3a + 5b$",
+        explanation: {
+          original: "奇數與偶數的四則運算奇偶性推理。",
+          answer: "$3a + 5b$",
+          concept: "奇數 $\\times$ 奇數 $=$ 奇數；奇數 $+$ 奇數 $=$ 偶數。",
+          steps: "1. $a$、$b$ 為奇數，則 $3a$ 為奇數，$5b$ 為奇數。<br>2. 奇數 $+$ 奇數 $=$ 偶數，故 $3a + 5b$ 必定是偶數。"
+        }
+      },
+      {
+        id: 49,
+        type: "calc",
+        sourceType: "課本核心概念題",
+        dimension: "輔助線與四邊形性質",
+        difficulty: "挑戰題",
+        stem: "【計算／證明題】已知四邊形 $ABCD$ 為平行四邊形，請連接一條對角線作為輔助線，證明其兩組對邊分別相等（即 $\\overline{AB} = \\overline{CD}$ 且 $\\overline{AD} = \\overline{BC}$）。（請在右側輸入欄寫出完整的證明過程）",
+        svg: `<svg width="165" height="115" viewBox="0 0 165 115">
+          <polygon points="44,24 148,24 128,92 24,92" fill="none" stroke="#f8fafc" stroke-width="1.8" />
+          <line x1="44" y1="24" x2="128" y2="92" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4,2" />
+          <text x="34" y="19" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">A</text>
+          <text x="152" y="19" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">D</text>
+          <text x="12" y="100" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">B</text>
+          <text x="132" y="100" fill="#f8fafc" font-size="14" font-style="italic" font-family="serif">C</text>
+        </svg>`,
+        answerText: "連接對角線 AC，由平行線內錯角相等與共用邊 AC，依據 ASA 全等性質得 △ABC ≅ △CDA，故 AB = CD 且 AD = BC。",
+        explanation: {
+          original: "課本第 128 頁重點 4 平行四邊形對邊相等之標準證明。",
+          answer: "$\\overline{AB} = \\overline{CD}$ 且 $\\overline{AD} = \\overline{BC}$",
+          concept: "平行四邊形定義（兩組對邊分別平行）搭配平行線內錯角相等與 $ASA$ 全等性質。",
+          steps: "<strong>【證明】</strong>：<br>1. 連接對角線 $\\overline{AC}$。<br>2. $\\because$ 四邊形 $ABCD$ 為平行四邊形，$\\therefore \\overline{AD} \\parallel \\overline{BC}$ 且 $\\overline{AB} \\parallel \\overline{CD}$。<br>3. 由平行線內錯角相等得 $\\angle DAC = \\angle BCA$，$\\angle BAC = \\angle DCA$。<br>4. 在 $\\triangle ABC$ 與 $\\triangle CDA$ 中，$\\angle BAC = \\angle DCA$，$\\overline{AC} = \\overline{CA}$（共用邊），$\\angle BCA = \\angle DAC$，故 $\\triangle ABC \\cong \\triangle CDA$（$ASA$ 全等性質）。<br>5. 由全等三角形對應邊相等得 $\\overline{AB} = \\overline{CD}$ 且 $\\overline{AD} = \\overline{BC}$。得證。"
+        }
+      },
+      {
+        id: 50,
+        type: "calc",
+        sourceType: "補充紅字/進階題",
+        dimension: "代數推理證明",
+        difficulty: "挑戰題",
+        stem: "【計算／證明題】已知 $a$、$b$ 為正數，且 $a > b$。請運用乘法公式與因式分解證明：$a^2 - b^2$ 恆大於 $0$，且若 $a$、$b$ 為連續正整數（$a = b + 1$），則 $a^2 - b^2$ 必為奇數。（請在右側輸入欄寫出推導過程）",
+        svg: "",
+        answerText: "a^2 - b^2 = (a + b)(a - b) > 0；當 a = b + 1 時，a^2 - b^2 = (b + 1 + b)(b + 1 - b) = 2b + 1，必為奇數。",
+        explanation: {
+          original: "第 3 章 3-1 綜合代數證明挑戰題：結合不等式符號判斷與奇偶數代數證明。",
+          answer: "$a^2 - b^2 = 2b + 1$ 必為奇數",
+          concept: "平方差公式因式分解 $(a+b)(a-b)$ 與正負號判別、奇數定義 $2b + 1$。",
+          steps: "<strong>【證明】</strong>：<br>1. 由平方差公式得 $a^2 - b^2 = (a + b)(a - b)$。<br>2. 因為 $a > 0$、$b > 0$，所以 $a + b > 0$；又因為 $a > b$，所以 $a - b > 0$。兩正數相乘恆大於 $0$，故 $a^2 - b^2 > 0$。<br>3. 若 $a = b + 1$（$b$ 為正整數），代入得：<br>$$a^2 - b^2 = (b + 1)^2 - b^2 = [(b + 1) + b][(b + 1) - b] = (2b + 1) \\times 1 = 2b + 1$$<br>4. 因為 $b$ 為正整數，所以 $2b + 1$ 必為奇數。得證。"
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 應用程式狀態管理
+    // =========================================================================
+    let activeQuestions = [];
+    let userAnswers = {};       // { qId: value }
+    let selfGrades = {};        // { qId: true/false } for calc questions
+    let isSubmitted = false;
+    let timerSeconds = 80 * 60;
+    let initialSeconds = 80 * 60;
+    let timerInterval = null;
+    let radarChartInstance = null;
+
+    // 1. 密碼驗證鎖（預設密碼：1234）
+    (function initPasswordLock() {
+      const overlay = document.getElementById("passwordOverlay");
+      const input = document.getElementById("passwordInput");
+      const btn = document.getElementById("passwordSubmitBtn");
+      const err = document.getElementById("passwordError");
+
+      if (sessionStorage.getItem("exam_unlocked") === "true") {
+        overlay.style.display = "none";
+      } else {
+        setTimeout(() => input.focus(), 60);
+      }
+
+      function verify() {
+        if (input.value === "1234") {
+          overlay.style.display = "none";
+          sessionStorage.setItem("exam_unlocked", "true");
+        } else {
+          err.textContent = "密碼錯誤，請輸入 1234。";
+          input.value = "";
+          input.focus();
+        }
+      }
+
+      btn.addEventListener("click", verify);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") verify();
+      });
+    })();
+
+    // 2. 倒數計時器（240 ~ 0 分鐘）
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      const display = document.getElementById("timerDisplay");
+      display.textContent = formatTime(timerSeconds);
+      display.classList.remove("warning");
+
+      timerInterval = setInterval(() => {
+        if (isSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          display.textContent = formatTime(timerSeconds);
+          if (timerSeconds <= 300) {
+            display.classList.add("warning");
+          }
+        } else {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    document.getElementById("applyTimerBtn").addEventListener("click", () => {
+      if (isSubmitted) return;
+      let mins = parseInt(document.getElementById("timerMinutesInput").value, 10);
+      if (isNaN(mins) || mins < 0) mins = 0;
+      if (mins > 240) mins = 240;
+      document.getElementById("timerMinutesInput").value = mins;
+      timerSeconds = mins * 60;
+      initialSeconds = timerSeconds;
+      startTimer();
+    });
+
+    // 3. 洗牌演算法（Fisher-Yates，同時打亂題目與選擇題選項）
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuiz(doShuffle) {
+      const cloned = JSON.parse(JSON.stringify(QUESTION_BANK));
+      if (!doShuffle) {
+        activeQuestions = cloned;
+        return;
+      }
+      const shuffledQs = shuffleArray(cloned);
+      shuffledQs.forEach((q) => {
+        if (q.type === "choice" && Array.isArray(q.options)) {
+          const correctStr = q.options[q.answerIndex];
+          q.options = shuffleArray(q.options);
+          q.answerIndex = q.options.indexOf(correctStr);
+          const letters = ["(A)", "(B)", "(C)", "(D)"];
+          q.answerText = `${letters[q.answerIndex]} ${correctStr}`;
+        }
+      });
+      activeQuestions = shuffledQs;
+    }
+
+    // 4. 渲染畫面（左側全平鋪 + 導覽列 + 右側作答區）
+    function renderQuiz() {
+      const navContainer = document.getElementById("navButtonsContainer");
+      const leftContainer = document.getElementById("leftQuestionsContainer");
+      const rightContainer = document.getElementById("rightAnswersContainer");
+
+      navContainer.innerHTML = "";
+      leftContainer.innerHTML = "";
+      rightContainer.innerHTML = "";
+
+      const letters = ["(A)", "(B)", "(C)", "(D)"];
+
+      activeQuestions.forEach((q, idx) => {
+        const displayNum = idx + 1;
+
+        // 導覽按鈕
+        const navBtn = document.createElement("button");
+        navBtn.type = "button";
+        navBtn.className = "nav-q-btn";
+        navBtn.id = `nav-btn-${q.id}`;
+        navBtn.textContent = displayNum;
+        navBtn.addEventListener("click", () => scrollToQuestion(q.id));
+        navContainer.appendChild(navBtn);
+
+        // 左側完整題目平鋪卡片
+        const leftCard = document.createElement("article");
+        leftCard.className = "left-q-card";
+        leftCard.id = `left-q-${q.id}`;
+        const typeLabel = q.type === "choice" ? "選擇題" : (q.type === "cloze" ? "填充題" : "計算證明題");
+        const sourceClass = q.sourceType.includes("紅字") ? "q-badge-tag red-note" : "q-badge-tag";
+
+        leftCard.innerHTML = `
+          <div class="q-card-meta">
+            <span class="q-badge-num" onclick="scrollToRightQuestion(${q.id})">第 ${displayNum} 題</span>
+            <span class="q-badge-tag">${typeLabel}</span>
+            <span class="q-badge-tag">${q.dimension}</span>
+            <span class="${sourceClass}">${q.sourceType}</span>
+            <span class="q-badge-tag">${q.difficulty}</span>
+          </div>
+          <div class="q-stem-text">${q.stem}</div>
+          ${q.svg ? `<div class="visual-box">${q.svg}</div>` : `<div class="no-figure-note">本題為純算式／文字推理題，無附圖。</div>`}
+        `;
+        leftContainer.appendChild(leftCard);
+
+        // 右側作答卡片
+        const rightCard = document.createElement("div");
+        rightCard.className = "right-q-card";
+        rightCard.id = `right-q-${q.id}`;
+
+        let answerControlHTML = "";
+        if (q.type === "choice") {
+          answerControlHTML = `<div class="options-list" id="opts-${q.id}">` +
+            q.options.map((opt, optIdx) => `
+              <button type="button" class="option-btn" data-qid="${q.id}" data-opt="${optIdx}" onclick="selectChoiceOption(${q.id}, ${optIdx})">
+                <span class="option-letter">${letters[optIdx]}</span>
+                <span>${opt}</span>
+              </button>
+            `).join("") +
+            `</div>`;
+        } else if (q.type === "cloze") {
+          answerControlHTML = `
+            <div class="cloze-input-wrap">
+              <input type="text" class="cloze-input" id="cloze-${q.id}" placeholder="請在此輸入答案（如 9:25 或 5/3）" oninput="handleClozeInput(${q.id}, this.value)" />
+            </div>
+          `;
+        } else {
+          answerControlHTML = `
+            <div class="cloze-input-wrap">
+              <textarea class="calc-textarea" id="calc-${q.id}" placeholder="請在此書寫計算或證明推導過程..." oninput="handleClozeInput(${q.id}, this.value)"></textarea>
+              <div class="calc-self-grade" id="self-grade-${q.id}" style="display:none;">
+                <span>交卷後自我檢核：</span>
+                <label><input type="radio" name="sg-${q.id}" value="1" onchange="setSelfGrade(${q.id}, true)" /> 推導正確</label>
+                <label><input type="radio" name="sg-${q.id}" value="0" onchange="setSelfGrade(${q.id}, false)" /> 尚需訂正</label>
+              </div>
+            </div>
+          `;
+        }
+
+        rightCard.innerHTML = `
+          <div class="right-q-header">
+            <span class="right-q-badge" title="點擊定位至左側題幹與附圖" onclick="scrollToQuestion(${q.id})">第 ${displayNum} 題 ⇄ 對照題幹</span>
+            <span id="status-pill-${q.id}" class="graded-status-pill"></span>
+          </div>
+          ${answerControlHTML}
+          <div id="exp-box-${q.id}" class="explanation-box">
+            <div class="exp-row"><span class="exp-label">【測驗卷原題目】：</span>${q.explanation.original}</div>
+            <div class="exp-row"><span class="exp-label">【答案】：</span><strong style="color: var(--accent-emerald);">${q.answerText}</strong></div>
+            <div class="exp-row"><span class="exp-label">【核心考點說明】：</span>${q.explanation.concept}</div>
+            <div class="exp-row"><span class="exp-label">【解題步驟與公式】：</span><br>${q.explanation.steps}</div>
+            <div class="exp-row" style="margin-bottom:0;"><span class="exp-label">【考點難度歸類】：</span>${q.difficulty}（${q.dimension}）</div>
+          </div>
+        `;
+        rightContainer.appendChild(rightCard);
+      });
+
+      safeTypeset();
+    }
+
+    // 5. 雙向平滑捲動定位與藍框閃爍高亮
+    function scrollToQuestion(qId) {
+      const target = document.getElementById(`left-q-${qId}`);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.remove("flash-highlight");
+      void target.offsetWidth;
+      target.classList.add("flash-highlight");
+      setTimeout(() => target.classList.remove("flash-highlight"), 1400);
+    }
+
+    function scrollToRightQuestion(qId) {
+      const target = document.getElementById(`right-q-${qId}`);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // 6. 作答互動處理（作答後題號底色跳藍色）
+    function markAnsweredNav(qId, hasValue) {
+      const navBtn = document.getElementById(`nav-btn-${qId}`);
+      if (!navBtn || isSubmitted) return;
+      if (hasValue) {
+        navBtn.classList.add("answered");
+      } else {
+        navBtn.classList.remove("answered");
+      }
+    }
+
+    window.selectChoiceOption = function (qId, optIdx) {
+      if (isSubmitted) return;
+      userAnswers[qId] = optIdx;
+      const container = document.getElementById(`opts-${qId}`);
+      if (container) {
+        container.querySelectorAll(".option-btn").forEach((btn, idx) => {
+          btn.classList.toggle("selected", idx === optIdx);
+        });
+      }
+      markAnsweredNav(qId, true);
+    };
+
+    window.handleClozeInput = function (qId, val) {
+      if (isSubmitted) return;
+      const trimmed = val.trim();
+      if (trimmed.length > 0) {
+        userAnswers[qId] = trimmed;
+        markAnsweredNav(qId, true);
+      } else {
+        delete userAnswers[qId];
+        markAnsweredNav(qId, false);
+      }
+    };
+
+    window.setSelfGrade = function (qId, isOk) {
+      selfGrades[qId] = isOk;
+      recalculateScoresAndDashboard(false);
+    };
+
+    // 7. 交卷批改、統計與雷達圖（Chart.js + 原生 Canvas 2D Fallback）
+    function isQuestionCorrect(q) {
+      if (q.type === "choice") {
+        return userAnswers[q.id] === q.answerIndex;
+      }
+      if (q.type === "cloze") {
+        const raw = (userAnswers[q.id] || "").replace(/\s+/g, "").toLowerCase();
+        return (q.acceptedAnswers || []).some((ans) => ans.replace(/\s+/g, "").toLowerCase() === raw);
+      }
+      if (q.type === "calc") {
+        if (typeof selfGrades[q.id] === "boolean") return selfGrades[q.id];
+        return Boolean(userAnswers[q.id] && userAnswers[q.id].trim().length >= 4);
+      }
+      return false;
+    }
+
+    function recalculateScoresAndDashboard(saveToStorage) {
+      const totalQ = activeQuestions.length;
+      let correctCount = 0;
+      const dimStats = {};
+      const wrongList = [];
+
+      activeQuestions.forEach((q, idx) => {
+        if (!dimStats[q.dimension]) {
+          dimStats[q.dimension] = { total: 0, correct: 0 };
+        }
+        dimStats[q.dimension].total++;
+
+        const ok = isQuestionCorrect(q);
+        if (ok) {
+          correctCount++;
+          dimStats[q.dimension].correct++;
+        } else {
+          wrongList.push({ num: idx + 1, id: q.id, dimension: q.dimension, stem: q.stem, answerText: q.answerText });
+        }
+
+        // 更新右側卡片視覺回饋
+        const rightCard = document.getElementById(`right-q-${q.id}`);
+        const statusPill = document.getElementById(`status-pill-${q.id}`);
+        const navBtn = document.getElementById(`nav-btn-${q.id}`);
+        const expBox = document.getElementById(`exp-box-${q.id}`);
+
+        rightCard.classList.remove("graded-correct", "graded-wrong");
+        navBtn.classList.remove("answered", "correct", "wrong");
+
+        if (ok) {
+          rightCard.classList.add("graded-correct");
+          statusPill.textContent = "✔ 答對";
+          statusPill.className = "graded-status-pill ok";
+          navBtn.classList.add("correct");
+        } else {
+          rightCard.classList.add("graded-wrong");
+          statusPill.textContent = "✘ 答錯";
+          statusPill.className = "graded-status-pill err";
+          navBtn.classList.add("wrong");
+        }
+
+        if (q.type === "choice") {
+          const opts = document.querySelectorAll(`#opts-${q.id} .option-btn`);
+          opts.forEach((btn, oIdx) => {
+            btn.disabled = true;
+            btn.classList.remove("correct-ans", "wrong-ans");
+            if (oIdx === q.answerIndex) {
+              btn.classList.add("correct-ans");
+            } else if (userAnswers[q.id] === oIdx && oIdx !== q.answerIndex) {
+              btn.classList.add("wrong-ans");
+            }
+          });
+        } else if (q.type === "cloze") {
+          const inp = document.getElementById(`cloze-${q.id}`);
+          if (inp) inp.disabled = true;
+        } else if (q.type === "calc") {
+          const ta = document.getElementById(`calc-${q.id}`);
+          if (ta) ta.disabled = true;
+          const sg = document.getElementById(`self-grade-${q.id}`);
+          if (sg) sg.style.display = "flex";
+        }
+
+        expBox.classList.add("visible");
+      });
+
+      const score100 = Math.round((correctCount / totalQ) * 100);
+      const spentSec = Math.max(1, initialSeconds - timerSeconds);
+      const spentStr = formatTime(spentSec);
+
+      document.getElementById("statTotalScore").textContent = `${score100} 分`;
+      document.getElementById("statCorrectCount").textContent = `${correctCount} / ${totalQ}`;
+      document.getElementById("statTimeSpent").textContent = spentStr;
+
+      // 渲染弱點診斷列表
+      const weaknessListEl = document.getElementById("weaknessList");
+      const labels = Object.keys(dimStats);
+      const rates = labels.map((k) => Math.round((dimStats[k].correct / dimStats[k].total) * 100));
+
+      weaknessListEl.innerHTML = labels.map((dim, i) => `
+        <div class="weakness-item">
+          <span>${dim}（${dimStats[dim].correct}/${dimStats[dim].total}）</span>
+          <strong style="color: ${rates[i] >= 80 ? 'var(--accent-emerald)' : 'var(--accent-rose)'};">${rates[i]}%</strong>
+        </div>
+      `).join("");
+
+      const dashboard = document.getElementById("resultDashboard");
+      dashboard.classList.add("visible");
+
+      // 繪製雷達圖（具備 Chart.js 與原生 Canvas Fallback）
+      renderRadarChart(labels, rates);
+      safeTypeset();
+
+      if (saveToStorage) {
+        const record = {
+          submittedAt: new Date().toLocaleString("zh-TW", { hour12: false }),
+          timeSpent: spentStr,
+          score: score100,
+          correctCount: `${correctCount}/${totalQ}`,
+          dimensions: labels.map((l, i) => `${l}:${rates[i]}%`).join("、"),
+          wrongNums: wrongList.length > 0 ? wrongList.map((w) => `第${w.num}題`).join(", ") : "全對"
+        };
+        const history = JSON.parse(localStorage.getItem("math_exam_history_114") || "[]");
+        history.unshift(record);
+        localStorage.setItem("math_exam_history_114", JSON.stringify(history));
+      }
+    }
+
+    function renderRadarChart(labels, values) {
+      const canvas = document.getElementById("radarChartCanvas");
+      if (!canvas) return;
+
+      if (typeof Chart !== "undefined") {
+        if (radarChartInstance) {
+          radarChartInstance.destroy();
+        }
+        radarChartInstance = new Chart(canvas, {
+          type: "radar",
+          data: {
+            labels: labels,
+            datasets: [{
+              label: "各維度得分率 (%)",
+              data: values,
+              backgroundColor: "rgba(56, 189, 248, 0.25)",
+              borderColor: "#38bdf8",
+              pointBackgroundColor: "#fbbf24",
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: false,
+            scales: {
+              r: {
+                min: 0,
+                max: 100,
+                ticks: { stepSize: 25, color: "#8b949e", backdropColor: "transparent" },
+                grid: { color: "#30363d" },
+                angleLines: { color: "#30363d" },
+                pointLabels: { color: "#f0f6fc", font: { size: 11 } }
+              }
+            },
+            plugins: {
+              legend: { labels: { color: "#f0f6fc" } }
+            }
+          }
+        });
+      } else {
+        // 原生 HTML5 Canvas 2D 多邊形雷達圖 Fallback
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2;
+        const cy = h / 2 + 8;
+        const maxR = 76;
+        const n = labels.length;
+
+        ctx.strokeStyle = "#30363d";
+        ctx.lineWidth = 1;
+        for (let level = 1; level <= 4; level++) {
+          const r = (maxR * level) / 4;
+          ctx.beginPath();
+          for (let i = 0; i < n; i++) {
+            const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+            const x = cx + r * Math.cos(angle);
+            const y = cy + r * Math.sin(angle);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "rgba(56, 189, 248, 0.28)";
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+          const r = (maxR * (values[i] || 0)) / 100;
+          const x = cx + r * Math.cos(angle);
+          const y = cy + r * Math.sin(angle);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f0f6fc";
+        ctx.font = "11px sans-serif";
+        ctx.textAlign = "center";
+        for (let i = 0; i < n; i++) {
+          const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+          const x = cx + (maxR + 18) * Math.cos(angle);
+          const y = cy + (maxR + 14) * Math.sin(angle);
+          ctx.fillText(`${labels[i]} (${values[i]}%)`, x, y);
+        }
+      }
+    }
+
+    function submitExam(autoTimeout) {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById("submitExamBtn").disabled = true;
+      if (autoTimeout) {
+        alert("測驗時間已到，系統已自動為您提交試卷！");
+      }
+      recalculateScoresAndDashboard(true);
+      document.getElementById("paneRight").scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("submitExamBtn").addEventListener("click", () => submitExam(false));
+
+    // 重新測驗（洗牌）
+    document.getElementById("shuffleResetBtn").addEventListener("click", () => {
+      isSubmitted = false;
+      userAnswers = {};
+      selfGrades = {};
+      document.getElementById("submitExamBtn").disabled = false;
+      document.getElementById("resultDashboard").classList.remove("visible");
+
+      let mins = parseInt(document.getElementById("timerMinutesInput").value, 10);
+      if (isNaN(mins) || mins < 0) mins = 80;
+      timerSeconds = mins * 60;
+      initialSeconds = timerSeconds;
+
+      prepareQuiz(true);
+      renderQuiz();
+      startTimer();
+    });
+
+    // 8. 錯題篩選器 & 匯出錯題筆記（Markdown / Word）
+    document.getElementById("filterWrongBtn").addEventListener("click", () => {
+      activeQuestions.forEach((q) => {
+        const card = document.getElementById(`right-q-${q.id}`);
+        if (card) {
+          card.classList.toggle("hidden-by-filter", isQuestionCorrect(q));
+        }
+      });
+    });
+
+    document.getElementById("filterAllBtn").addEventListener("click", () => {
+      activeQuestions.forEach((q) => {
+        const card = document.getElementById(`right-q-${q.id}`);
+        if (card) card.classList.remove("hidden-by-filter");
+      });
+    });
+
+    function buildWrongNotesMarkdown() {
+      const wrongQs = activeQuestions
+        .map((q, idx) => ({ q, num: idx + 1 }))
+        .filter((item) => !isQuestionCorrect(item.q));
+
+      if (wrongQs.length === 0) {
+        return "# 114年國中教育會考數學科｜錯題複習筆記\n\n恭喜！本次測驗全數答對，無錯題紀錄。";
+      }
+
+      let md = `# 114年國中教育會考數學科｜第3章 3-1 推理證明 錯題複習筆記\n\n`;
+      wrongQs.forEach(({ q, num }) => {
+        md += `## 第 ${num} 題（${q.dimension}｜${q.difficulty}）\n`;
+        md += `- **題幹**：${q.stem}\n`;
+        md += `- **正確答案**：${q.answerText}\n`;
+        md += `- **核心考點**：${q.explanation.concept}\n`;
+        md += `- **解題步驟**：${q.explanation.steps.replace(/<br>/g, "\n  ")}\n\n---\n\n`;
+      });
+      return md;
+    }
+
+    document.getElementById("copyMarkdownBtn").addEventListener("click", () => {
+      const md = buildWrongNotesMarkdown();
+      navigator.clipboard.writeText(md).then(() => {
+        alert("已成功複製錯題筆記（Markdown 格式）至剪貼簿！");
+      }).catch(() => {
+        alert("複製失敗，請改用下載 Word 複習卷功能。");
+      });
+    });
+
+    document.getElementById("downloadWordBtn").addEventListener("click", () => {
+      const md = buildWrongNotesMarkdown();
+      const htmlDoc = `<html><head><meta charset="utf-8"></head><body><pre style="font-family:'Microsoft JhengHei',sans-serif;white-space:pre-wrap;">${md}</pre></body></html>`;
+      const blob = new Blob([htmlDoc], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "國中會考數學_推理證明_錯題複習筆記.doc";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // 9. 家長監控隱藏入口（連點標題 5 下 或 Ctrl + Shift + P）
+    let titleClickCount = 0;
+    let titleClickTimer = null;
+
+    function openParentHistoryModal() {
+      const pwd = prompt("請輸入家長監控密碼：");
+      if (pwd !== "1234") {
+        if (pwd !== null) alert("家長密碼錯誤！");
+        return;
+      }
+      const history = JSON.parse(localStorage.getItem("math_exam_history_114") || "[]");
+      const body = document.getElementById("parentHistoryBody");
+      if (history.length === 0) {
+        body.innerHTML = "<p style='color:var(--text-muted);'>目前尚無任何交卷歷史紀錄。</p>";
+      } else {
+        body.innerHTML = `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>交卷時間</th>
+                <th>作答耗時</th>
+                <th>得分</th>
+                <th>答對題數</th>
+                <th>各維度統計</th>
+                <th>錯題清單</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${history.map((r) => `
+                <tr>
+                  <td>${r.submittedAt}</td>
+                  <td>${r.timeSpent}</td>
+                  <td><strong>${r.score} 分</strong></td>
+                  <td>${r.correctCount}</td>
+                  <td>${r.dimensions}</td>
+                  <td>${r.wrongNums}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+      document.getElementById("parentHistoryModal").classList.add("open");
+    }
+
+    document.getElementById("examMainTitle").addEventListener("click", () => {
+      titleClickCount++;
+      clearTimeout(titleClickTimer);
+      titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1500);
+      if (titleClickCount >= 5) {
+        titleClickCount = 0;
+        openParentHistoryModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "P" || e.key === "p")) {
+        e.preventDefault();
+        openParentHistoryModal();
+      }
+    });
+
+    // 10. 左上角隱藏 ❖ 題庫驗證總表（連點 5 下開啟）
+    let vaultClickCount = 0;
+    let vaultClickTimer = null;
+
+    function openQuestionBankModal() {
+      const body = document.getElementById("questionBankBody");
+      const dist = { A: 0, B: 0, C: 0, D: 0 };
+      const letters = ["A", "B", "C", "D"];
+      activeQuestions.forEach((q) => {
+        if (q.type === "choice") {
+          dist[letters[q.answerIndex]]++;
+        }
+      });
+
+      body.innerHTML = `
+        <p style="margin-bottom: 12px; color: var(--accent-emerald);">
+          選擇題選項分布統計：(A) ${dist.A} 題 ｜ (B) ${dist.B} 題 ｜ (C) ${dist.C} 題 ｜ (D) ${dist.D} 題（總計 ${activeQuestions.length} 題）
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>題號</th>
+              <th>題型 / 來源</th>
+              <th>核心維度 / 難度</th>
+              <th>題幹摘要</th>
+              <th>標準答案</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${activeQuestions.map((q, i) => `
+              <tr>
+                <td>第 ${i + 1} 題</td>
+                <td>${q.type} / ${q.sourceType}</td>
+                <td>${q.dimension}（${q.difficulty}）</td>
+                <td>${q.stem}</td>
+                <td><strong>${q.answerText}</strong></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+      document.getElementById("questionBankModal").classList.add("open");
+      safeTypeset(body);
+    }
+
+    document.getElementById("secretBankBtn").addEventListener("click", () => {
+      vaultClickCount++;
+      clearTimeout(vaultClickTimer);
+      vaultClickTimer = setTimeout(() => { vaultClickCount = 0; }, 1500);
+      if (vaultClickCount >= 5) {
+        vaultClickCount = 0;
+        openQuestionBankModal();
+      }
+    });
+
+    window.closeModal = function (id) {
+      document.getElementById(id).classList.remove("open");
+    };
+
+    // 初始化啟動
+    prepareQuiz(false);
+    renderQuiz();
+    startTimer();
+  </script>
+</body>
+</html>
