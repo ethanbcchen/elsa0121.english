@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>國中英語自修數位筆記 — 第 187 頁 ～ 第 193 頁（Lesson 5）</title>
+  <title>國中英語自修數位筆記 — 第 187 頁 ～ 第 220 頁（Lesson 5｜含閱讀標註工具列）</title>
   <style>
     :root {
       --primary: #1f4e78;
@@ -376,6 +376,576 @@
         padding: 18px 16px;
       }
     }
+
+    /* === 閱讀標註工具列樣式整合 === */
+    :root {
+      --bar-bg: #efefef;
+      --bar-border: #1a73e8;
+      --active-bg: #1a73e8;
+      --active-fg: #ffffff;
+      --hover-bg: rgba(0, 0, 0, 0.08);
+      --divider-color: #c4c4c4;
+      --text-main: #222222;
+      --panel-bg: #f0f0f0;
+      --panel-border: #8c8c8c;
+    }
+
+    /* 修正第194-220頁的 .page-badge 與 .unit-title 樣式，確保全篇視覺一致 */
+    .page-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .unit-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* 雙層畫布覆蓋閱讀主區 */
+    main {
+      position: relative;
+    }
+
+    .canvas-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      touch-action: none;
+      z-index: 30;
+    }
+
+    .canvas-layer.interactive {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* 選取文字自動螢光遮罩模式下，允許滑鼠反白選取文字 */
+    .canvas-layer.text-select-mode {
+      pointer-events: none;
+      cursor: text;
+    }
+
+    /* 滾輪調整筆觸 / 文字大小時的即時預覽圈與數值 */
+    .stroke-preview-ring {
+      position: fixed;
+      pointer-events: none;
+      border: 1.5px solid #1a73e8;
+      background: rgba(26, 115, 232, 0.12);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 9998;
+      display: none;
+    }
+
+    .stroke-preview-label {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(24, 24, 27, 0.9);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      transform: translate(12px, -24px);
+      z-index: 9999;
+      display: none;
+      white-space: nowrap;
+    }
+
+    /* 懸浮工具列群組 */
+    .floating-dock {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 9500;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      user-select: none;
+    }
+
+    .floating-dock.hidden {
+      display: none;
+    }
+
+    .reopen-fab {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 9500;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--bar-bg);
+      border: 1.5px solid var(--bar-border);
+      border-radius: 4px;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .reopen-fab.visible {
+      display: inline-flex;
+    }
+
+    .snip-bar {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bar-bg);
+      border: 1.5px solid var(--bar-border);
+      padding: 3px 6px;
+      gap: 2px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .tool-btn {
+      position: relative;
+      width: 34px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      border-radius: 2px;
+    }
+
+    .tool-btn:hover:not(:disabled) {
+      background: var(--hover-bg);
+    }
+
+    .tool-btn.active {
+      background: var(--active-bg);
+      color: var(--active-fg);
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .tool-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .red-dot {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff1744;
+      pointer-events: none;
+    }
+
+    .v-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--divider-color);
+      margin: 0 5px;
+    }
+
+    /* 下方屬性與調色盤列 */
+    .sub-bar {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bar-bg);
+      border: 1.5px solid var(--bar-border);
+      padding: 3px 6px;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .shape-mode-btn {
+      position: relative;
+      width: 30px;
+      height: 28px;
+      border: 1px solid transparent;
+      background: #ffffff;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .shape-mode-btn.active {
+      border-color: var(--bar-border);
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    /* 棋盤格背景（用於顯示 Alpha 透明度） */
+    .checkerboard {
+      background-image:
+        linear-gradient(45deg, #cccccc 25%, transparent 25%),
+        linear-gradient(-45deg, #cccccc 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cccccc 75%),
+        linear-gradient(-45deg, transparent 75%, #cccccc 75%);
+      background-size: 8px 8px;
+      background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+      background-color: #ffffff;
+    }
+
+    .current-color-btn {
+      position: relative;
+      width: 32px;
+      height: 28px;
+      border: 1px solid #666;
+      padding: 0;
+      cursor: pointer;
+      overflow: visible;
+    }
+
+    .current-color-fill {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .current-color-btn .red-dot {
+      top: -3px;
+      right: -3px;
+    }
+
+    /* 快速調色盤雙排色票 */
+    .quick-palette {
+      display: grid;
+      grid-template-rows: repeat(2, 13px);
+      grid-auto-flow: column;
+      gap: 1px;
+      background: #9ca3af;
+      border: 1px solid #6b7280;
+    }
+
+    .swatch-cell {
+      width: 14px;
+      height: 13px;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: block;
+    }
+
+    .swatch-cell.selected {
+      outline: 2px solid #1a73e8;
+      outline-offset: -1px;
+      z-index: 2;
+    }
+
+    /* 文字輸入框（支援中英文輸入法與滾輪調字級） */
+    .canvas-text-editor {
+      position: absolute;
+      z-index: 45;
+      min-width: 140px;
+      padding: 4px 8px;
+      border: 1.5px dashed #1a73e8;
+      background: rgba(255, 255, 255, 0.96);
+      outline: none;
+      line-height: 1.35;
+      border-radius: 2px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    /* 狀態提示 Toast */
+    .toast-banner {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+    }
+
+    /* 「選擇色彩」進階視窗 */
+    .color-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9900;
+    }
+
+    .color-modal-backdrop.open {
+      display: flex;
+    }
+
+    .color-modal {
+      width: 520px;
+      max-width: calc(100vw - 24px);
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      font-size: 13px;
+    }
+
+    .modal-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      background: #ffffff;
+      border-bottom: 1px solid #d4d4d4;
+      font-weight: 600;
+    }
+
+    .modal-close-x {
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      color: #444;
+      padding: 2px 6px;
+    }
+
+    .modal-close-x:hover {
+      background: #e5e7eb;
+    }
+
+    .modal-body {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 16px;
+    }
+
+    .section-label {
+      margin-bottom: 6px;
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    .basic-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 2px;
+      margin-bottom: 10px;
+    }
+
+    .basic-swatch {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .basic-swatch.active {
+      outline: 2px solid #000000;
+      outline-offset: -1px;
+    }
+
+    .modal-btn {
+      width: 100%;
+      padding: 6px 10px;
+      background: #e1e1e1;
+      border: 1px solid #adadad;
+      color: #111;
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .modal-btn:hover {
+      background: #d5d5d5;
+    }
+
+    .custom-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 3px;
+      margin-bottom: 8px;
+    }
+
+    .custom-slot {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 1px solid #9ca3af;
+      background: #f8fafc;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .picker-top-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+      margin-bottom: 12px;
+    }
+
+    .sv-canvas-wrap {
+      position: relative;
+      flex: 1;
+      height: 145px;
+      border: 1px solid #888;
+      cursor: crosshair;
+      overflow: hidden;
+    }
+
+    .sv-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .sv-cursor {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 0 1.5px #000000;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hue-canvas-wrap {
+      position: relative;
+      width: 22px;
+      height: 145px;
+      border: 1px solid #888;
+      cursor: ns-resize;
+    }
+
+    .hue-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hue-marker {
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 5px solid #111111;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .picker-bottom-row {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .preview-box-lg {
+      width: 54px;
+      height: 118px;
+      border: 1px solid #777;
+      position: relative;
+    }
+
+    .preview-box-lg span {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+    }
+
+    .channel-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .channel-field label {
+      color: #222;
+      white-space: nowrap;
+    }
+
+    .channel-field input[type="number"] {
+      width: 66px;
+      padding: 3px 5px;
+      border: 1px solid #9ca3af;
+      background: #ffffff;
+      font-size: 13px;
+    }
+
+    .hex-row {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .hex-row input[type="text"] {
+      flex: 1;
+      padding: 4px 8px;
+      border: 1px solid #9ca3af;
+      background: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 10px 14px 14px;
+    }
+
+    .action-btn {
+      min-width: 84px;
+      padding: 6px 14px;
+      border: 1px solid #8c8c8c;
+      background: #e5e5e5;
+      color: #111;
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .action-btn.primary {
+      border-color: #1a73e8;
+      background: #e8f0fe;
+      color: #174ea6;
+      font-weight: 600;
+    }
+
   </style>
 </head>
 <body>
@@ -432,7 +1002,7 @@
 
   <!-- 右側主內容區 -->
   <div id="mainContainer" class="main-container">
-    <main>
+    <main id="readerArea">
 
       <!-- ▼▼▼ 第 187 頁 ▼▼▼ -->
       <section id="page-187" class="page-block" data-page="187">
@@ -2407,10 +2977,13 @@
     <!-- ▲▲▲ 第 199 頁結束 ▲▲▲ -->
       <!-- ▲▲▲ 第 193 頁結束 ▲▲▲ -->
 
+      <!-- 雙層閱讀標註畫布 -->
+      <canvas id="baseCanvas" class="canvas-layer"></canvas>
+      <canvas id="previewCanvas" class="canvas-layer"></canvas>
     </main>
 
     <footer>
-      本批次轉錄範圍：第 187 頁 ～ 第 193 頁，共 7 頁（187、188、189、190、191、192、193 頁）轉錄完畢
+      國中英語自修第一冊 Lesson 5 數位筆記（第 187 頁 ～ 第 220 頁，共 34 頁）｜整合 Snipaste 風格閱讀標註工具列
     </footer>
   </div>
 
@@ -2434,6 +3007,7 @@
         } else {
           sidebar.classList.toggle('collapsed');
           mainContainer.classList.toggle('full-width');
+          if (window.AnnotatorApp) setTimeout(() => AnnotatorApp.resize(), 270);
         }
       });
 
@@ -2445,6 +3019,7 @@
           } else {
             sidebar.classList.add('collapsed');
             mainContainer.classList.add('full-width');
+            if (window.AnnotatorApp) setTimeout(() => AnnotatorApp.resize(), 270);
           }
         });
       });
@@ -2452,6 +3027,7 @@
       // 顯示／隱藏【手寫】筆記
       handwrittenToggleBtn.addEventListener('click', function () {
         document.body.classList.toggle('hide-handwritten');
+        if (window.AnnotatorApp) AnnotatorApp.resize();
       });
 
       // 閱讀進度即時高亮（Scroll Spy）並自動捲動至側邊欄視野內
@@ -2479,5 +3055,1435 @@
       updateScrollSpy();
     })();
   </script>
+
+  <!-- Toast 訊息橫幅 -->
+  <div id="toast" class="toast-banner"></div>
+
+  <!-- 滾輪筆觸 / 文字大小即時預覽元素 -->
+  <div id="strokeRing" class="stroke-preview-ring"></div>
+  <div id="strokeLabel" class="stroke-preview-label"></div>
+
+  <!-- 重新開啟工具列按鈕 -->
+  <button id="reopenBtn" class="reopen-fab" type="button" title="重新開啟標註工具列">
+    <span>開啟標註工具</span>
+  </button>
+
+  <!-- Snipaste 風格懸浮工具列 -->
+  <div id="floatingDock" class="floating-dock" aria-label="標註工具列">
+    <!-- 1. 主工具列 -->
+    <div class="snip-bar" id="mainToolbar">
+      <!-- 1. 形狀工具（矩形 / 圓形） -->
+      <button class="tool-btn" data-tool="shape" type="button" title="1. 形狀工具（矩形 / 圓形）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="4" width="11.5" height="9.5" />
+          <ellipse cx="15.5" cy="15" rx="5.5" ry="4.5" fill="#efefef" />
+        </svg>
+      </button>
+
+      <!-- 2. 折線 / 箭頭工具（右上角帶紅點提示） -->
+      <button class="tool-btn" data-tool="arrow" type="button" title="2. 折線 / 箭頭工具">
+        <span class="red-dot"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4 17 9 12 13 15 19 8" />
+          <polyline points="14 8 19 8 19 13" />
+        </svg>
+      </button>
+
+      <!-- 3. 畫筆 -->
+      <button class="tool-btn" data-tool="pen" type="button" title="3. 畫筆（細線實心手繪）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          <line x1="14" y1="6" x2="17" y2="9" />
+        </svg>
+      </button>
+
+      <!-- 4. 螢光筆 -->
+      <button class="tool-btn active" data-tool="highlighter" type="button" title="4. 螢光筆（半透明粗線，重疊不變深）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 4l5 5-9 9H6v-5l9-9z" />
+          <path d="M6 18l-2 2h4l1-1" fill="currentColor" />
+          <line x1="12" y1="7" x2="17" y2="12" />
+        </svg>
+      </button>
+
+      <!-- 5. 選取文字自動螢光遮罩 -->
+      <button class="tool-btn" data-tool="textHighlight" type="button" title="5. 選取文字自動螢光遮罩（反白文字自動畫螢光線）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19h16" stroke-width="3.2" />
+          <path d="M9 14l6-9 4 3-6 9H9v-3z" />
+        </svg>
+      </button>
+
+      <!-- 6. 馬賽克 / 遮罩 -->
+      <button class="tool-btn" data-tool="mosaic" type="button" title="6. 馬賽克 / 遮罩">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="4" y="4" width="16" height="16" />
+          <rect x="4" y="4" width="8" height="8" fill="currentColor" />
+          <rect x="12" y="12" width="8" height="8" fill="currentColor" />
+        </svg>
+      </button>
+
+      <!-- 7. 文字輸入（T） -->
+      <button class="tool-btn" data-tool="text" type="button" title="7. 文字輸入（T，支援中英文輸入法）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="6" y1="5" x2="18" y2="5" />
+          <line x1="12" y1="5" x2="12" y2="19" />
+        </svg>
+      </button>
+
+      <!-- 8. 橡皮擦 -->
+      <button class="tool-btn" data-tool="eraser" type="button" title="8. 橡皮擦">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 20H8L3 15a2 2 0 0 1 0-2.8l9.2-9.2a2 2 0 0 1 2.8 0l5.7 5.7a2 2 0 0 1 0 2.8L12 20" />
+          <line x1="7" y1="11" x2="14" y2="18" />
+        </svg>
+      </button>
+
+      <div class="v-divider"></div>
+
+      <!-- 9. 復原（Undo） -->
+      <button class="tool-btn" id="undoBtn" type="button" title="9. 復原（Undo）" disabled>
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z" />
+        </svg>
+      </button>
+
+      <!-- 10. 重做（Redo） -->
+      <button class="tool-btn" id="redoBtn" type="button" title="10. 重做（Redo）" disabled>
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.4 10.6C16.55 8.99 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.05-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z" />
+        </svg>
+      </button>
+
+      <!-- 11. 一鍵抹除全部 -->
+      <button class="tool-btn" id="clearAllBtn" type="button" title="11. 一鍵抹除全部">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18" />
+          <path d="M8 6V4h8v2" />
+          <path d="M19 6l-1 14H6L5 6" />
+          <line x1="10" y1="10" x2="10" y2="16" />
+          <line x1="14" y1="10" x2="14" y2="16" />
+        </svg>
+      </button>
+
+      <div class="v-divider"></div>
+
+      <!-- 12. 下載存檔（匯出 JPG） -->
+      <button class="tool-btn" id="downloadBtn" type="button" title="12. 下載存檔（匯出 JPG）">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10v4z" />
+        </svg>
+      </button>
+
+      <!-- 13. 複製到剪貼簿 -->
+      <button class="tool-btn" id="copyBtn" type="button" title="13. 複製到剪貼簿">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="8" y="8" width="11" height="11" />
+          <path d="M5 15V5h10" />
+        </svg>
+      </button>
+
+      <!-- 14. 完成關閉（✓） -->
+      <button class="tool-btn" id="closeBtn" type="button" title="14. 完成關閉">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 2. 調色盤與形狀子選項列 -->
+    <div class="sub-bar" id="subToolbar">
+      <button class="shape-mode-btn active" data-shape="rect" type="button" title="矩形">□</button>
+      <button class="shape-mode-btn" data-shape="circle" type="button" title="圓形">○</button>
+
+      <button class="current-color-btn checkerboard" id="openColorModalBtn" type="button" title="開啟「選擇色彩」進階視窗">
+        <span class="red-dot"></span>
+        <span class="current-color-fill" id="currentColorPreview"></span>
+      </button>
+
+      <div class="quick-palette" id="quickPalette" title="快速調色盤"></div>
+    </div>
+  </div>
+
+  <!-- 「選擇色彩」進階視窗 -->
+  <div class="color-modal-backdrop" id="colorModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="colorModalTitle">
+    <div class="color-modal">
+      <div class="modal-titlebar">
+        <span id="colorModalTitle">選擇色彩</span>
+        <button class="modal-close-x" id="modalCloseX" type="button" aria-label="關閉">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 左側：基本色彩、螢幕取色、自訂色彩 -->
+        <div>
+          <div class="section-label">基本色彩</div>
+          <div class="basic-grid" id="basicColorGrid"></div>
+
+          <button class="modal-btn" id="eyeDropperBtn" type="button" style="margin-bottom: 14px;">
+            螢幕取色
+          </button>
+
+          <div class="section-label">自訂色彩</div>
+          <div class="custom-grid" id="customColorGrid"></div>
+
+          <button class="modal-btn" id="addCustomColorBtn" type="button">
+            新增到自訂色彩
+          </button>
+        </div>
+
+        <!-- 右側：漸層色板、色調條、數值輸入 -->
+        <div>
+          <div class="picker-top-row">
+            <div class="sv-canvas-wrap" id="svBox">
+              <canvas id="svCanvas"></canvas>
+              <div class="sv-cursor" id="svCursor"></div>
+            </div>
+            <div class="hue-canvas-wrap" id="hueBox">
+              <canvas id="hueCanvas"></canvas>
+              <div class="hue-marker" id="hueMarker"></div>
+            </div>
+          </div>
+
+          <div class="picker-bottom-row">
+            <div class="preview-box-lg checkerboard">
+              <span id="modalColorPreview"></span>
+            </div>
+
+            <div class="channels-grid">
+              <div class="channel-field">
+                <label for="hsvH">色調 (H)</label>
+                <input type="number" id="hsvH" min="0" max="360" />
+              </div>
+              <div class="channel-field">
+                <label for="rgbR">紅 (R)</label>
+                <input type="number" id="rgbR" min="0" max="255" />
+              </div>
+              <div class="channel-field">
+                <label for="hsvS">飽和度 (S)</label>
+                <input type="number" id="hsvS" min="0" max="255" />
+              </div>
+              <div class="channel-field">
+                <label for="rgbG">綠 (G)</label>
+                <input type="number" id="rgbG" min="0" max="255" />
+              </div>
+              <div class="channel-field">
+                <label for="hsvV">亮度 (V)</label>
+                <input type="number" id="hsvV" min="0" max="255" />
+              </div>
+              <div class="channel-field">
+                <label for="rgbB">藍 (B)</label>
+                <input type="number" id="rgbB" min="0" max="255" />
+              </div>
+              <div class="channel-field">
+                <label for="alphaVal">Alpha 色頻</label>
+                <input type="number" id="alphaVal" min="0" max="255" />
+              </div>
+              <div></div>
+              <div class="hex-row">
+                <label for="hexInput">HTML</label>
+                <input type="text" id="hexInput" maxlength="7" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="action-btn primary" id="modalOkBtn" type="button">確定</button>
+        <button class="action-btn" id="modalCancelBtn" type="button">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 色彩轉換工具模組：支援 RGB、HSV、Hex 與 RGBA 字串轉換
+     */
+    const ColorUtils = {
+      clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      },
+
+      hsvToRgb(h, s255, v255) {
+        const hue = ((h % 360) + 360) % 360;
+        const s = this.clamp(s255, 0, 255) / 255;
+        const v = this.clamp(v255, 0, 255) / 255;
+        const c = v * s;
+        const x = c * (1 - Math.abs(((hue / 60) % 2) - 1));
+        const m = v - c;
+        let r1 = 0, g1 = 0, b1 = 0;
+
+        if (hue < 60) { r1 = c; g1 = x; }
+        else if (hue < 120) { r1 = x; g1 = c; }
+        else if (hue < 180) { g1 = c; b1 = x; }
+        else if (hue < 240) { g1 = x; b1 = c; }
+        else if (hue < 300) { r1 = x; b1 = c; }
+        else { r1 = c; b1 = x; }
+
+        return {
+          r: Math.round((r1 + m) * 255),
+          g: Math.round((g1 + m) * 255),
+          b: Math.round((b1 + m) * 255)
+        };
+      },
+
+      rgbToHsv(r, g, b) {
+        const rn = this.clamp(r, 0, 255) / 255;
+        const gn = this.clamp(g, 0, 255) / 255;
+        const bn = this.clamp(b, 0, 255) / 255;
+        const max = Math.max(rn, gn, bn);
+        const min = Math.min(rn, gn, bn);
+        const d = max - min;
+
+        let h = 0;
+        if (d !== 0) {
+          if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60;
+          else if (max === gn) h = ((bn - rn) / d + 2) * 60;
+          else h = ((rn - gn) / d + 4) * 60;
+        }
+
+        const s = max === 0 ? 0 : d / max;
+        return {
+          h: Math.round(h),
+          s: Math.round(s * 255),
+          v: Math.round(max * 255)
+        };
+      },
+
+      rgbToHex(r, g, b) {
+        const toHex = (n) => this.clamp(Math.round(n), 0, 255).toString(16).padStart(2, '0');
+        return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+      },
+
+      hexToRgb(hex) {
+        if (typeof hex !== 'string') return null;
+        const clean = hex.trim().replace(/^#/, '');
+        if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+        return {
+          r: parseInt(clean.slice(0, 2), 16),
+          g: parseInt(clean.slice(2, 4), 16),
+          b: parseInt(clean.slice(4, 6), 16)
+        };
+      },
+
+      toRgbaString(rgba) {
+        const alpha = (this.clamp(rgba.a, 0, 255) / 255).toFixed(3);
+        return `rgba(${rgba.r}, ${rgba.g}, ${rgba.b}, ${alpha})`;
+      }
+    };
+
+    /**
+     * 主標註系統控制器（覆蓋全篇數位筆記主內容區）
+     */
+    const AnnotatorApp = (() => {
+      const readerArea = document.getElementById('readerArea');
+      const baseCanvas = document.getElementById('baseCanvas');
+      const previewCanvas = document.getElementById('previewCanvas');
+      const baseCtx = baseCanvas.getContext('2d');
+      const previewCtx = previewCanvas.getContext('2d');
+
+      const floatingDock = document.getElementById('floatingDock');
+      const reopenBtn = document.getElementById('reopenBtn');
+      const strokeRing = document.getElementById('strokeRing');
+      const strokeLabel = document.getElementById('strokeLabel');
+      const toastEl = document.getElementById('toast');
+
+      const undoBtn = document.getElementById('undoBtn');
+      const redoBtn = document.getElementById('redoBtn');
+      const clearAllBtn = document.getElementById('clearAllBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const closeBtn = document.getElementById('closeBtn');
+
+      const currentColorPreview = document.getElementById('currentColorPreview');
+      const quickPaletteEl = document.getElementById('quickPalette');
+
+      // 各工具預設筆觸大小與文字字級
+      const toolSizes = {
+        shape: 3,
+        arrow: 3,
+        pen: 3,
+        highlighter: 20,
+        textHighlight: 22,
+        mosaic: 22,
+        text: 22,
+        eraser: 24
+      };
+
+      const quickSwatches = [
+        '#00ff00', '#111111', '#4b5563', '#9ca3af',
+        '#ffffff', '#dc2626', '#ea580c', '#eab308',
+        '#16a34a', '#0284c7', '#2563eb', '#7c3aed'
+      ];
+
+      const state = {
+        activeTool: 'highlighter',
+        shapeMode: 'rect',
+        color: { r: 0, g: 255, b: 0, a: 128 },
+        isDrawing: false,
+        startX: 0,
+        startY: 0,
+        history: [],
+        redoStack: [],
+        isDockedOpen: true,
+        activeEditor: null
+      };
+
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      // 調整畫布尺寸並保留既有標註內容（長網頁自動限制最大像素高度避免瀏覽器紋理失效）
+      function resizeCanvases(preserveContent = true) {
+        const rect = readerArea.getBoundingClientRect();
+        if (rect.width < 1 || rect.height < 1) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        const maxCanvasPixels = 16384;
+        const effectiveDpr = Math.min(dpr, maxCanvasPixels / Math.max(1, rect.height));
+        const targetW = Math.max(1, Math.round(rect.width * effectiveDpr));
+        const targetH = Math.max(1, Math.round(rect.height * effectiveDpr));
+
+        if (preserveContent && baseCanvas.width === targetW && baseCanvas.height === targetH) {
+          return;
+        }
+
+        let snapshot = null;
+        if (preserveContent && baseCanvas.width > 0 && baseCanvas.height > 0) {
+          snapshot = document.createElement('canvas');
+          snapshot.width = baseCanvas.width;
+          snapshot.height = baseCanvas.height;
+          snapshot.getContext('2d').drawImage(baseCanvas, 0, 0);
+        }
+
+        [baseCanvas, previewCanvas].forEach((canvas) => {
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          ctx.setTransform(effectiveDpr, 0, 0, effectiveDpr, 0, 0);
+        });
+
+        if (snapshot) {
+          baseCtx.save();
+          baseCtx.setTransform(1, 0, 0, 1, 0, 0);
+          baseCtx.drawImage(snapshot, 0, 0, baseCanvas.width, baseCanvas.height);
+          baseCtx.restore();
+        }
+      }
+
+      function saveHistorySnapshot() {
+        const snapshot = document.createElement('canvas');
+        snapshot.width = baseCanvas.width;
+        snapshot.height = baseCanvas.height;
+        snapshot.getContext('2d').drawImage(baseCanvas, 0, 0);
+
+        state.history.push(snapshot);
+        if (state.history.length > 35) {
+          state.history.shift();
+        }
+        state.redoStack = [];
+        syncHistoryButtons();
+      }
+
+      function restoreSnapshot(snapshot) {
+        baseCtx.save();
+        baseCtx.setTransform(1, 0, 0, 1, 0, 0);
+        baseCtx.clearRect(0, 0, baseCanvas.width, baseCanvas.height);
+        baseCtx.drawImage(snapshot, 0, 0, baseCanvas.width, baseCanvas.height);
+        baseCtx.restore();
+      }
+
+      function syncHistoryButtons() {
+        undoBtn.disabled = state.history.length <= 1;
+        redoBtn.disabled = state.redoStack.length === 0;
+      }
+
+      function setActiveTool(toolName) {
+        state.activeTool = toolName;
+        document.querySelectorAll('#mainToolbar .tool-btn[data-tool]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tool === toolName);
+        });
+
+        const isTextHighlight = toolName === 'textHighlight';
+        const interactive = Boolean(toolName) && state.isDockedOpen && !isTextHighlight;
+
+        previewCanvas.classList.toggle('interactive', interactive);
+        previewCanvas.classList.toggle('text-select-mode', Boolean(toolName) && state.isDockedOpen && isTextHighlight);
+        readerArea.style.userSelect = isTextHighlight && state.isDockedOpen ? 'text' : '';
+
+        if (!interactive) {
+          hideStrokePreview();
+        }
+      }
+
+      function syncColorPreview() {
+        currentColorPreview.style.backgroundColor = ColorUtils.toRgbaString(state.color);
+        const currentHex = ColorUtils.rgbToHex(state.color.r, state.color.g, state.color.b).toLowerCase();
+        document.querySelectorAll('.swatch-cell').forEach((cell) => {
+          cell.classList.toggle('selected', cell.dataset.hex === currentHex);
+        });
+        if (state.activeEditor) {
+          state.activeEditor.style.color = ColorUtils.toRgbaString(state.color);
+        }
+      }
+
+      function getCanvasPoint(e) {
+        const rect = previewCanvas.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        };
+      }
+
+      function updateStrokePreview(clientX, clientY) {
+        if (!state.activeTool || !state.isDockedOpen) {
+          hideStrokePreview();
+          return;
+        }
+        const size = toolSizes[state.activeTool] || 4;
+        if (state.activeTool === 'text' || state.activeTool === 'textHighlight') {
+          strokeRing.style.display = 'none';
+        } else {
+          strokeRing.style.display = 'block';
+          strokeRing.style.left = `${clientX}px`;
+          strokeRing.style.top = `${clientY}px`;
+          strokeRing.style.width = `${size}px`;
+          strokeRing.style.height = `${size}px`;
+        }
+
+        strokeLabel.style.display = 'block';
+        strokeLabel.style.left = `${clientX}px`;
+        strokeLabel.style.top = `${clientY}px`;
+        if (state.activeTool === 'text') {
+          strokeLabel.textContent = `字級 ${size}px`;
+        } else if (state.activeTool === 'textHighlight') {
+          strokeLabel.textContent = `遮罩高度 ${size}px`;
+        } else {
+          strokeLabel.textContent = `${size}px`;
+        }
+      }
+
+      function hideStrokePreview() {
+        strokeRing.style.display = 'none';
+        strokeLabel.style.display = 'none';
+      }
+
+      function handleWheelResize(e, targetTool = state.activeTool) {
+        if (!targetTool || !state.isDockedOpen) return;
+
+        e.preventDefault();
+        const minSize = targetTool === 'text' ? 10 : 1;
+        const maxSize = 96;
+        const currentSize = toolSizes[targetTool] || 4;
+        const step = e.deltaY < 0 ? 2 : -2;
+        const nextSize = ColorUtils.clamp(currentSize + step, minSize, maxSize);
+        toolSizes[targetTool] = nextSize;
+
+        if (targetTool === 'text' && state.activeEditor) {
+          state.activeEditor.style.fontSize = `${nextSize}px`;
+        }
+
+        updateStrokePreview(e.clientX, e.clientY);
+      }
+
+      // 選取文字自動螢光遮罩
+      function applySelectionHighlight() {
+        if (state.activeTool !== 'textHighlight' || !state.isDockedOpen) return;
+        const selection = window.getSelection();
+        if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return;
+
+        const range = selection.getRangeAt(0);
+        if (!readerArea.contains(range.commonAncestorContainer)) return;
+
+        const clientRects = Array.from(range.getClientRects()).filter(
+          (r) => r.width > 1 && r.height > 1
+        );
+        if (clientRects.length === 0) return;
+
+        const containerRect = readerArea.getBoundingClientRect();
+        const strokeHeight = toolSizes.textHighlight || 22;
+        const solidColor = `rgb(${state.color.r}, ${state.color.g}, ${state.color.b})`;
+
+        const rows = [];
+        clientRects.forEach((r) => {
+          const left = r.left - containerRect.left;
+          const right = r.right - containerRect.left;
+          const centerY = r.top + r.height / 2 - containerRect.top;
+          const matchedRow = rows.find((row) => Math.abs(row.centerY - centerY) < Math.max(8, r.height * 0.5));
+          if (matchedRow) {
+            matchedRow.left = Math.min(matchedRow.left, left);
+            matchedRow.right = Math.max(matchedRow.right, right);
+          } else {
+            rows.push({ left, right, centerY });
+          }
+        });
+
+        previewCtx.clearRect(0, 0, containerRect.width, containerRect.height);
+        previewCtx.save();
+        previewCtx.strokeStyle = solidColor;
+        previewCtx.lineWidth = strokeHeight;
+        previewCtx.lineCap = 'round';
+        previewCtx.lineJoin = 'round';
+
+        rows.forEach((row) => {
+          const pad = Math.min(4, strokeHeight * 0.25);
+          const x1 = row.left + pad;
+          const x2 = Math.max(x1 + 2, row.right - pad);
+          previewCtx.beginPath();
+          previewCtx.moveTo(x1, row.centerY);
+          previewCtx.lineTo(x2, row.centerY);
+          previewCtx.stroke();
+        });
+        previewCtx.restore();
+
+        const alpha = ColorUtils.clamp(state.color.a, 0, 255) / 255;
+        baseCtx.save();
+        baseCtx.globalAlpha = alpha;
+        baseCtx.drawImage(previewCanvas, 0, 0, containerRect.width, containerRect.height);
+        baseCtx.restore();
+
+        previewCtx.clearRect(0, 0, containerRect.width, containerRect.height);
+        selection.removeAllRanges();
+        saveHistorySnapshot();
+        showToast('已套用選取文字螢光遮罩');
+      }
+
+      document.addEventListener('pointerup', () => {
+        if (state.activeTool === 'textHighlight' && state.isDockedOpen) {
+          setTimeout(applySelectionHighlight, 0);
+        }
+      });
+
+      readerArea.addEventListener('pointermove', (e) => {
+        if (state.activeTool === 'textHighlight' && state.isDockedOpen) {
+          updateStrokePreview(e.clientX, e.clientY);
+        }
+      });
+
+      readerArea.addEventListener('pointerleave', () => {
+        if (state.activeTool === 'textHighlight') {
+          hideStrokePreview();
+        }
+      });
+
+      readerArea.addEventListener('wheel', (e) => {
+        if (state.activeTool === 'textHighlight' && state.isDockedOpen) {
+          handleWheelResize(e, 'textHighlight');
+        }
+      }, { passive: false });
+
+      // 文字輸入框處理（完整支援中英文輸入法 IME 組字狀態）
+      function spawnTextEditor(x, y) {
+        const existing = readerArea.querySelector('.canvas-text-editor');
+        if (existing) existing.remove();
+
+        const fontSize = toolSizes.text || 22;
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'canvas-text-editor';
+        input.placeholder = '輸入中/英文後按 Enter';
+        input.style.left = `${x}px`;
+        input.style.top = `${Math.max(0, y - fontSize * 0.5)}px`;
+        input.style.fontSize = `${fontSize}px`;
+        input.style.color = ColorUtils.toRgbaString(state.color);
+        readerArea.appendChild(input);
+        state.activeEditor = input;
+
+        let isComposing = false;
+        let committed = false;
+
+        setTimeout(() => input.focus(), 0);
+
+        const finishInput = () => {
+          if (committed) return;
+          committed = true;
+          const text = input.value.trim();
+          const finalFontSize = toolSizes.text || fontSize;
+          if (text) {
+            baseCtx.save();
+            baseCtx.font = `600 ${finalFontSize}px "Microsoft JhengHei", "PingFang TC", sans-serif`;
+            baseCtx.fillStyle = ColorUtils.toRgbaString(state.color);
+            baseCtx.textBaseline = 'top';
+            baseCtx.fillText(text, x, Math.max(0, y - finalFontSize * 0.35));
+            baseCtx.restore();
+            saveHistorySnapshot();
+          }
+          if (state.activeEditor === input) {
+            state.activeEditor = null;
+          }
+          input.remove();
+          hideStrokePreview();
+        };
+
+        input.addEventListener('compositionstart', () => {
+          isComposing = true;
+        });
+
+        input.addEventListener('compositionend', () => {
+          isComposing = false;
+        });
+
+        input.addEventListener('wheel', (ev) => {
+          handleWheelResize(ev, 'text');
+        }, { passive: false });
+
+        input.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' && !isComposing && !ev.isComposing) {
+            ev.preventDefault();
+            finishInput();
+          } else if (ev.key === 'Escape' && !isComposing) {
+            committed = true;
+            if (state.activeEditor === input) {
+              state.activeEditor = null;
+            }
+            input.remove();
+            hideStrokePreview();
+          }
+        });
+
+        input.addEventListener('blur', () => {
+          if (isComposing) return;
+          finishInput();
+        });
+      }
+
+      // 繪製箭頭
+      function drawArrowShape(ctx, x1, y1, x2, y2, size, strokeColor) {
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const headLength = Math.max(12, size * 4.2);
+        const headAngle = Math.PI / 6;
+
+        ctx.save();
+        ctx.strokeStyle = strokeColor;
+        ctx.fillStyle = strokeColor;
+        ctx.lineWidth = size;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(
+          x2 - headLength * Math.cos(angle - headAngle),
+          y2 - headLength * Math.sin(angle - headAngle)
+        );
+        ctx.lineTo(
+          x2 - headLength * Math.cos(angle + headAngle),
+          y2 - headLength * Math.sin(angle + headAngle)
+        );
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 繪製馬賽克 / 遮罩
+      function drawMosaicArea(ctx, x1, y1, x2, y2, blockSize) {
+        const left = Math.min(x1, x2);
+        const top = Math.min(y1, y2);
+        const width = Math.abs(x2 - x1);
+        const height = Math.abs(y2 - y1);
+        if (width < 2 || height < 2) return;
+
+        const step = Math.max(6, blockSize);
+        const palette = ['#2b2d42', '#4a4e69', '#6c757d', '#adb5bd', '#343a40'];
+
+        ctx.save();
+        for (let py = top; py < top + height; py += step) {
+          for (let px = left; px < left + width; px += step) {
+            const w = Math.min(step, left + width - px);
+            const h = Math.min(step, top + height - py);
+            const idx = Math.abs(Math.floor(px / step) * 7 + Math.floor(py / step) * 13) % palette.length;
+            ctx.fillStyle = palette[idx];
+            ctx.fillRect(px, py, w, h);
+          }
+        }
+        ctx.restore();
+      }
+
+      // 繪製形狀（矩形或圓形）
+      function drawGeometricShape(ctx, x1, y1, x2, y2, mode, size, strokeColor) {
+        const left = Math.min(x1, x2);
+        const top = Math.min(y1, y2);
+        const width = Math.abs(x2 - x1);
+        const height = Math.abs(y2 - y1);
+
+        ctx.save();
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = size;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        if (mode === 'rect') {
+          ctx.strokeRect(left, top, width, height);
+        } else {
+          ctx.beginPath();
+          ctx.ellipse(
+            left + width / 2,
+            top + height / 2,
+            Math.max(1, width / 2),
+            Math.max(1, height / 2),
+            0,
+            0,
+            Math.PI * 2
+          );
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 擦除底層畫布
+      function eraseAt(x, y, size) {
+        baseCtx.save();
+        baseCtx.globalCompositeOperation = 'destination-out';
+        baseCtx.beginPath();
+        baseCtx.arc(x, y, size / 2, 0, Math.PI * 2);
+        baseCtx.fill();
+        baseCtx.restore();
+      }
+
+      // 指標按下
+      previewCanvas.addEventListener('pointerdown', (e) => {
+        if (!state.activeTool || !state.isDockedOpen || state.activeTool === 'textHighlight') return;
+        const { x, y } = getCanvasPoint(e);
+
+        if (state.activeTool === 'text') {
+          spawnTextEditor(x, y);
+          return;
+        }
+
+        state.isDrawing = true;
+        state.startX = x;
+        state.startY = y;
+
+        const size = toolSizes[state.activeTool] || 4;
+        const solidColor = `rgb(${state.color.r}, ${state.color.g}, ${state.color.b})`;
+
+        if (state.activeTool === 'pen') {
+          previewCtx.save();
+          previewCtx.strokeStyle = ColorUtils.toRgbaString(state.color);
+          previewCtx.lineWidth = size;
+          previewCtx.lineCap = 'round';
+          previewCtx.lineJoin = 'round';
+          previewCtx.beginPath();
+          previewCtx.moveTo(x, y);
+          previewCtx.restore();
+        } else if (state.activeTool === 'highlighter') {
+          previewCtx.save();
+          previewCtx.strokeStyle = solidColor;
+          previewCtx.lineWidth = size;
+          previewCtx.lineCap = 'round';
+          previewCtx.lineJoin = 'round';
+          previewCtx.beginPath();
+          previewCtx.moveTo(x, y);
+          previewCtx.restore();
+        } else if (state.activeTool === 'eraser') {
+          eraseAt(x, y, size);
+        }
+      });
+
+      // 指標移動
+      previewCanvas.addEventListener('pointermove', (e) => {
+        updateStrokePreview(e.clientX, e.clientY);
+        if (!state.isDrawing || !state.activeTool) return;
+
+        const { x, y } = getCanvasPoint(e);
+        const rect = readerArea.getBoundingClientRect();
+        const size = toolSizes[state.activeTool] || 4;
+        const solidColor = `rgb(${state.color.r}, ${state.color.g}, ${state.color.b})`;
+
+        if (state.activeTool === 'pen') {
+          previewCtx.save();
+          previewCtx.strokeStyle = ColorUtils.toRgbaString(state.color);
+          previewCtx.lineWidth = size;
+          previewCtx.lineCap = 'round';
+          previewCtx.lineJoin = 'round';
+          previewCtx.lineTo(x, y);
+          previewCtx.stroke();
+          previewCtx.restore();
+        } else if (state.activeTool === 'highlighter') {
+          previewCtx.save();
+          previewCtx.strokeStyle = solidColor;
+          previewCtx.lineWidth = size;
+          previewCtx.lineCap = 'round';
+          previewCtx.lineJoin = 'round';
+          previewCtx.lineTo(x, y);
+          previewCtx.stroke();
+          previewCtx.restore();
+        } else if (state.activeTool === 'eraser') {
+          eraseAt(x, y, size);
+        } else if (state.activeTool === 'shape') {
+          previewCtx.clearRect(0, 0, rect.width, rect.height);
+          drawGeometricShape(
+            previewCtx,
+            state.startX,
+            state.startY,
+            x,
+            y,
+            state.shapeMode,
+            size,
+            ColorUtils.toRgbaString(state.color)
+          );
+        } else if (state.activeTool === 'arrow') {
+          previewCtx.clearRect(0, 0, rect.width, rect.height);
+          drawArrowShape(
+            previewCtx,
+            state.startX,
+            state.startY,
+            x,
+            y,
+            size,
+            ColorUtils.toRgbaString(state.color)
+          );
+        } else if (state.activeTool === 'mosaic') {
+          previewCtx.clearRect(0, 0, rect.width, rect.height);
+          drawMosaicArea(previewCtx, state.startX, state.startY, x, y, size);
+        }
+      });
+
+      previewCanvas.addEventListener('pointerleave', () => {
+        hideStrokePreview();
+      });
+
+      // 指標放開：將暫存畫布合併至底層畫布
+      window.addEventListener('pointerup', () => {
+        if (!state.isDrawing) return;
+        state.isDrawing = false;
+
+        const rect = readerArea.getBoundingClientRect();
+        if (state.activeTool === 'highlighter') {
+          const alpha = ColorUtils.clamp(state.color.a, 0, 255) / 255;
+          baseCtx.save();
+          baseCtx.globalAlpha = alpha;
+          baseCtx.drawImage(previewCanvas, 0, 0, rect.width, rect.height);
+          baseCtx.restore();
+        } else if (state.activeTool !== 'eraser') {
+          baseCtx.drawImage(previewCanvas, 0, 0, rect.width, rect.height);
+        }
+
+        previewCtx.clearRect(0, 0, rect.width, rect.height);
+        saveHistorySnapshot();
+      });
+
+      // 滾輪事件綁定於畫布與工具列
+      previewCanvas.addEventListener('wheel', (e) => handleWheelResize(e), { passive: false });
+      floatingDock.addEventListener('wheel', (e) => handleWheelResize(e), { passive: false });
+
+      // 主工具列按鈕事件
+      document.querySelectorAll('#mainToolbar .tool-btn[data-tool]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setActiveTool(btn.dataset.tool);
+        });
+      });
+
+      // 形狀子模式切換（矩形 / 圓形）
+      document.querySelectorAll('.shape-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.shapeMode = btn.dataset.shape;
+          document.querySelectorAll('.shape-mode-btn').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+          });
+          setActiveTool('shape');
+        });
+      });
+
+      // 復原與重做
+      undoBtn.addEventListener('click', () => {
+        if (state.history.length <= 1) return;
+        const popped = state.history.pop();
+        state.redoStack.push(popped);
+        restoreSnapshot(state.history[state.history.length - 1]);
+        syncHistoryButtons();
+      });
+
+      redoBtn.addEventListener('click', () => {
+        if (state.redoStack.length === 0) return;
+        const next = state.redoStack.pop();
+        state.history.push(next);
+        restoreSnapshot(next);
+        syncHistoryButtons();
+      });
+
+      // 一鍵抹除全部
+      clearAllBtn.addEventListener('click', () => {
+        if (state.activeEditor) {
+          state.activeEditor.remove();
+          state.activeEditor = null;
+        }
+        baseCtx.save();
+        baseCtx.setTransform(1, 0, 0, 1, 0, 0);
+        baseCtx.clearRect(0, 0, baseCanvas.width, baseCanvas.height);
+        baseCtx.restore();
+        saveHistorySnapshot();
+        showToast('已抹除全部標註');
+      });
+
+      // 匯出標註圖層
+      function renderCompositeCanvas() {
+        const out = document.createElement('canvas');
+        out.width = baseCanvas.width;
+        out.height = baseCanvas.height;
+        const octx = out.getContext('2d');
+
+        octx.fillStyle = '#ffffff';
+        octx.fillRect(0, 0, out.width, out.height);
+        octx.drawImage(baseCanvas, 0, 0, out.width, out.height);
+        return out;
+      }
+
+      // 下載存檔（匯出 JPG）
+      downloadBtn.addEventListener('click', () => {
+        const outCanvas = renderCompositeCanvas();
+        const link = document.createElement('a');
+        link.download = `國中英語L5閱讀標註_${Date.now()}.jpg`;
+        link.href = outCanvas.toDataURL('image/jpeg', 0.92);
+        link.click();
+        showToast('已下載 JPG 標註圖檔');
+      });
+
+      // 複製到剪貼簿
+      copyBtn.addEventListener('click', async () => {
+        const outCanvas = renderCompositeCanvas();
+        if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+          showToast('此環境不支援直接複製圖片，請改用下載存檔');
+          return;
+        }
+        try {
+          const blob = await new Promise((resolve) => outCanvas.toBlob(resolve, 'image/png'));
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          showToast('已將標註圖片複製到剪貼簿');
+        } catch {
+          showToast('複製失敗（若為本機檔案請改用下載存檔）');
+        }
+      });
+
+      // 完成關閉
+      closeBtn.addEventListener('click', () => {
+        if (state.activeEditor) {
+          state.activeEditor.remove();
+          state.activeEditor = null;
+        }
+        state.isDockedOpen = false;
+        state.isDrawing = false;
+        previewCanvas.classList.remove('interactive');
+        previewCanvas.classList.remove('text-select-mode');
+        readerArea.style.userSelect = '';
+        hideStrokePreview();
+        floatingDock.classList.add('hidden');
+        reopenBtn.classList.add('visible');
+        showToast('已結束標註模式，可正常瀏覽與選取文字');
+      });
+
+      reopenBtn.addEventListener('click', () => {
+        state.isDockedOpen = true;
+        reopenBtn.classList.remove('visible');
+        floatingDock.classList.remove('hidden');
+        setActiveTool(state.activeTool || 'highlighter');
+      });
+
+      // 建立快速調色盤
+      quickSwatches.forEach((hex) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'swatch-cell';
+        btn.dataset.hex = hex.toLowerCase();
+        btn.style.backgroundColor = hex;
+        btn.title = hex;
+        btn.addEventListener('click', () => {
+          const rgb = ColorUtils.hexToRgb(hex);
+          if (!rgb) return;
+          state.color.r = rgb.r;
+          state.color.g = rgb.g;
+          state.color.b = rgb.b;
+          syncColorPreview();
+        });
+        quickPaletteEl.appendChild(btn);
+      });
+
+      window.addEventListener('resize', () => {
+        resizeCanvases(true);
+      });
+
+      function init() {
+        resizeCanvases(false);
+        saveHistorySnapshot();
+        syncColorPreview();
+        setActiveTool('highlighter');
+      }
+
+      return {
+        init,
+        resize: () => resizeCanvases(true),
+        getColor: () => ({ ...state.color }),
+        setColor: (rgba) => {
+          state.color = { ...rgba };
+          syncColorPreview();
+        }
+      };
+    })();
+
+    /**
+     * 「選擇色彩」進階視窗模組
+     */
+    const ColorPickerModal = (() => {
+      const backdrop = document.getElementById('colorModalBackdrop');
+      const openBtn = document.getElementById('openColorModalBtn');
+      const closeX = document.getElementById('modalCloseX');
+      const okBtn = document.getElementById('modalOkBtn');
+      const cancelBtn = document.getElementById('modalCancelBtn');
+
+      const basicGrid = document.getElementById('basicColorGrid');
+      const customGrid = document.getElementById('customColorGrid');
+      const addCustomBtn = document.getElementById('addCustomColorBtn');
+      const eyeDropperBtn = document.getElementById('eyeDropperBtn');
+
+      const svBox = document.getElementById('svBox');
+      const svCanvas = document.getElementById('svCanvas');
+      const svCtx = svCanvas.getContext('2d');
+      const svCursor = document.getElementById('svCursor');
+
+      const hueBox = document.getElementById('hueBox');
+      const hueCanvas = document.getElementById('hueCanvas');
+      const hueCtx = hueCanvas.getContext('2d');
+      const hueMarker = document.getElementById('hueMarker');
+
+      const modalColorPreview = document.getElementById('modalColorPreview');
+      const hsvHInput = document.getElementById('hsvH');
+      const hsvSInput = document.getElementById('hsvS');
+      const hsvVInput = document.getElementById('hsvV');
+      const rgbRInput = document.getElementById('rgbR');
+      const rgbGInput = document.getElementById('rgbG');
+      const rgbBInput = document.getElementById('rgbB');
+      const alphaInput = document.getElementById('alphaVal');
+      const hexInput = document.getElementById('hexInput');
+
+      const basicColors = [
+        '#000000', '#404040', '#800000', '#808000', '#008000', '#008080', '#000080', '#800080',
+        '#333333', '#666666', '#a52a2a', '#b8860b', '#228b22', '#20b2aa', '#1e90ff', '#9932cc',
+        '#555555', '#999999', '#ff0000', '#ffff00', '#00ff00', '#00ffff', '#0000ff', '#ff00ff',
+        '#777777', '#c0c0c0', '#ff6666', '#ffff99', '#99ff99', '#99ffff', '#9999ff', '#ff99ff',
+        '#9e9e9e', '#d9d9d9', '#f4a460', '#eee8aa', '#90ee90', '#afeeee', '#add8e6', '#dda0dd',
+        '#bdbdbd', '#eeeeee', '#ffe4e1', '#fffacd', '#f0fff0', '#f0ffff', '#f0f8ff', '#ffffff'
+      ];
+
+      const customSlots = new Array(16).fill(null);
+      let activeCustomIndex = 0;
+
+      const draft = {
+        h: 120,
+        s: 255,
+        v: 255,
+        r: 0,
+        g: 255,
+        b: 0,
+        a: 128
+      };
+
+      function renderBasicColors() {
+        basicGrid.innerHTML = '';
+        const currentHex = ColorUtils.rgbToHex(draft.r, draft.g, draft.b).toLowerCase();
+        basicColors.forEach((hex) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'basic-swatch';
+          btn.style.backgroundColor = hex;
+          btn.title = hex;
+          if (hex.toLowerCase() === currentHex) {
+            btn.classList.add('active');
+          }
+          btn.addEventListener('click', () => {
+            const rgb = ColorUtils.hexToRgb(hex);
+            if (!rgb) return;
+            draft.r = rgb.r;
+            draft.g = rgb.g;
+            draft.b = rgb.b;
+            const hsv = ColorUtils.rgbToHsv(rgb.r, rgb.g, rgb.b);
+            draft.h = hsv.h;
+            draft.s = hsv.s;
+            draft.v = hsv.v;
+            syncAllUI();
+          });
+          basicGrid.appendChild(btn);
+        });
+      }
+
+      function renderCustomSlots() {
+        customGrid.innerHTML = '';
+        customSlots.forEach((rgba, idx) => {
+          const slot = document.createElement('button');
+          slot.type = 'button';
+          slot.className = 'custom-slot';
+          if (rgba) {
+            slot.style.backgroundColor = ColorUtils.toRgbaString(rgba);
+            slot.title = `${ColorUtils.rgbToHex(rgba.r, rgba.g, rgba.b)} (Alpha: ${rgba.a})`;
+          } else {
+            slot.title = `自訂色彩槽位 #${idx + 1}`;
+          }
+          if (idx === activeCustomIndex) {
+            slot.style.outline = '2px solid #1a73e8';
+            slot.style.outlineOffset = '-1px';
+          }
+          slot.addEventListener('click', () => {
+            activeCustomIndex = idx;
+            if (rgba) {
+              draft.r = rgba.r;
+              draft.g = rgba.g;
+              draft.b = rgba.b;
+              draft.a = rgba.a;
+              const hsv = ColorUtils.rgbToHsv(rgba.r, rgba.g, rgba.b);
+              draft.h = hsv.h;
+              draft.s = hsv.s;
+              draft.v = hsv.v;
+            }
+            syncAllUI();
+          });
+          customGrid.appendChild(slot);
+        });
+      }
+
+      function drawHueBar() {
+        const w = hueCanvas.width;
+        const h = hueCanvas.height;
+        const grad = hueCtx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0.0, '#ff0000');
+        grad.addColorStop(0.17, '#ffff00');
+        grad.addColorStop(0.33, '#00ff00');
+        grad.addColorStop(0.5, '#00ffff');
+        grad.addColorStop(0.67, '#0000ff');
+        grad.addColorStop(0.83, '#ff00ff');
+        grad.addColorStop(1.0, '#ff0000');
+        hueCtx.fillStyle = grad;
+        hueCtx.fillRect(0, 0, w, h);
+      }
+
+      function drawSvSquare() {
+        const w = svCanvas.width;
+        const h = svCanvas.height;
+        const pureHue = ColorUtils.hsvToRgb(draft.h, 255, 255);
+        svCtx.fillStyle = `rgb(${pureHue.r}, ${pureHue.g}, ${pureHue.b})`;
+        svCtx.fillRect(0, 0, w, h);
+
+        const satGrad = svCtx.createLinearGradient(0, 0, w, 0);
+        satGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+        satGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        svCtx.fillStyle = satGrad;
+        svCtx.fillRect(0, 0, w, h);
+
+        const valGrad = svCtx.createLinearGradient(0, 0, 0, h);
+        valGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        valGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+        svCtx.fillStyle = valGrad;
+        svCtx.fillRect(0, 0, w, h);
+      }
+
+      function syncAllUI() {
+        drawHueBar();
+        drawSvSquare();
+
+        const boxW = svBox.clientWidth || 260;
+        const boxH = svBox.clientHeight || 145;
+        const hueH = hueBox.clientHeight || 145;
+
+        svCursor.style.left = `${(draft.s / 255) * boxW}px`;
+        svCursor.style.top = `${(1 - draft.v / 255) * boxH}px`;
+        hueMarker.style.top = `${(draft.h / 360) * hueH}px`;
+
+        const hex = ColorUtils.rgbToHex(draft.r, draft.g, draft.b);
+        modalColorPreview.style.backgroundColor = ColorUtils.toRgbaString(draft);
+
+        hsvHInput.value = draft.h;
+        hsvSInput.value = draft.s;
+        hsvVInput.value = draft.v;
+        rgbRInput.value = draft.r;
+        rgbGInput.value = draft.g;
+        rgbBInput.value = draft.b;
+        alphaInput.value = draft.a;
+        hexInput.value = hex;
+
+        renderBasicColors();
+        renderCustomSlots();
+      }
+
+      function bindDragArea(container, onMove) {
+        let dragging = false;
+        const update = (e) => {
+          const rect = container.getBoundingClientRect();
+          const x = ColorUtils.clamp(e.clientX - rect.left, 0, rect.width);
+          const y = ColorUtils.clamp(e.clientY - rect.top, 0, rect.height);
+          onMove(x, y, rect.width, rect.height);
+          syncAllUI();
+        };
+
+        container.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          container.setPointerCapture(e.pointerId);
+          update(e);
+        });
+
+        container.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          update(e);
+        });
+
+        container.addEventListener('pointerup', (e) => {
+          dragging = false;
+          if (container.hasPointerCapture(e.pointerId)) {
+            container.releasePointerCapture(e.pointerId);
+          }
+        });
+      }
+
+      bindDragArea(svBox, (x, y, w, h) => {
+        draft.s = Math.round((x / w) * 255);
+        draft.v = Math.round((1 - y / h) * 255);
+        const rgb = ColorUtils.hsvToRgb(draft.h, draft.s, draft.v);
+        draft.r = rgb.r;
+        draft.g = rgb.g;
+        draft.b = rgb.b;
+      });
+
+      bindDragArea(hueBox, (_x, y, _w, h) => {
+        draft.h = Math.round((y / h) * 360) % 360;
+        const rgb = ColorUtils.hsvToRgb(draft.h, draft.s, draft.v);
+        draft.r = rgb.r;
+        draft.g = rgb.g;
+        draft.b = rgb.b;
+      });
+
+      [hsvHInput, hsvSInput, hsvVInput].forEach((input) => {
+        input.addEventListener('input', () => {
+          draft.h = ColorUtils.clamp(Number(hsvHInput.value) || 0, 0, 360);
+          draft.s = ColorUtils.clamp(Number(hsvSInput.value) || 0, 0, 255);
+          draft.v = ColorUtils.clamp(Number(hsvVInput.value) || 0, 0, 255);
+          const rgb = ColorUtils.hsvToRgb(draft.h, draft.s, draft.v);
+          draft.r = rgb.r;
+          draft.g = rgb.g;
+          draft.b = rgb.b;
+          syncAllUI();
+        });
+      });
+
+      [rgbRInput, rgbGInput, rgbBInput, alphaInput].forEach((input) => {
+        input.addEventListener('input', () => {
+          draft.r = ColorUtils.clamp(Number(rgbRInput.value) || 0, 0, 255);
+          draft.g = ColorUtils.clamp(Number(rgbGInput.value) || 0, 0, 255);
+          draft.b = ColorUtils.clamp(Number(rgbBInput.value) || 0, 0, 255);
+          draft.a = ColorUtils.clamp(Number(alphaInput.value) || 0, 0, 255);
+          const hsv = ColorUtils.rgbToHsv(draft.r, draft.g, draft.b);
+          draft.h = hsv.h;
+          draft.s = hsv.s;
+          draft.v = hsv.v;
+          syncAllUI();
+        });
+      });
+
+      hexInput.addEventListener('input', () => {
+        const parsed = ColorUtils.hexToRgb(hexInput.value);
+        if (!parsed) return;
+        draft.r = parsed.r;
+        draft.g = parsed.g;
+        draft.b = parsed.b;
+        const hsv = ColorUtils.rgbToHsv(draft.r, draft.g, draft.b);
+        draft.h = hsv.h;
+        draft.s = hsv.s;
+        draft.v = hsv.v;
+        syncAllUI();
+      });
+
+      addCustomBtn.addEventListener('click', () => {
+        customSlots[activeCustomIndex] = {
+          r: draft.r,
+          g: draft.g,
+          b: draft.b,
+          a: draft.a
+        };
+        activeCustomIndex = (activeCustomIndex + 1) % customSlots.length;
+        renderCustomSlots();
+      });
+
+      eyeDropperBtn.addEventListener('click', async () => {
+        if (typeof window.EyeDropper === 'function') {
+          try {
+            const dropper = new window.EyeDropper();
+            const result = await dropper.open();
+            const rgb = ColorUtils.hexToRgb(result.sRGBHex);
+            if (rgb) {
+              draft.r = rgb.r;
+              draft.g = rgb.g;
+              draft.b = rgb.b;
+              const hsv = ColorUtils.rgbToHsv(rgb.r, rgb.g, rgb.b);
+              draft.h = hsv.h;
+              draft.s = hsv.s;
+              draft.v = hsv.v;
+              syncAllUI();
+            }
+          } catch {
+            // 使用者取消取色
+          }
+        } else {
+          alert('目前瀏覽器不支援 EyeDropper 螢幕取色 API，請直接使用色板或輸入 HTML 色碼。');
+        }
+      });
+
+      function openModal() {
+        const current = AnnotatorApp.getColor();
+        const hsv = ColorUtils.rgbToHsv(current.r, current.g, current.b);
+        draft.r = current.r;
+        draft.g = current.g;
+        draft.b = current.b;
+        draft.a = current.a;
+        draft.h = hsv.h;
+        draft.s = hsv.s;
+        draft.v = hsv.v;
+
+        backdrop.classList.add('open');
+        svCanvas.width = svBox.clientWidth || 260;
+        svCanvas.height = svBox.clientHeight || 145;
+        hueCanvas.width = hueBox.clientWidth || 22;
+        hueCanvas.height = hueBox.clientHeight || 145;
+        syncAllUI();
+      }
+
+      function closeModal() {
+        backdrop.classList.remove('open');
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeX.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+
+      okBtn.addEventListener('click', () => {
+        AnnotatorApp.setColor({
+          r: draft.r,
+          g: draft.g,
+          b: draft.b,
+          a: draft.a
+        });
+        closeModal();
+      });
+
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          closeModal();
+        }
+      });
+
+      return {};
+    })();
+
+    window.AnnotatorApp = AnnotatorApp;
+    AnnotatorApp.init();
+  </script>
+
 </body>
 </html>
