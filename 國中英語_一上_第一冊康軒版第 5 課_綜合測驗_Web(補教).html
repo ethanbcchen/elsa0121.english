@@ -3039,285 +3039,71 @@
     // 啟動測驗
     initQuiz(false);
   </script>
-<!-- ==================== 浮動發音視窗模組 (附圖逐節 K.K. + 教學說明完整版) ==================== -->
+<!-- ==================== 拆音節／台式 K.K. 音標浮動視窗模組（支援單字、片語、句子、語速控制）（開始） ==================== -->
 <style>
-  .pron-topbar-btn {
+  .gemini-bar { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .gemini-input {
     background: rgba(255, 255, 255, 0.12);
     color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 6px;
-    padding: 6px 12px;
-    font-size: 0.88rem;
-    cursor: pointer;
-    white-space: nowrap;
+    padding: 5px 8px;
+    font-size: 0.85rem;
+    width: 210px;
   }
-  .pron-topbar-btn:hover { background: rgba(255, 255, 255, 0.22); }
   .pron-topbar-btn.active { background: #2563eb; border-color: #2563eb; }
-
   #pronFloatCard {
-    position: fixed;
-    top: 120px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 468px;
-    max-width: 94vw;
-    background: #1e2024;
-    color: #e8eaed;
-    border: 1px solid #3c4043;
-    border-radius: 16px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    z-index: 10000;
-    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    display: none;
-    overflow: hidden;
-    user-select: none;
+    position: fixed; right: 24px; bottom: 24px; width: 460px; max-width: 96vw;
+    background: #1e2024; color: #e8eaed; border: 1px solid #3c4043; border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); z-index: 10000; display: none; overflow: hidden;
+    transform-origin: bottom right;
   }
-  #pronFloatCard.open {
-    display: block;
-    animation: pronFadeIn 0.16s ease-out;
+  #pronFloatCard.open { display: block; }
+  .pron-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #282a2e; border-bottom: 1px solid #3c4043; cursor: move; gap: 8px; }
+  .pron-word-title { font-size: 1rem; font-weight: 700; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
+  .pron-header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .pron-accent-select { background: #35373c; color: #e8eaed; border: 1px solid #52565b; border-radius: 6px; padding: 3px 6px; font-size: 0.8rem; }
+  .pron-close-btn { background: transparent; border: none; color: #9aa0a6; font-size: 1.25rem; cursor: pointer; }
+  .pron-body { padding: 16px; max-height: 75vh; overflow-y: auto; }
+  .pron-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .pron-syllable-big { font-size: 1.25rem; font-weight: 700; color: #8ab4f8; text-decoration: underline; text-underline-offset: 4px; word-break: break-word; line-height: 1.45; }
+  .pron-kk-line { font-size: 0.94rem; color: #e8eaed; margin-top: 6px; word-break: break-word; }
+  .pron-source-line { font-size: 0.78rem; color: #9aa0a6; margin-top: 3px; }
+  .pron-speak-btn { width: 46px; height: 46px; border-radius: 50%; border: none; background: #8ab4f8; color: #171717; font-size: 1.25rem; cursor: pointer; flex-shrink: 0; }
+  .pron-breakdown-box { background: #25272c; border: 1px solid #3c4043; border-radius: 12px; padding: 12px 14px; }
+  .pron-breakdown-title { font-size: 0.94rem; font-weight: 700; color: #8ab4f8; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pron-badge { font-size: 0.74rem; background: #35373c; color: #fde68a; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .pron-breakdown-list { margin: 0; padding-left: 18px; font-size: 0.92rem; line-height: 1.7; color: #dadce0; }
+  .pron-kk-chip { color: #fde68a; margin-left: 6px; }
+  .pron-meaning-line { margin-top: 10px; font-size: 0.92rem; color: #a7f3d0; line-height: 1.55; }
+  .pron-summary-line { margin-top: 10px; padding-top: 8px; border-top: 1px solid #3c4043; font-size: 0.84rem; color: #cbd5e1; line-height: 1.55; }
+  .pron-tip { margin-top: 10px; font-size: 0.78rem; color: #9aa0a6; text-align: center; }
+  .pron-audio-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .pron-rate-box { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .pron-slow-toggle {
+    background: #35373c; color: #e8eaed; border: 1px solid #52565b;
+    border-radius: 999px; padding: 3px 10px; font-size: 0.78rem; cursor: pointer; white-space: nowrap;
   }
-  @keyframes pronFadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-  }
-  .pron-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px;
-    background: #282a2e;
-    border-bottom: 1px solid #3c4043;
-    cursor: move;
-    gap: 8px;
-  }
-  .pron-word-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #fff;
-    letter-spacing: 0.02em;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .pron-header-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-  .pron-accent-select {
-    background: #35373c;
-    color: #e8eaed;
-    border: 1px solid #52565b;
-    border-radius: 6px;
-    padding: 3px 8px;
-    font-size: 0.82rem;
-    cursor: pointer;
-  }
-  .pron-close-btn {
-    background: transparent;
-    border: none;
-    color: #9aa0a6;
-    font-size: 1.25rem;
-    line-height: 1;
-    cursor: pointer;
-    padding: 2px 6px;
-    border-radius: 4px;
-  }
-  .pron-close-btn:hover { background: #3c4043; color: #fff; }
-  .pron-body {
-    padding: 16px;
-    user-select: text;
-    max-height: 75vh;
-    overflow-y: auto;
-  }
-  .pron-mode-bar {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-  }
-  .pron-mode-btn {
-    background: #282a2e;
-    color: #bdc1c6;
-    border: 1px solid #3c4043;
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.78rem;
-    cursor: pointer;
-  }
-  .pron-mode-btn.active {
-    background: #8ab4f8;
-    color: #171717;
-    border-color: #8ab4f8;
-    font-weight: 700;
-  }
-  .pron-top-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  .pron-syllable-big {
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: #8ab4f8;
-    letter-spacing: 0.02em;
-    line-height: 1.4;
-    word-break: break-word;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .pron-kk-line {
-    font-size: 0.96rem;
-    color: #e8eaed;
-    margin-top: 6px;
-    word-break: break-word;
-    font-family: "Lucida Sans Unicode", "Segoe UI", sans-serif;
-  }
-  .pron-source-line {
-    font-size: 0.76rem;
-    color: #9aa0a6;
-    margin-top: 3px;
-  }
-  .pron-speak-btn {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    border: none;
-    background: #8ab4f8;
-    color: #171717;
-    font-size: 1.4rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: transform 0.12s, background 0.15s, opacity 0.15s;
-  }
-  .pron-speak-btn:hover { background: #aecbfa; transform: scale(1.06); }
-  .pron-speak-btn:active { transform: scale(0.95); }
-  .pron-slow-box {
-    padding: 10px 12px;
-    background: #282a2e;
-    border-radius: 10px;
-    margin-bottom: 14px;
-  }
-  .pron-slow-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .pron-switch-label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    color: #e8eaed;
-  }
-  .pron-switch {
-    position: relative;
-    width: 40px;
-    height: 22px;
-    background: #5f6368;
-    border-radius: 999px;
-    transition: background 0.2s;
-    flex-shrink: 0;
-  }
-  .pron-switch::after {
-    content: "";
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 16px;
-    height: 16px;
-    background: #fff;
-    border-radius: 50%;
-    transition: transform 0.2s;
-  }
-  #pronSlowToggle:checked + .pron-switch { background: #8ab4f8; }
-  #pronSlowToggle:checked + .pron-switch::after { transform: translateX(18px); }
-  .pron-speed-tag {
-    font-size: 0.8rem;
-    color: #9aa0a6;
-    white-space: nowrap;
-  }
-  .pron-slider-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 8px;
-    font-size: 0.78rem;
-    color: #9aa0a6;
-  }
-  .pron-slider-row input[type="range"] {
-    flex: 1;
-    accent-color: #8ab4f8;
-    cursor: pointer;
-  }
-  .pron-breakdown-box {
-    background: #25272c;
-    border: 1px solid #3c4043;
-    border-radius: 12px;
-    padding: 14px 16px;
-  }
-  .pron-breakdown-title {
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: #8ab4f8;
-    margin: 0 0 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-  }
-  .pron-badge {
-    font-size: 0.74rem;
-    font-weight: 600;
-    background: #35373c;
-    color: #fde68a;
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-  .pron-breakdown-list {
-    margin: 0;
-    padding-left: 18px;
-    font-size: 0.92rem;
-    line-height: 1.7;
-    color: #dadce0;
-  }
-  .pron-breakdown-list li { margin-bottom: 6px; }
-  .pron-breakdown-list strong { color: #fff; font-size: 0.98rem; }
-  .pron-kk-chip {
-    color: #fde68a;
-    font-family: "Lucida Sans Unicode", "Segoe UI", sans-serif;
-    font-size: 0.9rem;
-    margin: 0 4px;
-  }
-  .pron-summary-line {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid #3c4043;
-    font-size: 0.86rem;
-    line-height: 1.6;
-    color: #e8eaed;
-  }
-  .pron-summary-line strong { color: #8ab4f8; }
-  .pron-tip {
-    margin-top: 10px;
-    font-size: 0.78rem;
-    color: #9aa0a6;
-    text-align: center;
-  }
+  .pron-slow-toggle.active { background: #0f766e; border-color: #14b8a6; color: #ffffff; font-weight: 600; }
+  .pron-rate-row { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: #cbd5e1; }
+  .pron-rate-slider { width: 92px; accent-color: #8ab4f8; cursor: pointer; }
+  .pron-rate-val { min-width: 40px; text-align: right; color: #fde68a; font-variant-numeric: tabular-nums; }
 </style>
 
-<div id="pronFloatCard" role="dialog" aria-label="浮動發音視窗">
+<div id="pronFloatCard" role="dialog" aria-label="浮動拆音標與單字／片語／句子視窗">
   <div class="pron-header" id="pronDragHandle">
-    <span class="pron-word-title" id="pronWordTitle">sports</span>
+    <span class="pron-word-title" id="pronWordTitle">請選取英文單字、片語或句子</span>
     <div class="pron-header-right">
+      <select id="pronScaleSelect" class="pron-accent-select" aria-label="視窗縮放比例" title="調整視窗大小（25%～200%）">
+        <option value="25">25%</option>
+        <option value="50">50%</option>
+        <option value="75">75%</option>
+        <option value="100" selected>100%</option>
+        <option value="125">125%</option>
+        <option value="150">150%</option>
+        <option value="175">175%</option>
+        <option value="200">200%</option>
+      </select>
       <select id="pronAccentSelect" class="pron-accent-select" aria-label="選擇口音">
         <option value="en-US">美式發音</option>
         <option value="en-GB">英式發音</option>
@@ -3326,816 +3112,433 @@
     </div>
   </div>
   <div class="pron-body">
-    <div class="pron-mode-bar" role="group" aria-label="選取模式">
-      <button class="pron-mode-btn active" data-mode="auto" type="button">自動</button>
-      <button class="pron-mode-btn" data-mode="word" type="button">單字</button>
-      <button class="pron-mode-btn" data-mode="phrase" type="button">片語／子句</button>
-      <button class="pron-mode-btn" data-mode="sentence" type="button">整句</button>
-    </div>
-
     <div class="pron-top-row">
-      <div>
-        <div class="pron-syllable-big" id="pronSyllableBig">sports</div>
-        <div class="pron-kk-line" id="pronKkLine">K.K. 音標：查詢中…</div>
-        <div class="pron-source-line" id="pronSourceLine">來源：網路優先</div>
+      <div style="min-width:0;flex:1;">
+        <div class="pron-syllable-big" id="pronSyllableBig">—</div>
+        <div class="pron-kk-line" id="pronKkLine">K.K. 音標：—</div>
+        <div class="pron-source-line" id="pronSourceLine">來源：尚未查詢</div>
       </div>
-      <button id="pronSpeakBtn" class="pron-speak-btn" type="button" title="播放發音">🔊</button>
-    </div>
-
-    <div class="pron-slow-box">
-      <div class="pron-slow-row">
-        <label class="pron-switch-label" for="pronSlowToggle">
-          <input id="pronSlowToggle" type="checkbox" style="display:none;" />
-          <span class="pron-switch"></span>
-          <span>放慢語速</span>
-        </label>
-        <span class="pron-speed-tag" id="pronSpeedTag">目前：正常 (1.00x)</span>
-      </div>
-      <div class="pron-slider-row">
-        <span>0.45x</span>
-        <input id="pronSlowRange" type="range" min="0.45" max="0.90" step="0.05" value="0.55" aria-label="調整放慢語速倍率" />
-        <span>0.90x</span>
+      <div class="pron-audio-controls">
+        <div class="pron-rate-box">
+          <button id="pronSlowToggleBtn" class="pron-slow-toggle active" type="button" aria-pressed="true">放慢語速：開</button>
+          <label class="pron-rate-row" for="pronRateSlider">
+            <span>語速</span>
+            <input id="pronRateSlider" class="pron-rate-slider" type="range" min="0.45" max="0.90" step="0.05" value="0.60" aria-label="放慢語速滑桿">
+            <span id="pronRateValue" class="pron-rate-val">0.60x</span>
+          </label>
+        </div>
+        <button id="pronSpeakBtn" class="pron-speak-btn" type="button" title="播放發音">🔊</button>
       </div>
     </div>
-
     <div class="pron-breakdown-box">
       <div class="pron-breakdown-title">
-        <span>拆解唸法（音節與 K.K. 音標）</span>
+        <span id="pronBreakdownHeading">拆解唸法（音節與台式 K.K. 音標）</span>
         <span class="pron-badge" id="pronTypeBadge">單字</span>
       </div>
       <ul class="pron-breakdown-list" id="pronBreakdownList"></ul>
-      <div class="pron-summary-line" id="pronSummaryLine"></div>
+      <div class="pron-meaning-line" id="pronMeaningLine"></div>
+      <div class="pron-summary-line" id="pronSummaryLine">用滑鼠雙擊單字，或反白選取「片語／整句英文」即可即時查詢。</div>
     </div>
-
-    <div class="pron-tip">逐音節皆附 K.K. 音標；台式 K.K. 覆寫＋網路優先、本機備援</div>
+    <div class="pron-tip" id="pronTip">查詢順序：Gemini API 優先 → localStorage 快取（自動偵測可用模型）</div>
   </div>
 </div>
 
 <script>
-(function () {
-  const CACHE_PREFIX = "pron_kk_v10_";
-  const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+  (() => {
+    const API_KEY_STORAGE = "gemini_dict_api_key_v1";
+    const MODEL_STORAGE = "gemini_dict_active_model_v1";
+    const CACHE_PREFIX = "gemini_dict_cache_v2_";
+    const SCALE_STORAGE = "pron_float_scale_pct_v1";
+    const SLOW_ENABLED_STORAGE = "pron_slow_rate_enabled_v1";
+    const SLOW_RATE_STORAGE = "pron_slow_rate_value_v1";
+    const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+    const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-1.5-flash"];
 
-  // 台式 K.K. 覆寫表（命中直接採用）
-  const KK_OVERRIDE = {
-    classmate: "[ˈklæsˌmet]",
-    library: "[ˈlaɪˌbrɛri]",
-    building: "[ˈbɪldɪŋ]",
-    sports: "[spɔrts]",
-    january: "[ˈdʒænjuˌɛri]",
-    wear: "[wɛr]",
-    gymnasium: "[dʒɪmˈnezɪəm]",
-    outside: "[ˌaʊtˈsaɪd]"
-  };
-
-  // 複合詞音節邊界拆解
-  const COMPOUND_SYLLABLES = {
-    classmate: { display: "class·mate", note: "複合字拆成 class + mate，主重音在 class，mate 帶次重音。" },
-    basketball: { display: "bas·ket·ball", note: "主重音在 bas，ball 帶次重音。" },
-    playground: { display: "play·ground", note: "主重音在 play，ground 帶次重音。" },
-    outside: { display: "out·side", note: "尾音 t 輕收，重音偏 side。" }
-  };
-
-  // 本機備援 K.K. 音標
-  const LOCAL_KK_FALLBACK = {
-    gymnasium: "[dʒɪmˈnezɪəm]", outside: "[ˌaʊtˈsaɪd]", gate: "[ɡet]",
-    sports: "[spɔrts]", field: "[fild]", basketball: "[ˈbæskɪtˌbɔl]",
-    court: "[kɔrt]", library: "[ˈlaɪˌbrɛri]", librarian: "[laɪˈbrɛrɪən]",
-    playground: "[ˈpleˌɡraʊnd]", swing: "[swɪŋ]", slide: "[slaɪd]",
-    garden: "[ˈɡɑrdn]", basket: "[ˈbæskɪt]", rest: "[rɛst]",
-    around: "[əˈraʊnd]", building: "[ˈbɪldɪŋ]", gym: "[dʒɪm]",
-    classmate: "[ˈklæsˌmet]", shelf: "[ʃɛlf]", shelves: "[ʃɛlvz]",
-    worry: "[ˈwɝi]", wear: "[wɛr]", find: "[faɪnd]", feet: "[fit]",
-    large: "[lɑrdʒ]", january: "[ˈdʒænjuˌɛri]"
-  };
-
-  const LOCAL_ZH_FALLBACK = {
-    gymnasium: "吉姆內茲恩", outside: "奧特賽德", gate: "給特",
-    sports: "斯+波 歐→捲舌 次", field: "菲爾德", basketball: "貝斯克特波爾",
-    court: "科爾特", library: "賴布瑞", librarian: "賴布雷爾衣恩",
-    playground: "普雷格朗德", swing: "斯溫", slide: "斯萊德",
-    garden: "嘎兒登", basket: "貝斯克特", rest: "瑞斯特",
-    around: "呃朗德", building: "畢爾定", gym: "吉姆",
-    classmate: "克雷斯梅特", shelf: "謝爾夫", shelves: "謝爾夫茲",
-    worry: "沃兒瑞", wear: "威爾", find: "泛德", feet: "菲特",
-    large: "拉爾吉", january: "傑紐艾瑞"
-  };
-
-  // 逐音節教學說明（對齊附圖格式：音節 + [K.K.] ：說明）
-  const SYLLABLE_ZH_GUIDE = {
-    sports: {
-      display: "sports",
-      note: "注意 sp 的 p 不送氣，尾音 ts 短促。",
-      parts: [
-        { s: "sp", kk: "[sp]", d: "氣音「斯+波」，注意 p 不送氣。" },
-        { s: "or", kk: "[ɔr]", d: "圓唇「歐」再捲舌。" },
-        { s: "ts", kk: "[ts]", d: "輕短收尾「次」。" }
-      ]
-    },
-    library: {
-      display: "library",
-      note: "美式 K.K. 常見為 [ˈlaɪˌbrɛri]，重音在第一音節，注意 br 連讀。",
-      parts: [
-        { s: "li", kk: "[ˈlaɪ]", d: "主重音所在，雙母音拉清楚。" },
-        { s: "brar", kk: "[ˌbrɛr]", d: "次重音區域，舌尖先預備捲舌再帶出。" },
-        { s: "y", kk: "[i]", d: "尾音輕短收尾。" }
-      ]
-    },
-    building: {
-      display: "building",
-      note: "美式與英式重音都在第一音節，中文近似「畢爾定」或「比爾定」。",
-      parts: [
-        { s: "build", kk: "[ˈbɪld]", d: "重音在前，短促帶出「比」接輕捲舌「爾」，u 不發音。" },
-        { s: "ing", kk: "[ɪŋ]", d: "輕聲鼻音收尾，不用把 g 爆破出來。" }
-      ]
-    },
-    classmate: {
-      display: "classmate",
-      note: "複合字拆成 class + mate，主重音在 class，mate 帶次重音。",
-      parts: [
-        { s: "class", kk: "[ˈklæs]", d: "主重音區塊，短母音 [æ] 嘴巴微張。" },
-        { s: "mate", kk: "[ˌmet]", d: "次重音區塊，尾音 [t] 輕收。" }
-      ]
-    },
-    january: {
-      display: "January",
-      note: "重音在第一音節，口語常滑唸成「傑紐艾瑞」。",
-      parts: [
-        { s: "Jan", kk: "[ˈdʒæn]", d: "重音所在，大口「傑」開頭。" },
-        { s: "u", kk: "[ju]", d: "輕短滑過「紐／優」。" },
-        { s: "ar", kk: "[ˌɛr]", d: "次重音捲舌帶出。" },
-        { s: "y", kk: "[i]", d: "輕捲舌尾音收尾。" }
-      ]
-    }
-  };
-
-  const CLAUSE_MARKERS = /\b(who|whom|whose|which|that|because|since|as|although|though|if|unless|when|while|before|after|so that|where)\b/i;
-
-  function splitSyllables(word) {
-    const w = (word || "").trim();
-    if (w.length <= 3) return [w];
-    const matches = w.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy](?![aeiouy]))?/gi);
-    if (!matches || matches.length <= 1) return [w];
-    if (matches.length > 1 && /^[aeiouy]*e$/i.test(matches[matches.length - 1]) && matches[matches.length - 1].length <= 2) {
-      const last = matches.pop();
-      matches[matches.length - 1] += last;
-    }
-    return matches;
-  }
-
-  function ipaToKk(raw, wantUk = false) {
-    if (!raw) return "";
-    let s = String(raw).trim();
-    if (/^音節參考|^查無線上音標|^—$/.test(s)) return s;
-
-    s = s
-      .replace(/^\/+|\/+$/g, "")
-      .replace(/^\[+|\]+$/g, "")
-      .replace(/ː/g, "")
-      .replace(/ɹ/g, "r")
-      .replace(/ɡ/g, "g")
-      .replace(/'/g, "ˈ")
-      .replace(/,/g, "ˌ")
-      .replace(/\./g, "")
-      .replace(/ɝ/g, "ər")
-      .replace(/ɚ/g, "ər")
-      .replace(/ɜr/g, "ər")
-      .replace(/eɪ/g, "e")
-      .replace(/oʊ|əʊ/g, "o")
-      .replace(/ɛə/g, "ɛr")
-      .replace(/ɪə/g, "ɪr")
-      .replace(/ʊə/g, "ʊr")
-      .replace(/\(r\)/g, "r")
-      .replace(/r\s*r/g, "r")
-      .trim();
-
-    if (!wantUk) {
-      s = s
-        .replace(/brəri\b/g, "ˌbrɛri")
-        .replace(/([a-z])əri\b/g, "$1ɛri");
+    const topbar = document.querySelector(".topbar");
+    const handwrittenBtn = document.getElementById("handwrittenToggleBtn");
+    if (topbar && handwrittenBtn) {
+      const bar = document.createElement("div");
+      bar.className = "gemini-bar";
+      bar.innerHTML = `
+        <button id="pronFloatToggleBtn" class="btn-control pron-topbar-btn active" type="button">浮動發音：開</button>
+        <input id="geminiKeyInput" class="gemini-input" type="password" placeholder="貼上 Gemini API Key" autocomplete="off">
+        <button id="geminiSaveKeyBtn" class="btn-control" type="button">存 Key</button>
+        <button id="dictClearCacheBtn" class="btn-control" type="button">清快取</button>
+      `;
+      topbar.insertBefore(bar, handwrittenBtn);
     }
 
-    return `[${s}]`;
-  }
+    const toggleBtn = document.getElementById("pronFloatToggleBtn");
+    const keyInput = document.getElementById("geminiKeyInput");
+    const saveKeyBtn = document.getElementById("geminiSaveKeyBtn");
+    const clearCacheBtn = document.getElementById("dictClearCacheBtn");
+    const card = document.getElementById("pronFloatCard");
+    const dragHandle = document.getElementById("pronDragHandle");
+    const titleEl = document.getElementById("pronWordTitle");
+    const sylBigEl = document.getElementById("pronSyllableBig");
+    const kkLineEl = document.getElementById("pronKkLine");
+    const srcLineEl = document.getElementById("pronSourceLine");
+    const headingEl = document.getElementById("pronBreakdownHeading");
+    const badgeEl = document.getElementById("pronTypeBadge");
+    const listEl = document.getElementById("pronBreakdownList");
+    const meaningEl = document.getElementById("pronMeaningLine");
+    const summaryEl = document.getElementById("pronSummaryLine");
+    const tipEl = document.getElementById("pronTip");
+    const scaleSelect = document.getElementById("pronScaleSelect");
+    const accentSelect = document.getElementById("pronAccentSelect");
+    const speakBtn = document.getElementById("pronSpeakBtn");
+    const closeBtn = document.getElementById("pronCloseBtn");
+    const slowToggleBtn = document.getElementById("pronSlowToggleBtn");
+    const rateSlider = document.getElementById("pronRateSlider");
+    const rateValueEl = document.getElementById("pronRateValue");
 
-  function normalizeIpaForMap(raw) {
-    return String(raw || "")
-      .toLowerCase()
-      .replace(/[\[\]\/ˈˌ.()]/g, "")
-      .replace(/ː/g, "")
-      .replace(/ɹ/g, "r")
-      .replace(/ɡ/g, "g")
-      .replace(/ɝ/g, "ər")
-      .replace(/ɚ/g, "ər")
-      .replace(/ɜr/g, "ər")
-      .replace(/ɛr/g, "er")
-      .replace(/eɪ/g, "e")
-      .replace(/oʊ|əʊ/g, "o")
-      .trim();
-  }
+    let slowRateEnabled = localStorage.getItem(SLOW_ENABLED_STORAGE) !== "0";
+    let slowRateValue = (() => {
+      const raw = parseFloat(localStorage.getItem(SLOW_RATE_STORAGE) || "0.60");
+      if (Number.isNaN(raw)) return 0.60;
+      return Math.min(0.90, Math.max(0.45, Math.round(raw * 20) / 20));
+    })();
 
-  function phoneticToZh(rawPhonetic) {
-    const s = normalizeIpaForMap(rawPhonetic);
-    if (!s) return "";
+    function syncRateUI() {
+      const rateText = `${slowRateValue.toFixed(2)}x`;
+      if (rateSlider) {
+        rateSlider.value = slowRateValue.toFixed(2);
+        rateSlider.disabled = !slowRateEnabled;
+      }
+      if (rateValueEl) {
+        rateValueEl.textContent = slowRateEnabled ? rateText : "1.00x";
+      }
+      if (slowToggleBtn) {
+        slowToggleBtn.classList.toggle("active", slowRateEnabled);
+        slowToggleBtn.setAttribute("aria-pressed", String(slowRateEnabled));
+        slowToggleBtn.textContent = slowRateEnabled ? "放慢語速：開" : "放慢語速：關";
+      }
+      if (speakBtn) {
+        const activeRate = slowRateEnabled ? rateText : "1.00x";
+        speakBtn.title = `播放發音（語速 ${activeRate}）`;
+      }
+    }
 
-    const rules = [
-      ["ʃən", "申"], ["ʒən", "申"], ["tʃər", "丘爾"], ["dʒər", "吉爾"],
-      ["ɪŋ", "印"], ["iŋ", "印"], ["bəl", "波"], ["pəl", "波"], ["təl", "托"],
-      ["dəl", "多"], ["kəl", "扣"], ["gəl", "狗"],
-      ["aɪr", "艾爾"], ["aʊr", "奧爾"], ["ɔɪ", "歐伊"], ["aɪ", "艾"], ["aʊ", "奧"],
-      ["ɪr", "依爾"], ["ir", "依爾"], ["ʊr", "烏爾"], ["ur", "烏爾"],
-      ["ɔr", "歐→捲舌"], ["ɑr", "阿爾"], ["er", "爾"], ["ər", "爾"],
-      ["tʃ", "奇"], ["dʒ", "吉"], ["tr", "特"], ["dr", "德"],
-      ["ts", "次"], ["dz", "茲"], ["ʃ", "噓"], ["ʒ", "日"],
-      ["θ", "辛"], ["ð", "德"], ["ŋ", "嗯"],
-      ["i", "衣"], ["ɪ", "衣"], ["e", "欸"], ["ɛ", "欸"], ["æ", "艾"],
-      ["ɑ", "阿"], ["ɔ", "歐"], ["o", "歐"], ["ʊ", "烏"], ["u", "烏"],
-      ["ʌ", "阿"], ["ə", "呃"],
-      ["p", "波"], ["b", "波"], ["t", "特"], ["d", "德"],
-      ["k", "克"], ["g", "格"], ["f", "弗"], ["v", "夫"],
-      ["s", "斯"], ["z", "茲"], ["h", "黑"], ["m", "姆"],
-      ["n", "恩"], ["l", "爾"], ["r", "兒"], ["j", "衣"], ["w", "威"]
-    ];
+    syncRateUI();
 
-    const out = [];
-    let i = 0;
-    while (i < s.length) {
-      let matched = false;
-      for (const [pat, zh] of rules) {
-        if (s.startsWith(pat, i)) {
-          const prev = out[out.length - 1] || "";
-          if (!(prev === zh && (zh === "爾" || zh === "衣" || zh === "烏"))) {
-            out.push(zh);
+    if (slowToggleBtn) {
+      slowToggleBtn.addEventListener("click", () => {
+        slowRateEnabled = !slowRateEnabled;
+        localStorage.setItem(SLOW_ENABLED_STORAGE, slowRateEnabled ? "1" : "0");
+        syncRateUI();
+      });
+    }
+
+    if (rateSlider) {
+      rateSlider.addEventListener("input", () => {
+        const parsed = parseFloat(rateSlider.value);
+        if (!Number.isNaN(parsed)) {
+          slowRateValue = Math.min(0.90, Math.max(0.45, Math.round(parsed * 20) / 20));
+          localStorage.setItem(SLOW_RATE_STORAGE, slowRateValue.toFixed(2));
+          syncRateUI();
+        }
+      });
+    }
+
+    function applyScale(pct) {
+      const val = Math.min(200, Math.max(25, Math.round((Number(pct) || 100) / 25) * 25));
+      card.style.transform = `scale(${val / 100})`;
+      if (scaleSelect) scaleSelect.value = String(val);
+      localStorage.setItem(SCALE_STORAGE, String(val));
+    }
+    applyScale(localStorage.getItem(SCALE_STORAGE) || "100");
+    if (scaleSelect) scaleSelect.addEventListener("change", () => applyScale(scaleSelect.value));
+
+    let featureEnabled = true, seq = 0, lastQuery = "";
+    if (keyInput) keyInput.value = localStorage.getItem(API_KEY_STORAGE) || "";
+
+    if (saveKeyBtn) saveKeyBtn.addEventListener("click", () => {
+      const val = (keyInput ? keyInput.value : "").trim();
+      localStorage.setItem(API_KEY_STORAGE, val);
+      localStorage.removeItem(MODEL_STORAGE);
+      summaryEl.textContent = val ? "已將 Gemini API Key 儲存於本機瀏覽器。" : "已清空 Gemini API Key。";
+      card.classList.add("open");
+    });
+    if (toggleBtn) toggleBtn.addEventListener("click", () => {
+      featureEnabled = !featureEnabled;
+      toggleBtn.classList.toggle("active", featureEnabled);
+      toggleBtn.textContent = featureEnabled ? "浮動發音：開" : "浮動發音：關";
+      if (!featureEnabled) card.classList.remove("open");
+    });
+    if (clearCacheBtn) clearCacheBtn.addEventListener("click", () => {
+      Object.keys(localStorage).filter((k) => k.startsWith(CACHE_PREFIX)).forEach((k) => localStorage.removeItem(k));
+      localStorage.removeItem(MODEL_STORAGE);
+      summaryEl.textContent = "已清除所有單字／片語／句子快取與模型紀錄。";
+      card.classList.add("open");
+    });
+
+    function normalizeEnglishSelection(raw) {
+      return String(raw || "")
+        .replace(/[\r\n\t]+/g, " ")
+        .replace(/\s+/g, " ")
+        .replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9'.!?]+$/g, "")
+        .trim();
+    }
+
+    function detectMode(text) {
+      const tokens = text.split(/\s+/).filter(Boolean);
+      const hasSentencePunct = /[.!?]/.test(text);
+      if (tokens.length <= 1 && !hasSentencePunct) return "word";
+      if (tokens.length >= 6 || hasSentencePunct) return "sentence";
+      return "phrase";
+    }
+
+    function readCache(key) {
+      try {
+        const item = JSON.parse(localStorage.getItem(key) || "null");
+        if (!item || Date.now() - item.ts > CACHE_TTL_MS) return null;
+        return item.data;
+      } catch (_) { return null; }
+    }
+    function writeCache(key, data) {
+      try { localStorage.setItem(key, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
+    }
+
+    async function discoverAvailableModels(apiKey) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data.models || [])
+          .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+          .map((m) => String(m.name || "").replace(/^models\//, ""))
+          .filter((name) => name && !/tts|audio|live|imagen|veo|embedding/i.test(name));
+      } catch (_) { return []; }
+    }
+
+    function buildPrompt(cleanText, mode, accentLabel) {
+      if (mode === "word") {
+        return [
+          `You are a Taiwanese English dictionary pronunciation assistant.`,
+          `Analyze the single word "${cleanText}" in ${accentLabel} using standard Taiwanese K.K. phonetic symbols (台式 K.K. 音標，例如 [ˈbæskɪt]、[ˈlaɪˌbrɛri]、[e]、[o]、[ɪ]、[ɛ]、[æ]、[ɑ]、[ɔ]、[ʊ]、[u]、[ʌ]、[ə]、[ɚ]、[ɝ]).`,
+          `STRICT RULES:`,
+          `1. "kk" and "syllables" MUST use Taiwanese K.K. symbols (use [ɪ] instead of [ə] in endings like -et/-it, e.g. basket -> [ˈbæskɪt]; use [e] not [eɪ], [o] not [oʊ], [ɛ] not [e]).`,
+          `2. wordParts.length MUST equal syllables.length (1-to-1 syllable alignment).`,
+          `3. wordParts must only contain English spelling syllables whose concatenation equals "${cleanText}".`,
+          `4. syllables must only contain K.K. phonetic syllables without brackets.`,
+          `5. meaningZh MUST be Traditional Chinese (繁體中文).`,
+          `Return ONLY valid JSON:`,
+          `{"mode":"word","word":"${cleanText}","ipa":"bæs.kɪt","kk":"[ˈbæskɪt]","syllables":["bæs","kɪt"],"wordParts":["bas","ket"],"meaningZh":"名 籃子","noteZh":""}`
+        ].join("\n");
+      }
+
+      if (mode === "phrase") {
+        return [
+          `You are a Taiwanese English teacher & pronunciation assistant.`,
+          `Analyze the English phrase "${cleanText}" in ${accentLabel} using standard Taiwanese K.K. phonetic symbols.`,
+          `STRICT RULES:`,
+          `1. "kk" is the full phrase K.K. phonetic transcription (in brackets).`,
+          `2. "wordParts" lists the key words/chunks of the phrase; "syllables" lists each chunk's Taiwanese K.K. pronunciation (no brackets). wordParts.length MUST equal syllables.length.`,
+          `3. "meaningZh" MUST be natural Traditional Chinese (繁體中文) meaning of the phrase.`,
+          `4. "noteZh" gives a concise 1-sentence usage tip in Traditional Chinese.`,
+          `Return ONLY valid JSON:`,
+          `{"mode":"phrase","word":"${cleanText}","kk":"[ˌbæskɪtˌbɔl ˌkɔrt]","syllables":["ˈbæskɪtˌbɔl","ˌkɔrt"],"wordParts":["basketball","court"],"meaningZh":"籃球場","noteZh":"常見搭配：on the basketball court（在籃球場上）。"}`
+        ].join("\n");
+      }
+
+      return [
+        `You are a Taiwanese English teacher & pronunciation assistant.`,
+        `Analyze the English sentence "${cleanText}" in ${accentLabel} using standard Taiwanese K.K. phonetic symbols.`,
+        `STRICT RULES:`,
+        `1. "kk" is a concise Taiwanese K.K. reading of the sentence (or key rhythm chunks).`,
+        `2. "wordParts" splits the sentence into 2–6 natural reading/meaning chunks (意群); "syllables" gives each chunk's Taiwanese K.K. or brief Chinese meaning. wordParts.length MUST equal syllables.length.`,
+        `3. "meaningZh" MUST be natural Traditional Chinese (繁體中文) translation of the full sentence.`,
+        `4. "noteZh" gives a concise grammar or key-vocabulary tip in Traditional Chinese.`,
+        `Return ONLY valid JSON:`,
+        `{"mode":"sentence","word":"${cleanText}","kk":"[...]","syllables":["...","..."],"wordParts":["...","..."],"meaningZh":"完整繁體中文翻譯","noteZh":"句型／文法重點提示"}`
+      ].join("\n");
+    }
+
+    async function fetchFromGemini(rawClean, mode, accent) {
+      if (!rawClean) return null;
+      const cacheKey = `${CACHE_PREFIX}${mode}_${accent}_${rawClean.toLowerCase()}`;
+      const cached = readCache(cacheKey);
+      const apiKey = ((keyInput && keyInput.value) || localStorage.getItem(API_KEY_STORAGE) || "").trim();
+
+      if (!apiKey) {
+        if (cached) return { ...cached, mode, _from: "localStorage 快取（未設定 API Key）" };
+        return { mode, word: rawClean, kk: "[尚未設定 API Key]", syllables: [], wordParts: [rawClean], meaningZh: "", noteZh: "", _from: "請在頂部貼上 Gemini API Key 並按「存 Key」" };
+      }
+
+      const accentLabel = accent === "en-GB" ? "British English (UK)" : "American English (US)";
+      const prompt = buildPrompt(rawClean, mode, accentLabel);
+      const savedModel = localStorage.getItem(MODEL_STORAGE);
+      const tryList = savedModel ? [savedModel, ...GEMINI_MODELS.filter((m) => m !== savedModel)] : [...GEMINI_MODELS];
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      let lastErr = null;
+
+      async function tryModelWithRetry(modelName) {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 10000);
+          try {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              signal: controller.signal,
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.1, responseMimeType: "application/json" } })
+            });
+            clearTimeout(timer);
+            if (res.ok) return { ok: true, res };
+            const errText = await res.text().catch(() => "");
+            lastErr = new Error(`HTTP ${res.status} ${errText.slice(0, 120)}`);
+            const isTransient = res.status === 503 || res.status === 429 || res.status === 500;
+            const isUnsupported = res.status === 404 || (res.status === 400 && /not supported|AUDIO/i.test(errText));
+            if (isTransient && attempt === 0) { await sleep(300); continue; }
+            return { ok: false, fallback: isTransient || isUnsupported };
+          } catch (err) {
+            clearTimeout(timer);
+            lastErr = err && err.name === "AbortError" ? new Error("請求逾時（10s）") : err;
+            if (attempt === 0) { await sleep(300); continue; }
+            return { ok: false, fallback: true };
           }
-          i += pat.length;
-          matched = true;
-          break;
+        }
+        return { ok: false, fallback: true };
+      }
+
+      for (const modelName of [...tryList, ...(await discoverAvailableModels(apiKey))]) {
+        const out = await tryModelWithRetry(modelName);
+        if (out.ok) {
+          localStorage.setItem(MODEL_STORAGE, modelName);
+          tipEl.textContent = `查詢順序：Gemini API 優先 → localStorage 快取（${modelName}）`;
+          const json = await out.res.json();
+          const parsed = JSON.parse(json?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
+          parsed.mode = mode;
+          writeCache(cacheKey, parsed);
+          return { ...parsed, _from: `Gemini API (${modelName})` };
+        }
+        if (!out.fallback) break;
+      }
+
+      if (cached) return { ...cached, mode, _from: `localStorage 快取（API 失敗備援：${lastErr ? lastErr.message : "未知"}）` };
+      throw lastErr || new Error("找不到可用的 Gemini 模型");
+    }
+
+    function normalizeAlignment(text, payload, mode) {
+      const rawSyl = Array.isArray(payload.syllables) && payload.syllables.length
+        ? payload.syllables.map((s) => String(s || "").replace(/^\[|\]$/g, "").trim()).filter(Boolean)
+        : (mode === "word" ? String(payload.ipa || "").split(".").map((s) => s.trim()).filter(Boolean) : []);
+
+      let rawParts = Array.isArray(payload.wordParts) && payload.wordParts.length
+        ? payload.wordParts.map((s) => String(s || "").trim()).filter(Boolean)
+        : [text];
+
+      if (mode === "word" && rawSyl.length > 0 && rawParts.length !== rawSyl.length) {
+        if (rawParts.length > rawSyl.length) {
+          const head = rawParts.slice(0, rawSyl.length - 1);
+          const tail = rawParts.slice(rawSyl.length - 1).join("");
+          rawParts = [...head, tail];
+        } else {
+          const joined = rawParts.join("");
+          if (joined.toLowerCase() === text.toLowerCase()) {
+            while (rawParts.length < rawSyl.length) rawParts.push("");
+          } else {
+            rawParts = [text, ...Array(rawSyl.length - 1).fill("")];
+          }
         }
       }
-      if (!matched) i += 1;
-    }
-    return out.join("");
-  }
 
-  function syllableToZhFallback(seg) {
-    let s = (seg || "").toLowerCase().replace(/[^a-z]/g, "");
-    if (!s) return "呃";
-    const onsetRules = [
-      ["str", "斯特"], ["spr", "斯普"], ["scr", "斯克"], ["sh", "噓"], ["ch", "奇"],
-      ["th", "辛"], ["ph", "弗"], ["wh", "威"], ["bl", "布"], ["br", "布"],
-      ["cl", "克"], ["cr", "克"], ["dr", "德"], ["fl", "弗"], ["fr", "弗"],
-      ["gr", "格"], ["pl", "普"], ["pr", "普"], ["sl", "斯"], ["sp", "斯+波"],
-      ["st", "斯"], ["sw", "斯"], ["tr", "特"], ["b", "波"], ["c", "克"],
-      ["d", "德"], ["f", "弗"], ["g", "格"], ["h", "海"], ["j", "吉"],
-      ["k", "克"], ["l", "勒"], ["m", "姆"], ["n", "恩"], ["p", "波"],
-      ["r", "兒"], ["s", "斯"], ["t", "特"], ["v", "夫"], ["w", "威"], ["y", "衣"], ["z", "茲"]
-    ];
-    let onset = "";
-    for (const [k, v] of onsetRules) {
-      if (s.startsWith(k)) { onset = v; s = s.slice(k.length); break; }
-    }
-    const vowelRules = [
-      ["igh", "艾"], ["ee", "衣"], ["ea", "衣"], ["oo", "烏"], ["ou", "奧"],
-      ["ow", "奧"], ["ai", "欸"], ["ay", "欸"], ["ar", "阿爾"], ["or", "歐→捲舌"],
-      ["er", "爾"], ["ir", "爾"], ["ur", "爾"], ["a", "艾"], ["e", "欸"],
-      ["i", "衣"], ["o", "歐"], ["u", "阿"], ["y", "衣"]
-    ];
-    let vowel = "";
-    for (const [k, v] of vowelRules) {
-      if (s.includes(k)) { vowel = v; break; }
-    }
-    return (onset + vowel) || "呃";
-  }
-
-  function phoneticSegmentToCoach(seg, rawIpaHint) {
-    const cleanSeg = String(seg || "").trim();
-    const lowerSeg = cleanSeg.toLowerCase();
-    const norm = normalizeIpaForMap(rawIpaHint || cleanSeg);
-
-    if (/^sp/.test(lowerSeg) || norm.startsWith("sp")) {
-      return "氣音「斯+波」，注意 p 不送氣。";
-    }
-    if (/^(or|ɔr|ɔːr)$/.test(lowerSeg) || norm === "ɔr" || norm === "or") {
-      return "圓唇「歐」再捲舌。";
-    }
-    if (/^(ts|sts)$/.test(lowerSeg) || norm.endsWith("ts")) {
-      return "輕短收尾「次」。";
-    }
-    if (norm.includes("aɪr") || norm.includes("ɛr")) {
-      return "開口自然帶出，尾音 r 輕捲不頂死。";
-    }
-    if (norm.includes("ɪŋ") || norm.includes("iŋ")) {
-      return "鼻音輕收，不用把 g 爆破出來。";
-    }
-    if (norm.includes("dʒ")) {
-      return "舌面輕觸上顎後放開，帶濁音。";
-    }
-    if (norm.includes("tʃ")) {
-      return "氣音「奇」短促帶出。";
-    }
-    if (norm.includes("θ")) {
-      return "舌尖輕抵上排門牙縫送氣。";
-    }
-    if (norm.includes("ð")) {
-      return "舌尖輕抵門牙縫帶濁音。";
+      const len = Math.max(rawParts.length, rawSyl.length, 1);
+      const wordParts = Array.from({ length: len }, (_, i) => rawParts[i] || (i === 0 ? text : ""));
+      const syllables = Array.from({ length: len }, (_, i) => rawSyl[i] || "");
+      return { wordParts, syllables };
     }
 
-    const fallbackZh = phoneticToZh(rawIpaHint || cleanSeg) || syllableToZhFallback(cleanSeg);
-    return `依音標近似「${fallbackZh}」，重音放慢、尾音輕收。`;
-  }
+    function pushToFloatingCard(payload) {
+      card.classList.add("open");
+      const mode = payload.mode || detectMode(payload.word || "");
+      const text = payload.word || "";
+      const { wordParts, syllables: ipaParts } = normalizeAlignment(text, payload, mode);
 
-  function splitKkToSegments(kkFull, count) {
-    const clean = String(kkFull || "").replace(/^\[|\]$|^\/|\/$/g, "").trim();
-    if (!clean || count <= 1) return [clean ? `[${clean}]` : "[—]"];
-    const tokens = clean.match(/(?:[ˌˈ]?[^ˌˈ\s]+)/g) || [clean];
-    if (tokens.length === count) return tokens.map((t) => `[${t.trim()}]`);
-    const result = [];
-    for (let i = 0; i < count; i++) {
-      result.push(i < tokens.length ? `[${tokens[i].trim()}]` : "[—]");
-    }
-    return result;
-  }
+      lastQuery = text;
+      const modeMeta = {
+        word: { label: "單字", heading: "拆解唸法（音節與台式 K.K. 音標）", unit: "音節區塊" },
+        phrase: { label: "片語", heading: "片語拆解（逐字／意群 K.K. 音標）", unit: "片語區塊" },
+        sentence: { label: "句子", heading: "句子拆解（意群與重點 K.K. 音標）", unit: "意群區塊" }
+      }[mode] || { label: "單字", heading: "拆解唸法（音節與台式 K.K. 音標）", unit: "音節區塊" };
 
-  function getLocalZh(word) {
-    const key = (word || "").toLowerCase();
-    return LOCAL_ZH_FALLBACK[key] || splitSyllables(word).map(syllableToZhFallback).join("");
-  }
+      titleEl.textContent = text;
+      badgeEl.textContent = modeMeta.label;
+      headingEl.textContent = modeMeta.heading;
+      sylBigEl.textContent = mode === "word" ? (wordParts.filter(Boolean).join(" · ") || text) : text;
+      kkLineEl.textContent = `K.K. 音標：${payload.kk || payload.ipa || "—"}`;
+      srcLineEl.textContent = `來源：${payload._from || "Gemini API"}`;
 
-  function getWordZhParts(word, rawIpaHint = "", kkFull = "") {
-    const key = (word || "").toLowerCase();
-    if (SYLLABLE_ZH_GUIDE[key]) return SYLLABLE_ZH_GUIDE[key];
-
-    const comp = COMPOUND_SYLLABLES[key];
-    const chunks = comp ? comp.display.split("·") : splitSyllables(word);
-    const kkSegs = splitKkToSegments(kkFull || rawIpaHint, chunks.length);
-
-    return {
-      display: word,
-      note: comp ? comp.note : "先抓重音，再照括號內口型收尾。",
-      parts: chunks.map((seg, i) => ({
-        s: seg,
-        kk: kkSegs[i] || "[—]",
-        d: phoneticSegmentToCoach(seg, kkSegs[i] || rawIpaHint)
-      }))
-    };
-  }
-
-  function isRealPhonetic(raw) {
-    return Boolean(raw && !/^音節參考|^查無線上音標|^—$/.test(String(raw).trim()));
-  }
-
-  function readCache(key) {
-    try {
-      const raw = localStorage.getItem(CACHE_PREFIX + key);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      if (!parsed || Date.now() - parsed.ts > CACHE_TTL_MS) return null;
-      return parsed.data;
-    } catch (_) { return null; }
-  }
-
-  function writeCache(key, data) {
-    try { localStorage.setItem(CACHE_PREFIX + key, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
-  }
-
-  async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
-    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = setTimeout(() => ctrl && ctrl.abort(), timeoutMs);
-    try {
-      const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
-      if (!res.ok) return { ok: false, status: res.status, data: null };
-      return { ok: true, status: res.status, data: await res.json() };
-    } catch (err) {
-      return {
-        ok: false,
-        status: 0,
-        reason: err && err.name === "AbortError" ? "逾時" : "網路/CORS錯誤",
-        data: null
-      };
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  async function lookupWordOnlineFirst(word, accent) {
-    const clean = (word || "").toLowerCase().replace(/[^a-z'-]/g, "");
-    if (!clean) return { kk: "—", rawIpa: "", audioUrl: "", source: "無效詞彙" };
-
-    const wantUk = (accent || "en-US").toLowerCase().includes("gb");
-    const overrideKk = !wantUk ? KK_OVERRIDE[clean] : "";
-
-    const cacheKey = `${clean}_${wantUk ? "uk" : "us"}`;
-    const cached = readCache(cacheKey);
-    if (cached && (cached.kk || overrideKk)) {
-      return {
-        ...cached,
-        kk: overrideKk || cached.kk,
-        rawIpa: overrideKk || cached.rawIpa,
-        source: overrideKk ? "台式 K.K. 覆寫表（音檔快取）" : `網路快取 (${wantUk ? "英" : "美"})`
-      };
-    }
-
-    const r1 = await fetchJsonWithTimeout(
-      `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`,
-      4500
-    );
-    if (r1.ok && Array.isArray(r1.data) && r1.data.length > 0) {
-      const entry = r1.data[0];
-      const phonetics = Array.isArray(entry.phonetics) ? entry.phonetics : [];
-      const tag = wantUk ? "uk" : "us";
-
-      const audioObj =
-        phonetics.find((p) => p.audio && p.audio.toLowerCase().includes(`-${tag}`)) ||
-        phonetics.find((p) => p.audio);
-
-      const textObj =
-        phonetics.find((p) => p.text && p.audio && p.audio.toLowerCase().includes(`-${tag}`)) ||
-        phonetics.find((p) => p.text && /[ˈˌ]/.test(p.text)) ||
-        phonetics.find((p) => p.text);
-
-      const rawIpa = (textObj && textObj.text) || entry.phonetic || "";
-      const audioUrl = (audioObj && audioObj.audio) || "";
-
-      if (rawIpa || audioUrl || overrideKk) {
-        const kkFinal = overrideKk || (rawIpa ? ipaToKk(rawIpa, wantUk) : "查無線上音標");
-        const payload = {
-          kk: kkFinal,
-          rawIpa: overrideKk || rawIpa,
-          audioUrl
-        };
-        writeCache(cacheKey, payload);
-        return {
-          ...payload,
-          source: overrideKk ? "台式 K.K. 覆寫表（網路音檔）" : `網路查詢 (${wantUk ? "英" : "美"})`
-        };
-      }
-    }
-
-    if (overrideKk) {
-      return {
-        kk: overrideKk,
-        rawIpa: overrideKk,
-        audioUrl: "",
-        source: "台式 K.K. 覆寫表（本機）"
-      };
-    }
-
-    const r2 = await fetchJsonWithTimeout(
-      `https://api.datamuse.com/words?sp=${encodeURIComponent(clean)}&qe=sp&md=r&max=1`,
-      3500
-    );
-    if (r2.ok && Array.isArray(r2.data) && r2.data[0] && Array.isArray(r2.data[0].tags)) {
-      const ipaTag = r2.data[0].tags.find((t) => t.startsWith("ipa_pron:"));
-      if (ipaTag) {
-        const rawIpa = ipaTag.replace("ipa_pron:", "").trim();
-        const payload = { kk: ipaToKk(rawIpa, wantUk), rawIpa, audioUrl: "" };
-        writeCache(cacheKey, payload);
-        return { ...payload, source: "網路備援 (Datamuse)" };
-      }
-    }
-
-    const reason = !navigator.onLine ? "離線" : (r1.reason || `HTTP ${r1.status || "失敗"}`);
-    const fallbackKk = LOCAL_KK_FALLBACK[clean];
-    return {
-      kk: fallbackKk || `音節參考：${splitSyllables(clean).join("·")}`,
-      rawIpa: fallbackKk || "",
-      audioUrl: "",
-      source: `本機備援（${reason}）`
-    };
-  }
-
-  const card = document.getElementById("pronFloatCard");
-  const titleEl = document.getElementById("pronWordTitle");
-  const sylBigEl = document.getElementById("pronSyllableBig");
-  const kkLineEl = document.getElementById("pronKkLine");
-  const sourceLineEl = document.getElementById("pronSourceLine");
-  const listEl = document.getElementById("pronBreakdownList");
-  const summaryEl = document.getElementById("pronSummaryLine");
-  const typeBadge = document.getElementById("pronTypeBadge");
-  const speakBtn = document.getElementById("pronSpeakBtn");
-  const closeBtn = document.getElementById("pronCloseBtn");
-  const slowToggle = document.getElementById("pronSlowToggle");
-  const slowRange = document.getElementById("pronSlowRange");
-  const speedTag = document.getElementById("pronSpeedTag");
-  const accentSelect = document.getElementById("pronAccentSelect");
-  const dragHandle = document.getElementById("pronDragHandle");
-  const modeBtns = Array.from(document.querySelectorAll(".pron-mode-btn"));
-
-  const toggleBtn = document.createElement("button");
-  toggleBtn.id = "pronFloatToggleBtn";
-  toggleBtn.className = "pron-topbar-btn active";
-  toggleBtn.type = "button";
-  toggleBtn.textContent = "浮動發音：開";
-
-  const topbar = document.querySelector(".topbar");
-  const handwrittenBtn = document.getElementById("handwrittenToggleBtn");
-  if (topbar && handwrittenBtn && handwrittenBtn.parentNode === topbar) {
-    topbar.insertBefore(toggleBtn, handwrittenBtn);
-  } else if (topbar) {
-    topbar.appendChild(toggleBtn);
-  } else {
-    toggleBtn.style.position = "fixed";
-    toggleBtn.style.right = "16px";
-    toggleBtn.style.bottom = "16px";
-    toggleBtn.style.zIndex = "10001";
-    document.body.appendChild(toggleBtn);
-  }
-
-  let featureEnabled = true;
-  let selectionMode = "auto";
-  let currentSpeakText = "sports";
-  let currentAudioUrl = "";
-  let lastRawSelection = "";
-  let cachedVoices = [];
-  let activeAudio = null;
-  let lookupSeq = 0;
-
-  function getTargetRate() {
-    if (!slowToggle.checked) return 1.0;
-    const val = parseFloat(slowRange.value);
-    return Number.isFinite(val) ? Math.min(0.95, Math.max(0.45, val)) : 0.55;
-  }
-
-  function updateSpeedLabel() {
-    speedTag.textContent = slowToggle.checked
-      ? `目前：放慢 (${parseFloat(slowRange.value).toFixed(2)}x)`
-      : "目前：正常 (1.00x)";
-  }
-  updateSpeedLabel();
-
-  function loadVoices() {
-    if (!("speechSynthesis" in window)) return;
-    const list = window.speechSynthesis.getVoices();
-    if (list && list.length) cachedVoices = list;
-  }
-  loadVoices();
-  if ("speechSynthesis" in window && speechSynthesis.addEventListener) {
-    speechSynthesis.addEventListener("voiceschanged", loadVoices);
-  }
-
-  function pickLocalVoice(lang) {
-    const target = (lang || "en-US").toLowerCase();
-    const prefix = target.split("-")[0];
-    return (
-      cachedVoices.find((v) => v.localService && v.lang.toLowerCase() === target) ||
-      cachedVoices.find((v) => v.localService && v.lang.toLowerCase().startsWith(prefix)) ||
-      cachedVoices.find((v) => v.lang.toLowerCase().startsWith(prefix)) ||
-      null
-    );
-  }
-
-  function setSpeakingUI(active) {
-    speakBtn.style.opacity = active ? "0.65" : "1";
-    speakBtn.setAttribute("aria-busy", active ? "true" : "false");
-  }
-
-  function stopAllAudio() {
-    if (activeAudio) { activeAudio.pause(); activeAudio = null; }
-    if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
-    setSpeakingUI(false);
-  }
-
-  function speakLocalFallback(text) {
-    if (!("speechSynthesis" in window)) { setSpeakingUI(false); return; }
-    loadVoices();
-    const synth = window.speechSynthesis;
-    if (synth.paused) { try { synth.resume(); } catch (_) {} }
-    const utter = new SpeechSynthesisUtterance(text);
-    const lang = accentSelect.value || "en-US";
-    utter.lang = lang;
-    utter.rate = getTargetRate();
-    const voice = pickLocalVoice(lang);
-    if (voice) utter.voice = voice;
-    utter.onend = () => setSpeakingUI(false);
-    utter.onerror = () => setSpeakingUI(false);
-    try { synth.speak(utter); } catch (_) { setSpeakingUI(false); }
-  }
-
-  function playAudioUrlWithFallback(url) {
-    return new Promise((resolve) => {
-      if (!url) return resolve(false);
-      try {
-        const audio = new Audio(url);
-        audio.playbackRate = getTargetRate();
-        activeAudio = audio;
-        let settled = false;
-        const done = (ok) => {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          if (activeAudio === audio) activeAudio = null;
-          resolve(ok);
-        };
-        const timer = setTimeout(() => done(false), 2600);
-        audio.onplaying = () => clearTimeout(timer);
-        audio.onended = () => done(true);
-        audio.onerror = () => done(false);
-        audio.play().catch(() => done(false));
-      } catch (_) { resolve(false); }
-    });
-  }
-
-  async function speakNetworkFirst(text, preferredUrl) {
-    const clean = (text || currentSpeakText || "").replace(/\s+/g, " ").trim();
-    if (!clean) return;
-    stopAllAudio();
-    setSpeakingUI(true);
-
-    const words = clean.match(/[A-Za-z]+(?:[-'][A-Za-z]+)*/g) || [];
-    const wantUk = (accentSelect.value || "en-US").toLowerCase().includes("gb");
-    const candidates = [];
-    if (preferredUrl) candidates.push(preferredUrl);
-    if (words.length === 1) {
-      candidates.push(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(words[0])}&type=${wantUk ? 1 : 2}`);
-    }
-    for (const url of candidates) {
-      if (await playAudioUrlWithFallback(url)) { setSpeakingUI(false); return; }
-    }
-    sourceLineEl.textContent = "來源：發音改用本機備援";
-    speakLocalFallback(clean);
-  }
-
-  function extractSentenceFromSelection() {
-    const sel = window.getSelection();
-    const raw = (sel ? sel.toString() : "").replace(/\s+/g, " ").trim();
-    if (!raw) return "";
-    if (/[.!?]/.test(raw) || raw.split(/\s+/).length >= 5) return raw;
-    if (sel && sel.anchorNode && sel.anchorNode.textContent) {
-      const full = sel.anchorNode.textContent.replace(/\s+/g, " ");
-      const idx = full.indexOf(raw);
-      if (idx !== -1) {
-        const left = Math.max(0, full.lastIndexOf(".", idx) + 1, full.lastIndexOf("!", idx) + 1, full.lastIndexOf("?", idx) + 1);
-        const rightCandidates = [".", "!", "?"].map((ch) => full.indexOf(ch, idx + raw.length)).filter((n) => n !== -1);
-        const right = rightCandidates.length ? Math.min(...rightCandidates) + 1 : full.length;
-        const sent = full.slice(left, right).trim();
-        if (sent.length >= raw.length) return sent;
-      }
-    }
-    return raw;
-  }
-
-  async function classifyAndRender(rawText, modeOverride, autoSpeak) {
-    if (!featureEnabled) return false;
-    const cleaned = (rawText || "").replace(/\s+/g, " ").trim();
-    if (!/[A-Za-z]/.test(cleaned)) return false;
-
-    const mode = modeOverride || selectionMode;
-    let targetText = cleaned;
-    if (mode === "word") {
-      const m = cleaned.match(/[A-Za-z]+(?:[-'][A-Za-z]+)*/);
-      if (!m) return false;
-      targetText = m[0];
-    } else if (mode === "sentence") {
-      targetText = extractSentenceFromSelection() || cleaned;
-    }
-
-    const words = targetText.match(/[A-Za-z]+(?:[-'][A-Za-z]+)*/g) || [];
-    const hasPunctSentence = /[.!?]$/.test(targetText) || words.length >= 5;
-    const hasClause = CLAUSE_MARKERS.test(targetText) || targetText.includes(",");
-
-    let kind = "word";
-    if (mode === "sentence" || (mode === "auto" && hasPunctSentence)) kind = "sentence";
-    else if (mode === "phrase" || (mode === "auto" && (words.length >= 2 || hasClause))) {
-      kind = hasClause && words.length >= 4 ? "clause" : "phrase";
-    }
-
-    const seq = ++lookupSeq;
-    currentSpeakText = targetText;
-    currentAudioUrl = "";
-    titleEl.textContent = targetText.length > 26 ? targetText.slice(0, 26) + "…" : targetText;
-    typeBadge.textContent = kind === "word" ? "單字" : kind === "phrase" ? "片語" : kind === "sentence" ? "整句" : "子句";
-
-    const initialGuide = getWordZhParts(targetText);
-    sylBigEl.textContent = targetText;
-    kkLineEl.textContent = "K.K. 音標：查詢中…";
-    sourceLineEl.textContent = "來源：網路優先";
-
-    if (kind === "word") {
-      listEl.innerHTML = initialGuide.parts.map((p) =>
-        `<li><strong>${p.s}</strong> <span class="pron-kk-chip">${p.kk}</span>：${p.d}</li>`
-      ).join("");
-      summaryEl.innerHTML = `<strong>總結</strong>：連起來大約是「${getLocalZh(targetText)}」，${initialGuide.note}`;
-    } else {
-      listEl.innerHTML = words.map((w) =>
-        `<li><strong>${w}</strong> <span class="pron-kk-chip">[查詢中…]</span>：準備解析…</li>`
-      ).join("");
-      summaryEl.innerHTML = `<strong>總結</strong>：連起來大約是「${words.map(getLocalZh).join(" ")}」。`;
-    }
-
-    card.classList.add("open");
-
-    if (kind === "word") {
-      const res = await lookupWordOnlineFirst(targetText, accentSelect.value);
-      if (seq !== lookupSeq) return true;
-      currentAudioUrl = res.audioUrl || "";
-      kkLineEl.textContent = `K.K. 音標：${res.kk}`;
-      sourceLineEl.textContent = `來源：${res.source}`;
-
-      const guide = getWordZhParts(targetText, res.rawIpa, res.kk);
-      const zhFromPhonetic = isRealPhonetic(res.rawIpa) ? phoneticToZh(res.rawIpa) : "";
-      const zhSummary = zhFromPhonetic || getLocalZh(targetText);
-
-      listEl.innerHTML = guide.parts.map((p) =>
-        `<li><strong>${p.s}</strong> <span class="pron-kk-chip">${p.kk}</span>：${p.d}</li>`
-      ).join("");
-      summaryEl.innerHTML = `<strong>總結</strong>：連起來大約是「${zhSummary}」，${guide.note}`;
-    } else {
-      const results = await Promise.all(words.map((w) => lookupWordOnlineFirst(w, accentSelect.value)));
-      if (seq !== lookupSeq) return true;
-      const joinedKk = results.map((r) => r.kk.replace(/^\[|\]$|^\/|\/$/g, "")).join(" ");
-      const anyNet = results.some((r) => r.source.startsWith("網路") || r.source.includes("覆寫表"));
-      kkLineEl.textContent = `K.K. 音標：[${joinedKk}]`;
-      sourceLineEl.textContent = `來源：${anyNet ? "網路優先／覆寫（部分本機備援）" : "本機備援"}`;
-
-      const wordZhList = words.map((w, idx) => {
-        const raw = results[idx] && results[idx].rawIpa;
-        return (isRealPhonetic(raw) ? phoneticToZh(raw) : "") || getLocalZh(w);
-      });
-
-      listEl.innerHTML = words.map((w, idx) => {
-        const item = results[idx];
-        return `<li><strong>${w}</strong> <span class="pron-kk-chip">${item.kk}</span>：${phoneticSegmentToCoach(w, item.rawIpa)}</li>`;
+      listEl.innerHTML = wordParts.map((wSeg, i) => {
+        const pSeg = ipaParts[i] ? `[${ipaParts[i]}]` : "";
+        return `<li><strong>${wSeg || "—"}</strong><span class="pron-kk-chip">${pSeg}</span></li>`;
       }).join("");
-      summaryEl.innerHTML = `<strong>總結</strong>：連起來大約是「${wordZhList.join(" ")}」。`;
+
+      meaningEl.textContent = payload.meaningZh ? `中文：${payload.meaningZh}` : "";
+      const noteHtml = payload.noteZh ? `<br><strong>重點</strong>：${payload.noteZh}` : "";
+      summaryEl.innerHTML = `<strong>總結</strong>：共 ${wordParts.length} 個${modeMeta.unit}（${payload._from || "Gemini API"}）。${noteHtml}`;
     }
 
-    if (autoSpeak) speakNetworkFirst(currentSpeakText, currentAudioUrl);
-    return true;
-  }
+    async function dispatchGeminiLookup(rawText) {
+      if (!featureEnabled) return;
+      const appShell = document.getElementById("appShell");
+      if (appShell && appShell.classList.contains("locked")) return;
+      const clean = normalizeEnglishSelection(rawText);
+      if (!clean || !/[A-Za-z]/.test(clean) || clean.length > 220) return;
 
-  document.addEventListener("dblclick", function (e) {
-    if (!featureEnabled || e.button !== 0) return;
-    if (card.contains(e.target) || e.target.closest(".topbar")) return;
-    const sel = window.getSelection ? window.getSelection().toString() : "";
-    if (!sel) return;
-    lastRawSelection = sel;
-    classifyAndRender(sel, selectionMode === "sentence" ? "sentence" : "word", true);
-  });
-
-  let isDragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0, dragMoved = false;
-  document.addEventListener("mouseup", function (e) {
-    if (dragMoved) { dragMoved = false; return; }
-    if (!featureEnabled || e.button !== 0) return;
-    if (card.contains(e.target) || e.target.closest(".topbar")) return;
-    const sel = window.getSelection ? window.getSelection().toString() : "";
-    const trimmed = sel.trim();
-    if (trimmed && trimmed.includes(" ") && trimmed.length >= 3) {
-      lastRawSelection = trimmed;
-      classifyAndRender(trimmed, selectionMode === "word" ? "word" : selectionMode, false);
+      const mode = detectMode(clean);
+      const mySeq = ++seq, accent = accentSelect.value || "en-US";
+      pushToFloatingCard({ mode, word: clean, kk: "查詢中…", syllables: [], wordParts: [clean], meaningZh: "", noteZh: "", _from: "Gemini API 查詢中" });
+      try {
+        const data = await fetchFromGemini(clean, mode, accent);
+        if (mySeq !== seq || !data) return;
+        pushToFloatingCard({ ...data, mode, word: data.word || clean });
+      } catch (err) {
+        if (mySeq !== seq) return;
+        pushToFloatingCard({ mode, word: clean, kk: `查詢失敗（${err.message}）`, syllables: [], wordParts: [clean], meaningZh: "", noteZh: "", _from: "API 錯誤" });
+      }
     }
-  });
 
-  modeBtns.forEach((btn) => {
-    btn.addEventListener("click", function () {
-      selectionMode = btn.dataset.mode;
-      modeBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      classifyAndRender(lastRawSelection || currentSpeakText, selectionMode, false);
+    document.addEventListener("dblclick", (e) => {
+      if (!featureEnabled || e.button !== 0 || e.target.closest(".topbar, #pronFloatCard")) return;
+      const sel = (window.getSelection?.().toString() || "").trim();
+      if (sel) dispatchGeminiLookup(sel);
     });
-  });
 
-  accentSelect.addEventListener("change", function () {
-    if (card.classList.contains("open")) {
-      classifyAndRender(lastRawSelection || currentSpeakText, selectionMode, false);
-    }
-  });
+    document.addEventListener("mouseup", (e) => {
+      if (!featureEnabled || e.button !== 0 || e.target.closest(".topbar, #pronFloatCard")) return;
+      setTimeout(() => {
+        const sel = (window.getSelection?.().toString() || "").trim();
+        if (sel && /[A-Za-z]/.test(sel)) dispatchGeminiLookup(sel);
+      }, 10);
+    });
 
-  toggleBtn.addEventListener("click", function () {
-    featureEnabled = !featureEnabled;
-    toggleBtn.classList.toggle("active", featureEnabled);
-    toggleBtn.textContent = featureEnabled ? "浮動發音：開" : "浮動發音：關";
-    if (!featureEnabled) { stopAllAudio(); card.classList.remove("open"); }
-  });
+    accentSelect.addEventListener("change", () => { if (card.classList.contains("open") && lastQuery) dispatchGeminiLookup(lastQuery); });
+    speakBtn.addEventListener("click", () => {
+      if (!lastQuery || !("speechSynthesis" in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(lastQuery);
+      u.lang = accentSelect.value || "en-US";
+      u.rate = slowRateEnabled ? slowRateValue : 1.0;
+      speechSynthesis.speak(u);
+    });
+    closeBtn.addEventListener("click", () => { if ("speechSynthesis" in window) speechSynthesis.cancel(); card.classList.remove("open"); });
 
-  speakBtn.addEventListener("click", () => speakNetworkFirst(currentSpeakText, currentAudioUrl));
-  closeBtn.addEventListener("click", () => { stopAllAudio(); card.classList.remove("open"); });
-  slowToggle.addEventListener("change", updateSpeedLabel);
-  slowRange.addEventListener("input", function () {
-    if (!slowToggle.checked) slowToggle.checked = true;
-    updateSpeedLabel();
-  });
-
-  dragHandle.addEventListener("mousedown", function (e) {
-    if (e.button !== 0 || e.target.closest("select, button")) return;
-    isDragging = true;
-    dragMoved = false;
-    const rect = card.getBoundingClientRect();
-    card.style.left = rect.left + "px";
-    card.style.top = rect.top + "px";
-    card.style.transform = "none";
-    startX = e.clientX; startY = e.clientY;
-    origLeft = rect.left; origTop = rect.top;
-    e.preventDefault();
-  });
-  document.addEventListener("mousemove", function (e) {
-    if (!isDragging) return;
-    const dx = e.clientX - startX, dy = e.clientY - startY;
-    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) dragMoved = true;
-    card.style.left = (origLeft + dx) + "px";
-    card.style.top = (origTop + dy) + "px";
-  });
-  document.addEventListener("mouseup", function () { isDragging = false; });
-})();
+    let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0;
+    dragHandle.addEventListener("mousedown", (e) => {
+      if (e.target.closest("select, button")) return;
+      dragging = true;
+      const r = card.getBoundingClientRect();
+      card.style.transformOrigin = "top left";
+      card.style.left = `${r.left}px`; card.style.top = `${r.top}px`; card.style.right = "auto"; card.style.bottom = "auto";
+      sx = e.clientX; sy = e.clientY; ol = r.left; ot = r.top;
+      e.preventDefault();
+    });
+    document.addEventListener("mousemove", (e) => { if (dragging) { card.style.left = `${ol + e.clientX - sx}px`; card.style.top = `${ot + e.clientY - sy}px`; } });
+    document.addEventListener("mouseup", () => { dragging = false; });
+    window.dispatchGeminiLookup = dispatchGeminiLookup;
+  })();
 </script>
-<!-- ==================== 浮動發音視窗模組 (附圖逐節 K.K. + 教學說明完整版結束) ==================== -->
+<!-- ==================== 拆音節／台式 K.K. 音標浮動視窗模組（結束） ==================== -->
 </body>
 </html>
