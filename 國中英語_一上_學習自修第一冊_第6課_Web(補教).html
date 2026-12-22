@@ -4775,7 +4775,7 @@
       updateScrollSpy();
     })();
   </script>
-<!-- ==================== 拆音節／台式 K.K. 音標浮動視窗模組（支援單字、片語、句子、語速控制）（開始） ==================== -->
+<!-- ==================== 拆音節／台式 K.K. 音標浮動視窗模組（支援單字、片語、句子、語速控制、AI 名師詳解）（開始） ==================== -->
 <style>
   .gemini-bar { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
   .gemini-input {
@@ -4789,7 +4789,7 @@
   }
   .pron-topbar-btn.active { background: #2563eb; border-color: #2563eb; }
   #pronFloatCard {
-    position: fixed; right: 24px; bottom: 24px; width: 460px; max-width: 96vw;
+    position: fixed; right: 24px; bottom: 24px; width: 480px; max-width: 96vw;
     background: #1e2024; color: #e8eaed; border: 1px solid #3c4043; border-radius: 16px;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); z-index: 10000; display: none; overflow: hidden;
     transform-origin: bottom right;
@@ -4800,7 +4800,16 @@
   .pron-header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .pron-accent-select { background: #35373c; color: #e8eaed; border: 1px solid #52565b; border-radius: 6px; padding: 3px 6px; font-size: 0.8rem; }
   .pron-close-btn { background: transparent; border: none; color: #9aa0a6; font-size: 1.25rem; cursor: pointer; }
-  .pron-body { padding: 16px; max-height: 75vh; overflow-y: auto; }
+  .pron-body { padding: 16px; max-height: 75vh; overflow-y: auto; scrollbar-gutter: stable; }
+  .pron-body::-webkit-scrollbar,
+  .pron-breakdown-list::-webkit-scrollbar,
+  .pron-ai-output::-webkit-scrollbar { width: 8px; height: 8px; }
+  .pron-body::-webkit-scrollbar-thumb,
+  .pron-breakdown-list::-webkit-scrollbar-thumb,
+  .pron-ai-output::-webkit-scrollbar-thumb { background: #52565b; border-radius: 999px; }
+  .pron-body::-webkit-scrollbar-track,
+  .pron-breakdown-list::-webkit-scrollbar-track,
+  .pron-ai-output::-webkit-scrollbar-track { background: #181a1d; }
   .pron-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
   .pron-syllable-big { font-size: 1.25rem; font-weight: 700; color: #8ab4f8; text-decoration: underline; text-underline-offset: 4px; word-break: break-word; line-height: 1.45; }
   .pron-kk-line { font-size: 0.94rem; color: #e8eaed; margin-top: 6px; word-break: break-word; }
@@ -4809,7 +4818,7 @@
   .pron-breakdown-box { background: #25272c; border: 1px solid #3c4043; border-radius: 12px; padding: 12px 14px; }
   .pron-breakdown-title { font-size: 0.94rem; font-weight: 700; color: #8ab4f8; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .pron-badge { font-size: 0.74rem; background: #35373c; color: #fde68a; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-  .pron-breakdown-list { margin: 0; padding-left: 18px; font-size: 0.92rem; line-height: 1.7; color: #dadce0; }
+  .pron-breakdown-list { margin: 0; padding-left: 18px; font-size: 0.92rem; line-height: 1.7; color: #dadce0; max-height: 168px; overflow-y: auto; scrollbar-gutter: stable; }
   .pron-kk-chip { color: #fde68a; margin-left: 6px; }
   .pron-meaning-line { margin-top: 10px; font-size: 0.92rem; color: #a7f3d0; line-height: 1.55; }
   .pron-summary-line { margin-top: 10px; padding-top: 8px; border-top: 1px solid #3c4043; font-size: 0.84rem; color: #cbd5e1; line-height: 1.55; }
@@ -4824,7 +4833,68 @@
   .pron-rate-row { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: #cbd5e1; }
   .pron-rate-slider { width: 92px; accent-color: #8ab4f8; cursor: pointer; }
   .pron-rate-val { min-width: 40px; text-align: right; color: #fde68a; font-variant-numeric: tabular-nums; }
+
+  /* 01. AI 輸入與名師詳解區塊 */
+  .pron-ai-box {
+    margin-top: 12px; background: #25272c; border: 1px solid #3c4043;
+    border-radius: 12px; padding: 12px 14px;
+  }
+  .pron-ai-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 8px; font-size: 0.9rem; font-weight: 700; color: #fde68a;
+  }
+  .pron-ai-toolbar {
+    display: flex; gap: 6px; align-items: center; margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .pron-ai-select {
+    flex: 1; min-width: 170px; background: #181a1d; color: #e8eaed;
+    border: 1px solid #52565b; border-radius: 8px; padding: 5px 8px; font-size: 0.82rem;
+  }
+  .pron-ai-subbtn {
+    background: #35373c; color: #e8eaed; border: 1px solid #52565b;
+    border-radius: 8px; padding: 5px 10px; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
+  }
+  .pron-ai-subbtn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .pron-ai-form { display: flex; gap: 6px; align-items: center; }
+  .pron-ai-input {
+    flex: 1; min-width: 0; background: #181a1d; color: #e8eaed;
+    border: 1px solid #52565b; border-radius: 8px; padding: 7px 10px; font-size: 0.86rem;
+  }
+  .pron-ai-btn {
+    background: #2563eb; color: #fff; border: 1px solid #3b82f6;
+    border-radius: 8px; padding: 7px 12px; font-size: 0.84rem; font-weight: 600;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  .pron-ai-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .pron-ai-toggle-btn {
+    background: #35373c; color: #e8eaed; border: 1px solid #52565b;
+    border-radius: 6px; padding: 2px 8px; font-size: 0.76rem; cursor: pointer;
+  }
+  .pron-ai-output {
+    margin-top: 10px; padding: 10px 12px; background: #181a1d;
+    border: 1px solid #3c4043; border-radius: 8px; font-size: 0.85rem;
+    line-height: 1.65; color: #e8eaed; max-height: 260px; overflow-y: auto;
+    scrollbar-gutter: stable; white-space: pre-wrap; word-break: break-word;
+  }
+  .pron-ai-output blockquote {
+    margin: 6px 0; padding: 6px 10px; border-left: 3px solid #8ab4f8;
+    background: rgba(138, 180, 248, 0.08); color: #fde68a; border-radius: 0 6px 6px 0;
+  }
 </style>
+
+<!-- AI 輸入 Prompt 範本（寫入 HTML） -->
+<template id="aiTutorPromptTemplate"># 你現在是一名精通英語教學法（TESOL）、台灣 108 課綱命題原則的「國中英文測驗專家」與擁有豐富教學經驗的補教業英語名師，擅長用清晰、有條理、好記憶且能快速拿分的方式解析英文文法與選擇題。
+# 你的核心目標是根據我提供的資料，整理生成
+1.音標與詞性（標示 KK 與 IPA 音標）。 
+2.核心中文語意與常見搭配詞（Collocations，各舉 2 組）
+3.補教名師簡短好記的「考場秒殺口訣」。
+4.補教名師三步驟解題法：
+(1). 抓句型與時態：分析空格前後的結構（如主詞、be 動詞、時間副詞、地點片語），並用刪除法先淘汰文法明顯錯誤的選項。
+(2). 抓片語搭配與語意：點出核心考點（如介系詞搭配、詞性、動詞變化等），用引用區塊附上「名師小叮嚀」提醒常見陷阱。
+(3). 完整句意翻譯：附上自然通順的中文翻譯。
+5.詞根/字首/字尾記憶法。
+6. 2 個實用英文例句（1 句生活日常、1 句職場或學術）並附繁體中文翻譯。
+# what is {}? Please tell me in detail.</template>
 
 <div id="pronFloatCard" role="dialog" aria-label="浮動拆音標與單字／片語／句子視窗">
   <div class="pron-header" id="pronDragHandle">
@@ -4875,6 +4945,37 @@
       <div class="pron-meaning-line" id="pronMeaningLine"></div>
       <div class="pron-summary-line" id="pronSummaryLine">用滑鼠雙擊單字，或反白選取「片語／整句英文」即可即時查詢。</div>
     </div>
+
+    <!-- 01. AI 輸入區 -->
+    <div class="pron-ai-box">
+      <div class="pron-ai-header">
+        <span>（國中英文名師詳解）</span>
+        <button id="pronAiToggleBtn" class="pron-ai-toggle-btn" type="button" aria-expanded="true">收合詳解</button>
+      </div>
+      <div class="pron-ai-toolbar">
+        <select id="pronAiModelSelect" class="pron-ai-select" aria-label="選擇 AI 名師解析模型">
+          <option value="auto" selected>模型：自動（主力優先）</option>
+          <option value="gemini-4-argon">gemini-4-argon</option>
+          <option value="gemini-4-carbon">gemini-4-carbon</option>
+          <option value="gemini-4-neon">gemini-4-neon</option>
+          <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+          <option value="gemini-4-helium">gemini-4-helium</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+          <option value="gemini-3.7-flash">gemini-3.7-flash</option>
+          <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+          <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+          <option value="gemini-flash-latest">gemini-flash-latest</option>
+          <option value="gemini-pro-latest">gemini-pro-latest</option>
+        </select>
+        <button id="pronAiRefreshModelsBtn" class="pron-ai-subbtn" type="button">偵測模型</button>
+      </div>
+      <div class="pron-ai-form">
+        <input id="pronAiInput" class="pron-ai-input" type="text" placeholder="輸入單字、片語或文法考題句子，例如：look forward to">
+        <button id="pronAiSubmitBtn" class="pron-ai-btn" type="button">AI 解析</button>
+      </div>
+      <div id="pronAiOutput" class="pron-ai-output">輸入或選取英文後按「AI 解析」，會套用內建 Prompt 產生音標／詞性、搭配詞、秒殺口訣、三步驟解題法、字根記憶與雙例句。</div>
+    </div>
+
     <div class="pron-tip" id="pronTip">查詢順序：Gemini API 優先 → localStorage 快取（自動偵測可用模型）</div>
   </div>
 </div>
@@ -4883,12 +4984,33 @@
   (() => {
     const API_KEY_STORAGE = "gemini_dict_api_key_v1";
     const MODEL_STORAGE = "gemini_dict_active_model_v1";
+    const AI_MODEL_STORAGE = "gemini_ai_tutor_active_model_v1";
+    const AI_MODEL_SELECT_STORAGE = "gemini_ai_tutor_selected_model_v1";
     const CACHE_PREFIX = "gemini_dict_cache_v2_";
+    const AI_CACHE_PREFIX = "ai_tutor_cache_v3_";
     const SCALE_STORAGE = "pron_float_scale_pct_v1";
     const SLOW_ENABLED_STORAGE = "pron_slow_rate_enabled_v1";
     const SLOW_RATE_STORAGE = "pron_slow_rate_value_v1";
     const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
     const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-1.5-flash"];
+    const AI_GEMINI_MODELS = [
+      "gemini-4-argon",
+      "gemini-4-carbon",
+      "gemini-4-neon",
+      "gemini-4-hydrogen",
+      "gemini-4-helium",
+      "gemini-3.8-flash",
+      "gemini-3.7-flash",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash",
+      "gemini-flash-latest",
+      "gemini-pro-latest",
+      "gemini-2.5-flash",
+      "gemini-2.5-pro"
+    ];
+
+    const promptTplEl = document.getElementById("aiTutorPromptTemplate");
+    const AI_TUTOR_PROMPT_TEMPLATE = (promptTplEl ? promptTplEl.textContent : "").trim();
 
     const topbar = document.querySelector(".topbar");
     const handwrittenBtn = document.getElementById("handwrittenToggleBtn");
@@ -4927,6 +5049,32 @@
     const slowToggleBtn = document.getElementById("pronSlowToggleBtn");
     const rateSlider = document.getElementById("pronRateSlider");
     const rateValueEl = document.getElementById("pronRateValue");
+    const aiModelSelect = document.getElementById("pronAiModelSelect");
+    const aiRefreshModelsBtn = document.getElementById("pronAiRefreshModelsBtn");
+    const aiInput = document.getElementById("pronAiInput");
+    const aiSubmitBtn = document.getElementById("pronAiSubmitBtn");
+    const aiToggleBtn = document.getElementById("pronAiToggleBtn");
+    const aiOutput = document.getElementById("pronAiOutput");
+
+    function populateAiModelOptions(models, preferredValue) {
+      if (!aiModelSelect) return;
+      const unique = Array.from(new Set(["auto", ...AI_GEMINI_MODELS, ...(models || [])]));
+      aiModelSelect.innerHTML = unique.map((m) =>
+        m === "auto"
+          ? `<option value="auto">模型：自動（主力優先）</option>`
+          : `<option value="${m}">${m}</option>`
+      ).join("");
+      aiModelSelect.value = unique.includes(preferredValue) ? preferredValue : "auto";
+    }
+
+    const savedAiModelChoice = localStorage.getItem(AI_MODEL_SELECT_STORAGE) || "auto";
+    populateAiModelOptions([], savedAiModelChoice);
+
+    if (aiModelSelect) {
+      aiModelSelect.addEventListener("change", () => {
+        localStorage.setItem(AI_MODEL_SELECT_STORAGE, aiModelSelect.value);
+      });
+    }
 
     let slowRateEnabled = localStorage.getItem(SLOW_ENABLED_STORAGE) !== "0";
     let slowRateValue = (() => {
@@ -4985,13 +5133,14 @@
     applyScale(localStorage.getItem(SCALE_STORAGE) || "100");
     if (scaleSelect) scaleSelect.addEventListener("change", () => applyScale(scaleSelect.value));
 
-    let featureEnabled = true, seq = 0, lastQuery = "";
+    let featureEnabled = true, seq = 0, aiSeq = 0, lastQuery = "";
     if (keyInput) keyInput.value = localStorage.getItem(API_KEY_STORAGE) || "";
 
     if (saveKeyBtn) saveKeyBtn.addEventListener("click", () => {
       const val = (keyInput ? keyInput.value : "").trim();
       localStorage.setItem(API_KEY_STORAGE, val);
       localStorage.removeItem(MODEL_STORAGE);
+      localStorage.removeItem(AI_MODEL_STORAGE);
       summaryEl.textContent = val ? "已將 Gemini API Key 儲存於本機瀏覽器。" : "已清空 Gemini API Key。";
       card.classList.add("open");
     });
@@ -5002,11 +5151,23 @@
       if (!featureEnabled) card.classList.remove("open");
     });
     if (clearCacheBtn) clearCacheBtn.addEventListener("click", () => {
-      Object.keys(localStorage).filter((k) => k.startsWith(CACHE_PREFIX)).forEach((k) => localStorage.removeItem(k));
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith(CACHE_PREFIX) || k.startsWith(AI_CACHE_PREFIX) || k.startsWith("ai_tutor_cache_v1_") || k.startsWith("ai_tutor_cache_v2_"))
+        .forEach((k) => localStorage.removeItem(k));
       localStorage.removeItem(MODEL_STORAGE);
-      summaryEl.textContent = "已清除所有單字／片語／句子快取與模型紀錄。";
+      localStorage.removeItem(AI_MODEL_STORAGE);
+      summaryEl.textContent = "已清除所有單字／片語／句子快取、AI 名師詳解快取與自動模型紀錄。";
       card.classList.add("open");
     });
+
+    if (aiToggleBtn && aiOutput) {
+      aiToggleBtn.addEventListener("click", () => {
+        const isHidden = aiOutput.style.display === "none";
+        aiOutput.style.display = isHidden ? "block" : "none";
+        aiToggleBtn.textContent = isHidden ? "收合詳解" : "展開詳解";
+        aiToggleBtn.setAttribute("aria-expanded", String(isHidden));
+      });
+    }
 
     function normalizeEnglishSelection(raw) {
       return String(raw || "")
@@ -5043,8 +5204,30 @@
         return (data.models || [])
           .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
           .map((m) => String(m.name || "").replace(/^models\//, ""))
-          .filter((name) => name && !/tts|audio|live|imagen|veo|embedding/i.test(name));
+          .filter((name) => name && !/tts|audio|live|imagen|veo|embedding|lyria|transcribe|robotics|computer-use|antigravity/i.test(name));
       } catch (_) { return []; }
+    }
+
+    if (aiRefreshModelsBtn) {
+      aiRefreshModelsBtn.addEventListener("click", async () => {
+        const apiKey = ((keyInput && keyInput.value) || localStorage.getItem(API_KEY_STORAGE) || "").trim();
+        if (!apiKey) {
+          aiOutput.textContent = "請先在頂部貼上 Gemini API Key 並按「存 Key」，再偵測可用模型。";
+          return;
+        }
+        aiRefreshModelsBtn.disabled = true;
+        aiRefreshModelsBtn.textContent = "偵測中…";
+        try {
+          const found = (await discoverAvailableModels(apiKey)).filter((name) => !/lite/i.test(name));
+          populateAiModelOptions(found, aiModelSelect ? aiModelSelect.value : "auto");
+          aiOutput.textContent = found.length
+            ? `已載入 ${found.length} 個非 lite 可用模型，請從下拉選單挑選。`
+            : "未偵測到額外可用模型，已保留預設主力清單。";
+        } finally {
+          aiRefreshModelsBtn.disabled = false;
+          aiRefreshModelsBtn.textContent = "偵測模型";
+        }
+      });
     }
 
     function buildPrompt(cleanText, mode, accentLabel) {
@@ -5090,6 +5273,79 @@
       ].join("\n");
     }
 
+    async function callGeminiText(apiKey, promptText, jsonMode, options = {}) {
+      const {
+        modelList = GEMINI_MODELS,
+        storageKey = MODEL_STORAGE,
+        systemInstruction = "",
+        excludeLite = false,
+        temperature = jsonMode ? 0.1 : 0.2
+      } = options;
+
+      const savedModel = localStorage.getItem(storageKey);
+      const baseList = savedModel && !modelList.includes(savedModel)
+        ? [savedModel, ...modelList]
+        : (savedModel && modelList[0] !== savedModel ? [savedModel, ...modelList.filter((m) => m !== savedModel)] : [...modelList]);
+      const tryList = excludeLite ? baseList.filter((m) => !/lite/i.test(m)) : baseList;
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      let lastErr = null;
+
+      async function tryModelWithRetry(modelName) {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 15000);
+          try {
+            const genCfg = jsonMode
+              ? { temperature, responseMimeType: "application/json" }
+              : { temperature };
+            const bodyObj = {
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: genCfg
+            };
+            if (systemInstruction) {
+              bodyObj.system_instruction = { parts: [{ text: systemInstruction }] };
+            }
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              signal: controller.signal,
+              body: JSON.stringify(bodyObj)
+            });
+            clearTimeout(timer);
+            if (res.ok) return { ok: true, res, modelName };
+            const errText = await res.text().catch(() => "");
+            lastErr = new Error(`HTTP ${res.status} ${errText.slice(0, 120)}`);
+            const isTransient = res.status === 503 || res.status === 429 || res.status === 500;
+            const isUnsupported = res.status === 404 || (res.status === 400 && /not supported|AUDIO/i.test(errText));
+            if (isTransient && attempt === 0) { await sleep(300); continue; }
+            return { ok: false, fallback: isTransient || isUnsupported };
+          } catch (err) {
+            clearTimeout(timer);
+            lastErr = err && err.name === "AbortError" ? new Error("請求逾時（15s）") : err;
+            if (attempt === 0) { await sleep(300); continue; }
+            return { ok: false, fallback: true };
+          }
+        }
+        return { ok: false, fallback: true };
+      }
+
+      const discovered = await discoverAvailableModels(apiKey);
+      const filteredDiscovered = excludeLite ? discovered.filter((name) => !/lite/i.test(name)) : discovered;
+      const allCandidates = Array.from(new Set([...tryList, ...filteredDiscovered]));
+
+      for (const modelName of allCandidates) {
+        const out = await tryModelWithRetry(modelName);
+        if (out.ok) {
+          localStorage.setItem(storageKey, modelName);
+          const json = await out.res.json();
+          const text = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          return { text, modelName };
+        }
+        if (!out.fallback) break;
+      }
+      throw lastErr || new Error("找不到可用的 Gemini 模型");
+    }
+
     async function fetchFromGemini(rawClean, mode, accent) {
       if (!rawClean) return null;
       const cacheKey = `${CACHE_PREFIX}${mode}_${accent}_${rawClean.toLowerCase()}`;
@@ -5103,56 +5359,145 @@
 
       const accentLabel = accent === "en-GB" ? "British English (UK)" : "American English (US)";
       const prompt = buildPrompt(rawClean, mode, accentLabel);
-      const savedModel = localStorage.getItem(MODEL_STORAGE);
-      const tryList = savedModel ? [savedModel, ...GEMINI_MODELS.filter((m) => m !== savedModel)] : [...GEMINI_MODELS];
-      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-      let lastErr = null;
 
-      async function tryModelWithRetry(modelName) {
-        for (let attempt = 0; attempt < 2; attempt++) {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 10000);
-          try {
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              signal: controller.signal,
-              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.1, responseMimeType: "application/json" } })
-            });
-            clearTimeout(timer);
-            if (res.ok) return { ok: true, res };
-            const errText = await res.text().catch(() => "");
-            lastErr = new Error(`HTTP ${res.status} ${errText.slice(0, 120)}`);
-            const isTransient = res.status === 503 || res.status === 429 || res.status === 500;
-            const isUnsupported = res.status === 404 || (res.status === 400 && /not supported|AUDIO/i.test(errText));
-            if (isTransient && attempt === 0) { await sleep(300); continue; }
-            return { ok: false, fallback: isTransient || isUnsupported };
-          } catch (err) {
-            clearTimeout(timer);
-            lastErr = err && err.name === "AbortError" ? new Error("請求逾時（10s）") : err;
-            if (attempt === 0) { await sleep(300); continue; }
-            return { ok: false, fallback: true };
+      try {
+        const { text, modelName } = await callGeminiText(apiKey, prompt, true, {
+          modelList: GEMINI_MODELS,
+          storageKey: MODEL_STORAGE,
+          excludeLite: false,
+          temperature: 0.1
+        });
+        tipEl.textContent = `查詢順序：Gemini API 優先 → localStorage 快取（${modelName}）`;
+        const parsed = JSON.parse(text || "{}");
+        parsed.mode = mode;
+        writeCache(cacheKey, parsed);
+        return { ...parsed, _from: `Gemini API (${modelName})` };
+      } catch (err) {
+        if (cached) return { ...cached, mode, _from: `localStorage 快取（API 失敗備援：${err ? err.message : "未知"}）` };
+        throw err;
+      }
+    }
+
+    function renderAiFormattedOutput(rawText) {
+      const escaped = String(rawText || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      return escaped
+        .split(/\r?\n/)
+        .map((line) => (/^\s*&gt;\s?/.test(line) ? `<blockquote>${line.replace(/^\s*&gt;\s?/, "")}</blockquote>` : line))
+        .join("\n");
+    }
+
+    function hasRequiredTutorSections(text) {
+      const t = String(text || "");
+      const hasSlogan = /(?:^|\n)\s*\*{0,2}\s*3[\.、]|秒殺口訣/.test(t);
+      const hasThreeSteps = /(?:^|\n)\s*\*{0,2}\s*4[\.、]|三步驟解題/.test(t);
+      return hasSlogan && hasThreeSteps;
+    }
+
+    async function runAiTutorAnalysis(rawText) {
+      const query = String(rawText || "").replace(/\s+/g, " ").trim();
+      if (!query) return;
+
+      card.classList.add("open");
+      if (aiOutput) {
+        aiOutput.style.display = "block";
+        if (aiToggleBtn) {
+          aiToggleBtn.textContent = "收合詳解";
+          aiToggleBtn.setAttribute("aria-expanded", "true");
+        }
+      }
+
+      const myAiSeq = ++aiSeq;
+      const accent = accentSelect.value || "en-US";
+      const chosenModel = aiModelSelect ? aiModelSelect.value : "auto";
+      const cacheKey = `${AI_CACHE_PREFIX}${chosenModel}_${accent}_${query.toLowerCase()}`;
+      const cached = readCache(cacheKey);
+      const apiKey = ((keyInput && keyInput.value) || localStorage.getItem(API_KEY_STORAGE) || "").trim();
+
+      if (!apiKey) {
+        if (cached) {
+          aiOutput.innerHTML = renderAiFormattedOutput(cached.text);
+          return;
+        }
+        aiOutput.textContent = "請先在頂部貼上 Gemini API Key 並按「存 Key」再使用 AI 名師解析。";
+        return;
+      }
+
+      const baseTemplate = (AI_TUTOR_PROMPT_TEMPLATE || "")
+        .replace(/#\s*what is \{\}\?\s*Please tell me in detail\.?/i, "")
+        .trim();
+
+      const systemPrompt = [
+        baseTemplate,
+        "",
+        "【強制輸出規範】",
+        "請務必完整輸出以下 6 個編號區塊，嚴禁省略任何一項：",
+        "1. 音標與詞性（同時標示 KK 與 IPA 音標）",
+        "2. 核心中文語意與常見搭配詞（Collocations，各舉 2 組）",
+        "3. 補教名師簡短好記的「考場秒殺口訣」",
+        "4. 補教名師三步驟解題法：（即使輸入的是單字或片語，也請先設計一題國中會考風格的挖空選擇題來示範）",
+        "   (1). 抓句型與時態",
+        "   (2). 抓片語搭配與語意（並用 > 引用區塊附上「名師小叮嚀」）",
+        "   (3). 完整句意翻譯",
+        "5. 詞根/字首/字尾記憶法",
+        "6. 2 個實用英文例句（1 句生活日常、1 句職場或學術）並附繁體中文翻譯"
+      ].join("\n");
+
+      const userPrompt = `請嚴格依照系統指示輸出 1～6 全部區塊（特別必須包含「3. 補教名師簡短好記的『考場秒殺口訣』」與「4. 補教名師三步驟解題法」），以繁體中文詳細解析（口音偏好：${accent === "en-GB" ? "英式英文 UK" : "美式英文 US"}）：\n${query}`;
+
+      const candidateList = chosenModel && chosenModel !== "auto"
+        ? [chosenModel, ...AI_GEMINI_MODELS.filter((m) => m !== chosenModel)]
+        : [...AI_GEMINI_MODELS];
+
+      aiOutput.textContent = `正在以「國中英文測驗專家」模式解析「${query}」…`;
+      if (aiSubmitBtn) aiSubmitBtn.disabled = true;
+
+      try {
+        let { text, modelName } = await callGeminiText(apiKey, userPrompt, false, {
+          modelList: candidateList,
+          storageKey: AI_MODEL_STORAGE,
+          systemInstruction: systemPrompt,
+          excludeLite: chosenModel === "auto",
+          temperature: 0.2
+        });
+        if (myAiSeq !== aiSeq) return;
+
+        // 若模型漏掉第 3 點「考場秒殺口訣」或第 4 點「三步驟解題法」，自動以低溫補救重試一次
+        if (!hasRequiredTutorSections(text)) {
+          aiOutput.textContent = `偵測到「3. 考場秒殺口訣」或「4. 三步驟解題法」不完整，正在自動補齊…`;
+          const retryPrompt = `${userPrompt}\n\n【重要修正】：前次回答遺漏了第 3 點「考場秒殺口訣」或第 4 點「補教名師三步驟解題法」。請從 1 到 6 重新完整輸出，特別明確標示「3.」與「4.」標題與 (1)(2)(3) 子步驟及 > 名師小叮嚀。`;
+          const retryOut = await callGeminiText(apiKey, retryPrompt, false, {
+            modelList: candidateList,
+            storageKey: AI_MODEL_STORAGE,
+            systemInstruction: systemPrompt,
+            excludeLite: chosenModel === "auto",
+            temperature: 0.1
+          });
+          if (myAiSeq !== aiSeq) return;
+          if (retryOut && retryOut.text) {
+            text = retryOut.text;
+            modelName = retryOut.modelName;
           }
         }
-        return { ok: false, fallback: true };
-      }
 
-      for (const modelName of [...tryList, ...(await discoverAvailableModels(apiKey))]) {
-        const out = await tryModelWithRetry(modelName);
-        if (out.ok) {
-          localStorage.setItem(MODEL_STORAGE, modelName);
-          tipEl.textContent = `查詢順序：Gemini API 優先 → localStorage 快取（${modelName}）`;
-          const json = await out.res.json();
-          const parsed = JSON.parse(json?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
-          parsed.mode = mode;
-          writeCache(cacheKey, parsed);
-          return { ...parsed, _from: `Gemini API (${modelName})` };
+        const outputText = `[模型：${modelName}]\n\n${text}`;
+        if (hasRequiredTutorSections(text)) {
+          writeCache(cacheKey, { text: outputText });
         }
-        if (!out.fallback) break;
+        aiOutput.innerHTML = renderAiFormattedOutput(outputText);
+      } catch (err) {
+        if (myAiSeq !== aiSeq) return;
+        if (cached) {
+          aiOutput.innerHTML = renderAiFormattedOutput(`${cached.text}\n\n（API 失敗，顯示快取備援：${err.message}）`);
+        } else {
+          aiOutput.textContent = `AI 解析失敗：${err.message}`;
+        }
+      } finally {
+        if (aiSubmitBtn) aiSubmitBtn.disabled = false;
       }
-
-      if (cached) return { ...cached, mode, _from: `localStorage 快取（API 失敗備援：${lastErr ? lastErr.message : "未知"}）` };
-      throw lastErr || new Error("找不到可用的 Gemini 模型");
     }
 
     function normalizeAlignment(text, payload, mode) {
@@ -5192,6 +5537,8 @@
       const { wordParts, syllables: ipaParts } = normalizeAlignment(text, payload, mode);
 
       lastQuery = text;
+      if (aiInput && text) aiInput.value = text;
+
       const modeMeta = {
         word: { label: "單字", heading: "拆解唸法（音節與台式 K.K. 音標）", unit: "音節區塊" },
         phrase: { label: "片語", heading: "片語拆解（逐字／意群 K.K. 音標）", unit: "片語區塊" },
@@ -5235,6 +5582,16 @@
       }
     }
 
+    if (aiSubmitBtn && aiInput) {
+      aiSubmitBtn.addEventListener("click", () => runAiTutorAnalysis(aiInput.value));
+      aiInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          runAiTutorAnalysis(aiInput.value);
+        }
+      });
+    }
+
     document.addEventListener("dblclick", (e) => {
       if (!featureEnabled || e.button !== 0 || e.target.closest(".topbar, #pronFloatCard")) return;
       const sel = (window.getSelection?.().toString() || "").trim();
@@ -5251,9 +5608,10 @@
 
     accentSelect.addEventListener("change", () => { if (card.classList.contains("open") && lastQuery) dispatchGeminiLookup(lastQuery); });
     speakBtn.addEventListener("click", () => {
-      if (!lastQuery || !("speechSynthesis" in window)) return;
+      const targetText = (aiInput && aiInput.value.trim()) || lastQuery;
+      if (!targetText || !("speechSynthesis" in window)) return;
       speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(lastQuery);
+      const u = new SpeechSynthesisUtterance(targetText);
       u.lang = accentSelect.value || "en-US";
       u.rate = slowRateEnabled ? slowRateValue : 1.0;
       speechSynthesis.speak(u);
@@ -5273,6 +5631,7 @@
     document.addEventListener("mousemove", (e) => { if (dragging) { card.style.left = `${ol + e.clientX - sx}px`; card.style.top = `${ot + e.clientY - sy}px`; } });
     document.addEventListener("mouseup", () => { dragging = false; });
     window.dispatchGeminiLookup = dispatchGeminiLookup;
+    window.runAiTutorAnalysis = runAiTutorAnalysis;
   })();
 </script>
 <!-- ==================== 拆音節／台式 K.K. 音標浮動視窗模組（結束） ==================== -->
