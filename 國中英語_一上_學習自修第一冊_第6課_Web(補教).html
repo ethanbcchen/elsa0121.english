@@ -4823,6 +4823,7 @@
   .pron-kk-line { font-size: 0.94rem; color: #e8eaed; margin-top: 6px; word-break: break-word; }
   .pron-source-line { font-size: 0.78rem; color: #9aa0a6; margin-top: 3px; }
   .pron-speak-btn { width: 46px; height: 46px; border-radius: 50%; border: none; background: #8ab4f8; color: #171717; font-size: 1.25rem; cursor: pointer; flex-shrink: 0; }
+  .pron-speak-btn.playing { background: #f59e0b; color: #171717; }
   .pron-breakdown-box { background: #25272c; border: 1px solid #3c4043; border-radius: 12px; padding: 12px 14px; }
   .pron-breakdown-title { font-size: 0.94rem; font-weight: 700; color: #8ab4f8; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .pron-badge { font-size: 0.74rem; background: #35373c; color: #fde68a; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
@@ -4841,6 +4842,12 @@
   .pron-rate-row { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: #cbd5e1; }
   .pron-rate-slider { width: 92px; accent-color: #8ab4f8; cursor: pointer; }
   .pron-rate-val { min-width: 40px; text-align: right; color: #fde68a; font-variant-numeric: tabular-nums; }
+  .pron-repeat-row { display: flex; align-items: center; gap: 6px; font-size: 0.74rem; color: #cbd5e1; flex-wrap: wrap; justify-content: flex-end; }
+  .pron-repeat-item { display: inline-flex; align-items: center; gap: 3px; }
+  .pron-repeat-input {
+    width: 42px; background: #181a1d; color: #fde68a; border: 1px solid #52565b;
+    border-radius: 6px; padding: 1px 4px; font-size: 0.76rem; text-align: center; font-variant-numeric: tabular-nums;
+  }
 
   /* 01. AI 輸入與名師詳解區塊 */
   .pron-ai-box {
@@ -4939,6 +4946,16 @@
             <input id="pronRateSlider" class="pron-rate-slider" type="range" min="0.45" max="0.90" step="0.05" value="0.60" aria-label="放慢語速滑桿">
             <span id="pronRateValue" class="pron-rate-val">0.60x</span>
           </label>
+          <div class="pron-repeat-row">
+            <label class="pron-repeat-item" for="pronEnCountInput">
+              <span>英次</span>
+              <input id="pronEnCountInput" class="pron-repeat-input" type="number" min="0" max="10" step="1" value="1" aria-label="唸英文次數">
+            </label>
+            <label class="pron-repeat-item" for="pronZhCountInput">
+              <span>中次</span>
+              <input id="pronZhCountInput" class="pron-repeat-input" type="number" min="0" max="10" step="1" value="1" aria-label="唸中文次數">
+            </label>
+          </div>
         </div>
         <button id="pronSpeakBtn" class="pron-speak-btn" type="button" title="播放發音">🔊</button>
       </div>
@@ -5003,6 +5020,8 @@
     const SCALE_STORAGE = "pron_float_scale_pct_v1";
     const SLOW_ENABLED_STORAGE = "pron_slow_rate_enabled_v1";
     const SLOW_RATE_STORAGE = "pron_slow_rate_value_v1";
+    const EN_COUNT_STORAGE = "pron_en_repeat_count_v1";
+    const ZH_COUNT_STORAGE = "pron_zh_repeat_count_v1";
     const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
     const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"];
     const AI_GEMINI_MODELS = [
@@ -5067,6 +5086,8 @@
     const slowToggleBtn = document.getElementById("pronSlowToggleBtn");
     const rateSlider = document.getElementById("pronRateSlider");
     const rateValueEl = document.getElementById("pronRateValue");
+    const enCountInput = document.getElementById("pronEnCountInput");
+    const zhCountInput = document.getElementById("pronZhCountInput");
     const aiModelSelect = document.getElementById("pronAiModelSelect");
     const aiRefreshModelsBtn = document.getElementById("pronAiRefreshModelsBtn");
     const aiInput = document.getElementById("pronAiInput");
@@ -5114,6 +5135,15 @@
       });
     }
 
+    function clampRepeatCount(val, fallback = 1) {
+      const n = parseInt(String(val ?? ""), 10);
+      if (Number.isNaN(n)) return fallback;
+      return Math.min(10, Math.max(0, n));
+    }
+
+    let enRepeatCount = clampRepeatCount(localStorage.getItem(EN_COUNT_STORAGE), 1);
+    let zhRepeatCount = clampRepeatCount(localStorage.getItem(ZH_COUNT_STORAGE), 1);
+
     let slowRateEnabled = localStorage.getItem(SLOW_ENABLED_STORAGE) !== "0";
     let slowRateValue = (() => {
       const raw = parseFloat(localStorage.getItem(SLOW_RATE_STORAGE) || "0.60");
@@ -5135,9 +5165,11 @@
         slowToggleBtn.setAttribute("aria-pressed", String(slowRateEnabled));
         slowToggleBtn.textContent = slowRateEnabled ? "放慢語速：開" : "放慢語速：關";
       }
+      if (enCountInput) enCountInput.value = String(enRepeatCount);
+      if (zhCountInput) zhCountInput.value = String(zhRepeatCount);
       if (speakBtn) {
         const activeRate = slowRateEnabled ? rateText : "1.00x";
-        speakBtn.title = `播放發音（語速 ${activeRate}）`;
+        speakBtn.title = `播放發音（語速 ${activeRate}｜英 ${enRepeatCount} 次／中 ${zhRepeatCount} 次）`;
       }
     }
 
@@ -5162,6 +5194,26 @@
       });
     }
 
+    if (enCountInput) {
+      const applyEnCount = () => {
+        enRepeatCount = clampRepeatCount(enCountInput.value, 1);
+        localStorage.setItem(EN_COUNT_STORAGE, String(enRepeatCount));
+        syncRateUI();
+      };
+      enCountInput.addEventListener("change", applyEnCount);
+      enCountInput.addEventListener("blur", applyEnCount);
+    }
+
+    if (zhCountInput) {
+      const applyZhCount = () => {
+        zhRepeatCount = clampRepeatCount(zhCountInput.value, 1);
+        localStorage.setItem(ZH_COUNT_STORAGE, String(zhRepeatCount));
+        syncRateUI();
+      };
+      zhCountInput.addEventListener("change", applyZhCount);
+      zhCountInput.addEventListener("blur", applyZhCount);
+    }
+
     let currentScaleFactor = 1;
     function applyScale(pct) {
       const val = Math.min(200, Math.max(25, Math.round((Number(pct) || 100) / 25) * 25));
@@ -5173,7 +5225,7 @@
     applyScale(localStorage.getItem(SCALE_STORAGE) || "100");
     if (scaleSelect) scaleSelect.addEventListener("change", () => applyScale(scaleSelect.value));
 
-    let featureEnabled = true, seq = 0, aiSeq = 0, lastQuery = "";
+    let featureEnabled = true, seq = 0, aiSeq = 0, lastQuery = "", lastMeaningZh = "";
     if (keyInput) keyInput.value = localStorage.getItem(API_KEY_STORAGE) || "";
 
     if (saveKeyBtn) saveKeyBtn.addEventListener("click", () => {
@@ -5570,7 +5622,6 @@
         let { text, modelName, keyLabel } = await callGeminiText(apiKeys, userPrompt, false, callOpts);
         if (myAiSeq !== aiSeq) return;
 
-        // 若模型漏掉第 3 點「考場秒殺口訣」或第 4 點「三步驟解題法」，自動以低溫補救重試一次
         if (!hasRequiredTutorSections(text)) {
           aiOutput.textContent = `偵測到「3. 考場秒殺口訣」或「4. 三步驟解題法」不完整，正在自動補齊…`;
           const retryPrompt = `${userPrompt}\n\n【重要修正】：前次回答遺漏了第 3 點「考場秒殺口訣」或第 4 點「補教名師三步驟解題法」。請從 1 到 6 重新完整輸出，特別明確標示「3.」與「4.」標題與 (1)(2)(3) 子步驟及 > 名師小叮嚀。`;
@@ -5637,6 +5688,7 @@
       const { wordParts, syllables: ipaParts } = normalizeAlignment(text, payload, mode);
 
       lastQuery = text;
+      lastMeaningZh = String(payload.meaningZh || "").trim();
       if (aiInput && text) aiInput.value = text;
 
       const modeMeta = {
@@ -5706,17 +5758,78 @@
       }, 10);
     });
 
+    let speakToken = 0;
+    let isSpeakingQueue = false;
+
+    function stopSpeechQueue() {
+      speakToken++;
+      isSpeakingQueue = false;
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      if (speakBtn) {
+        speakBtn.classList.remove("playing");
+        speakBtn.textContent = "🔊";
+      }
+    }
+
+    function speakOnce(text, lang, rate, token) {
+      return new Promise((resolve) => {
+        if (token !== speakToken || !text || !("speechSynthesis" in window)) return resolve();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
+        u.rate = rate;
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          resolve();
+        };
+        u.onend = done;
+        u.onerror = done;
+        speechSynthesis.speak(u);
+      });
+    }
+
+    async function playEnAndZhQueue() {
+      const targetEn = (aiInput && aiInput.value.trim()) || lastQuery;
+      const targetZh = lastMeaningZh || (meaningEl ? meaningEl.textContent.replace(/^中文：\s*/, "").trim() : "");
+      const enTimes = clampRepeatCount(enCountInput ? enCountInput.value : enRepeatCount, 1);
+      const zhTimes = clampRepeatCount(zhCountInput ? zhCountInput.value : zhRepeatCount, 1);
+
+      if (isSpeakingQueue) {
+        stopSpeechQueue();
+        return;
+      }
+
+      const queue = [];
+      if (targetEn) {
+        for (let i = 0; i < enTimes; i++) queue.push({ text: targetEn, lang: accentSelect.value || "en-US", rate: slowRateEnabled ? slowRateValue : 1.0 });
+      }
+      if (targetZh) {
+        for (let i = 0; i < zhTimes; i++) queue.push({ text: targetZh, lang: "zh-TW", rate: 1.0 });
+      }
+      if (!queue.length) return;
+
+      const myToken = ++speakToken;
+      isSpeakingQueue = true;
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      if (speakBtn) {
+        speakBtn.classList.add("playing");
+        speakBtn.textContent = "⏹";
+      }
+
+      for (const item of queue) {
+        if (myToken !== speakToken) break;
+        await speakOnce(item.text, item.lang, item.rate, myToken);
+      }
+
+      if (myToken === speakToken) {
+        stopSpeechQueue();
+      }
+    }
+
     accentSelect.addEventListener("change", () => { if (card.classList.contains("open") && lastQuery) dispatchGeminiLookup(lastQuery); });
-    speakBtn.addEventListener("click", () => {
-      const targetText = (aiInput && aiInput.value.trim()) || lastQuery;
-      if (!targetText || !("speechSynthesis" in window)) return;
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(targetText);
-      u.lang = accentSelect.value || "en-US";
-      u.rate = slowRateEnabled ? slowRateValue : 1.0;
-      speechSynthesis.speak(u);
-    });
-    closeBtn.addEventListener("click", () => { if ("speechSynthesis" in window) speechSynthesis.cancel(); card.classList.remove("open"); });
+    speakBtn.addEventListener("click", playEnAndZhQueue);
+    closeBtn.addEventListener("click", () => { stopSpeechQueue(); card.classList.remove("open"); });
 
     function anchorCardToTopLeft() {
       const r = card.getBoundingClientRect();
