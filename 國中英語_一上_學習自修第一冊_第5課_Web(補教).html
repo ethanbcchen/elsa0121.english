@@ -4883,7 +4883,7 @@
       }
     })();
   </script>
-<!-- ==================== 拆音節／台式 K.K. 音標浮動視窗模組（支援單字、片語、句子、語速控制、AI 名師詳解）（開始） ==================== -->
+<!-- ==================== 拆音節／台式 K.K. 音標浮動視窗模組（支援單字、片語、句子、語速控制、AI 名師詳解、拖曳調整大小）（開始） ==================== -->
 <style>
   .gemini-bar { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
   .gemini-input {
@@ -4897,27 +4897,35 @@
   }
   .pron-topbar-btn.active { background: #2563eb; border-color: #2563eb; }
   #pronFloatCard {
-    position: fixed; right: 24px; bottom: 24px; width: 480px; max-width: 96vw;
+    position: fixed; right: 24px; bottom: 24px; width: 480px; max-width: 96vw; max-height: 92vh;
     background: #1e2024; color: #e8eaed; border: 1px solid #3c4043; border-radius: 16px;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); z-index: 10000; display: none; overflow: hidden;
     transform-origin: bottom right;
+    flex-direction: column;
+    min-width: 340px; min-height: 260px;
   }
-  #pronFloatCard.open { display: block; }
-  .pron-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #282a2e; border-bottom: 1px solid #3c4043; cursor: move; gap: 8px; }
+  #pronFloatCard.open { display: flex; }
+  .pron-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #282a2e; border-bottom: 1px solid #3c4043; cursor: move; gap: 8px; flex-shrink: 0; }
   .pron-word-title { font-size: 1rem; font-weight: 700; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
   .pron-header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .pron-accent-select { background: #35373c; color: #e8eaed; border: 1px solid #52565b; border-radius: 6px; padding: 3px 6px; font-size: 0.8rem; }
   .pron-close-btn { background: transparent; border: none; color: #9aa0a6; font-size: 1.25rem; cursor: pointer; }
-  .pron-body { padding: 16px; max-height: 75vh; overflow-y: auto; scrollbar-gutter: stable; }
+  .pron-body { padding: 16px; flex: 1 1 auto; min-height: 0; max-height: 75vh; overflow-y: auto; scrollbar-gutter: stable; }
+  #pronFloatCard.is-resized .pron-body { max-height: none; }
   .pron-body::-webkit-scrollbar,
-  .pron-breakdown-list::-webkit-scrollbar,
-  .pron-ai-output::-webkit-scrollbar { width: 8px; height: 8px; }
+  .pron-breakdown-list::-webkit-scrollbar { width: 8px; height: 8px; }
   .pron-body::-webkit-scrollbar-thumb,
-  .pron-breakdown-list::-webkit-scrollbar-thumb,
-  .pron-ai-output::-webkit-scrollbar-thumb { background: #52565b; border-radius: 999px; }
+  .pron-breakdown-list::-webkit-scrollbar-thumb { background: #52565b; border-radius: 999px; }
   .pron-body::-webkit-scrollbar-track,
-  .pron-breakdown-list::-webkit-scrollbar-track,
-  .pron-ai-output::-webkit-scrollbar-track { background: #181a1d; }
+  .pron-breakdown-list::-webkit-scrollbar-track { background: #181a1d; }
+  .pron-resize-handle {
+    position: absolute; right: 2px; bottom: 2px; width: 18px; height: 18px;
+    cursor: nwse-resize; z-index: 2; touch-action: none;
+    background: linear-gradient(135deg, transparent 45%, #6b7280 45%, #6b7280 55%, transparent 55%, transparent 72%, #9ca3af 72%, #9ca3af 82%, transparent 82%);
+    border-radius: 0 0 12px 0;
+    opacity: 0.78;
+  }
+  .pron-resize-handle:hover { opacity: 1; }
   .pron-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
   .pron-syllable-big { font-size: 1.25rem; font-weight: 700; color: #8ab4f8; text-decoration: underline; text-underline-offset: 4px; word-break: break-word; line-height: 1.45; }
   .pron-kk-line { font-size: 0.94rem; color: #e8eaed; margin-top: 6px; word-break: break-word; }
@@ -4981,8 +4989,7 @@
   .pron-ai-output {
     margin-top: 10px; padding: 10px 12px; background: #181a1d;
     border: 1px solid #3c4043; border-radius: 8px; font-size: 0.85rem;
-    line-height: 1.65; color: #e8eaed; max-height: 1000px; overflow-y: auto;
-    scrollbar-gutter: stable; white-space: pre-wrap; word-break: break-word;
+    line-height: 1.65; color: #e8eaed; white-space: pre-wrap; word-break: break-word;
   }
   .pron-ai-output blockquote {
     margin: 6px 0; padding: 6px 10px; border-left: 3px solid #8ab4f8;
@@ -5062,7 +5069,13 @@
       </div>
       <div class="pron-ai-toolbar">
         <select id="pronAiModelSelect" class="pron-ai-select" aria-label="選擇 AI 名師解析模型">
-          <option value="auto" selected>模型：自動（主力優先）</option>
+          <option value="auto" selected>模型：自動（穩定主力 → flash-lite 備援）</option>
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+          <option value="gemini-flash-latest">gemini-flash-latest</option>
+          <option value="gemini-pro-latest">gemini-pro-latest</option>
+          <option value="gemini-flash-lite-latest">gemini-flash-lite-latest</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
           <option value="gemini-4-argon">gemini-4-argon</option>
           <option value="gemini-4-carbon">gemini-4-carbon</option>
           <option value="gemini-4-neon">gemini-4-neon</option>
@@ -5072,8 +5085,6 @@
           <option value="gemini-3.7-flash">gemini-3.7-flash</option>
           <option value="gemini-3.6-flash">gemini-3.6-flash</option>
           <option value="gemini-3.5-flash">gemini-3.5-flash</option>
-          <option value="gemini-flash-latest">gemini-flash-latest</option>
-          <option value="gemini-pro-latest">gemini-pro-latest</option>
         </select>
         <button id="pronAiRefreshModelsBtn" class="pron-ai-subbtn" type="button">偵測模型</button>
       </div>
@@ -5084,8 +5095,9 @@
       <div id="pronAiOutput" class="pron-ai-output">輸入或選取英文後按「AI 解析」，會套用內建 Prompt 產生音標／詞性、搭配詞、秒殺口訣、三步驟解題法、字根記憶與雙例句。</div>
     </div>
 
-    <div class="pron-tip" id="pronTip">查詢順序：Gemini API 優先 → localStorage 快取（自動偵測可用模型）</div>
+    <div class="pron-tip" id="pronTip">查詢順序：localStorage 快取優先 → Gemini API（多 Key 輪詢／429 降級 flash-lite）</div>
   </div>
+  <div class="pron-resize-handle" id="pronResizeHandle" title="拖拽調整視窗大小" aria-label="拖拽調整視窗大小"></div>
 </div>
 
 <script>
@@ -5100,8 +5112,12 @@
     const SLOW_ENABLED_STORAGE = "pron_slow_rate_enabled_v1";
     const SLOW_RATE_STORAGE = "pron_slow_rate_value_v1";
     const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
-    const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-1.5-flash"];
+    const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"];
     const AI_GEMINI_MODELS = [
+      "gemini-2.5-flash",
+      "gemini-2.5-pro",
+      "gemini-flash-latest",
+      "gemini-pro-latest",
       "gemini-4-argon",
       "gemini-4-carbon",
       "gemini-4-neon",
@@ -5111,11 +5127,12 @@
       "gemini-3.7-flash",
       "gemini-3.6-flash",
       "gemini-3.5-flash",
-      "gemini-flash-latest",
-      "gemini-pro-latest",
-      "gemini-2.5-flash",
-      "gemini-2.5-pro"
+      "gemini-flash-lite-latest",
+      "gemini-2.5-flash-lite"
     ];
+
+    const isPreviewModel = (name) => /preview|exp/i.test(String(name || ""));
+    const isLiteModel = (name) => /lite/i.test(String(name || ""));
 
     const promptTplEl = document.getElementById("aiTutorPromptTemplate");
     const AI_TUTOR_PROMPT_TEMPLATE = (promptTplEl ? promptTplEl.textContent : "").trim();
@@ -5127,7 +5144,7 @@
       bar.className = "gemini-bar";
       bar.innerHTML = `
         <button id="pronFloatToggleBtn" class="btn-control pron-topbar-btn active" type="button">浮動發音：開</button>
-        <input id="geminiKeyInput" class="gemini-input" type="password" placeholder="貼上 Gemini API Key" autocomplete="off">
+        <input id="geminiKeyInput" class="gemini-input" type="password" placeholder="貼上 Gemini API Key（可逗號分隔多組）" autocomplete="off">
         <button id="geminiSaveKeyBtn" class="btn-control" type="button">存 Key</button>
         <button id="dictClearCacheBtn" class="btn-control" type="button">清快取</button>
       `;
@@ -5140,6 +5157,7 @@
     const clearCacheBtn = document.getElementById("dictClearCacheBtn");
     const card = document.getElementById("pronFloatCard");
     const dragHandle = document.getElementById("pronDragHandle");
+    const resizeHandle = document.getElementById("pronResizeHandle");
     const titleEl = document.getElementById("pronWordTitle");
     const sylBigEl = document.getElementById("pronSyllableBig");
     const kkLineEl = document.getElementById("pronKkLine");
@@ -5164,12 +5182,32 @@
     const aiToggleBtn = document.getElementById("pronAiToggleBtn");
     const aiOutput = document.getElementById("pronAiOutput");
 
+    function parseApiKeys(raw) {
+      return Array.from(new Set(
+        String(raw || "")
+          .split(/[,\uFF0C\r\n;]+/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+      ));
+    }
+
+    function getApiKeyList() {
+      const raw = ((keyInput && keyInput.value) || localStorage.getItem(API_KEY_STORAGE) || "").trim();
+      return parseApiKeys(raw);
+    }
+
+    let keyCursor = 0;
+
     function populateAiModelOptions(models, preferredValue) {
       if (!aiModelSelect) return;
-      const unique = Array.from(new Set(["auto", ...AI_GEMINI_MODELS, ...(models || [])]));
+      const merged = Array.from(new Set([...AI_GEMINI_MODELS, ...(models || [])]));
+      const stable = merged.filter((m) => !isPreviewModel(m) && !isLiteModel(m));
+      const preview = merged.filter((m) => isPreviewModel(m) && !isLiteModel(m));
+      const lite = merged.filter((m) => isLiteModel(m));
+      const unique = ["auto", ...stable, ...preview, ...lite];
       aiModelSelect.innerHTML = unique.map((m) =>
         m === "auto"
-          ? `<option value="auto">模型：自動（主力優先）</option>`
+          ? `<option value="auto">模型：自動（穩定主力 → flash-lite 備援）</option>`
           : `<option value="${m}">${m}</option>`
       ).join("");
       aiModelSelect.value = unique.includes(preferredValue) ? preferredValue : "auto";
@@ -5232,9 +5270,11 @@
       });
     }
 
+    let currentScaleFactor = 1;
     function applyScale(pct) {
       const val = Math.min(200, Math.max(25, Math.round((Number(pct) || 100) / 25) * 25));
-      card.style.transform = `scale(${val / 100})`;
+      currentScaleFactor = val / 100;
+      card.style.transform = `scale(${currentScaleFactor})`;
       if (scaleSelect) scaleSelect.value = String(val);
       localStorage.setItem(SCALE_STORAGE, String(val));
     }
@@ -5245,11 +5285,14 @@
     if (keyInput) keyInput.value = localStorage.getItem(API_KEY_STORAGE) || "";
 
     if (saveKeyBtn) saveKeyBtn.addEventListener("click", () => {
-      const val = (keyInput ? keyInput.value : "").trim();
-      localStorage.setItem(API_KEY_STORAGE, val);
+      const keys = getApiKeyList();
+      const joined = keys.join(", ");
+      localStorage.setItem(API_KEY_STORAGE, joined);
+      if (keyInput) keyInput.value = joined;
+      keyCursor = 0;
       localStorage.removeItem(MODEL_STORAGE);
       localStorage.removeItem(AI_MODEL_STORAGE);
-      summaryEl.textContent = val ? "已將 Gemini API Key 儲存於本機瀏覽器。" : "已清空 Gemini API Key。";
+      summaryEl.textContent = keys.length ? `已儲存 ${keys.length} 組 Gemini API Key（支援 429 自動輪詢）。` : "已清空 Gemini API Key。";
       card.classList.add("open");
     });
     if (toggleBtn) toggleBtn.addEventListener("click", () => {
@@ -5318,19 +5361,23 @@
 
     if (aiRefreshModelsBtn) {
       aiRefreshModelsBtn.addEventListener("click", async () => {
-        const apiKey = ((keyInput && keyInput.value) || localStorage.getItem(API_KEY_STORAGE) || "").trim();
-        if (!apiKey) {
+        const keys = getApiKeyList();
+        if (!keys.length) {
           aiOutput.textContent = "請先在頂部貼上 Gemini API Key 並按「存 Key」，再偵測可用模型。";
           return;
         }
         aiRefreshModelsBtn.disabled = true;
         aiRefreshModelsBtn.textContent = "偵測中…";
         try {
-          const found = (await discoverAvailableModels(apiKey)).filter((name) => !/lite/i.test(name));
+          let found = [];
+          for (const k of keys) {
+            found = await discoverAvailableModels(k);
+            if (found.length) break;
+          }
           populateAiModelOptions(found, aiModelSelect ? aiModelSelect.value : "auto");
           aiOutput.textContent = found.length
-            ? `已載入 ${found.length} 個非 lite 可用模型，請從下拉選單挑選。`
-            : "未偵測到額外可用模型，已保留預設主力清單。";
+            ? `已載入 ${found.length} 個可用模型（穩定主力 → preview → flash-lite 備援），請從下拉選單挑選。`
+            : "未偵測到額外可用模型，已保留預設清單。";
         } finally {
           aiRefreshModelsBtn.disabled = false;
           aiRefreshModelsBtn.textContent = "偵測模型";
@@ -5381,27 +5428,38 @@
       ].join("\n");
     }
 
-    async function callGeminiText(apiKey, promptText, jsonMode, options = {}) {
+    async function callGeminiText(apiKeysInput, promptText, jsonMode, options = {}) {
+      const apiKeys = Array.isArray(apiKeysInput) ? apiKeysInput.filter(Boolean) : parseApiKeys(apiKeysInput);
+      if (!apiKeys.length) throw new Error("未設定 Gemini API Key");
+
       const {
         modelList = GEMINI_MODELS,
         storageKey = MODEL_STORAGE,
         systemInstruction = "",
         excludeLite = false,
-        temperature = jsonMode ? 0.1 : 0.2
+        temperature = jsonMode ? 0.1 : 0.2,
+        timeoutMs = 9000,
+        strictSingleModel = false,
+        persistModel = true,
+        preferStable = false,
+        skipPreviewOn429 = false,
+        onModelAttempt = null
       } = options;
 
-      const savedModel = localStorage.getItem(storageKey);
-      const baseList = savedModel && !modelList.includes(savedModel)
-        ? [savedModel, ...modelList]
-        : (savedModel && modelList[0] !== savedModel ? [savedModel, ...modelList.filter((m) => m !== savedModel)] : [...modelList]);
-      const tryList = excludeLite ? baseList.filter((m) => !/lite/i.test(m)) : baseList;
+      const clampedTimeout = Math.min(10000, Math.max(8000, Number(timeoutMs) || 9000));
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       let lastErr = null;
+      let hit429 = false;
 
-      async function tryModelWithRetry(modelName) {
+      const rotatedKeys = apiKeys.map((_, idx) => ({
+        key: apiKeys[(keyCursor + idx) % apiKeys.length],
+        label: `Key#${((keyCursor + idx) % apiKeys.length) + 1}`
+      }));
+
+      async function tryModelWithKey(modelName, keyObj) {
         for (let attempt = 0; attempt < 2; attempt++) {
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 15000);
+          const timer = setTimeout(() => controller.abort(), clampedTimeout);
           try {
             const genCfg = jsonMode
               ? { temperature, responseMimeType: "application/json" }
@@ -5413,43 +5471,75 @@
             if (systemInstruction) {
               bodyObj.system_instruction = { parts: [{ text: systemInstruction }] };
             }
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(keyObj.key)}`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               signal: controller.signal,
               body: JSON.stringify(bodyObj)
             });
             clearTimeout(timer);
-            if (res.ok) return { ok: true, res, modelName };
+            if (res.ok) return { ok: true, res, modelName, keyLabel: keyObj.label };
             const errText = await res.text().catch(() => "");
-            lastErr = new Error(`HTTP ${res.status} ${errText.slice(0, 120)}`);
-            const isTransient = res.status === 503 || res.status === 429 || res.status === 500;
+            lastErr = new Error(`[${keyObj.label}] HTTP ${res.status} ${errText.slice(0, 120)}`);
+            if (res.status === 429) {
+              hit429 = true;
+              return { ok: false, fallback: true, is429: true, rotateKey: true };
+            }
+            const isTransient = res.status === 503 || res.status === 500;
             const isUnsupported = res.status === 404 || (res.status === 400 && /not supported|AUDIO/i.test(errText));
             if (isTransient && attempt === 0) { await sleep(300); continue; }
-            return { ok: false, fallback: isTransient || isUnsupported };
+            return { ok: false, fallback: isTransient || isUnsupported, is429: false, rotateKey: res.status === 401 || res.status === 403 };
           } catch (err) {
             clearTimeout(timer);
-            lastErr = err && err.name === "AbortError" ? new Error("請求逾時（15s）") : err;
+            lastErr = err && err.name === "AbortError" ? new Error(`[${keyObj.label}] 請求逾時（${(clampedTimeout / 1000).toFixed(0)}s）`) : err;
             if (attempt === 0) { await sleep(300); continue; }
-            return { ok: false, fallback: true };
+            return { ok: false, fallback: true, is429: false, rotateKey: false };
           }
         }
-        return { ok: false, fallback: true };
+        return { ok: false, fallback: true, is429: false, rotateKey: false };
       }
 
-      const discovered = await discoverAvailableModels(apiKey);
-      const filteredDiscovered = excludeLite ? discovered.filter((name) => !/lite/i.test(name)) : discovered;
-      const allCandidates = Array.from(new Set([...tryList, ...filteredDiscovered]));
+      let allCandidates;
+      if (strictSingleModel) {
+        allCandidates = [modelList[0]].filter(Boolean);
+      } else {
+        const savedModel = localStorage.getItem(storageKey);
+        const baseList = savedModel && !modelList.includes(savedModel)
+          ? [savedModel, ...modelList]
+          : (savedModel && modelList[0] !== savedModel ? [savedModel, ...modelList.filter((m) => m !== savedModel)] : [...modelList]);
+        const tryList = excludeLite ? baseList.filter((m) => !isLiteModel(m)) : baseList;
+        let discovered = [];
+        for (const kObj of rotatedKeys) {
+          discovered = await discoverAvailableModels(kObj.key);
+          if (discovered.length) break;
+        }
+        const filteredDiscovered = excludeLite ? discovered.filter((name) => !isLiteModel(name)) : discovered;
+        const merged = Array.from(new Set([...tryList, ...filteredDiscovered]));
+        allCandidates = preferStable
+          ? [
+              ...merged.filter((m) => !isPreviewModel(m) && !isLiteModel(m)),
+              ...merged.filter((m) => isPreviewModel(m) && !isLiteModel(m)),
+              ...merged.filter((m) => isLiteModel(m))
+            ]
+          : merged;
+      }
 
       for (const modelName of allCandidates) {
-        const out = await tryModelWithRetry(modelName);
-        if (out.ok) {
-          localStorage.setItem(storageKey, modelName);
-          const json = await out.res.json();
-          const text = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-          return { text, modelName };
+        if (skipPreviewOn429 && hit429 && isPreviewModel(modelName) && !isLiteModel(modelName)) continue;
+        for (let kIdx = 0; kIdx < rotatedKeys.length; kIdx++) {
+          const keyObj = rotatedKeys[kIdx];
+          if (typeof onModelAttempt === "function") onModelAttempt(modelName, keyObj.label);
+          const out = await tryModelWithKey(modelName, keyObj);
+          if (out.ok) {
+            keyCursor = (keyCursor + kIdx) % apiKeys.length;
+            if (persistModel) localStorage.setItem(storageKey, modelName);
+            const json = await out.res.json();
+            const text = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            return { text, modelName, keyLabel: keyObj.label };
+          }
+          if (!out.rotateKey) break;
         }
-        if (!out.fallback) break;
+        if (strictSingleModel) break;
       }
       throw lastErr || new Error("找不到可用的 Gemini 模型");
     }
@@ -5458,32 +5548,33 @@
       if (!rawClean) return null;
       const cacheKey = `${CACHE_PREFIX}${mode}_${accent}_${rawClean.toLowerCase()}`;
       const cached = readCache(cacheKey);
-      const apiKey = ((keyInput && keyInput.value) || localStorage.getItem(API_KEY_STORAGE) || "").trim();
+      if (cached) {
+        tipEl.textContent = `查詢順序：localStorage 快取命中 → Gemini API（${rawClean}）`;
+        return { ...cached, mode, _from: "localStorage 快取（優先命中）" };
+      }
 
-      if (!apiKey) {
-        if (cached) return { ...cached, mode, _from: "localStorage 快取（未設定 API Key）" };
+      const apiKeys = getApiKeyList();
+      if (!apiKeys.length) {
         return { mode, word: rawClean, kk: "[尚未設定 API Key]", syllables: [], wordParts: [rawClean], meaningZh: "", noteZh: "", _from: "請在頂部貼上 Gemini API Key 並按「存 Key」" };
       }
 
       const accentLabel = accent === "en-GB" ? "British English (UK)" : "American English (US)";
       const prompt = buildPrompt(rawClean, mode, accentLabel);
 
-      try {
-        const { text, modelName } = await callGeminiText(apiKey, prompt, true, {
-          modelList: GEMINI_MODELS,
-          storageKey: MODEL_STORAGE,
-          excludeLite: false,
-          temperature: 0.1
-        });
-        tipEl.textContent = `查詢順序：Gemini API 優先 → localStorage 快取（${modelName}）`;
-        const parsed = JSON.parse(text || "{}");
-        parsed.mode = mode;
-        writeCache(cacheKey, parsed);
-        return { ...parsed, _from: `Gemini API (${modelName})` };
-      } catch (err) {
-        if (cached) return { ...cached, mode, _from: `localStorage 快取（API 失敗備援：${err ? err.message : "未知"}）` };
-        throw err;
-      }
+      const { text, modelName, keyLabel } = await callGeminiText(apiKeys, prompt, true, {
+        modelList: GEMINI_MODELS,
+        storageKey: MODEL_STORAGE,
+        excludeLite: false,
+        temperature: 0.1,
+        timeoutMs: 9000,
+        preferStable: true,
+        skipPreviewOn429: true
+      });
+      tipEl.textContent = `查詢順序：localStorage 快取優先 → Gemini API（${modelName} / ${keyLabel}）`;
+      const parsed = JSON.parse(text || "{}");
+      parsed.mode = mode;
+      writeCache(cacheKey, parsed);
+      return { ...parsed, _from: `Gemini API (${modelName}, ${keyLabel})` };
     }
 
     function renderAiFormattedOutput(rawText) {
@@ -5521,16 +5612,17 @@
       const myAiSeq = ++aiSeq;
       const accent = accentSelect.value || "en-US";
       const chosenModel = aiModelSelect ? aiModelSelect.value : "auto";
+      const isAutoMode = !chosenModel || chosenModel === "auto";
       const cacheKey = `${AI_CACHE_PREFIX}${chosenModel}_${accent}_${query.toLowerCase()}`;
       const cached = readCache(cacheKey);
-      const apiKey = ((keyInput && keyInput.value) || localStorage.getItem(API_KEY_STORAGE) || "").trim();
+      if (cached && cached.text) {
+        aiOutput.innerHTML = renderAiFormattedOutput(`${cached.text}\n\n（localStorage 快取優先命中）`);
+        return;
+      }
 
-      if (!apiKey) {
-        if (cached) {
-          aiOutput.innerHTML = renderAiFormattedOutput(cached.text);
-          return;
-        }
-        aiOutput.textContent = "請先在頂部貼上 Gemini API Key 並按「存 Key」再使用 AI 名師解析。";
+      const apiKeys = getApiKeyList();
+      if (!apiKeys.length) {
+        aiOutput.textContent = "請先在頂部貼上 Gemini API Key（支援逗號分隔多組）並按「存 Key」再使用 AI 名師解析。";
         return;
       }
 
@@ -5556,53 +5648,61 @@
 
       const userPrompt = `請嚴格依照系統指示輸出 1～6 全部區塊（特別必須包含「3. 補教名師簡短好記的『考場秒殺口訣』」與「4. 補教名師三步驟解題法」），以繁體中文詳細解析（口音偏好：${accent === "en-GB" ? "英式英文 UK" : "美式英文 US"}）：\n${query}`;
 
-      const candidateList = chosenModel && chosenModel !== "auto"
-        ? [chosenModel, ...AI_GEMINI_MODELS.filter((m) => m !== chosenModel)]
-        : [...AI_GEMINI_MODELS];
+      const candidateList = isAutoMode ? [...AI_GEMINI_MODELS] : [chosenModel];
+      const callOpts = {
+        modelList: candidateList,
+        storageKey: AI_MODEL_STORAGE,
+        systemInstruction: systemPrompt,
+        excludeLite: false,
+        strictSingleModel: !isAutoMode,
+        persistModel: isAutoMode,
+        preferStable: isAutoMode,
+        skipPreviewOn429: isAutoMode,
+        temperature: 0.2,
+        timeoutMs: 9000,
+        onModelAttempt: (m, keyLabel) => {
+          if (myAiSeq === aiSeq) {
+            aiOutput.textContent = isAutoMode
+              ? `正在以「國中英文測驗專家」模式解析「${query}」（${keyLabel}／切換：${m}）…`
+              : `正在以「國中英文測驗專家」模式解析「${query}」（${keyLabel}／模型：${m}）…`;
+          }
+        }
+      };
 
-      aiOutput.textContent = `正在以「國中英文測驗專家」模式解析「${query}」…`;
+      aiOutput.textContent = isAutoMode
+        ? `正在以「國中英文測驗專家」模式解析「${query}」（快取未命中，自動輪詢主力 → flash-lite）…`
+        : `正在以「國中英文測驗專家」模式解析「${query}」（模型：${chosenModel}）…`;
       if (aiSubmitBtn) aiSubmitBtn.disabled = true;
 
       try {
-        let { text, modelName } = await callGeminiText(apiKey, userPrompt, false, {
-          modelList: candidateList,
-          storageKey: AI_MODEL_STORAGE,
-          systemInstruction: systemPrompt,
-          excludeLite: chosenModel === "auto",
-          temperature: 0.2
-        });
+        let { text, modelName, keyLabel } = await callGeminiText(apiKeys, userPrompt, false, callOpts);
         if (myAiSeq !== aiSeq) return;
 
         // 若模型漏掉第 3 點「考場秒殺口訣」或第 4 點「三步驟解題法」，自動以低溫補救重試一次
         if (!hasRequiredTutorSections(text)) {
           aiOutput.textContent = `偵測到「3. 考場秒殺口訣」或「4. 三步驟解題法」不完整，正在自動補齊…`;
           const retryPrompt = `${userPrompt}\n\n【重要修正】：前次回答遺漏了第 3 點「考場秒殺口訣」或第 4 點「補教名師三步驟解題法」。請從 1 到 6 重新完整輸出，特別明確標示「3.」與「4.」標題與 (1)(2)(3) 子步驟及 > 名師小叮嚀。`;
-          const retryOut = await callGeminiText(apiKey, retryPrompt, false, {
-            modelList: candidateList,
-            storageKey: AI_MODEL_STORAGE,
-            systemInstruction: systemPrompt,
-            excludeLite: chosenModel === "auto",
+          const retryOut = await callGeminiText(apiKeys, retryPrompt, false, {
+            ...callOpts,
+            modelList: isAutoMode ? candidateList : [modelName],
             temperature: 0.1
           });
           if (myAiSeq !== aiSeq) return;
           if (retryOut && retryOut.text) {
             text = retryOut.text;
             modelName = retryOut.modelName;
+            keyLabel = retryOut.keyLabel;
           }
         }
 
-        const outputText = `[模型：${modelName}]\n\n${text}`;
+        const outputText = `[模型：${modelName} / ${keyLabel}]\n\n${text}`;
         if (hasRequiredTutorSections(text)) {
           writeCache(cacheKey, { text: outputText });
         }
         aiOutput.innerHTML = renderAiFormattedOutput(outputText);
       } catch (err) {
         if (myAiSeq !== aiSeq) return;
-        if (cached) {
-          aiOutput.innerHTML = renderAiFormattedOutput(`${cached.text}\n\n（API 失敗，顯示快取備援：${err.message}）`);
-        } else {
-          aiOutput.textContent = `AI 解析失敗：${err.message}`;
-        }
+        aiOutput.textContent = `AI 解析失敗（${isAutoMode ? "自動模型" : chosenModel}）：${err.message}`;
       } finally {
         if (aiSubmitBtn) aiSubmitBtn.disabled = false;
       }
@@ -5679,7 +5779,7 @@
 
       const mode = detectMode(clean);
       const mySeq = ++seq, accent = accentSelect.value || "en-US";
-      pushToFloatingCard({ mode, word: clean, kk: "查詢中…", syllables: [], wordParts: [clean], meaningZh: "", noteZh: "", _from: "Gemini API 查詢中" });
+      pushToFloatingCard({ mode, word: clean, kk: "查詢中…", syllables: [], wordParts: [clean], meaningZh: "", noteZh: "", _from: "快取／Gemini API 查詢中" });
       try {
         const data = await fetchFromGemini(clean, mode, accent);
         if (mySeq !== seq || !data) return;
@@ -5726,18 +5826,64 @@
     });
     closeBtn.addEventListener("click", () => { if ("speechSynthesis" in window) speechSynthesis.cancel(); card.classList.remove("open"); });
 
+    function anchorCardToTopLeft() {
+      const r = card.getBoundingClientRect();
+      card.style.transformOrigin = "top left";
+      card.style.left = `${r.left}px`;
+      card.style.top = `${r.top}px`;
+      card.style.right = "auto";
+      card.style.bottom = "auto";
+      return r;
+    }
+
     let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0;
     dragHandle.addEventListener("mousedown", (e) => {
       if (e.target.closest("select, button")) return;
       dragging = true;
-      const r = card.getBoundingClientRect();
-      card.style.transformOrigin = "top left";
-      card.style.left = `${r.left}px`; card.style.top = `${r.top}px`; card.style.right = "auto"; card.style.bottom = "auto";
+      const r = anchorCardToTopLeft();
       sx = e.clientX; sy = e.clientY; ol = r.left; ot = r.top;
       e.preventDefault();
     });
-    document.addEventListener("mousemove", (e) => { if (dragging) { card.style.left = `${ol + e.clientX - sx}px`; card.style.top = `${ot + e.clientY - sy}px`; } });
-    document.addEventListener("mouseup", () => { dragging = false; });
+
+    let resizing = false, rsx = 0, rsy = 0, rsw = 0, rsh = 0;
+    if (resizeHandle) {
+      resizeHandle.addEventListener("mousedown", (e) => {
+        if (e.button !== 0) return;
+        resizing = true;
+        const r = anchorCardToTopLeft();
+        card.classList.add("is-resized");
+        card.style.maxWidth = "none";
+        card.style.maxHeight = "none";
+        rsx = e.clientX;
+        rsy = e.clientY;
+        rsw = card.offsetWidth || (r.width / currentScaleFactor);
+        rsh = card.offsetHeight || (r.height / currentScaleFactor);
+        card.style.width = `${rsw}px`;
+        card.style.height = `${rsh}px`;
+        e.preventDefault();
+        e.stopPropagation();
+      });
+    }
+
+    document.addEventListener("mousemove", (e) => {
+      if (dragging) {
+        card.style.left = `${ol + e.clientX - sx}px`;
+        card.style.top = `${ot + e.clientY - sy}px`;
+      } else if (resizing) {
+        const dx = (e.clientX - rsx) / currentScaleFactor;
+        const dy = (e.clientY - rsy) / currentScaleFactor;
+        const maxW = Math.max(340, (window.innerWidth - 16) / currentScaleFactor);
+        const maxH = Math.max(260, (window.innerHeight - 16) / currentScaleFactor);
+        const nextW = Math.min(maxW, Math.max(340, rsw + dx));
+        const nextH = Math.min(maxH, Math.max(260, rsh + dy));
+        card.style.width = `${nextW}px`;
+        card.style.height = `${nextH}px`;
+      }
+    });
+    document.addEventListener("mouseup", () => {
+      dragging = false;
+      resizing = false;
+    });
     window.dispatchGeminiLookup = dispatchGeminiLookup;
     window.runAiTutorAnalysis = runAiTutorAnalysis;
   })();
