@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自然拼讀規律彙總表（台式 KK 音標版）</title>
+  <style>
+    /* =========================================
+       基礎設定與字體變數（完全無外部相依性）
+       ========================================= */
+    :root {
+      --font-sans: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      --font-kk: "Lucida Sans Unicode", "Segoe UI", "Arial Unicode MS", "DejaVu Sans", sans-serif;
+      --border-color: #cbd5e1;
+      --border-dark: #94a3b8;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+
+      /* 分區柔和粉彩配色（仿照原圖） */
+      --green-head: #74b743;
+      --green-head-dark: #5e9a32;
+      --red-head: #e05a47;
+      --yellow-head: #f2be42;
+      --blue-head: #4b8bbe;
+      --purple-head: #6f5ca8;
+      --teal-head: #4da3a9;
+      --soft-red: #fdf2f0;
+      --soft-yellow: #fffaf0;
+      --soft-blue: #f0f6fb;
+      --soft-purple: #f5f3fa;
+      --soft-teal: #eff8f9;
+      --soft-green: #f2f9ec;
+      --soft-gray: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background: #e2e8f0;
+      padding: 16px;
+      line-height: 1.3;
+    }
+
+    /* 主海報容器 */
+    .poster {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    /* 頂部標題列 */
+    .header-bar {
+      background: linear-gradient(135deg, var(--green-head), var(--green-head-dark));
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .header-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .header-sub {
+      font-size: 0.82rem;
+      opacity: 0.92;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-print {
+      background: #ffffff;
+      color: var(--green-head-dark);
+      border-color: #ffffff;
+    }
+
+    .btn-print:hover {
+      background: #f1f5f9;
+    }
+
+    /* 主體左右雙欄 */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    /* 區塊通用樣式 */
+    .section-card {
+      border: 1.5px solid var(--border-dark);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .section-title {
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-align: center;
+      padding: 5px 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .bg-red { background: var(--red-head); }
+    .bg-yellow { background: var(--yellow-head); color: #3b2800; }
+    .bg-blue { background: var(--blue-head); }
+    .bg-purple { background: var(--purple-head); }
+    .bg-teal { background: var(--teal-head); }
+    .bg-green { background: var(--green-head); }
+
+    /* 音標字體與點擊互動樣式 */
+    .kk {
+      font-family: var(--font-kk);
+      font-weight: 600;
+      color: #b91c1c;
+      letter-spacing: 0.01em;
+    }
+
+    .speakable {
+      cursor: pointer;
+      transition: background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .speakable:hover {
+      background-color: #fef3c7 !important;
+      box-shadow: inset 0 0 0 1.5px #f59e0b;
+    }
+
+    .speakable:active {
+      background-color: #fde68a !important;
+    }
+
+    /* 左側 26 個字母表格 */
+    .alpha-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .alpha-table tr {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .alpha-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .alpha-table td {
+      padding: 3px 6px;
+      text-align: center;
+    }
+
+    .alpha-table td.letter {
+      font-weight: 800;
+      color: #0f172a;
+      background: var(--soft-red);
+      width: 44%;
+      border-right: 1px solid var(--border-color);
+    }
+
+    .alpha-table td.phoneme {
+      width: 56%;
+      background: #fff;
+    }
+
+    /* 右側主區域堆疊 */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    /* 表格通用 */
+    table.grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    table.grid-table th,
+    table.grid-table td {
+      border: 1px solid var(--border-color);
+      text-align: center;
+      padding: 4px 3px;
+      vertical-align: middle;
+    }
+
+    /* 元音字母短音/長音表 */
+    .vowel-table th {
+      background: var(--soft-yellow);
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #451a03;
+    }
+
+    .vowel-table th.row-label {
+      width: 120px;
+      font-size: 0.78rem;
+      background: #fef3c7;
+    }
+
+    .vowel-table td {
+      font-size: 0.92rem;
+      padding: 5px 4px;
+    }
+
+    .vowel-table .ex-word {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* 元音字母組合矩陣 */
+    .matrix-wrap {
+      overflow-x: auto;
+    }
+
+    .matrix-table {
+      min-width: 680px;
+    }
+
+    .matrix-table th {
+      background: var(--soft-blue);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      padding: 3px 2px;
+    }
+
+    .matrix-table th.corner {
+      width: 54px;
+      background: #dbeafe;
+    }
+
+    .matrix-table td {
+      font-size: 0.74rem;
+      padding: 3px 2px;
+      line-height: 1.2;
+      height: 38px;
+    }
+
+    .matrix-table td.empty {
+      background: #f8fafc;
+    }
+
+    .matrix-table .combo {
+      display: block;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #0f172a;
+    }
+
+    .matrix-table .kk {
+      font-size: 0.71rem;
+      display: block;
+    }
+
+    /* 輔音組合 & 成音節格狀表 */
+    .flex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 0;
+    }
+
+    .flex-grid.consonants {
+      grid-template-columns: repeat(10, 1fr);
+    }
+
+    .flex-grid.syllables {
+      grid-template-columns: repeat(11, 1fr);
+    }
+
+    .cell-box {
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 4px 2px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 38px;
+    }
+
+    .cell-box .combo {
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #0f172a;
+    }
+
+    .cell-box .kk {
+      font-size: 0.7rem;
+    }
+
+    .purple-tint .cell-box {
+      background: var(--soft-purple);
+    }
+
+    .purple-tint .cell-box:nth-child(2n) {
+      background: #ffffff;
+    }
+
+    .teal-tint .cell-box {
+      background: var(--soft-teal);
+    }
+
+    .teal-tint .cell-box:nth-child(2n) {
+      background: #ffffff;
+    }
+
+    /* 底部三欄 */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1.15fr;
+      gap: 10px;
+    }
+
+    .multi-table td {
+      font-size: 0.82rem;
+      padding: 4px;
+    }
+
+    .multi-table td.letter-bold {
+      font-weight: 800;
+      background: var(--soft-gray);
+      width: 28%;
+    }
+
+    .voicing-table th {
+      background: #f1f5f9;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .voicing-table td {
+      font-size: 0.78rem;
+      padding: 4px 2px;
+    }
+
+    .voicing-note {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      background: #fffbeb;
+      border-top: 1px solid var(--border-color);
+      padding: 4px 6px;
+      line-height: 1.35;
+    }
+
+    .rhyme-body {
+      padding: 8px 10px;
+      background: var(--soft-green);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      font-weight: 700;
+      color: #14532d;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: calc(100% - 28px);
+      text-align: center;
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Toast 提示訊息（用來取代 alert，顯示發音提示） */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      z-index: 999;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* =========================================
+       響應式設計（平板 / 手機）
+       ========================================= */
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .alpha-table {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      }
+
+      .alpha-table tbody {
+        display: contents;
+      }
+
+      .alpha-table tr {
+        display: flex;
+        border-right: 1px solid var(--border-color);
+      }
+
+      .flex-grid.consonants {
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .flex-grid.syllables {
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 8px;
+      }
+
+      .poster {
+        padding: 10px;
+      }
+
+      .header-title {
+        font-size: 1.2rem;
+      }
+
+      .flex-grid.syllables {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* =========================================
+       A4 單頁列印最佳化 (@media print)
+       ========================================= */
+    @page {
+      size: A4 portrait;
+      margin: 6mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .poster {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .no-print,
+      #toast {
+        display: none !important;
+      }
+
+      .header-bar {
+        padding: 6px 12px;
+        margin-bottom: 6px;
+        border-radius: 6px;
+      }
+
+      .header-title {
+        font-size: 18px;
+      }
+
+      .header-sub {
+        font-size: 10px;
+      }
+
+      .main-grid {
+        grid-template-columns: 122px 1fr;
+        gap: 6px;
+      }
+
+      .section-card {
+        border-width: 1px;
+        border-radius: 5px;
+      }
+
+      .section-title {
+        font-size: 10.5px;
+        padding: 3px 4px;
+      }
+
+      .alpha-table {
+        font-size: 9.5px;
+      }
+
+      .alpha-table td {
+        padding: 1.8px 3px;
+      }
+
+      .right-col {
+        gap: 6px;
+      }
+
+      .vowel-table th {
+        font-size: 10px;
+      }
+
+      .vowel-table td {
+        font-size: 10.5px;
+        padding: 3px 2px;
+      }
+
+      .vowel-table .ex-word {
+        font-size: 8px;
+      }
+
+      .matrix-table {
+        min-width: 0;
+      }
+
+      .matrix-table th {
+        font-size: 8.5px;
+        padding: 2px 1px;
+      }
+
+      .matrix-table td {
+        height: 29px;
+        padding: 1.5px 1px;
+      }
+
+      .matrix-table .combo {
+        font-size: 9px;
+      }
+
+      .matrix-table .kk {
+        font-size: 7.5px;
+      }
+
+      .cell-box {
+        min-height: 28px;
+        padding: 2px 1px;
+      }
+
+      .cell-box .combo {
+        font-size: 9px;
+      }
+
+      .cell-box .kk {
+        font-size: 7.5px;
+      }
+
+      .bottom-grid {
+        gap: 6px;
+      }
+
+      .multi-table td,
+      .voicing-table td,
+      .voicing-table th {
+        font-size: 8.5px;
+        padding: 2.5px 2px;
+      }
+
+      .voicing-note {
+        font-size: 7.2px;
+        padding: 2.5px 4px;
+      }
+
+      .rhyme-body {
+        font-size: 9.5px;
+        padding: 4px 6px;
+        line-height: 1.45;
+      }
+
+      .footer-note {
+        margin-top: 4px;
+        font-size: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <!-- 頂部綠色標題列 -->
+    <header class="header-bar">
+      <div>
+        <div class="header-title">自然拼讀規律彙總表（台式 KK 音標版）</div>
+        <div class="header-sub">點擊任一格子可聽示範發音（Web Speech API）｜已針對 A4 單頁列印最佳化</div>
+      </div>
+      <div class="header-actions no-print">
+        <button class="btn btn-print" onclick="window.print()">🖨️ 一鍵列印 (A4)</button>
+      </div>
+    </header>
+
+    <!-- 主體左右雙欄 -->
+    <div class="main-grid">
+      <!-- 左側欄：26 個字母發音 -->
+      <aside class="section-card">
+        <div class="section-title bg-red">26 個字母發音</div>
+        <table class="alpha-table" id="alphabetTable">
+          <tbody></tbody>
+        </table>
+      </aside>
+
+      <!-- 右側主區域 -->
+      <main class="right-col">
+        <!-- 1. 元音字母（黃色標題） -->
+        <section class="section-card">
+          <div class="section-title bg-yellow">元音字母（閉音節短音 ／ 開音節長音）</div>
+          <table class="grid-table vowel-table">
+            <thead>
+              <tr>
+                <th class="row-label">音節類型</th>
+                <th>Aa</th>
+                <th>Ee</th>
+                <th>Ii (Yy)</th>
+                <th>Oo</th>
+                <th>Uu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="row-label">閉音節（短音）</th>
+                <td class="speakable" data-say="cat" data-label="Aa 短音 /æ/（如 cat）"><span class="kk">/æ/</span><span class="ex-word">cat</span></td>
+                <td class="speakable" data-say="bed" data-label="Ee 短音 /ɛ/（如 bed）"><span class="kk">/ɛ/</span><span class="ex-word">bed</span></td>
+                <td class="speakable" data-say="sit" data-label="Ii 短音 /ɪ/（如 sit）"><span class="kk">/ɪ/</span><span class="ex-word">sit</span></td>
+                <td class="speakable" data-say="hot" data-label="Oo 短音 /ɑ/（如 hot）"><span class="kk">/ɑ/</span><span class="ex-word">hot</span></td>
+                <td class="speakable" data-say="cup" data-label="Uu 短音 /ʌ/（如 cup）"><span class="kk">/ʌ/</span><span class="ex-word">cup</span></td>
+              </tr>
+              <tr>
+                <th class="row-label">開音節（長音）</th>
+                <td class="speakable" data-say="cake" data-label="Aa 長音 /e/（如 cake）"><span class="kk">/e/</span><span class="ex-word">cake</span></td>
+                <td class="speakable" data-say="me" data-label="Ee 長音 /i/（如 me）"><span class="kk">/i/</span><span class="ex-word">me</span></td>
+                <td class="speakable" data-say="kite" data-label="Ii 長音 /aɪ/（如 kite）"><span class="kk">/aɪ/</span><span class="ex-word">kite</span></td>
+                <td class="speakable" data-say="go" data-label="Oo 長音 /o/（如 go）"><span class="kk">/o/</span><span class="ex-word">go</span></td>
+                <td class="speakable" data-say="cute" data-label="Uu 長音 /ju/（如 cute）"><span class="kk">/ju/</span><span class="ex-word">cute</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 2. 元音字母組合矩陣（藍色標題） -->
+        <section class="section-card">
+          <div class="section-title bg-blue">元音字母組合（台式 KK 音標）</div>
+          <div class="matrix-wrap">
+            <table class="grid-table matrix-table">
+              <thead>
+                <tr>
+                  <th class="corner">組合</th>
+                  <th>a</th>
+                  <th>e</th>
+                  <th>i</th>
+                  <th>o</th>
+                  <th>u</th>
+                  <th>r</th>
+                  <th>y</th>
+                  <th>w</th>
+                  <th>l</th>
+                  <th>re</th>
+                </tr>
+              </thead>
+              <tbody id="vowelMatrixBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. 輔音字母組合（深藍/紫標題） -->
+        <section class="section-card purple-tint">
+          <div class="section-title bg-purple">輔音字母組合</div>
+          <div class="flex-grid consonants" id="consonantGrid"></div>
+        </section>
+
+        <!-- 4. 成音節與常見字尾（淺藍標題） -->
+        <section class="section-card teal-tint">
+          <div class="section-title bg-teal">成音節與常見字尾</div>
+          <div class="flex-grid syllables" id="syllableGrid"></div>
+        </section>
+
+        <!-- 5. 底部三欄並排 -->
+        <div class="bottom-grid">
+          <!-- (1) 多個發音輔音字母 -->
+          <section class="section-card">
+            <div class="section-title bg-blue">多個發音輔音字母</div>
+            <table class="grid-table multi-table">
+              <tbody>
+                <tr>
+                  <td class="letter-bold">c</td>
+                  <td class="speakable" data-say="cat" data-label="c 發 /k/（a, o, u 前）"><span class="kk">/k/</span></td>
+                  <td class="speakable" data-say="city" data-label="c 發 /s/（e, i, y 前）"><span class="kk">/s/</span></td>
+                </tr>
+                <tr>
+                  <td class="letter-bold">g</td>
+                  <td class="speakable" data-say="go" data-label="g 發 /g/（a, o, u 前）"><span class="kk">/g/</span></td>
+                  <td class="speakable" data-say="gym" data-label="g 發 /dʒ/（e, i, y 前）"><span class="kk">/dʒ/</span></td>
+                </tr>
+                <tr>
+                  <td class="letter-bold">s</td>
+                  <td class="speakable" data-say="sun" data-label="s 發 /s/"><span class="kk">/s/</span></td>
+                  <td class="speakable" data-say="rose" data-label="s 發 /z/（母音間/濁音後）"><span class="kk">/z/</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- (2) S 後清輔音濁化 -->
+          <section class="section-card">
+            <div class="section-title bg-yellow">S 後清輔音濁化</div>
+            <table class="grid-table voicing-table">
+              <thead>
+                <tr>
+                  <th>sp</th>
+                  <th>st</th>
+                  <th>sc/sk</th>
+                  <th>sch</th>
+                  <th>str</th>
+                  <th>squ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="speakable" data-say="speak" data-label="sp 濁化聽感偏 /b/（如 speak）">p→<span class="kk">/b/</span></td>
+                  <td class="speakable" data-say="star" data-label="st 濁化聽感偏 /d/（如 star）">t→<span class="kk">/d/</span></td>
+                  <td class="speakable" data-say="sky" data-label="sk 濁化聽感偏 /g/（如 sky）">c/k→<span class="kk">/g/</span></td>
+                  <td class="speakable" data-say="speech" data-label="ch 濁化聽感偏 /dʒ/">ch→<span class="kk">/dʒ/</span></td>
+                  <td class="speakable" data-say="street" data-label="str 濁化聽感偏 /dr/（如 street）">tr→<span class="kk">/dr/</span></td>
+                  <td class="speakable" data-say="square" data-label="squ 濁化聽感偏 /gw/（如 square）">qu→<span class="kk">/gw/</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="voicing-note">
+              ※ <strong>台式 KK 教學說明</strong>：母音前 s 後接清塞音不送氣，聽感偏濁；但正式字典仍多保留清輔音符號（如 speak /spik/）。
+            </div>
+          </section>
+
+          <!-- (3) 劃分音節口訣 -->
+          <section class="section-card">
+            <div class="section-title bg-green">劃分音節口訣</div>
+            <div class="rhyme-body">
+              <div>元音輔音區分好，詞尾啞 e 要劃掉。</div>
+              <div>一歸後，二分手，字母組合要遵守。</div>
+              <div>前綴後綴獨自走。</div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="footer-note">
+      <span>台式 KK 音標對照重點：長音 /e/ /i/ /o/ /ju/ 不加冒號與滑音；短音 Oo 記為 /ɑ/、Ee 記為 /ɛ/；捲舌音記為 /ɚ/ /ɝ/ /ɪr/ /ɛr/ /ʊr/。</span>
+      <span>建議列印設定：A4 直式、邊界「預設」或「最小」、勾選「背景圖形」。</span>
+    </div>
+  </div>
+
+  <!-- 提示框（無 alert） -->
+  <div id="toast"></div>
+
+  <script>
+    // =========================================
+    // 1. 資料定義（台式 KK 音標）
+    // =========================================
+    const alphabetData = [
+      ["Aa", "/æ/", "apple"], ["Bb", "/b/", "ball"], ["Cc", "/k/", "cat"], ["Dd", "/d/", "dog"],
+      ["Ee", "/ɛ/", "egg"], ["Ff", "/f/", "fish"], ["Gg", "/g/", "goat"], ["Hh", "/h/", "hat"],
+      ["Ii", "/ɪ/", "ink"], ["Jj", "/dʒ/", "jam"], ["Kk", "/k/", "kite"], ["Ll", "/l/", "leg"],
+      ["Mm", "/m/", "map"], ["Nn", "/n/", "net"], ["Oo", "/ɑ/", "ox"], ["Pp", "/p/", "pen"],
+      ["Qq", "/kw/", "queen"], ["Rr", "/r/", "red"], ["Ss", "/s/", "sun"], ["Tt", "/t/", "top"],
+      ["Uu", "/ʌ/", "up"], ["Vv", "/v/", "van"], ["Ww", "/w/", "web"], ["Xx", "/ks/", "box"],
+      ["Yy", "/j/", "yes"], ["Zz", "/z/", "zip"]
+    ];
+
+    // 元音組合矩陣：列標題 + 10 欄 (a, e, i, o, u, r, y, w, l, re)
+    const matrixRows = [
+      {
+        label: "a",
+        cells: [
+          null, null,
+          { c: "ai", kk: "/e/", say: "rain" },
+          null,
+          { c: "au", kk: "/ɔ/", say: "auto" },
+          { c: "ar", kk: "/ɑr/", say: "car" },
+          { c: "ay", kk: "/e/", say: "day" },
+          { c: "aw", kk: "/ɔ/", say: "saw" },
+          { c: "al", kk: "/ɔl/", say: "tall" },
+          { c: "are", kk: "/ɛr/", say: "care" }
+        ]
+      },
+      {
+        label: "e",
+        cells: [
+          { c: "ea", kk: "/i/ /ɛ/ /e/", say: "tea" },
+          { c: "ee", kk: "/i/", say: "bee" },
+          { c: "ei", kk: "/e/ /i/", say: "vein" },
+          { c: "eo", kk: "/i/ /ə/", say: "people" },
+          null,
+          { c: "er", kk: "/ɝ/ /ɚ/", say: "her" },
+          { c: "ey", kk: "/i/ /e/", say: "key" },
+          { c: "ew", kk: "/ju/ /u/", say: "new" },
+          null,
+          { c: "ere", kk: "/ɪr/ /ɛr/", say: "here" }
+        ]
+      },
+      {
+        label: "i",
+        cells: [
+          null,
+          { c: "ie", kk: "/i/ /aɪ/", say: "pie" },
+          null, null, null,
+          { c: "ir", kk: "/ɝ/", say: "bird" },
+          null, null, null,
+          { c: "ire", kk: "/aɪr/", say: "fire" }
+        ]
+      },
+      {
+        label: "o",
+        cells: [
+          { c: "oa", kk: "/o/", say: "boat" },
+          { c: "oe", kk: "/o/", say: "toe" },
+          { c: "oi", kk: "/ɔɪ/", say: "coin" },
+          { c: "oo", kk: "/u/ /ʊ/", say: "moon" },
+          { c: "ou", kk: "/aʊ/ /ʌ/", say: "out" },
+          { c: "or", kk: "/ɔr/", say: "fork" },
+          { c: "oy", kk: "/ɔɪ/", say: "boy" },
+          { c: "ow", kk: "/o/ /aʊ/", say: "snow" },
+          null,
+          { c: "ore", kk: "/ɔr/", say: "more" }
+        ]
+      },
+      {
+        label: "u",
+        cells: [
+          null,
+          { c: "ue", kk: "/u/ /ju/", say: "blue" },
+          { c: "ui", kk: "/u/ /ɪ/", say: "fruit" },
+          null, null,
+          { c: "ur", kk: "/ɝ/", say: "turn" },
+          { c: "uy", kk: "/aɪ/", say: "buy" },
+          null, null,
+          { c: "ure", kk: "/ʊr/ /ɚ/", say: "pure" }
+        ]
+      },
+      {
+        label: "元組+r",
+        cells: [
+          { c: "air", kk: "/ɛr/", say: "air" },
+          { c: "ear", kk: "/ɪr/ /ɛr/", say: "ear" },
+          { c: "eer", kk: "/ɪr/", say: "deer" },
+          { c: "eir", kk: "/ɛr/", say: "their" },
+          { c: "oar", kk: "/ɔr/", say: "board" },
+          { c: "oor", kk: "/ʊr/ /ɔr/", say: "door" },
+          { c: "our", kk: "/aʊr/ /ɔr/", say: "our" },
+          null, null, null
+        ]
+      },
+      {
+        label: "元組+gh",
+        cells: [
+          { c: "augh", kk: "/ɔ/", say: "caught" },
+          { c: "eigh", kk: "/e/", say: "eight" },
+          { c: "igh", kk: "/aɪ/", say: "light" },
+          { c: "ough", kk: "/o/ /ɔ/ /u/ /aʊ/", say: "though" },
+          null, null, null, null, null, null
+        ]
+      }
+    ];
+
+    const consonantCombos = [
+      { c: "ck", kk: "/k/", say: "duck" }, { c: "ch", kk: "/tʃ/", say: "chair" },
+      { c: "tch", kk: "/tʃ/", say: "watch" }, { c: "sh", kk: "/ʃ/", say: "fish" },
+      { c: "gh", kk: "/f/ 靜音", say: "tough" }, { c: "ph", kk: "/f/", say: "phone" },
+      { c: "tr", kk: "/tr/", say: "tree" }, { c: "dr", kk: "/dr/", say: "drum" },
+      { c: "ts", kk: "/ts/", say: "cats" }, { c: "ds", kk: "/dz/", say: "beds" },
+      { c: "th", kk: "/θ/ /ð/", say: "think" }, { c: "wr", kk: "/r/", say: "write" },
+      { c: "wh", kk: "/w/ /hw/", say: "what" }, { c: "kn", kk: "/n/", say: "know" },
+      { c: "gn", kk: "/n/", say: "sign" }, { c: "mn", kk: "/m/", say: "autumn" },
+      { c: "mb", kk: "/m/", say: "lamb" }, { c: "bt", kk: "/t/", say: "debt" },
+      { c: "rh", kk: "/r/", say: "rhyme" }, { c: "qu", kk: "/kw/", say: "queen" }
+    ];
+
+    const syllableSuffixes = [
+      { c: "ble", kk: "/bəl/", say: "table" }, { c: "cle", kk: "/kəl/", say: "circle" },
+      { c: "dle", kk: "/dəl/", say: "candle" }, { c: "ple", kk: "/pəl/", say: "apple" },
+      { c: "tal", kk: "/təl/", say: "metal" }, { c: "ful", kk: "/fəl/", say: "helpful" },
+      { c: "cial", kk: "/ʃəl/", say: "special" }, { c: "ten", kk: "/tən/", say: "kitten" },
+      { c: "den", kk: "/dən/", say: "garden" }, { c: "ven", kk: "/vən/", say: "seven" },
+      { c: "sin", kk: "/sən/", say: "cousin" }, { c: "stle", kk: "/səl/", say: "castle" },
+      { c: "sten", kk: "/sən/", say: "listen" }, { c: "ften", kk: "/fən/", say: "often" },
+      { c: "cian", kk: "/ʃən/", say: "musician" }, { c: "sion", kk: "/ʒən/ /ʃən/", say: "vision" },
+      { c: "tion", kk: "/ʃən/", say: "nation" }, { c: "tain", kk: "/tən/", say: "mountain" },
+      { c: "ture", kk: "/tʃɚ/", say: "picture" }, { c: "sure", kk: "/ʒɚ/ /ʃɚ/", say: "measure" },
+      { c: "ous", kk: "/əs/", say: "famous" }, { c: "al/el", kk: "/əl/", say: "animal" }
+    ];
+
+    // =========================================
+    // 2. 動態渲染表格與網格
+    // =========================================
+    function renderAll() {
+      // 渲染左側 26 個字母
+      const alphaBody = document.querySelector("#alphabetTable tbody");
+      alphabetData.forEach(([letter, kk, example]) => {
+        const tr = document.createElement("tr");
+        tr.className = "speakable";
+        tr.dataset.say = example;
+        tr.dataset.label = `${letter} ${kk}（如 ${example}）`;
+        tr.innerHTML = `<td class="letter">${letter}</td><td class="phoneme"><span class="kk">${kk}</span></td>`;
+        alphaBody.appendChild(tr);
+      });
+
+      // 渲染元音組合矩陣
+      const matrixBody = document.getElementById("vowelMatrixBody");
+      matrixRows.forEach((row) => {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.textContent = row.label;
+        tr.appendChild(th);
+
+        row.cells.forEach((cell) => {
+          const td = document.createElement("td");
+          if (!cell) {
+            td.className = "empty";
+          } else {
+            td.className = "speakable";
+            td.dataset.say = cell.say;
+            td.dataset.label = `${cell.c} ${cell.kk}（如 ${cell.say}）`;
+            td.innerHTML = `<span class="combo">${cell.c}</span><span class="kk">${cell.kk}</span>`;
+          }
+          tr.appendChild(td);
+        });
+        matrixBody.appendChild(tr);
+      });
+
+      // 渲染輔音字母組合
+      const consonantGrid = document.getElementById("consonantGrid");
+      consonantCombos.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "cell-box speakable";
+        div.dataset.say = item.say;
+        div.dataset.label = `${item.c} ${item.kk}（如 ${item.say}）`;
+        div.innerHTML = `<span class="combo">${item.c}</span><span class="kk">${item.kk}</span>`;
+        consonantGrid.appendChild(div);
+      });
+
+      // 渲染成音節與常見字尾
+      const syllableGrid = document.getElementById("syllableGrid");
+      syllableSuffixes.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "cell-box speakable";
+        div.dataset.say = item.say;
+        div.dataset.label = `-${item.c} ${item.kk}（如 ${item.say}）`;
+        div.innerHTML = `<span class="combo">${item.c}</span><span class="kk">${item.kk}</span>`;
+        syllableGrid.appendChild(div);
+      });
+    }
+
+    // =========================================
+    // 3. 點擊發音（Web Speech API）與提示框
+    // =========================================
+    let toastTimer = null;
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function speakWord(word, label) {
+      showToast(`🔊 ${label}`);
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(word);
+          utter.lang = "en-US";
+          utter.rate = 0.85;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (err) {
+        console.warn("SpeechSynthesis 無法使用：", err);
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest(".speakable");
+      if (!target) return;
+      const word = target.dataset.say;
+      const label = target.dataset.label || word;
+      if (word) speakWord(word, label);
+    });
+
+    // 初始化
+    renderAll();
+  </script>
+</body>
+</html>
